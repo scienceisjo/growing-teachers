@@ -1,0 +1,110 @@
+.workshop-film {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(15px, 4vw, 48px) minmax(0, 1fr) clamp(15px, 4vw, 48px) minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+  max-width: 766px;
+  margin: 16px 0 22px;
+  padding: 12px clamp(6px, 2.5vw, 28px) 14px;
+  border-radius: 16px;
+  background: #f1f5fa;
+  color: #202c3b;
+}
+.wf-stop { min-width: 0; text-align: center; }
+.wf-art { width: 100%; max-width: 168px; height: auto; display: block; margin: 0 auto 3px; overflow: visible; }
+.wf-stop span { display: block; font-size: clamp(12px, 1.8vw, 16px); font-weight: 600; line-height: 1.35; word-break: keep-all; }
+.wf-route { display: block; align-self: center; width: 100%; height: 12px; margin-top: -23px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wf-track { stroke: #c8d3df; stroke-width: 1.5; }
+.wf-ink, .wf-arrow { stroke: #357ac2; stroke-width: 1.8; }
+.wf-chat, .wf-reply, .wf-page, .wf-publish, .wf-done, .wf-point { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .workshop-film.is-playing .wf-chat { animation: wf-arrive .35s ease-out both; }
+  .workshop-film.is-playing .wf-reply { animation: wf-pop .38s .14s both; }
+  .workshop-film.is-playing .wf-ink, .workshop-film.is-playing .wf-plot { stroke-dasharray: 1; animation: wf-draw .37s .39s ease-out both; }
+  .workshop-film.is-playing .wf-page { animation: wf-arrive .4s .54s ease-out both; }
+  .workshop-film.is-playing .wf-plot { animation-delay: .78s; }
+  .workshop-film.is-playing .wf-point { animation: wf-pop .26s 1.02s both; }
+  .workshop-film.is-playing .wf-next .wf-ink { animation-delay: 1.03s; }
+  .workshop-film.is-playing .wf-publish { animation: wf-arrive .37s 1.17s ease-out both; }
+  .workshop-film.is-playing .wf-done { animation: wf-pop .44s 1.43s both; }
+  @keyframes wf-arrive { from { opacity: .15; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes wf-pop { 0% { opacity: 0; transform: scale(.7); } 70% { opacity: 1; transform: scale(1.09); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes wf-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
+@media print { .workshop-film * { animation: none !important; } }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .workshop-arriving {
+    animation: workshop-arrive 440ms cubic-bezier(.2,.75,.25,1) var(--workshop-delay, 0ms) backwards;
+  }
+  @keyframes workshop-arrive {
+    from { opacity: .45; transform: translateY(13px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 순서를 나타내는 낱말과 화살표를 왼쪽부터 차례로 찍습니다. */
+  .pipe.workshop-arriving { animation: none; }
+  .pipe.workshop-arriving > .n {
+    animation: workshop-stamp 450ms var(--workshop-delay, 0ms) both;
+  }
+  .pipe.workshop-arriving > .a {
+    animation: workshop-arrow 320ms var(--workshop-delay, 0ms) both;
+  }
+  @keyframes workshop-stamp {
+    0% { opacity: .35; transform: translateY(7px) scale(.94); }
+    68% { opacity: 1; transform: translateY(-2px) scale(1.025); }
+    100% { transform: none; }
+  }
+  @keyframes workshop-arrow {
+    from { opacity: .15; transform: translateX(-6px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  /* 이어서 보기에서 현재 읽은 위치를 상단에 표시합니다. */
+  @supports (animation-timeline: scroll()) {
+    html[data-mode="detail"]:not(.slide) .top::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 3px;
+      pointer-events: none;
+      background: var(--blue);
+      transform-origin: left center;
+      animation: workshop-reading linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes workshop-reading { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}
+
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #flow > a, .grid2 > .box:not(.spark), .live-thumbs button {
+    transform-origin: center bottom;
+    transition: scale 140ms ease-out, border-color 140ms ease-out;
+  }
+  #flow > a:hover, .grid2 > .box:not(.spark):hover, .live-thumbs button:hover {
+    animation: workshop-hop 480ms both;
+    border-color: var(--blue);
+    scale: 1.008 1.015;
+  }
+  @keyframes workshop-hop {
+    0% { scale: 1; }
+    23% { scale: 1.025 1.002; }
+    49% { scale: 1.002 1.055; }
+    72% { scale: 1.016 1.005; }
+    88% { scale: 1.005 1.023; }
+    100% { scale: 1.008 1.015; }
+  }
+  .step > .wrap > .blk { transition: border-color 150ms ease-out; }
+  .step > .wrap > .blk:hover { border-color: #9cbde4; }
+  .step > .wrap > .blk:hover > .kw {
+    animation: workshop-nod 430ms ease-out;
+    transform-origin: left center;
+  }
+  @keyframes workshop-nod {
+    0%, 100% { translate: 0 0; }
+    38% { translate: 0 -4px; }
+    65% { translate: 0 1px; }
+    82% { translate: 0 -1px; }
+  }
+}
