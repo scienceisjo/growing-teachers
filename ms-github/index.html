@@ -826,7 +826,6 @@ table.ext td:last-child{color:var(--ink2)}
     <div class="actions">
       <a class="btn big primary" href="#s1">시작하기</a>
       <a class="btn big" href="intro.html" target="_blank">강사 소개 ↗</a>
-      <a class="btn big" id="openingLink" href="../opening/" target="_blank"><svg class="ico" aria-hidden="true"><use href="#x-hand"/></svg> 오프닝 페이지 (인사 · 만족도) ↗</a>
       <a class="btn big only-detail" href="?mode=present"><svg class="ico" aria-hidden="true"><use href="#x-mic"/></svg> 발표 모드로 열기</a>
       <button class="btn big only-detail" id="foldAll" type="button">글 모두 펼치기</button>
     </div>
@@ -846,9 +845,9 @@ table.ext td:last-child{color:var(--ink2)}
       <p class="kw">이 그림과 가장 비슷한 그림을 만들어 주세요</p>
       <p class="brief">방법은 정해 두지 않았습니다. Copilot에서 그림을 만들고, 그림과 그 그림을 만든 프롬프트를 아래 칸에 올려보겠습니다!</p>
       <div class="csrc" id="csrc">
-        <img id="cImg" src="img/contest-example.png" alt="부산의 바다와 다리, 다섯 음식에 빨간 핀이 꽂힌 대회 예시 그림" width="1536" height="1024">
+        <img id="cImg" src="img/contest-example.jpg" alt="부산의 바다와 다리, 다섯 음식에 빨간 핀이 꽂힌 대회 예시 그림" width="1536" height="1024">
         <div class="csrc-side">
-          <a class="btn big primary" id="cDl" href="img/contest-example.png" download="부산_맛집_프롬프팅대회.png"><svg class="ico" aria-hidden="true"><use href="#x-down"/></svg> 이미지 파일 내려받기</a>
+          <a class="btn big primary" id="cDl" href="img/contest-example.jpg" download="부산_맛집_프롬프팅대회.jpg"><svg class="ico" aria-hidden="true"><use href="#x-down"/></svg> 이미지 파일 내려받기</a>
           <p class="small" id="cNote">그림을 크게 보시려면 그림을 눌러 주세요.</p>
         </div>
       </div>
@@ -1900,7 +1899,7 @@ description: 가정통신문 초안을 쓸 때 사용. 「가정통신문 써 �
 <template id="tplReverseResult">
   <figure class="reverse-example">
     <figcaption><strong>리버스 프롬프팅으로 만든 그림</strong><br>대회 그림을 AI에게 보여 주고, 비슷한 그림을 만들 프롬프트를 써 달라고 했습니다. 그 프롬프트로 만든 결과입니다.</figcaption>
-    <img class="pv-img" src="img/reverse-result.png" alt="대회 그림을 바탕으로 다시 만든 부산 음식 지도. 다리 위쪽에 커다란 음식 그림과 빨간 핀이 놓여 있습니다." width="1536" height="1024">
+    <img class="pv-img" src="img/reverse-result.jpg" alt="대회 그림을 바탕으로 다시 만든 부산 음식 지도. 다리 위쪽에 커다란 음식 그림과 빨간 핀이 놓여 있습니다." width="1536" height="1024">
   </figure>
 </template>
 <template id="tplTrend"><img class="pv-img" src="img/gh-trending.jpg" alt="GitHub의 Trending 화면"></template>
@@ -2020,6 +2019,10 @@ paintAll();
 /* ── 현재 장면 (-1 = 표지) · 한 장씩 보기(curBlk = 장면 안 몇 번째 블록) ── */
 let current = -2, curBlk = 0;
 const chipEls = [...chips.children];
+const coverChip = document.createElement('a');   // 0 표지: 단계 목록 맨 앞에서 표지로 돌아갑니다
+coverChip.className='chip'; coverChip.href='#top'; coverChip.innerHTML='<b>0</b><span class="t">표지</span>';
+coverChip.addEventListener('click', e=>{ e.preventDefault(); go(-1); });
+chips.insertBefore(coverChip, chips.firstChild);
 const blocksOf = i => i<0 || !steps[i] ? [] : [...steps[i].querySelectorAll(':scope > .wrap > .blk:not([hidden])')];
 const isSlide = () => html.classList.contains('slide');
 const paged = () => html.dataset.mode==='present' || isSlide();
@@ -2041,6 +2044,7 @@ function setCurrent(i, b=0){
   current = i; curBlk = Math.max(0, b);
   if(stepChanged){
     chipEls.forEach((c,j)=>{ c.classList.toggle('on', j===i); c.classList.toggle('done', i>=0 && j<i); });
+    coverChip.classList.toggle('on', i<0); coverChip.classList.toggle('done', i>=0);
     if(i>=0) chipEls[i].scrollIntoView({block:'nearest', inline:'nearest'});
     updateTimerLabel();
   }
