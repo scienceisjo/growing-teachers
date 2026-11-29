@@ -1,117 +1,346 @@
-<!DOCTYPE html>
-<!--
-  잠시 닫아 둔 화면 (2026-11-26).
-  원래 포트폴리오는 git 태그 portfolio-before-maintenance (커밋 eaeb677) 에 그대로 있다.
-  되돌리기: git checkout portfolio-before-maintenance -- index.html
--->
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>조승재 · 업데이트 중</title>
-<meta name="description" content="업데이트 중입니다.">
-<link rel="icon" href="images/profile.webp">
-<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조승재 · 수업 연구에 애쓰고, 수업에서 얻는 에너지가 원동력인 교사</title>
+<meta name="description" content="해누리중학교 과학교사 조승재가 만든 수업 자료와 연수 자료를 모아 둔 곳입니다.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
-  --blue:#0066cc;
-  --ink:#1d1d1f;
-  --track:#e8e8ed;
-  --orbit:#d2d2d7;
-  --canvas:#ffffff;
+  --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#a1a1a6; --faint:#d9d9de; --line:#e8e8ed; --bg:#ffffff; --bg2:#f5f5f7; --blue:#0066cc;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
 }
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{
-  background:var(--canvas);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;
-  display:grid;place-items:center;min-height:100svh;padding:24px 16px;overflow-x:hidden;
-}
-main{display:flex;flex-direction:column;align-items:center;text-align:center}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
 
-/* 가운데 프로필 그림 + 둘레를 도는 전자 궤도 세 개 */
-.stage{position:relative;width:min(400px,88vw);aspect-ratio:1}
-.orbits{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.orbits ellipse{fill:none;stroke:var(--orbit);stroke-width:1.4}
-.orbits .e{fill:var(--blue)}
-.portrait{
-  position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;height:auto;
-  border-radius:50%;object-fit:cover;background:#fcf4e1;
-  transform:translate(-50%,-50%);
-  animation:bob 3.2s ease-in-out infinite;
-}
-@keyframes bob{
-  0%,100%{transform:translate(-50%,-50%)}
-  50%{transform:translate(-50%,calc(-50% - 6px))}
-}
+/* 위 띠 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);background:rgba(255,255,255,.84);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.04em}
+.nav-r{display:flex;align-items:center;gap:6px}
+.nav-r .t{color:var(--ink3);font-size:14px;font-weight:600;padding:8px 10px;border-radius:999px}
+.nav-r .t:hover{color:var(--ink)}
+@media(max-width:640px){ .nav-r .t{display:none} }
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;transition:transform .15s ease,background .2s ease}
+.pill:active{transform:scale(.96)}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.dark:hover{background:#000}
+.pill.light{background:var(--bg2);color:var(--ink)}
+.pill.light:hover{background:#ececf0}
+.pill.sm{padding:9px 16px;font-size:14px}
 
-h1{
-  margin-top:4px;
-  font-size:clamp(28px,6.4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.2;
-}
+/* 낱말이 흐릿한 회색에서 또렷해짐 */
+.js .w{color:var(--faint);filter:blur(5px);transition:color .5s ease,filter .5s ease}
+.js .w.on{color:var(--ink);filter:none}
+.js .w.dim.on{color:var(--ink3)}
+.w.dim{color:var(--ink3)}
 
-/* 끝없이 차오르는 막대 */
-.bar{
-  position:relative;overflow:hidden;
-  width:min(220px,56vw);height:4px;margin-top:22px;
-  border-radius:9999px;background:var(--track);
-}
-.bar::after{
-  content:"";position:absolute;top:0;bottom:0;left:0;width:38%;
-  border-radius:inherit;background:var(--blue);
-  animation:slide 1.6s cubic-bezier(.45,0,.25,1) infinite;
-}
-@keyframes slide{
-  0%{transform:translateX(-100%)}
-  100%{transform:translateX(265%)}
-}
+/* 첫 화면 */
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:120px 20px 90px;text-align:center}
+.hero-in{position:relative;z-index:2;max-width:980px}
+.h1{font-size:clamp(30px,4.7vw,62px);font-weight:700;letter-spacing:-.045em;line-height:1.12}
+.hero .who{margin-top:22px;font-size:clamp(17px,1.6vw,21px);font-weight:600;color:var(--ink3)}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.down{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:var(--faint)}
+.f{position:absolute;z-index:1;border-radius:50%;overflow:hidden;border:4px solid #fff;outline:1px solid var(--line);background:var(--bg2);transform:translate(-50%,-50%);animation:bob var(--d,6s) ease-in-out infinite alternate}
+.f img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes bob{from{margin-top:-9px}to{margin-top:9px}}
+@media(max-width:760px){ .f:nth-child(n+5){display:none} .f{opacity:.9} }
 
-@media (prefers-reduced-motion:reduce){
-  .portrait,.bar::after{animation:none}
-  .bar::after{width:62%}
+/* 한 화면에 한 문단 */
+.beat{height:185vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;padding:70px clamp(20px,8vw,140px) 40px}
+.big{font-size:clamp(24px,3.5vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.3;max-width:23em}
+html:not(.js) .beat{height:auto} html:not(.js) .stick{position:static;height:auto;padding:60px 20px}
+
+/* 대표 자료 */
+.item{min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;gap:18px;padding:84px 20px 56px;text-align:center}
+.item .meta{font-size:14px;font-weight:600;color:var(--ink3)}
+.shot{display:block;width:min(900px,92vw,calc((100vh - 350px) * 1.6));min-width:min(92vw,340px);border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+.shot img{display:block;width:100%;height:auto}
+.js .shot{transform:scale(.93);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.js .item.in .shot{transform:none;opacity:1}
+.cap{font-size:clamp(21px,2.7vw,36px);font-weight:700;letter-spacing:-.035em;line-height:1.28;max-width:25em}
+.cap span{color:var(--ink3)}
+
+/* 대표 자료에 딸린 것: 단추 줄, 가로로 넘기는 예시, 기능 목록 */
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 20px 12px;width:100vw;max-width:1200px;scrollbar-width:thin}
+.strip a{flex:0 0 clamp(200px,21vw,250px);scroll-snap-align:center;text-align:left}
+.strip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
+.strip b{display:block;font-size:14px;font-weight:600;margin-top:8px}
+.strip span{display:block;font-size:13px;color:var(--ink3)}
+.strip a:hover b{color:var(--blue)}
+.strip-h{font-size:14px;font-weight:600;color:var(--ink3)}
+.feat{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 26px;width:min(980px,92vw);text-align:left}
+.feat li{font-size:15.5px;color:var(--ink2);line-height:1.5;padding:12px 0;border-top:1px solid var(--line)}
+.feat li b{display:block;color:var(--ink);font-weight:600;font-size:16.5px}
+
+/* 약력: 검은 낱말과 회색 낱말 */
+.say{padding:clamp(90px,14vh,170px) clamp(20px,8vw,140px);display:grid;gap:clamp(22px,3.4vh,40px)}
+.say p{font-size:clamp(22px,3vw,42px);font-weight:500;letter-spacing:-.035em;line-height:1.3;color:var(--ink3);max-width:26em}
+.say p b{font-weight:600;color:var(--ink)}
+.say .sm{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink3)}
+.say ul{list-style:none;display:grid;gap:clamp(14px,2.2vh,24px)}
+.say li{font-size:clamp(19px,2.3vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.35;color:var(--ink3);max-width:30em}
+.say li b{font-weight:600;color:var(--ink)}
+
+/* 학생 편지 */
+.voices{padding:clamp(90px,14vh,170px) 20px;text-align:center}
+.voices .sm{font-size:15px;font-weight:600;color:var(--ink3);margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:940px;margin:0 auto 44px}
+.chip{border:0;background:var(--bg2);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:transform .15s ease,background .2s ease}
+.chip:active{transform:scale(.95)}
+.chip[aria-selected="true"]{background:var(--ink);color:#fff}
+.quote{max-width:920px;margin:0 auto;min-height:230px;display:grid;align-content:center}
+.quote blockquote{font-size:clamp(22px,3vw,42px);font-weight:700;letter-spacing:-.035em;line-height:1.3}
+.quote cite{display:block;margin-top:20px;font-style:normal;font-size:14px;font-weight:600;color:var(--ink3)}
+.quote.swap blockquote,.quote.swap cite{animation:fade .4s ease}
+@keyframes fade{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+
+/* 전체 목록 */
+.all{padding:clamp(80px,12vh,150px) clamp(20px,8vw,140px)}
+.all-in{max-width:980px}
+.fold{border-top:1px solid var(--line)}
+.fold:last-of-type{border-bottom:1px solid var(--line)}
+.fold summary{display:flex;align-items:baseline;gap:12px;cursor:pointer;list-style:none;padding:22px 0}
+.fold summary::-webkit-details-marker{display:none}
+.fold .st{font-size:clamp(20px,2.3vw,28px);font-weight:700;letter-spacing:-.03em}
+.fold .sn{font-size:15px;font-weight:600;color:var(--ink3)}
+.fold summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:400;color:var(--ink3);line-height:1}
+.fold[open] summary::after{content:"−"}
+.fold .sl{color:var(--ink2);font-size:16px;max-width:44em;margin:-6px 0 14px}
+.rows{display:grid;margin-bottom:22px}
+.row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.rb{display:grid;gap:3px}
+.re{font-size:13px;font-weight:600;color:var(--ink3)}
+.rt{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.rd{font-size:15px;line-height:1.5;color:var(--ink2)}
+.go{color:var(--ink3);font-size:17px}
+.row:hover .rt,.row:hover .go{color:var(--blue)}
+.letter-full{margin-top:34px}
+.letter-full summary{cursor:pointer;display:inline-flex}
+.letter-full .lt{max-width:40em;display:grid;gap:14px;margin-top:22px;font-size:18px;line-height:1.75;color:var(--ink2)}
+.letter-full .lt b{color:var(--ink);font-weight:600}
+
+/* 닫는 말 */
+.bye{min-height:86vh;display:grid;align-content:center;justify-items:center;gap:22px;padding:110px 20px;text-align:center}
+.bye h2{font-size:clamp(30px,4.8vw,62px);font-weight:700;letter-spacing:-.045em;line-height:1.15}
+.bye p{font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:36em}
+.foot{padding:26px 20px 34px;text-align:center;font-size:12.5px;line-height:1.6;color:var(--ink3);border-top:1px solid var(--line)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .w{filter:none;color:var(--ink);transition:none} .js .w.dim{color:var(--ink3)}
+  .js .shot{transform:none;opacity:1;transition:none}
+  .f{animation:none} .beat{height:auto} .stick{position:static;height:auto}
 }
+@media print{ .nav,.f,.down{display:none} .beat{height:auto} .stick{position:static;height:auto} .js .w{filter:none;color:#000} .js .shot{opacity:1;transform:none} }
 </style>
 </head>
 <body>
-<main>
-  <div class="stage">
-    <svg class="orbits" viewBox="-200 -200 400 400" aria-hidden="true">
-      <g transform="rotate(-28)">
-        <ellipse rx="186" ry="64"/>
-        <circle class="e" r="6.5">
-          <animateMotion dur="3.4s" repeatCount="indefinite" begin="0s"
-            path="M186,0 A186,64 0 1,1 -186,0 A186,64 0 1,1 186,0"/>
-        </circle>
-      </g>
-      <g transform="rotate(32)">
-        <ellipse rx="186" ry="64"/>
-        <circle class="e" r="6.5">
-          <animateMotion dur="4.6s" repeatCount="indefinite" begin="-1.5s"
-            path="M-186,0 A186,64 0 1,0 186,0 A186,64 0 1,0 -186,0"/>
-        </circle>
-      </g>
-      <g transform="rotate(90)">
-        <ellipse rx="186" ry="64"/>
-        <circle class="e" r="6.5">
-          <animateMotion dur="5.8s" repeatCount="indefinite" begin="-3s"
-            path="M186,0 A186,64 0 1,1 -186,0 A186,64 0 1,1 186,0"/>
-        </circle>
-      </g>
-    </svg>
-    <img class="portrait" src="images/profile.webp" width="720" height="720" alt="흰 가운을 입고 엄지를 든 조승재 캐리커처">
-  </div>
 
-  <h1>업데이트 중입니다!</h1>
-  <div class="bar" role="progressbar" aria-label="업데이트 중"></div>
+<header class="nav">
+  <a class="brand" href="#top">조승재</a>
+  <nav class="nav-r" aria-label="바로 가기">
+    <a class="t" href="#works">자료</a>
+    <a class="t" href="#bio">약력</a>
+    <a class="pill dark sm" href="#hello">인사하기</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- 첫 화면 -->
+<section class="hero">
+  <div class="floaters" aria-hidden="true">
+    <span class="f" style="left:9%;top:26%;width:96px;height:96px;--d:5.0s"><img src="images/profile.webp" alt="" loading="lazy"></span>
+    <span class="f" style="left:88%;top:22%;width:84px;height:84px;--d:5.7s"><img src="portfolio/liveslide.webp" alt="" loading="lazy"></span>
+    <span class="f" style="left:5%;top:62%;width:76px;height:76px;--d:6.4s"><img src="portfolio/scienceclass.webp" alt="" loading="lazy"></span>
+    <span class="f" style="left:92%;top:58%;width:100px;height:100px;--d:7.1s"><img src="portfolio/questionuri2.webp" alt="" loading="lazy"></span>
+    <span class="f" style="left:15%;top:85%;width:68px;height:68px;--d:7.8s"><img src="portfolio/map.webp" alt="" loading="lazy"></span>
+    <span class="f" style="left:81%;top:86%;width:76px;height:76px;--d:8.5s"><img src="portfolio/worksheet2.webp" alt="" loading="lazy"></span>
+  </div>
+  <div class="hero-in">
+    <h1 class="h1" data-load><span class="w">수업</span> <span class="w">연구에</span> <span class="w">애쓰고,</span><br><span class="w">수업에서</span> <span class="w">얻는</span> <span class="w">에너지가</span> <span class="w">원동력인</span> <span class="w">교사</span></h1>
+    <p class="who">해누리중학교 과학교사 조승재</p>
+    <div class="cta">
+      <a class="pill dark" href="#works">자료 둘러보기</a>
+      <a class="pill light" href="#bio">약력 보기</a>
+    </div>
+  </div>
+  <svg class="down" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</section>
+
+<!-- 약력 -->
+<section class="say" id="bio" aria-label="약력">
+  <p class="sm">약력</p>
+  <p><b>과학교사 조승재.</b> 한국교원대학교 화학교육과를 졸업하고, 2025년 3월부터 <b>해누리중학교</b>에서 과학을 가르칩니다.</p>
+  <p><b>MIEE</b>(Microsoft Innovative Educator Expert). <b>AI·디지털 기반 교육혁신 선도교사.</b> AIEDAP 마스터교원. AI 에듀테크 선도교사. MAI HERO.</p>
+  <p><b>교원 연수 강사.</b> 주로 AI·디지털 활용 수업, MBL 센서 과학 탐구, 바이브코딩과 학생 데이터, 교사 업무 자동화, 디벗 활용을 다룹니다.</p>
+</section>
+
+<!-- 대표 자료 -->
+<section id="works" aria-label="대표 자료">
+  <div class="beat" data-reveal><div class="stick"><p class="big"><span class="w dim">바이브</span> <span class="w dim">코딩으로</span> <span class="w dim">만든</span> <span class="w dim">프로그램과</span> <span class="w dim">페이지들을</span> <span class="w dim">모아</span> <span class="w dim">두었습니다.</span> <span class="w dim">그중에는</span> <span class="w">선생님들께서</span> <span class="w">그대로</span> <span class="w">가져가</span> <span class="w">쓰실</span> <span class="w">수</span> <span class="w">있는</span> <span class="w">것들</span><span class="w dim">도</span> <span class="w dim">있습니다.</span></p></div></div>
+  <article class="item">
+    <p class="meta">내 수업 페이지</p>
+    <a class="shot" href="https://scienceisjo.github.io/scienceclass/" target="_blank" rel="noopener"><img src="portfolio/scienceclass.webp" alt="해누리 과학 시간 첫 화면" width="1280" height="800" loading="lazy"></a>
+    <h3 class="cap">해누리와 승재쌤이 함께하는 과학 시간. <span>학습지, 평가, 수업 페이지, 질문나무, 도장판을 이어 문 하나로 들어오는 학생 입구.</span></h3>
+    <a class="pill light" href="https://scienceisjo.github.io/scienceclass/" target="_blank" rel="noopener">열어보기 <span aria-hidden="true">↗</span></a>
+  </article>
+  <article class="item">
+    <p class="meta">수업 생태계</p>
+    <a class="shot" href="https://scienceisjo.github.io/questionuri/v2/" target="_blank" rel="noopener"><img src="portfolio/questionuri2.webp" alt="질문과수원 2의 탐구 화면. 시연용 화면이라 실제 학생 기록이 아닙니다." width="1280" height="800" loading="lazy"></a>
+    <h3 class="cap">해누리 질문과수원. <span>학생이 질문을 심고, 다듬고, 예상하고, 찾아서 정리하기까지 한 칸씩 채워 갑니다.</span></h3>
+    <a class="pill light" href="https://scienceisjo.github.io/questionuri/v2/" target="_blank" rel="noopener">열어보기 <span aria-hidden="true">↗</span></a>
+  </article>
+  <article class="item">
+    <p class="meta">수업 자료 · 라이브 슬라이드</p>
+    <a class="shot" href="live-slide/"><img src="portfolio/liveslide.webp" alt="라이브 슬라이드 소개 첫 화면" width="1280" height="800" loading="lazy"></a>
+    <h3 class="cap">라이브 슬라이드. <span>키를 누를 때마다 한 단계씩 나타나는 전자칠판 수업 화면. 학습지 빈칸이 같은 번호로 열립니다.</span></h3>
+    <div class="pills"><a class="pill light" href="live-slide/">소개 보기 <span aria-hidden="true">↗</span></a><a class="pill light" href="boards/">강의 화면 모음 <span aria-hidden="true">↗</span></a><a class="pill light" href="lecture-board-ai/">직접 만들어 보기 <span aria-hidden="true">↗</span></a></div>
+    <p class="strip-h">디자인을 바꿔 만든 예시. 옆으로 넘겨 보실 수 있습니다.</p>
+    <div class="strip">
+      <a href="lecture-board-ai/examples/c1-1/"><img src="lecture-board-ai/examples/c1-1/thumb.webp" alt="햇살 게시판 디자인으로 만든 강의 화면" width="640" height="360" loading="lazy"><b>햇살 게시판</b><span>중1 · 온도가 같아지는 열평형</span></a>
+      <a href="lecture-board-ai/examples/c1-5/"><img src="lecture-board-ai/examples/c1-5/thumb.webp" alt="색종이 콜라주 디자인으로 만든 강의 화면" width="640" height="360" loading="lazy"><b>색종이 콜라주</b><span>중1 · 변이와 생물다양성</span></a>
+      <a href="lecture-board-ai/examples/c2-2/"><img src="lecture-board-ai/examples/c2-2/thumb.webp" alt="양피지와 먹 디자인으로 만든 강의 화면" width="640" height="360" loading="lazy"><b>양피지와 먹</b><span>중2 · 크고 작은 여러 개의 판</span></a>
+      <a href="lecture-board-ai/examples/c2-5/"><img src="lecture-board-ai/examples/c2-5/thumb.webp" alt="모눈 노트 디자인으로 만든 강의 화면" width="640" height="360" loading="lazy"><b>모눈 노트</b><span>중2 · 광합성에 영향을 미치는 환경요인</span></a>
+      <a href="lecture-board-ai/examples/c3-3/"><img src="lecture-board-ai/examples/c3-3/thumb.webp" alt="보랏빛 밤 디자인으로 만든 강의 화면" width="640" height="360" loading="lazy"><b>보랏빛 밤</b><span>중3 · 연주 시차로 구하는 별까지의 거리</span></a>
+      <a href="lecture-board-ai/examples/c3-5/"><img src="lecture-board-ai/examples/c3-5/thumb.webp" alt="흙과 청자 디자인으로 만든 강의 화면" width="640" height="360" loading="lazy"><b>흙과 청자</b><span>중3 · 시각을 담당하는 감각 기관, 눈</span></a>
+      <a href="lecture-board-ai/examples/t-1/"><img src="lecture-board-ai/examples/t-1/thumb.webp" alt="오락실 교무실 디자인으로 만든 강의 화면" width="640" height="360" loading="lazy"><b>오락실 교무실</b><span>통합과학 · 중력을 받는 물체의 운동</span></a>
+      <a href="lecture-board-ai/examples/t-3/"><img src="lecture-board-ai/examples/t-3/thumb.webp" alt="코르크 보드 디자인으로 만든 강의 화면" width="640" height="360" loading="lazy"><b>코르크 보드</b><span>통합과학 · 화학 반응과 효소</span></a>
+      <a href="lecture-board-ai/examples/c1-6/"><img src="lecture-board-ai/examples/c1-6/thumb.webp" alt="손글씨 노트 디자인으로 만든 강의 화면" width="640" height="360" loading="lazy"><b>손글씨 노트</b><span>중1 · 모양이 달라지는 달</span></a>
+    </div>
+  </article>
+  <article class="item">
+    <p class="meta">교사 도구</p>
+    <a class="shot" href="https://scienceisjo.github.io/teacher-toolkit/science-curriculum-map/" target="_blank" rel="noopener"><img src="portfolio/map.webp" alt="과학 교육과정 나선지도 첫 화면" width="1280" height="800" loading="lazy"></a>
+    <h3 class="cap">과학 교육과정 나선지도. <span>2022 개정 과학과 초3~고3의 108개 단원을 지하철 노선도로 펼쳤습니다.</span></h3>
+    <a class="pill light" href="https://scienceisjo.github.io/teacher-toolkit/science-curriculum-map/" target="_blank" rel="noopener">열어보기 <span aria-hidden="true">↗</span></a>
+  </article>
+  <article class="item">
+    <p class="meta">교사 도구</p>
+    <a class="shot" href="https://scienceisjo.github.io/teacher-toolkit/worksheet-studio/" target="_blank" rel="noopener"><img src="portfolio/worksheet2.webp" alt="학습지 스튜디오에서 개념 정리형 학습지를 편집하는 화면" width="1280" height="800" loading="lazy"></a>
+    <h3 class="cap">학습지 스튜디오. <span>수업 내용을 블록으로 조립해 A4 학습지를 만드는 조판 프로그램.</span></h3>
+    <ul class="feat">
+      <li><b>블록 열다섯 가지</b>제목, 본문, 개념 카드, 문항, 답란, 표, 연표, 모눈 같은 블록을 눌러서 넣습니다.</li>
+      <li><b>드래그하면 빈칸</b>본문에서 핵심 낱말을 드래그하면 빈칸이 됩니다.</li>
+      <li><b>교사용과 학생용</b>단추 하나로 바꿉니다. 원본 하나에서 학생용과 정답지를 함께 뽑습니다.</li>
+      <li><b>템플릿과 AI로 만들기</b>개념 정리형, 탐구 활동형 템플릿에서 시작하거나, 교과서 내용과 단원을 넣어 AI에게 줄 지시문을 받습니다.</li>
+      <li><b>A4 인쇄와 PDF</b>A4에 맞춰 쪽이 나뉘고, 흑백 인쇄용으로 바꿔 인쇄하거나 PDF로 저장합니다.</li>
+    </ul>
+    <a class="pill light" href="https://scienceisjo.github.io/teacher-toolkit/worksheet-studio/" target="_blank" rel="noopener">열어보기 <span aria-hidden="true">↗</span></a>
+  </article>
+  <article class="item">
+    <p class="meta">연수 자료</p>
+    <a class="shot" href="vibecoding/"><img src="portfolio/vibecoding.webp" alt="바이브코딩 연수 첫 화면" width="1280" height="800" loading="lazy"></a>
+    <h3 class="cap">말로 만드는 나만의 수업 도구. <span>바이브코딩이 무엇이고 어디까지 되는지 짚고, 모듈별 매뉴얼로 직접 만들어 봅니다.</span></h3>
+    <a class="pill light" href="vibecoding/">열어보기 <span aria-hidden="true">↗</span></a>
+  </article>
+</section>
+
+<!-- 한 문단 -->
+<section id="letter" aria-label="한 문단">
+  <div class="beat" data-reveal><div class="stick"><p class="big"><span class="w dim">AI</span> <span class="w dim">도구를</span> <span class="w dim">사용해서</span> <span class="w dim">이렇게</span> <span class="w dim">많이</span> <span class="w dim">만들었지만,</span> <span class="w dim">사실</span> <span class="w dim">저는</span> <span class="w">AI가</span> <span class="w">발달할수록</span> <span class="w">교육은</span> <span class="w">더욱더</span> <span class="w">본질로</span> <span class="w">돌아가야</span> <span class="w">한다</span><span class="w dim">고</span> <span class="w dim">생각합니다.</span></p></div></div>
+</section>
+
+<!-- 아이들이 바라보는 제 모습 -->
+<section class="voices" id="voices" aria-label="학생 편지">
+  <p class="sm">아이들이 바라보는 제 모습. 학기 끝에 받은 편지에서 그대로 옮겼습니다.</p>
+  <div class="chips" id="chips" role="tablist" aria-label="아이들이 써준 말"></div>
+  <figure class="quote" id="quotebox"><blockquote id="vq"></blockquote><cite id="vc"></cite></figure>
+</section>
+
+<!-- 제가 바라보는 제 모습 -->
+<section class="say" id="me" aria-label="제가 바라보는 제 모습">
+  <p class="sm">제가 바라보는 제 모습</p>
+  <ul>
+      <li><b>수업에서 힐링하는 교사입니다.</b> <span>월요일 1교시 우리 반에 들어가서 수업을 잘 마치고 나오면, 도파민이 정말 터져요.</span></li>
+      <li><b>학교에서는 예스맨입니다.</b> <span>군기도 꽤 잡혀 있는 편이에요 ㅎㅎ</span></li>
+      <li><b>개그 욕심이 많습니다.</b> <span>학생들 웃음소리가 너무 좋아서, 못 웃기면 그날은 잠을 못 자고 빵 터뜨린 날은 하루 종일 기분이 좋아요 ㅎㅎ</span></li>
+      <li><b>도전하고 실행에 옮기는 데 거리낌이 없어요.</b> <span>하고 싶은 게 생기면 일단 해 보는 교사입니다.</span></li>
+      <li><b>해야 할 일이 생기면 100점 이상을 하려다 건강을 해치는 게 단점이에요.</b> <span>잠을 안 잡니다.</span></li>
+  </ul>
+</section>
+
+<!-- 닫는 말 -->
+<section class="bye" id="hello">
+  <h2>이 인연이 짧게<br>끝나지 않았으면 좋겠습니다.</h2>
+  <p>언젠가 다른 학교에서 동료로 뵙게 되거나 연수에서 다시 뵙게 되거나, 교직이 워낙 좁으니 분명 또 뵙게 될 겁니다. 여기 있는 자료들은 선생님의 자료라고 생각하시고, 아주 자유롭게 써 주시면 감사하겠습니다.</p>
+  <div class="cta" style="margin-top:6px">
+    <a class="pill dark" href="mailto:chuseonjae@outlook.kr">메일 보내기</a>
+    <a class="pill light" href="https://www.instagram.com/science_is_jo/" target="_blank" rel="noopener">인스타그램으로 인사하기</a>
+  </div>
+</section>
+
 </main>
+
+<footer class="foot" id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85">최종 업데이트: 2026-11-29</span></footer>
+
 <script>
-  // 움직임 줄이기를 켠 기기에서는 궤도 전자도 멈춘다
-  try{
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-      document.querySelector('.orbits').pauseAnimations();
-    }
-  }catch(e){}
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 첫 화면: 낱말이 차례로 또렷해짐 */
+  var first = document.querySelectorAll('[data-load] .w');
+  Array.prototype.forEach.call(first, function(w, i){ setTimeout(function(){ w.classList.add('on'); }, reduce ? 0 : 200 + i * 150); });
+
+  /* 스크롤한 만큼 낱말이 또렷해짐 */
+  var beats = Array.prototype.map.call(document.querySelectorAll('[data-reveal]'), function(b){ return { el:b, ws:b.querySelectorAll('.w'), n:-1 }; });
+  function paint(){
+    var vh = window.innerHeight;
+    beats.forEach(function(b){
+      var r = b.el.getBoundingClientRect(), total = Math.max(1, r.height - vh);
+      var p = Math.min(1, Math.max(0, (vh * 0.35 - r.top) / total));
+      var n = reduce ? b.ws.length : Math.round(Math.min(1, p * 1.5) * b.ws.length);
+      if(n === b.n) return; b.n = n;
+      for(var i = 0; i < b.ws.length; i++) b.ws[i].classList.toggle('on', i < n);
+    });
+  }
+  var tick = false;
+  window.addEventListener('scroll', function(){ if(tick) return; tick = true; requestAnimationFrame(function(){ tick = false; paint(); }); }, { passive:true });
+  window.addEventListener('resize', paint); paint();
+
+  /* 대표 자료가 화면에 들어오면 커지며 나타남 */
+  var items = document.querySelectorAll('.item');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); }); }, { threshold:0.3 });
+    Array.prototype.forEach.call(items, function(it){ io.observe(it); });
+  } else Array.prototype.forEach.call(items, function(it){ it.classList.add('in'); });
+
+  /* 학생 편지 */
+  var VOICES = [{ label:'사람 한 명 살렸어요', text:'항상 과학이 저의 큰 걸림돌이었는데 사람 한 명 살려주셔서 감사해요!!!' },
+  { label:'없었다면 지금의 저도', text:'선생님은 중력 같습니다. 조용하지만, 늘 저를 생각의 중심으로 끌어당겨 주셨습니다. 선생님은 u쿼크와 d쿼크 같습니다. 선생님이 없었다면 지금의 저도 없었습니다.' },
+  { label:'두려운 중학교 생활', text:'선생님과 함께해서 어렵고 두려운 중학교 생활을 잘 이겨낼 수 있었어요. 선생님, 감사합니다.' },
+  { label:'과학교사라는 꿈', text:'잠깐 동안이지만 선생님을 뵈면서 과학교사라는 꿈도 가졌었어요.' },
+  { label:'오빠랑 토론해요', text:'제가 선생님께 수업을 받으면서 얻은 과학 지식을 가지고 오빠랑 과학에 대해서 토론도 하고, 서로 이게 맞다고 싸우기도 했었어요. 그만큼 과학이 너무 좋아진 것 같아요.' },
+  { label:'노력이 눈으로 보여요', text:'진짜 많이 노력해주시고 생각해주시는데 눈으로 보여요!!! 쌤만큼 학생들을 챙겨주시는 쌤은 정말 없는 것 같아요!' },
+  { label:'시간표에 별표를 쳤어요', text:'선생님 덕분에 특히 우주랑 다른 과학에도 흥미가 생기게 되었고, 시간표에 과학이 들어 있으면 별표 치고 그날 수업을 기대하게 되었어요!' },
+  { label:'화살표가 보여요', text:'힘 단원을 배우고 나서는 세상 모든 물체들에게 화살표가 그려지더라구요. 너무 지나친 것 같지만 실제로 그랬습니다… 장력도 배워보고 싶어요.' },
+  { label:'최애 과목이 됐어요', text:'덕분에 과학이랑은 하나도 맞지 않다고 생각했던 제가 드디어 과학에 흥미를 느끼게 되었어요. 그냥 제 최애 과목이에요.' },
+  { label:'수업이 궁금해졌어요', text:'사실 거의 모든 내용을 선행했었거든요. 그래서 그냥 적당히 대답하고 지낼려고 했는데, 선생님이 열정적으로 어떻게든 저희를 즐겁게 가르치려고 하시는 것이 눈에 너무 잘 보이더라구요. 그 이후 항상 선생님의 수업이 궁금해졌어요.' },
+  { label:'배울 수 있어서 행복', text:'선생님께 배울 수 있어서 항상 행복했어요. 정말 감사해요.' },
+  { label:'뭘 해도 좋아해요', text:'선생님은 뭘 해도 애들이 좋아한다는 것을 꼭 기억해야 합니다.' },
+  { label:'좀 주무세요', text:'항상 감사하고 좀 주무세요. 건강 걱정됩니다 ㅠㅠ' }];
+  var chips = document.getElementById('chips'), box = document.getElementById('quotebox'), q = document.getElementById('vq'), c = document.getElementById('vc'), now = 0;
+  VOICES.forEach(function(v, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = v.label;
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function(){ show(i); }); chips.appendChild(b);
+  });
+  function show(i){
+    now = i; q.textContent = VOICES[i].text; c.textContent = '학생 편지 중에서';
+    Array.prototype.forEach.call(chips.children, function(el, j){ el.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+  }
+  show(0);
+})();
 </script>
 </body>
 </html>
