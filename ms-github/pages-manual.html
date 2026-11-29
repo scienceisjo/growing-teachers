@@ -1126,6 +1126,7 @@ footer.maker .credit{color:var(--ink);font-weight:600}
     var q=new URLSearchParams(location.search);
     var CODE=(q.get('s')||'2026-11-29-ms').slice(0,54)+'-pages';
     var IS_HOST=q.has('host');
+    var CLOSED=true;   // 연수가 끝나 진행 화면의 따라오기 기록을 더 남기지 않습니다. 다시 쓰려면 false
     var FRESH=3*60*60*1000;   // 진행 화면이 3시간 안에 넘긴 기록만 따라갑니다. 연수 뒤에 혼자 열면 따라가지 않습니다.
     var POLL=2500;
     function headers(){ return {'apikey':SB.key,'Authorization':'Bearer '+SB.key,'Content-Type':'application/json'}; }
@@ -1136,6 +1137,7 @@ footer.maker .credit{color:var(--ink);font-weight:600}
     var lastId=null, target=null, sendT=null, lastSent='';
 
     function send(id){
+      if(CLOSED) return;
       clearTimeout(sendT);
       sendT=setTimeout(function(){
         if(id===lastSent) return;

@@ -128,6 +128,7 @@ footer#app-credit{width:100%;margin:0;padding:10px 12px;text-align:center;font-s
 /* 연수 표 yeonsu_live 에 kind=food 로 한 줄씩 쌓습니다. body 는 {lat,lng,shop,memo} (600자 안) */
 const CONFIG = {
   code: '2026-11-29-ms',
+  closed: true,   // 연수가 끝나 새 가게를 받지 않습니다. 다시 받으려면 false
   supabase: { url: 'https://vbvtnmnodeoocbbjauap.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc' },
   pollMs: 5000,
   center: [35.1580, 129.0600], zoom: 12       // 부산 서면 근처에서 시작
@@ -150,6 +151,7 @@ if(window.L){
   map=L.map('map',{zoomControl:true}).setView(CONFIG.center, CONFIG.zoom);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자'}).addTo(map);
   map.on('click', e=>{
+    if(CONFIG.closed) return;
     picked=e.latlng;
     if(pick) pick.setLatLng(picked); else pick=L.circleMarker(picked,{radius:11,color:'#FFFFFF',weight:3,fillColor:'#D40000',fillOpacity:1}).addTo(map);
     ask.hidden=true; form.hidden=false; st.textContent=''; form.elements.shop.focus();
@@ -188,8 +190,13 @@ async function load(){
     (await r.json()).forEach(addPin);
   }catch(e){ st.textContent='서버에 닿지 않습니다 ('+e.message+').'; }
 }
+if(CONFIG.closed){
+  ask.querySelector('.h').textContent='가게 올리기를 닫았습니다';
+  ask.querySelector('.hint').textContent='연수가 끝나서 새 가게는 받지 않습니다.';
+}
 form.addEventListener('submit', async e=>{
   e.preventDefault();
+  if(CONFIG.closed) return;
   if(!picked){ st.textContent='지도에서 가게 자리를 먼저 눌러 주세요.'; return; }
   const shop=form.elements.shop.value.trim(), memo=form.elements.memo.value.trim(), name=form.elements.name.value.trim();
   if(!shop){ form.elements.shop.focus(); return; }
