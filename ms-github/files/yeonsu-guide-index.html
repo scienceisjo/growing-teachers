@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘 연수 안내 · 2026. 11. 29.</title>
+<style>
+:root{--ink:#1d1d1f;--ink2:#6e6e73;--line:#e3e3e8;--bg2:#f5f5f7;--blue:#0066cc;--blue-t:#eaf2fb}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:17px;line-height:1.6;word-break:keep-all}
+main{max-width:720px;margin:0 auto;padding:56px 20px 40px}
+.program{color:var(--blue);font-size:14px;font-weight:600;margin:0 0 10px}
+h1{font-size:clamp(30px,6vw,44px);letter-spacing:-.03em;line-height:1.2;margin:0 0 8px}
+.lead{font-size:19px;color:var(--ink2);margin:0 0 28px}
+h2{font-size:21px;letter-spacing:-.02em;margin:38px 0 12px}
+.info{margin:0;border-top:1px solid var(--line)}
+.info div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--ink2);font-size:15px;font-weight:600}
+.info dd{margin:0}
+.times,.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.times li{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:12px 16px}
+.times li b{font-variant-numeric:tabular-nums}
+.times li.on{border-color:var(--blue);background:var(--blue-t);color:var(--blue)}
+.now{margin:12px 0 0;color:var(--blue);font-weight:600;min-height:1.6em}
+.steps{counter-reset:n}
+.steps li{counter-increment:n;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;background:var(--bg2);border-radius:11px;padding:12px 16px}
+.steps li::before{content:counter(n);width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
+.steps i{font-style:normal;color:var(--ink2);font-size:15px;white-space:nowrap}
+.note{margin:34px 0 0;border-left:3px solid var(--line);padding:6px 0 6px 16px;color:var(--ink2);font-size:15px}
+footer{max-width:720px;margin:0 auto;padding:18px 20px 40px;color:var(--ink2);font-size:13px}
+@media(max-width:480px){.times li{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<main>
+  <p class="program">&#x27;질문의 기술, 수업의 변화&#x27; 프롬프트 엔지니어링 전문 역량 강화 워크숍</p>
+  <h1>오늘 연수 안내</h1>
+  <p class="lead">내 수업에 필요한 도구, 직접 만들어 씁니다</p>
+
+  <dl class="info">
+    <div><dt>날짜</dt><dd>2026년 11월 29일 일요일</dd></div>
+    <div><dt>장소</dt><dd>Microsoft 광화문</dd></div>
+    <div><dt>강사</dt><dd>조승재 (해누리중학교 과학 교사)</dd></div>
+    <div><dt>준비물</dt><dd>노트북, Microsoft 계정, GitHub 계정</dd></div>
+  </dl>
+
+  <h2>시간표</h2>
+  <ol class="times" id="times">
+    <li data-s="09:30" data-e="10:00"><b>09:30</b><span>등록</span></li>
+    <li data-s="10:00" data-e="10:50"><b>10:00 ~ 10:50</b><span>1차시</span></li>
+    <li data-s="10:50" data-e="11:00"><b>10:50 ~ 11:00</b><span>쉬는 시간</span></li>
+    <li data-s="11:00" data-e="11:50"><b>11:00 ~ 11:50</b><span>2차시</span></li>
+  </ol>
+  <p class="now" id="now" aria-live="polite"></p>
+
+  <h2>오늘 하는 일 일곱 가지</h2>
+  <ol class="steps">
+    <li><span>프롬프팅 대회 · 가장 비슷한 그림 만들기</span><i>10분</i></li>
+    <li><span>1~2년 전의 프롬프트 돌아보기</span><i>5분</i></li>
+    <li><span>바이브코딩 · Copilot에게 질문받아 만들기</span><i>25분</i></li>
+    <li><span>GitHub에 내 작업 쌓아 두기</span><i>20분</i></li>
+    <li><span>맛집 지도로 보는 데이터베이스</span><i>10분</i></li>
+    <li><span>스킬 · 가져와 쓰고, 내 것으로 만들기</span><i>20분</i></li>
+    <li><span>고민의 장과 A × B = C</span><i>10분</i></li>
+  </ol>
+
+  <p class="note">이 페이지는 GitHub Pages 실습에 쓰는 예시 파일입니다. 파일 이름이 index.html 이라서, 주소 끝에 파일 이름을 붙이지 않아도 열립니다.</p>
+</main>
+<footer>예시 파일 만든 이: 해누리중학교 조승재</footer>
+<script>
+/* 연수 날에 열면 지금이 몇 차시인지 파랗게 표시합니다 */
+(function(){
+  var rows = document.querySelectorAll('#times li'), out = document.getElementById('now');
+  function min(t){ var a = t.split(':'); return +a[0] * 60 + +a[1]; }
+  function tick(){
+    var d = new Date(), today = d.getFullYear() === 2026 && d.getMonth() === 10 && d.getDate() === 29;
+    var m = d.getHours() * 60 + d.getMinutes(), msg = '';
+    for(var i = 0; i < rows.length; i++){
+      var li = rows[i], a = min(li.getAttribute('data-s')), b = min(li.getAttribute('data-e')), on = today && m >= a && m < b;
+      li.className = on ? 'on' : '';
+      if(on) msg = '지금은 ' + li.querySelector('span').textContent + '입니다. ' + (b - m) + '분 남았습니다.';
+    }
+    if(!today) msg = '연수 날짜는 2026년 11월 29일입니다.';
+    else if(!msg) msg = m < min('09:30') ? '등록은 09:30에 시작합니다.' : '오늘 연수가 끝났습니다. 수고하셨습니다.';
+    out.textContent = msg;
+  }
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>
