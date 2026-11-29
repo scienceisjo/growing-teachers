@@ -755,6 +755,24 @@ html[data-mode="present"] .gv-log li,html[data-mode="present"] .gv-scr i{font-si
 html[data-mode="present"] .rp2 .ptext{max-height:none}
 @media (max-width:900px){ .rp2{grid-template-columns:1fr} }
 
+/* 어떤 AI로 만들든 GitHub에 쌓인다 */
+.msv{display:grid;grid-template-columns:max-content minmax(60px,1fr) minmax(230px,1.3fr);gap:12px 10px;align-items:center;border:1px solid var(--line);border-radius:var(--r3);padding:18px;margin:14px 0;background:#fff}
+.msv-t{grid-column:1;border:1px solid var(--line);border-radius:9999px;padding:8px 16px;font-weight:600;background:#fff;white-space:nowrap;text-align:center}
+.msv-w{grid-column:2;position:relative;height:2px;background:var(--line)}
+.msv-w i{position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--blue);opacity:0;animation:msv-fly 1.8s linear infinite}
+@keyframes msv-fly{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 12px);opacity:0}}
+.msv-ms{grid-column:3;grid-row:1 / span 4;align-self:stretch;border:2px solid var(--ink);border-radius:var(--r2);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.msv-h{display:flex;align-items:center;gap:6px;font-weight:700}
+.msv-gh{flex:1;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg2);padding:12px 14px}
+.msv-n{display:flex;align-items:baseline;gap:8px;margin:4px 0 10px}
+.msv-n b{font-size:1.8em;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.msv-n small{color:var(--ink2)}
+.msv-grid{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;min-height:60px;align-content:start}
+.msv-grid i{aspect-ratio:1;border-radius:3px;background:var(--blue);animation:msv-pop .35s ease}
+@keyframes msv-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@media (max-width:640px){ .msv{grid-template-columns:max-content 36px minmax(0,1fr);padding:12px} .msv-t{padding:6px 10px;font-size:.9em} }
+@media (prefers-reduced-motion:reduce){ .msv-w i{animation:none;left:calc(50% - 6px);opacity:1} .msv-grid i{animation:none} }
+
 /* 강의 화면 미리보기 카드 */
 .shots{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .box.pshot{padding:0;overflow:hidden}
@@ -1266,6 +1284,34 @@ html[data-mode="present"] .rp2 .ptext{max-height:none}
       <div class="detail">
         <p>AI가 만든 코드도, 다른 분이 만든 스킬도, 오픈소스 프로그램도 GitHub에 모입니다. 앞 단계에서 쓴 interview-me 스킬도 GitHub에서 받아 온 파일입니다.</p>
         <p>저는 처음에 GitHub 화면에 파일을 끌어다 놓았고, 지금은 AI가 대신 올립니다. Git 명령어를 외우지 않아도, 바꿀 때마다 기록이 남고 예전 상태로 되돌릴 수 있다는 두 가지를 알면 맡길 수 있었습니다.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <p class="kw">어떤 AI로 만들든, 결과물은 GitHub에 쌓입니다</p>
+      <p class="brief">Codex로 만들든 Claude로 만들든, 결과물을 GitHub에 올려 관리하면 Microsoft의 플랫폼이 커지는 모습을 그림으로 보겠습니다!</p>
+      <div class="msv" id="msViz" aria-label="Copilot, Codex, Claude, 그 밖의 AI로 만든 결과물이 모두 GitHub로 들어가 쌓이고, GitHub는 Microsoft 안에 있다는 그림">
+        <span class="msv-t" style="grid-row:1">Copilot</span><span class="msv-w" style="grid-row:1" aria-hidden="true"><i style="animation-delay:0.00s"></i></span>
+        <span class="msv-t" style="grid-row:2">Codex</span><span class="msv-w" style="grid-row:2" aria-hidden="true"><i style="animation-delay:0.45s"></i></span>
+        <span class="msv-t" style="grid-row:3">Claude</span><span class="msv-w" style="grid-row:3" aria-hidden="true"><i style="animation-delay:0.90s"></i></span>
+        <span class="msv-t" style="grid-row:4">그 밖의 AI</span><span class="msv-w" style="grid-row:4" aria-hidden="true"><i style="animation-delay:1.35s"></i></span>
+        <div class="msv-ms">
+          <span class="msv-h"><img class="service-mark" src="img/brand-microsoft.png" alt="" width="20" height="20">Microsoft</span>
+          <div class="msv-gh">
+            <span class="msv-h"><img class="service-mark" src="img/brand-github.svg" alt="" width="20" height="20">GitHub</span>
+            <p class="msv-n"><b id="msvN">0</b><small>이 그림에서 쌓인 결과물</small></p>
+            <div class="msv-grid" id="msvGrid" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="box"><span class="big">75억 달러</span><p>2018년에 Microsoft가 GitHub를 산 값입니다.</p></div>
+        <div class="box"><span class="big">2,800만 명</span><p>그때 GitHub를 쓰던 개발자 수입니다.</p></div>
+        <div class="box"><span class="big">1억 명</span><p>2023년 1월에 GitHub가 밝힌 개발자 수입니다.</p></div>
+      </div>
+      <div class="note">Microsoft는 바이브코딩 시대가 오기 전에 GitHub를 샀습니다. 저는 이것을 초저점 매수였다고 봅니다.</div>
+      <div class="detail">
+        <p>Copilot을 쓰지 않는 사람도 만든 것을 올려 두고, 기록하고, 배포하는 곳은 GitHub인 경우가 많습니다. AI로 만드는 사람이 늘수록 GitHub에 쌓이는 저장소도 늘어납니다.</p>
       </div>
     </div>
 
@@ -3389,6 +3435,25 @@ if(window.qrcode) drawQRs(); else { document.querySelector('script[src*="qrcode"
     window.addEventListener('pagehide', function(){ if(stream) stream.getTracks().forEach(function(t){ t.stop(); }); });
     setBtn(false);
   }catch(err){ if(window.console) console.warn('카메라 단추를 만들지 못했습니다', err); }
+})();
+</script>
+<script id="msviz-js">
+/* ── 「어떤 AI로 만들든 GitHub에 쌓입니다」 그림: 화면에 보이는 동안 네모가 하나씩 쌓입니다. 다른 코드와 떨어져 있습니다 ── */
+(function(){
+  var box = document.getElementById('msViz'); if(!box) return;
+  var grid = document.getElementById('msvGrid'), num = document.getElementById('msvN'), n = 0;
+  function add(){
+    n++; num.textContent = n.toLocaleString('ko-KR');
+    if(grid.children.length >= 70) grid.innerHTML = '';
+    grid.appendChild(document.createElement('i'));
+  }
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ for(var k = 0; k < 42; k++) add(); return; }
+  setInterval(function(){
+    if(document.hidden) return;
+    var r = box.getBoundingClientRect();
+    if(r.width === 0 || r.bottom < 0 || r.top > window.innerHeight) return;
+    add();
+  }, 450);
 })();
 </script>
 </body>
