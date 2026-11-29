@@ -962,12 +962,12 @@ html[data-mode="present"] .gv-log li,html[data-mode="present"] .gv-scr i{font-si
 <section class="step sealed" id="s2" data-title="돌아보기" data-min="5">
   <div class="wrap">
     <div class="step-h"><span class="num">2</span><h2>1~2년 전의 프롬프트 돌아보기</h2><span class="min"><b>5</b>분</span></div>
-    <p class="goal">방금 대회에서 쓰신 방법들을 예전에 가르치던 프롬프트와 나란히 놓아보겠습니다!</p>
+    <p class="goal">방금 대회에서 쓰신 방법들을 제가 배웠던 프롬프트 엔지니어링과 나란히 놓아보겠습니다!</p>
     <p class="seal-note">이 단계는 프롬프팅 대회가 끝나면 열립니다.</p>
 
     <div class="blk sealed-blk" hidden>
-      <p class="kw">1~2년 전에 우리가 가르치던 프롬프트 다섯 가지</p>
-      <p class="brief">선생님들께서 연수에서 가르치시던 방법을 먼저 돌아보겠습니다!</p>
+      <p class="kw">1~2년 전의 프롬프트 엔지니어링 다섯 가지</p>
+      <p class="brief">제가 배웠던 프롬프트 엔지니어링을 먼저 돌아보겠습니다!</p>
       <div class="grid2 five">
         <div class="box"><b>구조화 프롬프트</b><pre class="mini"># 역할
 # 지시사항
@@ -988,7 +988,7 @@ html[data-mode="present"] .gv-log li,html[data-mode="present"] .gv-scr i{font-si
       <p class="kw">쓰기에서 뽑기로, 뽑기에서 쌓기로</p>
       <div class="pipe" aria-label="쓰기, 뽑기, 쌓기 순서"><span class="n">쓰기</span><span class="a">→</span><span class="n hi">뽑기</span><span class="a">→</span><span class="n hi">쌓기</span></div>
       <div class="grid2">
-        <div class="box"><b>쓰기</b><p>내가 마크다운으로 프롬프트를 잘 씁니다. 선생님들께서 이미 가르치시던 방법입니다.</p></div>
+        <div class="box"><b>쓰기</b><p>내가 마크다운으로 프롬프트를 잘 씁니다. 제가 처음 배웠던 방법입니다.</p></div>
         <div class="box"><b>뽑기</b><p>프롬프트를 AI가 뽑아내게 합니다. 오늘 1차시에 하는 일입니다.</p></div>
         <div class="box"><b>쌓기</b><p>뽑은 것을 파일과 스킬로 남겨 GitHub에 올립니다. 오늘 2차시에 하는 일입니다.</p></div>
       </div>
@@ -3274,6 +3274,78 @@ if(window.qrcode) drawQRs(); else { document.querySelector('script[src*="qrcode"
     box.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.stopPropagation(); act(box); } });
     box.addEventListener('animationend', function(e){ if(e.animationName === 'fx-uncrumple') box.classList.remove('uncrumple'); });
   });
+})();
+</script>
+<!-- ═══════════ 진행 화면 카메라 (2026-11-29 붙임) ═══════════
+     진행 화면(?host=1)에서만 위쪽에 「카메라 켜기」 단추가 보입니다. 켜면 강사 얼굴이 화면 구석에 동그랗게 뜹니다.
+     끌어서 옮기고, 두 번 누르면 크기가 바뀌고, v 키로 켜고 끕니다. 영상은 이 컴퓨터 화면에만 나오고 어디로도 보내지 않습니다. -->
+<style id="cam-css">
+.cam-box{position:fixed;z-index:60;border-radius:50%;overflow:hidden;border:5px solid #fff;outline:1px solid var(--line);background:#111;cursor:grab;touch-action:none}
+.cam-box[hidden]{display:none}
+.cam-box.drag{cursor:grabbing}
+.cam-box video{display:block;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);pointer-events:none}
+.cam-note{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:61;background:#1d1d1f;color:#fff;border-radius:var(--r2);padding:10px 16px;font-size:.92rem;width:max-content;max-width:calc(100vw - 32px)}
+.cam-note[hidden]{display:none}
+@media print{ .cam-box,.cam-note,#camBtn{display:none!important} }
+</style>
+<script id="cam-js">
+(function(){
+  try{
+    if(!IS_HOST) return;
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    var tools = document.querySelector('.top .tools'); if(!tools) return;
+    var ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></svg>';
+    var SIZES = [200, 280, 380, 480], KEY = 'ms-github:cam';
+    var saved = {}; try{ saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){}
+    var size = SIZES.indexOf(saved.size) >= 0 ? saved.size : 280, stream = null, noteTimer = null;
+
+    var btn = document.createElement('button'); btn.className = 'btn'; btn.id = 'camBtn'; btn.type = 'button'; btn.title = '강사 얼굴을 화면 구석에 띄웁니다 (v 키)';
+    var badge = document.getElementById('hostBadge');
+    if(badge && badge.parentNode === tools) tools.insertBefore(btn, badge.nextSibling); else tools.insertBefore(btn, tools.firstChild);
+    var box = document.createElement('div'); box.className = 'cam-box'; box.hidden = true; box.title = '끌어서 옮기고, 두 번 누르면 크기가 바뀝니다';
+    var video = document.createElement('video'); video.muted = true; video.autoplay = true; video.playsInline = true; video.setAttribute('playsinline', '');
+    box.appendChild(video);
+    var note = document.createElement('div'); note.className = 'cam-note'; note.hidden = true; note.setAttribute('role', 'status');
+    document.body.appendChild(box); document.body.appendChild(note);
+
+    function setBtn(on){ btn.innerHTML = ICON + (on ? ' 카메라 끄기' : ' 카메라 켜기'); btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); }
+    function say(t){ note.textContent = t; note.hidden = false; clearTimeout(noteTimer); noteTimer = setTimeout(function(){ note.hidden = true; }, 7000); }
+    function place(x, y){
+      var maxX = window.innerWidth - size - 8, maxY = window.innerHeight - size - 8;
+      x = Math.max(8, Math.min(x, maxX)); y = Math.max(8, Math.min(y, maxY));
+      box.style.width = size + 'px'; box.style.height = size + 'px'; box.style.left = x + 'px'; box.style.top = y + 'px';
+      return [x, y];
+    }
+    function save(){ try{ localStorage.setItem(KEY, JSON.stringify({ size:size, x:parseFloat(box.style.left), y:parseFloat(box.style.top) })); }catch(e){} }
+    function home(){ place(typeof saved.x === 'number' ? saved.x : 16, typeof saved.y === 'number' ? saved.y : window.innerHeight - size - 16); }
+    function start(){
+      btn.disabled = true;
+      navigator.mediaDevices.getUserMedia({ video:{ width:{ ideal:720 }, height:{ ideal:720 }, facingMode:'user' }, audio:false })
+        .then(function(s){ stream = s; video.srcObject = s; box.hidden = false; home(); setBtn(true); var pl = video.play(); if(pl && pl.catch) pl.catch(function(){}); })
+        .catch(function(e){ setBtn(false); say(e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? '카메라 사용이 막혀 있습니다. 주소창 왼쪽의 자물쇠나 카메라 표시를 눌러 허용해 주세요.' : '카메라를 켜지 못했습니다. 다른 프로그램이 카메라를 쓰고 있는지 확인해 주세요.'); })
+        .then(function(){ btn.disabled = false; });
+    }
+    function stop(){ if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; } video.srcObject = null; box.hidden = true; setBtn(false); }
+    btn.addEventListener('click', function(){ if(stream) stop(); else start(); });
+    document.addEventListener('keydown', function(e){
+      var t = e.target; if((t && t.matches && t.matches('input,textarea,select')) || e.metaKey || e.ctrlKey || e.altKey) return;
+      if(e.key === 'v' || e.key === 'V' || e.key === 'ㅍ'){ if(!btn.disabled) btn.click(); }
+    });
+    // 끌어서 옮기기, 두 번 눌러 크기 바꾸기
+    var drag = null;
+    box.addEventListener('pointerdown', function(e){ drag = { dx:e.clientX - box.offsetLeft, dy:e.clientY - box.offsetTop }; box.classList.add('drag'); try{ box.setPointerCapture(e.pointerId); }catch(err){} e.preventDefault(); });
+    box.addEventListener('pointermove', function(e){ if(drag) place(e.clientX - drag.dx, e.clientY - drag.dy); });
+    function drop(){ if(!drag) return; drag = null; box.classList.remove('drag'); saved.x = parseFloat(box.style.left); saved.y = parseFloat(box.style.top); save(); }
+    box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop);
+    box.addEventListener('dblclick', function(){
+      var cx = box.offsetLeft + size / 2, cy = box.offsetTop + size / 2;
+      size = SIZES[(SIZES.indexOf(size) + 1) % SIZES.length]; saved.size = size;
+      var xy = place(cx - size / 2, cy - size / 2); saved.x = xy[0]; saved.y = xy[1]; save();
+    });
+    window.addEventListener('resize', function(){ if(!box.hidden) place(box.offsetLeft, box.offsetTop); });
+    window.addEventListener('pagehide', function(){ if(stream) stream.getTracks().forEach(function(t){ t.stop(); }); });
+    setBtn(false);
+  }catch(err){ if(window.console) console.warn('카메라 단추를 만들지 못했습니다', err); }
 })();
 </script>
 </body>
