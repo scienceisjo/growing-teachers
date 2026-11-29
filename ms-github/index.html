@@ -747,6 +747,14 @@ html[data-mode="present"] .gv-log li,html[data-mode="present"] .gv-scr i{font-si
 @media (prefers-reduced-motion:reduce){ .fx-stamp,.box.uncrumple{animation:none} .box.crumpled{animation:none;transform:scale(.33) rotate(-16deg);clip-path:polygon(14% 22%,46% 6%,82% 16%,94% 48%,78% 84%,48% 96%,16% 82%,4% 50%)} }
 @media print{ .fx-stamp,.fx-count,.fx-canvas{display:none} .box.crumpled{animation:none;transform:none;clip-path:none} }
 
+/* 2단계: 같은 질문을 두 가지 방법으로 (만화와 명세서) */
+.rp2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin:12px 0}
+.rp2 .grp{margin-top:0}
+.rp-imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.rp2 .pbox{margin:0 0 12px}
+html[data-mode="present"] .rp2 .ptext{max-height:none}
+@media (max-width:900px){ .rp2{grid-template-columns:1fr} }
+
 /* 강의 화면 미리보기 카드 */
 .shots{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .box.pshot{padding:0;overflow:hidden}
@@ -991,6 +999,39 @@ html[data-mode="present"] .gv-log li,html[data-mode="present"] .gv-scr i{font-si
         <div class="box"><b>쓰기</b><p>내가 마크다운으로 프롬프트를 잘 씁니다. 제가 처음 배웠던 방법입니다.</p></div>
         <div class="box"><b>뽑기</b><p>프롬프트를 AI가 뽑아내게 합니다. 오늘 1차시에 하는 일입니다.</p></div>
         <div class="box"><b>쌓기</b><p>뽑은 것을 파일과 스킬로 남겨 GitHub에 올립니다. 오늘 2차시에 하는 일입니다.</p></div>
+      </div>
+    </div>
+
+    <div class="blk sealed-blk" hidden>
+      <p class="kw">같은 질문, 두 가지 방법</p>
+      <p class="brief">「개발자 남자친구 알아듣게 말하기」라는 만화로 예전 프롬프트 엔지니어링을 보고, 같은 질문을 리버스 프롬프팅으로 바꿔 보겠습니다!</p>
+      <div class="rp2">
+        <div>
+          <p class="grp">과거의 프롬프트 엔지니어링</p>
+          <div class="rp-imgs">
+            <figure class="cap" data-show="tplRp1" tabindex="0" role="button" aria-label="만화 첫째 장 크게 보기"><img src="img/rp-old-1.webp" alt="만화 첫째 장. 「나 뭐 바뀐 거 없어?」라는 질문에는 가위표가, 지난 만남과 달라진 점을 중요도 순으로 세 개만 근거와 함께 보고하라는 긴 질문에는 확인 표시가 붙어 있습니다." width="1000" height="1224" loading="lazy"></figure>
+            <figure class="cap" data-show="tplRp2" tabindex="0" role="button" aria-label="만화 둘째 장 크게 보기"><img src="img/rp-old-2.webp" alt="만화 둘째 장. 「나 얼마나 사랑해?」라는 질문에는 가위표가, 평가 기준을 먼저 정하고 항목별 점수와 근거를 내라는 긴 질문에는 확인 표시가 붙어 있습니다." width="1000" height="1235" loading="lazy"></figure>
+          </div>
+          <p class="small">묻는 사람이 조건을 하나하나 적어서 질문을 길고 정확하게 만듭니다. 인스타그램에 올라온 만화이고, 그림을 누르면 크게 보입니다.</p>
+        </div>
+        <div>
+          <p class="grp">리버스 프롬프팅</p>
+          <div class="pbox">
+            <div class="pbox-h"><b>남친_응답_명세서.md</b></div>
+            <pre class="ptext"># 남친 응답 명세서
+- “나 뭐 바뀐 거 없어?”의 기대 응답은 달라진 점 하나 + 네 감상.
+- 바뀐 게 뭔지는 비밀. 비교 기준이 필요하면 나한테 물어봐.
+- “나 얼마나 사랑해?”의 기대 응답은 최근에 날 좋아한다고 느낀 순간 하나.
+- 말투는 평소처럼. 두 문장이면 충분함.
+- “사랑해 1.0”은 재제출.</pre>
+          </div>
+          <div class="pbox">
+            <div class="pbox-h"><b>여자친구가 파일과 함께 보내는 말</b></div>
+            <pre class="ptext">자기야, 첨부한 .md 읽고 내가 원하는 답을 들으려면 널 어떻게 물어봐야 하는지 질문부터 다시 써 줘.
+그리고 네가 쓴 질문에 네가 답해 봐. 내가 물어본 걸로 칠게 ㅋㅋ</pre>
+          </div>
+          <p class="small">원하는 답을 파일에 적어 건네고, 질문은 상대가 다시 쓰게 합니다.</p>
+        </div>
       </div>
     </div>
 
@@ -2034,6 +2075,8 @@ description: 가정통신문 초안을 쓸 때 사용. 「가정통신문 써 �
 <template id="tplBranch"><img class="pv-img" src="img/gh-branch.jpg" alt="GitHub의 Branches 화면"></template>
 <template id="tplIssue"><img class="pv-img" src="img/gh-issue.jpg" alt="GitHub의 Issues 화면"></template>
 <template id="tplActions"><img class="pv-img" src="img/gh-actions.jpg" alt="GitHub의 Actions 화면"></template>
+<template id="tplRp1"><img class="pv-img" src="img/rp-old-1.webp" alt="만화 「개발자 남자친구 알아듣게 말하기」 첫째 장"></template>
+<template id="tplRp2"><img class="pv-img" src="img/rp-old-2.webp" alt="만화 「개발자 남자친구 알아듣게 말하기」 둘째 장"></template>
 <template id="tplRepo"><img class="pv-img" src="img/gh-repo.jpg" alt="GitHub의 microsoft/markitdown 저장소 첫 화면"></template>
 <template id="tplFile"><img class="pv-img" src="img/gh-file.jpg" alt="GitHub에서 README.md 파일 하나를 연 화면"></template>
 <dialog class="pv" id="pv" aria-label="자세히 보기"><div class="pv-in"><button class="pv-x" type="button" aria-label="닫기">×</button><div class="pv-body"></div></div></dialog>
