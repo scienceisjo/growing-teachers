@@ -725,6 +725,28 @@ html[data-mode="present"] .gv-log li,html[data-mode="present"] .gv-scr i{font-si
 @media (max-width:760px){ .gv-stage{grid-template-columns:1fr} .gv-wire{height:40px} .gv-wire::before{left:50%;right:auto;top:4px;bottom:4px;width:2px;height:auto} .gv-wire i{display:none} .gv-wire span{top:0;background:#fff;padding:0 6px} }
 @media (prefers-reduced-motion:reduce){ .gv-scr i.new,.gv-log li.new,.gv-wire.go i{animation:none} }
 
+/* CEO 칸의 장난: 나델라 상자는 폭죽과 추천, 머스크 상자는 구겨짐 */
+.box.fx{cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;user-select:none}
+.box.fx:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.fx-canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:80;pointer-events:none}
+.fx-stamp{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:4px;background:var(--blue);color:#fff;font-size:.78rem;font-weight:700;line-height:1;border-radius:9999px;padding:5px 10px 5px 8px;white-space:nowrap;pointer-events:none;transform:rotate(var(--r,0deg));animation:fx-pop .32s cubic-bezier(.2,1.6,.4,1) both}
+.fx-stamp svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes fx-pop{0%{transform:rotate(var(--r,0deg)) scale(2.8);opacity:0}55%{opacity:1}100%{transform:rotate(var(--r,0deg)) scale(1);opacity:1}}
+.fx-count{position:absolute;right:10px;top:-13px;z-index:3;background:#fff;border:1px solid var(--blue);color:var(--blue);font-size:.82rem;font-weight:700;border-radius:9999px;padding:3px 11px;pointer-events:none;font-variant-numeric:tabular-nums}
+.box.crumpled{animation:fx-crumple .85s cubic-bezier(.5,0,.3,1) forwards;transform-origin:50% 55%}
+.box.uncrumple{animation:fx-uncrumple .55s ease both;transform-origin:50% 55%}
+.box.crumpled::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 46%,rgba(0,0,0,.10) 47%,transparent 49%),linear-gradient(35deg,transparent 58%,rgba(0,0,0,.09) 59%,transparent 61%),linear-gradient(80deg,transparent 30%,rgba(0,0,0,.08) 31%,transparent 33%),linear-gradient(160deg,transparent 66%,rgba(0,0,0,.08) 67%,transparent 69%)}
+@keyframes fx-crumple{
+  0%{transform:none;clip-path:polygon(0 0,50% 0,100% 0,100% 50%,100% 100%,50% 100%,0 100%,0 50%)}
+  25%{transform:scale(.94) rotate(-2deg);clip-path:polygon(3% 5%,48% 2%,97% 0,100% 46%,95% 96%,52% 100%,5% 97%,0 52%)}
+  55%{transform:scale(.62) rotate(7deg);clip-path:polygon(10% 14%,44% 4%,90% 10%,96% 50%,84% 90%,50% 98%,12% 88%,2% 48%)}
+  80%{transform:scale(.3) rotate(-22deg);clip-path:polygon(14% 22%,46% 6%,82% 16%,94% 48%,78% 84%,48% 96%,16% 82%,4% 50%)}
+  100%{transform:scale(.33) rotate(-16deg);clip-path:polygon(14% 22%,46% 6%,82% 16%,94% 48%,78% 84%,48% 96%,16% 82%,4% 50%);filter:brightness(.94)}
+}
+@keyframes fx-uncrumple{from{transform:scale(.33) rotate(-16deg);clip-path:polygon(14% 22%,46% 6%,82% 16%,94% 48%,78% 84%,48% 96%,16% 82%,4% 50%)}to{transform:none;clip-path:polygon(0 0,50% 0,100% 0,100% 50%,100% 100%,50% 100%,0 100%,0 50%)}}
+@media (prefers-reduced-motion:reduce){ .fx-stamp,.box.uncrumple{animation:none} .box.crumpled{animation:none;transform:scale(.33) rotate(-16deg);clip-path:polygon(14% 22%,46% 6%,82% 16%,94% 48%,78% 84%,48% 96%,16% 82%,4% 50%)} }
+@media print{ .fx-stamp,.fx-count,.fx-canvas{display:none} .box.crumpled{animation:none;transform:none;clip-path:none} }
+
 /* 강의 화면 미리보기 카드 */
 .shots{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .box.pshot{padding:0;overflow:hidden}
@@ -1883,8 +1905,8 @@ description: 가정통신문 초안을 쓸 때 사용. 「가정통신문 써 �
       <p class="brief">네 사람이 꼽은 것은 질문하기, 넓게 배우기, 공감하기, 계속 배우기였습니다.</p>
       <div class="grid2">
         <div class="box"><b>샘 올트먼 · 질문하는 능력</b><p>OpenAI의 CEO입니다. 답을 찾는 것보다 무엇을 물을지 아는 것이 더 중요하다고 했습니다.</p></div>
-        <div class="box"><b>일론 머스크 · 넓게 배우기</b><p>Tesla와 SpaceX의 CEO입니다. 예술, 과학, 공학까지 되도록 넓게 배우라고 했습니다. 아는 것이 넓을수록 AI와 로봇에게 던질 질문을 잘 만든다는 이유입니다.</p></div>
-        <div class="box"><b>사티아 나델라 · 공감 능력</b><p>Microsoft의 CEO입니다. 공감할 줄 모르면 좋은 머리가 낭비된다고 했습니다.</p></div>
+        <div class="box fx" data-fx="crumple" role="button" tabindex="0" aria-pressed="false" aria-label="일론 머스크의 말. 누르면 구겨지고, 다시 누르면 펴집니다"><b>일론 머스크 · 넓게 배우기</b><p>Tesla와 SpaceX의 CEO입니다. 예술, 과학, 공학까지 되도록 넓게 배우라고 했습니다. 아는 것이 넓을수록 AI와 로봇에게 던질 질문을 잘 만든다는 이유입니다.</p></div>
+        <div class="box fx" data-fx="party" role="button" tabindex="0" aria-label="사티아 나델라의 말. 누르면 폭죽이 터지고 추천이 쌓입니다"><b>사티아 나델라 · 공감 능력</b><p>Microsoft의 CEO입니다. 공감할 줄 모르면 좋은 머리가 낭비된다고 했습니다.</p></div>
         <div class="box"><b>데미스 허사비스 · 계속 배우는 능력</b><p>Google DeepMind의 CEO입니다. 확실한 것은 일하는 내내 계속 배워야 한다는 것 하나라고 했습니다.</p></div>
       </div>
       <div class="suit">
@@ -3185,6 +3207,73 @@ if(window.qrcode) drawQRs(); else { document.querySelector('script[src*="qrcode"
     ACT[b.dataset.gv]();
   });
   draw();
+})();
+</script>
+<script id="ceo-fx-js">
+/* ── CEO 칸의 장난: 나델라 상자를 누르면 폭죽과 「추천」, 머스크 상자를 누르면 구겨짐. 이 덩어리는 다른 코드와 떨어져 있어 지워도 나머지는 그대로 돕니다 ── */
+(function(){
+  var boxes = document.querySelectorAll('.box.fx[data-fx]'); if(!boxes.length) return;
+  var MS = ['#F25022', '#7FBA00', '#00A4EF', '#FFB900'];
+  var THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+  var actx = null;
+  function audio(){ try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if(actx.state === 'suspended') actx.resume(); }catch(e){ actx = null; } return actx; }
+  function tone(freq, delay, dur, type, vol){
+    var a = audio(); if(!a) return;
+    try{ var o = a.createOscillator(), g = a.createGain(), t = a.currentTime + delay; o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.03); }catch(e){}
+  }
+  function rustle(dur){
+    var a = audio(); if(!a) return;
+    try{ var n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      for(var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) * (Math.random() < 0.25 ? 1 : 0.35);
+      var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); f.type = 'highpass'; f.frequency.value = 1600; g.gain.value = 0.16;
+      src.buffer = buf; src.connect(f); f.connect(g); g.connect(a.destination); src.start(); }catch(e){}
+  }
+  function stamps(box){
+    var cnt = box.querySelector('.fx-count');
+    if(!cnt){ cnt = document.createElement('span'); cnt.className = 'fx-count'; cnt.setAttribute('data-n', '0'); box.appendChild(cnt); }
+    for(var i = 0; i < 18; i++) (function(i){ setTimeout(function(){
+      var s = document.createElement('span'); s.className = 'fx-stamp'; s.innerHTML = THUMB + '추천';
+      s.style.left = (2 + Math.random() * 76) + '%'; s.style.top = (4 + Math.random() * 82) + '%'; s.style.setProperty('--r', (Math.random() * 40 - 20).toFixed(1) + 'deg');
+      box.appendChild(s);
+      var n = +cnt.getAttribute('data-n') + 1; cnt.setAttribute('data-n', n); cnt.textContent = '추천 ' + n;
+      var all = box.querySelectorAll('.fx-stamp'); if(all.length > 90) all[0].parentNode.removeChild(all[0]);
+      tone(523 * Math.pow(2, (i * 1.4) / 12), 0, 0.09, 'triangle', 0.05);
+    }, i * 55); })(i);
+  }
+  function fireworks(){
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = document.createElement('canvas'); c.className = 'fx-canvas'; var W = c.width = window.innerWidth, H = c.height = window.innerHeight; document.body.appendChild(c);
+    var x = c.getContext('2d'), P = [], t0 = performance.now();
+    function cannon(px, py, ang, n){ for(var i = 0; i < n; i++){ var a = ang + (Math.random() - 0.5) * 0.95, v = 9 + Math.random() * 11;
+      P.push({ x:px, y:py, vx:Math.cos(a) * v, vy:Math.sin(a) * v, g:0.3, s:6 + Math.random() * 7, r:Math.random() * 6.28, vr:(Math.random() - 0.5) * 0.5, c:MS[i % 4], k:i % 2, life:1, fade:0 }); } }
+    function burst(px, py, n){ for(var i = 0; i < n; i++){ var a = i / n * 6.283, v = 3.5 + Math.random() * 4.5;
+      P.push({ x:px, y:py, vx:Math.cos(a) * v, vy:Math.sin(a) * v, g:0.05, s:3.5 + Math.random() * 2.5, r:0, vr:0, c:MS[(i >> 2) % 4], k:1, life:1, fade:0.013 }); } }
+    cannon(0, H, -Math.PI / 3.1, 80); cannon(W, H, -Math.PI + Math.PI / 3.1, 80);
+    [0, 240, 500, 800, 1120, 1500].forEach(function(ms, i){ setTimeout(function(){
+      burst(W * (0.12 + Math.random() * 0.76), H * (0.1 + Math.random() * 0.38), 48); tone(700 + i * 110, 0, 0.14, 'sine', 0.035); }, ms); });
+    (function loop(now){
+      x.clearRect(0, 0, W, H);
+      for(var i = 0; i < P.length; i++){ var p = P[i]; p.vy += p.g; p.vx *= 0.992; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= p.fade;
+        x.globalAlpha = Math.max(0, p.life); x.fillStyle = p.c; x.save(); x.translate(p.x, p.y); x.rotate(p.r);
+        if(p.k === 0) x.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * 0.66); else { x.beginPath(); x.arc(0, 0, p.s / 2, 0, 6.283); x.fill(); }
+        x.restore(); }
+      P = P.filter(function(p){ return p.y < H + 40 && p.life > 0; });
+      if(now - t0 < 5200 && (P.length || now - t0 < 1700)) requestAnimationFrame(loop); else if(c.parentNode) c.parentNode.removeChild(c);
+    })(t0);
+  }
+  function act(box){
+    if(box.getAttribute('data-fx') === 'party'){ stamps(box); fireworks(); return; }
+    var on = !box.classList.contains('crumpled');
+    box.classList.toggle('crumpled', on); box.classList.toggle('uncrumple', !on); box.setAttribute('aria-pressed', String(on));
+    if(on) rustle(0.45);
+  }
+  Array.prototype.forEach.call(boxes, function(box){
+    box.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('a')) return; act(box); });
+    box.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.stopPropagation(); act(box); } });
+    box.addEventListener('animationend', function(e){ if(e.animationName === 'fx-uncrumple') box.classList.remove('uncrumple'); });
+  });
 })();
 </script>
 </body>
