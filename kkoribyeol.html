@@ -406,34 +406,10 @@ ol.steps li span{color:var(--ink-soft);font-size:.94rem}
 @keyframes blankpop{0%{transform:scale(.88)}55%{transform:scale(1.1)}100%{transform:scale(1)}}
 @media(max-width:620px){.me-photo-row{flex-direction:column}.me-photo{width:100%}.daymood{grid-template-columns:1fr}.res-btns{grid-template-columns:1fr}}
 
-/* ───── SUBMIT / DASHBOARD ───── */
+/* ───── SUBMIT ───── */
 .proposal code{background:rgba(255,255,255,.16);color:#fff;padding:1px 8px;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:.86em}
 .form-row textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;color:var(--ink);background:#fffefb;resize:vertical;line-height:1.5}
 .form-row textarea:focus{outline:none;border-color:var(--gold)}
-.dash-wrap{margin-top:22px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
-.dash-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:linear-gradient(135deg,#1b2256,var(--navy))}
-.dash-title{font-family:var(--font-serif);font-weight:700;color:#fff;font-size:1.1rem}
-.dash-note{color:var(--gold-soft);font-size:.82rem;margin-top:2px}
-.dash-toggle{font-family:inherit;font-weight:700;font-size:.88rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;padding:8px 16px;border-radius:10px;cursor:pointer;transition:.15s;white-space:nowrap}
-.dash-toggle:hover{background:rgba(255,255,255,.24)}
-.dash-gate{display:flex;align-items:center;gap:8px;padding:16px 22px;flex-wrap:wrap}
-.dash-gate input{border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-family:inherit;font-size:.92rem}
-.dash-gate button{font-family:inherit;font-weight:700;background:var(--navy);color:#fff;border:none;padding:10px 18px;border-radius:10px;cursor:pointer}
-.dash-msg{color:#c0392b;font-size:.85rem;font-weight:700}
-.dash-body{padding:6px 22px 22px}
-.dash-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;color:var(--ink-soft);font-size:.9rem;font-weight:700}
-.dash-refresh{font-family:inherit;font-size:.84rem;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--navy);padding:7px 14px;border-radius:9px;cursor:pointer}
-.dash-empty{color:var(--ink-soft);text-align:center;padding:30px;font-size:.92rem}
-.dash-item{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:#fffefb}
-.di-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
-.di-name{font-family:var(--font-serif);font-weight:700;color:var(--navy);font-size:1.02rem}
-.di-title{color:var(--ink-soft);font-size:.9rem;margin-left:8px}
-.di-when{color:#9aa0b8;font-size:.78rem;white-space:nowrap;flex-shrink:0}
-.di-preview{width:100%;height:240px;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
-.di-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.di-actions button{font-family:inherit;font-size:.82rem;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--navy);padding:8px 14px;border-radius:9px;cursor:pointer;transition:.15s}
-.di-actions button:hover{border-color:var(--gold);background:#fbf7ec}
-@media(max-width:560px){.di-preview{height:200px}}
 
 /* ───── WALL ───── */
 .wall{margin-top:24px}
@@ -1500,21 +1476,6 @@ footer .fmsg{color:var(--gold-soft);font-size:.84rem;margin-top:16px;font-family
         <p class="reminder">※ 파일을 선택하면 아래 칸에 코드가 자동으로 불러와져요.</p>
       </div>
 
-      <div class="dash-wrap">
-        <div class="dash-head">
-          <div><div class="dash-title">강사용 대시보드 🔒</div><div class="dash-note">제출된 코드는 저만 볼 수 있어요</div></div>
-          <button class="dash-toggle" id="dashToggle">열기 ›</button>
-        </div>
-        <div class="dash-gate" id="dashGate" style="display:none">
-          <input type="password" id="dashPin" placeholder="강사 PIN">
-          <button id="dashEnter">확인</button>
-          <span class="dash-msg" id="dashMsg"></span>
-        </div>
-        <div class="dash-body" id="dashBody" style="display:none">
-          <div class="dash-bar"><span id="dashCount"></span><button class="dash-refresh" id="dashRefresh">새로고침</button></div>
-          <div id="dashList"></div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -1581,7 +1542,6 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const BUCKET       = 'kkb-submissions';      // Storage 버킷 이름 (public)
 const TABLE        = 'kkb_submissions';      // 결과물 갤러리 테이블
 const CODE_TABLE   = 'kkb_code_submissions'; // 코드 제출(과제) 테이블
-const DASH_PIN     = '1234';        // 강사 대시보드 PIN — 꼭 바꿔서 쓰세요
 const IDEAS_TABLE  = 'kkb_ideas';            // 공유 보드(아이디어) 테이블
 
 /* ───── 결과물 제출: 노션 양식 링크 — 여기에 붙여넣으세요! ───── */
@@ -1715,8 +1675,7 @@ async function uploadSubmission(){
 }
 initUploads();
 
-/* ───── 코드 제출 / 강사 대시보드 ───── */
-function escapeAttr(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+/* ───── 코드 제출 ───── */
 function initSubmit(){
   var notice=document.getElementById('submitSetupNotice'),area=document.getElementById('submitArea');
   if(!configured){if(notice)notice.style.display='block';if(area)area.style.display='none';var sm2=document.getElementById('submitNoticeMsg');if(sm2)sm2.textContent=CONFIG_HINT;return;}
@@ -1727,22 +1686,6 @@ function initSubmit(){
     var rd=new FileReader(); rd.onload=function(){document.getElementById('sCode').value=rd.result;}; rd.readAsText(f);
   });
   document.getElementById('submitBtn').addEventListener('click',submitCode);
-  document.getElementById('dashToggle').addEventListener('click',function(){
-    var g=document.getElementById('dashGate'),b=document.getElementById('dashBody');
-    if(b.style.display!=='none')return;
-    g.style.display=g.style.display==='none'?'flex':'none';
-  });
-  document.getElementById('dashEnter').addEventListener('click',function(){
-    var pin=document.getElementById('dashPin').value.trim();
-    if(pin===DASH_PIN){
-      document.getElementById('dashGate').style.display='none';
-      document.getElementById('dashBody').style.display='block';
-      document.getElementById('dashToggle').textContent='열림';
-      loadDash();
-      try{sb.channel('codesubs').on('postgres_changes',{event:'INSERT',schema:'public',table:CODE_TABLE},function(){if(document.getElementById('dashBody').style.display!=='none')loadDash();}).subscribe();}catch(e){}
-    } else { document.getElementById('dashMsg').textContent='PIN이 맞지 않아요.'; }
-  });
-  document.getElementById('dashRefresh').addEventListener('click',loadDash);
 }
 async function submitCode(){
   var name=vtrim('sName'),title=vtrim('sTitle'),code=document.getElementById('sCode').value.trim(),status=document.getElementById('submitStatus');
@@ -1755,24 +1698,6 @@ async function submitCode(){
   document.getElementById('sTitle').value='';document.getElementById('sCode').value='';document.getElementById('sFile').value='';
   setTimeout(function(){status.textContent='';},3200);
 }
-async function loadDash(){
-  var list=document.getElementById('dashList'),cnt=document.getElementById('dashCount');
-  var res=await sb.from(CODE_TABLE).select('*').order('created_at',{ascending:false});
-  if(res.error){list.innerHTML='<p class="dash-empty">불러오기 실패: '+escapeHtml(res.error.message)+'</p>';cnt.textContent='';return;}
-  var data=res.data||[];
-  cnt.textContent=data.length+'건 제출';
-  if(!data.length){list.innerHTML='<p class="dash-empty">아직 제출된 코드가 없어요.</p>';return;}
-  list.innerHTML=data.map(function(r){
-    var when=r.created_at?new Date(r.created_at).toLocaleString('ko-KR'):'';
-    var id='cs_'+r.id;
-    return '<div class="dash-item"><div class="di-head"><div><span class="di-name">'+escapeHtml(r.teacher||'(이름 없음)')+'</span><span class="di-title">'+escapeHtml(r.title||'')+'</span></div><span class="di-when">'+escapeHtml(when)+'</span></div>'
-      +'<iframe class="di-preview" sandbox="allow-scripts" srcdoc="'+escapeAttr(r.html||'')+'"></iframe>'
-      +'<div class="di-actions"><button onclick="openCode(\''+id+'\')">새 탭에서 열기</button><button onclick="copyCode(\''+id+'\')">코드 복사</button></div>'
-      +'<textarea id="'+id+'" style="display:none">'+escapeHtml(r.html||'')+'</textarea></div>';
-  }).join('');
-}
-function openCode(id){try{var html=document.getElementById(id).value;var blob=new Blob([html],{type:'text/html'});window.open(URL.createObjectURL(blob),'_blank');}catch(e){}}
-function copyCode(id){var t=document.getElementById(id);var html=t.value;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(html);}else{t.style.display='block';t.select();document.execCommand('copy');t.style.display='none';}}
 initSubmit();
 
 /* ───── 공유 보드(아이디어 월) ───── */
