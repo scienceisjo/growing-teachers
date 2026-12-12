@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ko" data-mode="detail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이스브레이킹 · 라이브 슬라이드 연수 · 해누리중 조승재</title>
+<meta name="description" content="라이브 슬라이드 연수를 시작하며 AI가 본 나, 학생의 질문에 답하기, 인공지능 시대에 사람이 갖춰야 할 능력을 휴대폰으로 올려 함께 보는 페이지입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 라이브 슬라이드 연수 본 페이지(../)와 같은 값 · 흰 바탕 · 파란 강조 하나 · 그림자 0 */
+:root{
+  --bg:#ffffff; --bg2:#f5f5f7; --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b;
+  --line:#e0e0e0; --line2:#f0f0f0;
+  --blue:#0066cc; --blue-h:#0055b3; --blue-t:#eaf2fb; --bad:#b3261e;
+  --r1:8px; --r2:11px; --r3:18px;
+  --sans:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:ui-monospace,'SF Mono',Consolas,monospace;
+  --fs:17px; --lh:1.55; --h2:1.7rem; --wrap:860px;
+}
+html[data-mode="present"]{ --fs:22px; --lh:1.5; --h2:2.3rem; --wrap:1180px; }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--fs);line-height:var(--lh);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.18}
+p{margin:0 0 .8em}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+b,strong{font-weight:600}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.small{font-size:.86em;color:var(--ink2)}
+.only-present{display:none}
+html[data-mode="present"] .only-detail{display:none}
+
+/* ── 상단 바 ── */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:54px;max-width:none;padding:6px 20px}
+.top .brand{font-weight:600;white-space:nowrap;color:var(--ink)}
+.top .brand small{font-weight:400;color:var(--ink2);margin-left:6px}
+.chips{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);border-radius:9999px;padding:4px 12px;font-size:.8rem;color:var(--ink2);background:#fff;white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600;margin-right:4px}
+.chip:hover{text-decoration:none;border-color:var(--ink2)}
+.chip.on{border-color:var(--blue);color:var(--blue);background:var(--blue-t)}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9999px;padding:7px 14px;font:inherit;font-size:.86rem;cursor:pointer;line-height:1.2;white-space:nowrap}
+.btn:hover{border-color:var(--ink2);text-decoration:none}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+.btn.primary:hover{background:var(--blue-h)}
+.btn.on{border-color:var(--blue);color:var(--blue);background:var(--blue-t)}
+
+/* ── 표지 ── */
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:14px}
+.hero .lead{font-size:1.12em;color:var(--ink2);max-width:40em}
+html[data-mode="present"] .hero .lead{color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:22px 0 0}
+.flow a{display:block;border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px;color:var(--ink)}
+.flow a:hover{border-color:var(--blue);text-decoration:none}
+.flow .n{font-size:.78em;color:var(--blue);font-weight:600}
+.flow .t{font-weight:600;display:block;margin:2px 0}
+.flow .m{font-size:.84em;color:var(--ink2);display:block}
+
+/* ── QR: 앞 화면(🎤)에서만 ── */
+.qrrow{display:none;align-items:center;gap:18px;margin:0 0 20px}
+html[data-mode="present"] .qrrow{display:flex}
+.qr{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:8px;line-height:0;min-width:72px;min-height:72px}
+.qr svg{width:130px;height:130px}
+.hero .qr svg{width:210px;height:210px}
+.qrrow .u{font-family:var(--mono);font-size:.62em;color:var(--ink2);word-break:break-all;display:block;margin-top:4px}
+.qrrow b{display:block}
+
+/* ── 활동 ── */
+.step{padding:48px 0 36px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.step-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.step-h .num{flex:none;width:2.1em;height:2.1em;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.95rem;line-height:1}
+.step-h h2{font-size:var(--h2);flex:1}
+.brief{color:var(--ink2);max-width:40em;margin:0 0 1em}
+html[data-mode="present"] .brief{color:var(--ink)}
+.q{font-weight:600;font-size:1.12em;line-height:1.45;border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:0 0 16px;max-width:36em}
+html[data-mode="present"] .q{font-size:1.3em}
+.note{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:10px 0 0;color:var(--ink2);font-size:.9em}
+.hd{font-weight:600;font-size:1.02em;margin:26px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hd .cnt{font-weight:400;color:var(--ink3);font-size:.85em}
+.hd .lsort{margin-left:auto}
+
+/* 입력 상자 — 앞 화면에는 결과만 */
+.box{border:1px solid var(--line);border-radius:var(--r3);padding:18px 20px;background:#fff}
+html[data-mode="present"] .box{display:none}
+.idsteps{margin:0 0 14px;padding-left:1.3em;color:var(--ink2);font-size:.95em}
+.idsteps li{margin:3px 0}
+.idprompt{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg2);padding:12px 14px;font-size:.9em;line-height:1.65;max-height:15em;overflow:auto}
+.idrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 16px}
+.box form{display:grid;gap:8px}
+.box input,.box textarea{font:inherit;font-size:.95em;border:1px solid var(--line);border-radius:var(--r1);padding:9px 12px;background:#fff;color:var(--ink);width:100%}
+.box textarea{min-height:3.4em;resize:vertical}
+.box input:focus,.box textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.box .row2{display:grid;grid-template-columns:170px 1fr auto;gap:8px;align-items:start}
+.prev{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:1.7em;font-size:.88em;color:var(--ink3)}
+.prev .k{border:1px solid var(--blue);border-radius:9999px;padding:2px 10px;background:var(--blue-t);color:var(--blue)}
+.st{font-size:.84em;color:var(--ink3);margin-top:8px;min-height:1.2em}
+
+/* 키워드 구름 · 글 벽 */
+.cloud{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:baseline;margin-top:4px}
+.cloud span{border:1px solid var(--line);border-radius:9999px;padding:4px 13px;background:var(--bg2);line-height:1.3;word-break:keep-all}
+.cloud span b{color:var(--blue);margin-left:6px;font-size:.8em}
+.cloud span.top{border-color:var(--blue);background:var(--blue-t)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:4px}
+html[data-mode="present"] .wall{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px 10px;background:var(--bg2);display:flex;flex-direction:column;gap:6px;font-size:.96em}
+.card .who{font-size:.8em;color:var(--blue);font-weight:600}
+.card .body{white-space:pre-wrap}
+.card.mine{border-color:var(--blue)}
+.card .like{align-self:flex-start;border:1px solid var(--line);background:#fff;border-radius:9999px;padding:2px 10px;font:inherit;font-size:.85em;color:var(--ink2);cursor:pointer}
+.card .like.on{border-color:var(--blue);color:var(--blue);background:var(--blue-t)}
+.lsort{font:inherit;font-size:.8em;font-weight:400;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:9999px;padding:4px 12px;cursor:pointer}
+.lsort.on{border-color:var(--blue);color:var(--blue);background:var(--blue-t)}
+.empty{color:var(--ink3);font-size:.92em;padding:6px 0}
+
+footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;border-top:1px solid rgba(128,128,128,.25)}
+
+@media (max-width:720px){
+  .top .brand small{display:none}
+  .box .row2{grid-template-columns:1fr}
+  .hero{padding:36px 0 28px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="../">라이브 슬라이드 연수<small>아이스브레이킹</small></a>
+    <nav class="chips" id="chips" aria-label="활동">
+      <a class="chip" href="#ident"><b>1</b>AI가 본 나</a>
+      <a class="chip" href="#glass"><b>2</b>학생의 질문</a>
+      <a class="chip" href="#skill"><b>3</b>사람의 능력</a>
+    </nav>
+    <div class="tools">
+      <button class="btn" id="modeBtn" type="button" title="p 키로도 바뀝니다">🎤 발표로</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>연수를 시작하며 나눌 세 가지</h1>
+    <p class="lead">휴대폰으로 이 페이지를 열고 차례로 올려 주세요. 올린 글은 앞 화면에 바로 모입니다.</p>
+    <div class="qrrow" style="margin-top:22px"><span class="qr" data-qr></span><span><b>휴대폰으로 찍어 들어와 주세요</b><span class="u" data-qr-url></span></span></div>
+    <nav class="flow" aria-label="세 가지 활동">
+      <a href="#ident"><span class="n">1</span><span class="t">AI가 본 나는 어떤 교사일까요?</span><span class="m">평소 쓰시는 AI에게 묻고, 한 문장과 키워드를 올립니다.</span></a>
+      <a href="#glass"><span class="n">2</span><span class="t">학생의 질문에 답해 보기</span><span class="m">AI 안경을 쓰고 살면 되지 않느냐고 묻는 학생에게 할 말을 적습니다.</span></a>
+      <a href="#skill"><span class="n">3</span><span class="t">사람이 갖춰야 할 능력</span><span class="m">인공지능 시대에 사람에게 필요한 능력을 키워드로 올립니다.</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══ 1 AI가 본 나 (표 yeonsu_live 의 kind=ident·idkw, 오프닝 페이지와 같은 칸) ═══ -->
+<section class="step" id="ident">
+  <div class="wrap">
+    <div class="step-h"><span class="num">1</span><h2>AI가 본 나는 어떤 교사일까요?</h2></div>
+    <p class="brief">평소 쓰시는 AI에게 물어서, 그동안의 대화로 본 선생님을 한 문장과 키워드로 모아보겠습니다!</p>
+    <div class="qrrow"><span class="qr" data-qr></span><span class="small">휴대폰으로 찍어서 1번 칸에 올려 주세요</span></div>
+
+    <div class="box" id="identBox">
+      <ol class="idsteps">
+        <li>아래 프롬프트를 복사해서 평소 쓰시는 AI(ChatGPT, Gemini, Claude 등)에 붙여넣습니다.</li>
+        <li>AI가 소개를 마치면 마지막 두 줄(한 문장과 키워드)을 아래 칸에 붙여넣습니다.</li>
+        <li>이름은 적지 않으셔도 됩니다. [올리기]를 누르면 앞 화면에 올라갑니다.</li>
+      </ol>
+      <div class="idprompt" id="identPrompt"></div>
+      <div class="idrow"><button class="btn" type="button" id="identCopy">프롬프트 복사</button></div>
+      <form id="identForm" autocomplete="off">
+        <textarea name="sent" rows="2" maxlength="400" placeholder="이 선생님은 ______ 교사입니다." aria-label="AI가 정리한 한 문장"></textarea>
+        <input name="kws" maxlength="120" placeholder="키워드: #____ #____ #____" aria-label="AI가 정리한 키워드">
+        <div class="prev" id="identPrev"></div>
+        <div class="row2">
+          <input name="name" maxlength="30" placeholder="이름 또는 별명 (선택)" aria-label="이름 또는 별명">
+          <span></span>
+          <button class="btn primary" type="submit">올리기</button>
+        </div>
+      </form>
+      <div class="st" id="identSt"></div>
+      <p class="note">AI의 답변 전체는 선생님만 보시고, 앞 화면에는 한 문장과 키워드만 올라갑니다. 올리기 전에 학생, 동료, 학교 이름이 들어 있지 않은지 한 번 더 봐주시길 바랍니다~!</p>
+      <p class="note">AI와 나눈 대화가 많지 않거나 대화 기록 기능을 꺼 두셨다면 AI가 선생님을 알기 어렵습니다. 그때는 두 줄을 직접 적어 주셔도 됩니다.</p>
+    </div>
+
+    <p class="hd">자주 나온 키워드</p>
+    <div class="cloud" id="identCloud"></div>
+    <p class="hd">AI가 정리한 한 문장 <span class="cnt" id="identCount"></span></p>
+    <div class="wall" id="identWall"></div>
+  </div>
+</section>
+
+<!-- ═══ 2 학생의 질문 (kind=w_glass, 공감은 w_glass-like — 매뉴얼 live/ BONUS 와 같은 칸) ═══ -->
+<section class="step" id="glass">
+  <div class="wrap">
+    <div class="step-h"><span class="num">2</span><h2>학생의 질문에 답해 보기</h2></div>
+    <p class="q">「AI 안경이나 AI 렌즈를 쓰고 시험을 다 통과하며 살면 되는 것 아니에요?」 학생이 이렇게 묻는다면 어떤 말을 해 주시겠어요?</p>
+    <div class="qrrow"><span class="qr" data-qr></span><span class="small">휴대폰으로 찍어서 2번 칸에 올려 주세요</span></div>
+    <div class="box">
+      <form id="glassForm" autocomplete="off">
+        <textarea name="body" maxlength="300" placeholder="한두 문장으로 적어 주세요" aria-label="학생에게 해 줄 말"></textarea>
+        <div class="row2">
+          <input name="name" maxlength="30" placeholder="이름 (비워도 됩니다)" aria-label="이름">
+          <span></span>
+          <button class="btn primary" type="submit">올리기</button>
+        </div>
+      </form>
+      <div class="st" id="glassSt"></div>
+    </div>
+    <p class="hd">올라온 답 <span class="cnt" id="glassCount"></span><button class="lsort" type="button" id="glassSort">공감 많은 순으로 보기</button></p>
+    <div class="wall" id="glassWall"></div>
+    <p class="note">마음에 닿는 글에는 「공감」을 눌러 주세요.</p>
+  </div>
+</section>
+
+<!-- ═══ 3 사람의 능력 (kind=w_skill, 키워드 한 개가 한 줄) ═══ -->
+<section class="step" id="skill">
+  <div class="wrap">
+    <div class="step-h"><span class="num">3</span><h2>인공지능 시대에 사람이 갖춰야 할 능력</h2></div>
+    <p class="q">인공지능 시대에 사람이 갖춰야 할 능력을 키워드로 적어 주세요.</p>
+    <div class="qrrow"><span class="qr" data-qr></span><span class="small">휴대폰으로 찍어서 3번 칸에 올려 주세요</span></div>
+    <div class="box">
+      <form id="skillForm" autocomplete="off">
+        <input name="body" maxlength="60" placeholder="쉼표로 나눠 세 개까지 적을 수 있습니다" aria-label="키워드">
+        <div class="prev" id="skillPrev"></div>
+        <div class="row2">
+          <input name="name" maxlength="30" placeholder="이름 (비워도 됩니다)" aria-label="이름">
+          <span></span>
+          <button class="btn primary" type="submit">올리기</button>
+        </div>
+      </form>
+      <div class="st" id="skillSt"></div>
+    </div>
+    <p class="hd">모인 키워드 <span class="cnt" id="skillCount"></span></p>
+    <div class="cloud" id="skillCloud"></div>
+    <p class="note">같은 키워드가 여러 번 올라오면 크게 보입니다.</p>
+  </div>
+</section>
+
+</main>
+
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-12</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+/* 데이터는 연수 공용 표 yeonsu_live 하나. 코드(s)는 연수 본 페이지(../)의 CONFIG.code 와 같은 'lecture-board-ai'.
+   다른 회차는 ?s=다른코드 로 엽니다. 앞 화면은 ?mode=present 또는 p 키 */
+const SB={ url:'https://vbvtnmnodeoocbbjauap.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc' };
+const DEFAULT_CODE='lecture-board-ai';
+const P=new URLSearchParams(location.search);
+const CODE=(P.get('s')||DEFAULT_CODE).slice(0,60), POLL=5000;
+const H=()=>({ 'apikey':SB.key, 'Authorization':'Bearer '+SB.key, 'Content-Type':'application/json' });
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={ get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let DEV=ls.get('yeonsu:dev',''); if(!DEV){ DEV='d'+Math.random().toString(36).slice(2,10); ls.set('yeonsu:dev',DEV); }   // 공감을 기기당 한 번으로 세는 무작위 글자
+let myName=ls.get('yeonsu:name','');
+
+async function fetchRows(kinds){
+  const r=await fetch(SB.url+'/rest/v1/yeonsu_live?s=eq.'+encodeURIComponent(CODE)+'&kind=in.('+kinds.map(encodeURIComponent).join(',')+')&select=id,kind,name,body,created_at&order=id.desc&limit=800',{headers:H()});
+  if(!r.ok) throw new Error(r.status); return r.json();
+}
+async function insertRows(rows){
+  const r=await fetch(SB.url+'/rest/v1/yeonsu_live',{method:'POST',headers:Object.assign(H(),{'Prefer':'return=representation'}),body:JSON.stringify(rows.map(o=>Object.assign({s:CODE},o)))});
+  if(!r.ok) throw new Error(r.status); return r.json();
+}
+/* 보이는 동안만 불러오기 */
+function watch(el, load){
+  let t=null;
+  new IntersectionObserver(es=>es.forEach(en=>{ clearInterval(t); if(en.isIntersecting){ load(); t=setInterval(load,POLL); } })).observe(el);
+}
+function saveName(v){ myName=v; ls.set('yeonsu:name',v); }
+
+/* 키워드 나누기: # · 쉼표 · 가운뎃점 · 빗금 · 줄바꿈, 없으면 띄어쓰기 */
+const KW_LABEL=/^[\s*]*(?:키워드(?:\s*\d+\s*개)?|keywords?)\s*[:：]?\s*\**\s*/i;
+function parseKw(str,max){
+  const t=String(str||'').replace(/[*`]+/g,' ').replace(KW_LABEL,'');
+  const parts=t.includes('#')?t.split('#'):(/[,，、·\/\n]/.test(t)?t.split(/[,，、·\/\n]+/):t.split(/\s+/));
+  const seen=new Set(), out=[];
+  for(let p of parts){
+    p=p.replace(/["'“”‘’「」()\[\]]/g,'').replace(/[.。!?]+$/,'').replace(/\s+/g,' ').trim();
+    if(!p||p.length>20) continue;
+    const k=p.replace(/\s/g,'').toLowerCase(); if(seen.has(k)) continue;
+    seen.add(k); out.push(p); if(out.length>=max) break;
+  }
+  return out;
+}
+function cloudHtml(rows,emptyMsg){
+  const m=new Map();
+  rows.forEach(r=>{ const t=(r.body||'').trim(); if(!t) return; const k=t.replace(/\s+/g,'').toLowerCase(); const o=m.get(k)||{t,c:0}; o.c++; m.set(k,o); });
+  const arr=[...m.values()].sort((a,b)=>b.c-a.c||a.t.localeCompare(b.t,'ko')), max=arr.length?arr[0].c:1;
+  return arr.length ? arr.map(o=>{ const sz=(0.95+(max>1?0.9*(o.c-1)/(max-1):0)).toFixed(2); return '<span class="'+(max>1&&o.c===max?'top':'')+'" style="font-size:'+sz+'em">'+esc(o.t)+(o.c>1?'<b>'+o.c+'</b>':'')+'</span>'; }).join('')
+    : '<div class="empty">'+emptyMsg+'</div>';
+}
+function prevHtml(raw,max){
+  if(!raw.trim()) return '';
+  if(/_{3,}/.test(raw)) return '빈칸(____)이 그대로 있습니다. AI가 쓴 키워드를 붙여넣어 주세요.';
+  const ks=parseKw(raw,max);
+  return ks.length ? '<small>올라갈 키워드</small>'+ks.map(k=>'<span class="k">'+esc(k)+'</span>').join('') : '키워드를 읽지 못했습니다. # 이나 쉼표로 나눠 적어 주세요.';
+}
+
+/* ── 모드: 📖 상세 / 🎤 발표 ── */
+(function(){
+  const html=document.documentElement, btn=document.getElementById('modeBtn');
+  function setMode(m){ html.dataset.mode=m; btn.textContent=m==='present'?'📖 상세로':'🎤 발표로'; }
+  setMode(P.get('mode')==='present'?'present':'detail');
+  btn.addEventListener('click',()=>setMode(html.dataset.mode==='present'?'detail':'present'));
+  document.addEventListener('keydown',e=>{
+    const t=e.target; if((t&&t.closest&&t.closest('input,textarea'))||e.ctrlKey||e.metaKey||e.altKey) return;
+    if(e.key==='p') setMode(html.dataset.mode==='present'?'detail':'present');
+  });
+})();
+
+/* ── 칩: 지금 보는 활동 표시 ── */
+(function(){
+  const chips=[...document.querySelectorAll('#chips .chip')], secs=chips.map(a=>document.querySelector(a.getAttribute('href')));
+  let tick=false;
+  function mark(){ tick=false; let cur=-1; secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<innerHeight*0.35) cur=i; }); chips.forEach((a,i)=>a.classList.toggle('on',i===cur)); }
+  addEventListener('scroll',()=>{ if(!tick){ tick=true; requestAnimationFrame(mark); } },{passive:true}); mark();
+})();
+
+/* ── QR: 이 페이지 주소(코드가 기본값이 아니면 ?s= 를 붙임) ── */
+addEventListener('load',()=>{
+  const u=location.origin+location.pathname+(CODE!==DEFAULT_CODE?'?s='+encodeURIComponent(CODE):'');
+  document.querySelectorAll('[data-qr-url]').forEach(el=>el.textContent=u.replace(/^https?:\/\//,''));
+  document.querySelectorAll('[data-qr]').forEach(el=>{
+    if(window.qrcode){ try{ const q=qrcode(0,'M'); q.addData(u); q.make(); el.innerHTML=q.createSvgTag({cellSize:4,margin:0}); return; }catch(e){} }
+    el.textContent=u;
+  });
+});
+
+/* ── 1 AI가 본 나: 프롬프트 복사 → 한 문장(kind=ident) + 키워드(kind=idkw, 한 개가 한 줄) ── */
+(function(){
+  const sec=document.getElementById('ident'), form=document.getElementById('identForm'), st=document.getElementById('identSt');
+  const sentIn=form.elements.sent, kwIn=form.elements.kws, nameIn=form.elements.name, prev=document.getElementById('identPrev');
+  const cloud=document.getElementById('identCloud'), wall=document.getElementById('identWall'), count=document.getElementById('identCount');
+  const PROMPT=[
+    '지금까지 우리가 나눈 대화를 바탕으로, 나를 한 명의 교사로 소개해 주세요.',
+    '',
+    '이름, 나이, 가족, 건강, 사는 곳, 정치나 종교 성향 같은 개인적이거나 민감한 정보와, 학생과 동료와 학교의 이름은 빼 주세요.',
+    '수업, 학생, 교육에 대한 고민과 실천이 드러나는 대화만 근거로 삼아 주세요.',
+    '',
+    '미리 정해진 기준에 맞춰 평가하지 말고, 대화에서 반복해서 나타난 관심사, 질문하는 방식, 고민, 선택, 시도를 종합해서 "이 사람은 어떤 교사인가"를 짚어 주세요.',
+    '',
+    '소개 마지막에 아래 두 줄로 정리해 주세요. 키워드는 짧은 낱말 세 개로 써 주세요.',
+    '이 선생님은 ______ 교사입니다.',
+    '키워드: #____ #____ #____',
+    '',
+    '오늘 연수에서는 이 마지막 두 줄만 앞 화면에 함께 올립니다. 나머지 소개는 저만 봅니다.'
+  ].join('\n');
+  document.getElementById('identPrompt').textContent=PROMPT;
+  nameIn.value=myName;
+
+  const cb=document.getElementById('identCopy');
+  cb.addEventListener('click',()=>{
+    const ok=()=>{ cb.textContent='복사됐습니다. AI에 붙여넣어 주세요'; setTimeout(()=>{ cb.textContent='프롬프트 복사'; },2400); };
+    const fb=()=>{ const ta=document.createElement('textarea'); ta.value=PROMPT; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); ok(); }catch(e){ cb.textContent='복사하지 못했습니다. 글을 직접 선택해 주세요'; } document.body.removeChild(ta); };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(PROMPT).then(ok,fb); else fb();
+  });
+
+  /* 붙여넣은 글 다듬기: 마크다운 별표·글머리·따옴표를 걷고, 문장 칸에 두 줄을 한꺼번에 붙여도 키워드 칸으로 나눔 */
+  const cleanLine=t=>String(t||'').replace(/[*`]+/g,'').replace(/^\s*(?:[-•·>]|\d+[.)])\s+/,'').replace(/^["'“”‘’「」]+|["'“”‘’「」]+$/g,'').replace(/\s+/g,' ').trim();
+  const KW_AT=/(?:^|[\s*])키워드(?:\s*\d+\s*개)?\s*[:：]/i;
+  function splitPaste(){
+    const v=sentIn.value, i=v.search(KW_AT); if(i<0) return;
+    const rest=v.slice(i).replace(KW_LABEL,'');
+    if(!kwIn.value.trim()) kwIn.value=rest.split('\n')[0].trim();
+    sentIn.value=v.slice(0,i).replace(/[\s*]+$/,'');
+  }
+  function pickSentence(v){
+    const lines=String(v||'').split(/\n+/).map(cleanLine).filter(Boolean);
+    if(lines.length<=1) return lines[0]||'';
+    const hit=lines.filter(l=>/이\s*선생님은/.test(l)||/교사입니다/.test(l));
+    return hit.length?hit[hit.length-1]:lines[lines.length-1];
+  }
+  const renderPrev=()=>{ prev.innerHTML=prevHtml(kwIn.value,5); };
+  sentIn.addEventListener('input',()=>{ splitPaste(); renderPrev(); });
+  sentIn.addEventListener('change',()=>{ const p=pickSentence(sentIn.value); if(p) sentIn.value=p; });
+  kwIn.addEventListener('input',renderPrev);
+
+  const MK='ice:mine:'+CODE+':ident'; const mine=new Set(ls.get(MK,[]));
+  function render(sents,kws){
+    cloud.innerHTML=cloudHtml(kws,'아직 올라온 키워드가 없습니다.');
+    wall.innerHTML=sents.length?sents.map(r=>'<div class="card'+(mine.has(r.id)?' mine':'')+'"><span class="who">'+esc(r.name||'익명')+'</span><span class="body">'+esc(r.body)+'</span></div>').join('')
+      :'<div class="empty">아직 올라온 문장이 없습니다. 첫 문장을 올려 주세요.</div>';
+    count.textContent=sents.length?sents.length+'명':'';
+  }
+  async function load(){
+    try{ const rows=await fetchRows(['ident','idkw']); render(rows.filter(r=>r.kind==='ident'),rows.filter(r=>r.kind==='idkw')); if(st.dataset.err){ st.textContent=''; delete st.dataset.err; } }
+    catch(e){ st.dataset.err='1'; st.textContent='서버에 닿지 않습니다. 잠시 뒤 다시 불러옵니다.'; }
+  }
+  let sending=false;
+  form.addEventListener('submit',async e=>{
+    e.preventDefault(); if(sending) return;
+    splitPaste();
+    const rawS=sentIn.value, rawK=kwIn.value;
+    if(/_{3,}/.test(rawS)||/_{3,}/.test(rawK)){ st.textContent='빈칸(____)이 그대로 있습니다. AI가 쓴 답을 붙여넣어 주세요.'; return; }
+    const sent=pickSentence(rawS), kws=parseKw(rawK,5), name=nameIn.value.trim().slice(0,30);
+    if(!sent&&!kws.length){ st.textContent='한 문장이나 키워드를 하나 이상 적어 주세요.'; return; }
+    if(sent.length>100){ st.textContent='문장이 100자를 넘습니다. AI가 쓴 마지막 두 줄만 붙여넣어 주세요.'; return; }
+    const rows=[]; if(sent) rows.push({kind:'ident',name,body:sent}); kws.forEach(k=>rows.push({kind:'idkw',name:'',body:k}));
+    sending=true; saveName(name); st.textContent='올리는 중입니다.';
+    try{
+      const res=await insertRows(rows); res.filter(r=>r.kind==='ident').forEach(r=>mine.add(r.id)); ls.set(MK,[...mine]);
+      sentIn.value=''; kwIn.value=''; renderPrev();
+      st.textContent='올렸습니다. 앞 화면에서 함께 봐주시길 바랍니다~!'; load();
+    }catch(err){ st.textContent='올리지 못했습니다. 다시 눌러 주세요.'; }
+    finally{ setTimeout(()=>{ sending=false; },1200); }
+  });
+  watch(sec,load);
+})();
+
+/* ── 2 학생의 질문: 글(kind=w_glass) + 공감(kind=w_glass-like, name=기기 글자, body=글 번호) ── */
+(function(){
+  const kind='w_glass', likeKind=kind+'-like';
+  const sec=document.getElementById('glass'), form=document.getElementById('glassForm'), st=document.getElementById('glassSt');
+  const wall=document.getElementById('glassWall'), count=document.getElementById('glassCount'), sortBtn=document.getElementById('glassSort');
+  const nameIn=form.elements.name, bodyIn=form.elements.body; nameIn.value=myName;
+  const MK='live-slide:mine:'+kind; const mine=new Set(ls.get(MK,[]));
+  let busy=false, byLikes=false, data=null;
+  function render(){
+    if(!data) return; const posts=data.posts.slice(), lk=id=>(data.likes[String(id)]||new Set()).size;
+    if(byLikes) posts.sort((a,b)=>lk(b.id)-lk(a.id)||b.id-a.id);
+    count.textContent=posts.length?posts.length+'개':'';
+    wall.innerHTML=posts.length?posts.map(x=>{ const n=lk(x.id), on=data.myLikes.has(String(x.id));
+      return '<div class="card'+(mine.has(x.id)?' mine':'')+'"><span class="who">'+esc(x.name||'익명')+'</span><span class="body">'+esc(x.body)+'</span><button class="like'+(on?' on':'')+'" type="button" data-id="'+x.id+'"'+(on?' disabled':'')+'>공감 '+(n||'')+'</button></div>'; }).join('')
+      :'<div class="empty">아직 올라온 글이 없습니다. 첫 글을 남겨 주세요.</div>';
+  }
+  async function load(){
+    if(busy) return; busy=true;
+    try{
+      const rows=await fetchRows([kind,likeKind]), likes={}, myLikes=new Set();
+      rows.filter(x=>x.kind===likeKind).forEach(x=>{ (likes[x.body]=likes[x.body]||new Set()).add(x.name); if(x.name===DEV) myLikes.add(x.body); });
+      data={ posts:rows.filter(x=>x.kind===kind), likes, myLikes }; render();
+      if(st.dataset.err){ st.textContent=''; delete st.dataset.err; }
+    }catch(e){ st.dataset.err='1'; st.textContent='서버에 닿지 않습니다. 잠시 뒤 다시 불러옵니다.'; }
+    busy=false;
+  }
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const name=nameIn.value.trim().slice(0,30), body=bodyIn.value.trim(); if(!body){ bodyIn.focus(); return; }
+    saveName(name); st.textContent='올리는 중입니다.';
+    try{ const res=await insertRows([{kind,name,body}]); if(res[0]){ mine.add(res[0].id); ls.set(MK,[...mine]); } bodyIn.value=''; st.textContent='올렸습니다. 고맙습니다.'; load(); }
+    catch(err){ st.textContent='올리지 못했습니다. 다시 눌러 주세요.'; }
+  });
+  wall.addEventListener('click',async e=>{
+    const b=e.target.closest('.like'); if(!b||b.disabled) return;
+    b.disabled=true; b.classList.add('on');
+    try{ await insertRows([{kind:likeKind,name:DEV,body:b.dataset.id}]); load(); }catch(err){ b.disabled=false; b.classList.remove('on'); }
+  });
+  sortBtn.addEventListener('click',()=>{ byLikes=!byLikes; sortBtn.classList.toggle('on',byLikes); sortBtn.textContent=byLikes?'올라온 순으로 보기':'공감 많은 순으로 보기'; render(); });
+  watch(sec,load);
+})();
+
+/* ── 3 사람의 능력: 키워드 한 개가 한 줄(kind=w_skill). 같은 낱말은 묶어서 크게 ── */
+(function(){
+  const kind='w_skill';
+  const sec=document.getElementById('skill'), form=document.getElementById('skillForm'), st=document.getElementById('skillSt');
+  const cloud=document.getElementById('skillCloud'), count=document.getElementById('skillCount'), prev=document.getElementById('skillPrev');
+  const nameIn=form.elements.name, bodyIn=form.elements.body; nameIn.value=myName;
+  bodyIn.addEventListener('input',()=>{ prev.innerHTML=prevHtml(bodyIn.value,3); });
+  async function load(){
+    try{
+      const rows=await fetchRows([kind]); cloud.innerHTML=cloudHtml(rows,'아직 올라온 키워드가 없습니다. 첫 키워드를 올려 주세요.');
+      count.textContent=rows.length?rows.length+'개':'';
+      if(st.dataset.err){ st.textContent=''; delete st.dataset.err; }
+    }catch(e){ st.dataset.err='1'; st.textContent='서버에 닿지 않습니다. 잠시 뒤 다시 불러옵니다.'; }
+  }
+  let sending=false;
+  form.addEventListener('submit',async e=>{
+    e.preventDefault(); if(sending) return;
+    const kws=parseKw(bodyIn.value,3), name=nameIn.value.trim().slice(0,30);
+    if(!kws.length){ bodyIn.focus(); st.textContent='키워드를 하나 이상 적어 주세요.'; return; }
+    sending=true; saveName(name); st.textContent='올리는 중입니다.';
+    try{ await insertRows(kws.map(k=>({kind,name,body:k}))); bodyIn.value=''; prev.innerHTML=''; st.textContent='올렸습니다. 고맙습니다.'; load(); }
+    catch(err){ st.textContent='올리지 못했습니다. 다시 눌러 주세요.'; }
+    finally{ setTimeout(()=>{ sending=false; },1200); }
+  });
+  watch(sec,load);
+})();
+</script>
+</body>
+</html>

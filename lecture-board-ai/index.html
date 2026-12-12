@@ -517,6 +517,7 @@ html[data-mode="present"] .keys{display:block}
     <div class="flow" id="flow"><!-- 단계 목록은 스크립트가 .step 에서 만듭니다 --></div>
     <div class="actions">
       <a class="btn big primary" href="#s1">시작하기 ↓</a>
+      <a class="btn big" href="ice/" id="iceLink">아이스브레이킹 페이지</a>
       <a class="btn big only-detail" href="?mode=present">🎤 발표 모드로 열기</a>
     </div>
     <p class="small" style="margin-top:18px">📖 상세 모드는 연수에 못 오신 선생님도 처음부터 따라오실 수 있게 적어 둔 판입니다. 🎤 발표 모드는 연수장에서 앞 화면에 띄우는 판으로, 키워드와 짧은 설명만 보입니다.</p>
@@ -1253,6 +1254,7 @@ if(params.get('s')) CONFIG.code = params.get('s').slice(0,60);   // 벽·따라�
   const base='../opening/?'+new URLSearchParams({...q, to:'./'}).toString();
   const ol=document.getElementById('openingLink'); if(ol) ol.href=base;
   const cl=document.getElementById('closingLink'); if(cl) cl.href='../opening/?'+new URLSearchParams(q).toString()+'#close';
+  const il=document.getElementById('iceLink'); if(il && params.get('s')) il.href='ice/?s='+encodeURIComponent(CONFIG.code);   // 리허설 코드면 아이스브레이킹도 같은 코드로
 })();
 
 /* ── 모드: 📖 detail / 🎤 present ── */
