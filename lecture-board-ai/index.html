@@ -265,6 +265,22 @@ html[data-mode="present"] .qrrow.only-present{display:flex}
   .chk td.c{width:72px}
 }
 
+/* 기능 골라 스킬 받기 (재료 칸 .mk 를 이어 씀, 발표 화면에서도 보임) */
+html[data-mode="present"] .mk.pick{display:grid}
+.mk.pick .fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.mk.pick .fl label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r1);padding:9px 12px;cursor:pointer;background:#fff}
+.mk.pick .fl label:has(input:checked){border-color:var(--blue);background:var(--blue-t)}
+.mk.pick .fl input{width:1.2em;height:1.2em;margin:.2em 0 0;accent-color:var(--blue);flex:none;cursor:pointer}
+.mk.pick .fl b{display:block;font-size:.95em}
+.mk.pick .fl b kbd{font-size:.8em;font-weight:400;margin-left:4px}
+.mk.pick .fl span span{display:block;font-size:.84em;color:var(--ink2);line-height:1.45;margin-top:2px}
+.mk.pick .fl label.off{opacity:.4;cursor:not-allowed;background:var(--bg2)}
+.mk.pick .fl label.off input{visibility:hidden}
+.mk.pick .sum{margin:0;font-size:.9em;color:var(--ink2)}
+.mk.pick .sum b{color:var(--ink)}
+.mk.pick .go{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mk.pick .go .small{margin:0}
+
 /* 스킬 폴더 그림 */
 .tree{border:1px solid var(--line);border-radius:var(--r2);padding:8px 16px;margin:14px 0;background:#fff}
 .tree .tr{display:grid;grid-template-columns:250px 1fr;gap:12px;padding:6px 0;border-top:1px solid var(--line2);align-items:baseline}
@@ -594,6 +610,28 @@ html[data-mode="present"] .keys{display:block}
       </div>
     </div>
 
+    <div class="blk" id="mydesign">
+      <p class="kw">서랍에 없는 디자인은 AI와 함께 만들기</p>
+      <p class="brief">마음에 드는 화면 캡처와 서랍의 DESIGN.md 하나를 함께 주고, 같은 짜임으로 내 DESIGN.md를 써 달라고 합니다.</p>
+      <div class="grid2">
+        <div class="box"><b>1. 참고 그림 고르기</b><p>좋아하는 PPT 한 장, 포스터, 교실 게시판 사진, 그림책 한 쪽처럼 느낌이 분명한 그림 2~3장을 캡처합니다.</p></div>
+        <div class="box"><b>2. 서랍 DESIGN.md와 함께 보내기</b><p>서랍에서 받은 DESIGN.md 하나를 틀로 첨부하고 아래 카드를 보냅니다. 같은 짜임으로 받아야 위 디자인 서랍판 프롬프트에 그대로 붙습니다.</p></div>
+        <div class="box"><b>3. 고칠 곳은 파일로 다시 받기</b><p>만들어 본 화면에서 고칠 곳이 보이면 DESIGN.md를 고쳐 달라고 해서 파일로 다시 받습니다.</p></div>
+      </div>
+      <div class="pr"><span class="pl">내 DESIGN.md 만들어 달라고 하기 · 참고 그림 2~3장과 서랍 DESIGN.md 하나를 첨부합니다</span><button class="btn cp" type="button">복사</button><div class="txt">첨부한 그림들의 디자인을, 함께 첨부한 DESIGN.md와 같은 짜임(절 제목과 순서)으로 정리한 새 DESIGN.md를 써 줘.
+- 색: 그림에 쓰인 색 5~7개를 색 값(#으로 시작하는 여섯 자리)으로 뽑고, 바탕, 글자, 강조, 보조가 각각 어느 색인지 정한다. 강조색은 하나만.
+- 글꼴: 그림의 느낌에 맞는 한글 웹 글꼴을 제목용과 본문용으로 하나씩 고르고, 불러오는 주소(구글 폰트 등)를 함께 적는다. 주소로 불러올 수 없는 글꼴은 쓰지 않는다.
+- 모양: 카드, 선, 모서리, 그림자, 장식을 어떻게 쓰는지, 도형과 화살표는 어떤 굵기와 색으로 그리는지 적는다.
+- 할 것과 하지 말 것을 5개씩 적는다.
+- 글자 크기는 적지 않는다. 강의 화면의 글자 크기는 강의 화면 프롬프트가 정한다.
+- 그림 속 회사 이름, 로고, 캐릭터는 옮기지 않고 느낌만 가져온다.
+- 파일로 받을 수 있게 해 줘. 파일을 만들 수 없으면 전문을 코드 상자 하나로 보여 줘.</div></div>
+      <div class="detail">
+        <p>디자인 서랍의 DESIGN.md는 색, 글꼴, 모양, 할 것과 하지 말 것을 정해진 순서로 적은 글입니다. 마음에 드는 디자인이 서랍에 없을 때 이 짜임을 틀로 주고 내 그림을 같은 짜임으로 정리해 달라고 하면, 서랍에서 받은 파일처럼 위 디자인 서랍판 프롬프트에 첨부해 쓸 수 있습니다.</p>
+        <p>디자인을 대화로 「더 밝게」라고 고치면 그 대화 안에서만 바뀝니다. 그래서 저는 마음에 들 때까지 DESIGN.md 파일을 고쳐 달라고 해서 다시 받고, 다음 화면을 만들 때 그 파일을 첨부합니다. 글자 크기를 적지 않게 한 까닭은 위에 적은 것처럼 웹 페이지용 크기가 교실 맨 뒤에서 읽기에 작기 때문입니다.</p>
+      </div>
+    </div>
+
     <div class="blk">
       <p class="kw">같은 규칙, 다른 겉모습</p>
       <p class="brief">같은 모델(Sonnet)에 세 판을 넣었더니 넘기기·빈칸·순서는 같고 겉모습만 달라졌습니다.</p>
@@ -738,7 +776,7 @@ html[data-mode="present"] .keys{display:block}
 <section class="step" id="s6" data-title="나만의 스킬" data-min="15">
   <div class="wrap">
     <div class="step-h"><span class="num">6</span><h2>나만의 스킬 만들기</h2><span class="min"><b>15</b>분</span></div>
-    <p class="goal">프롬프트와 스킬이 어떻게 다른지 보고, 5단계에서 만든 화면의 규칙을 내 스킬로 묶어보겠습니다!</p>
+    <p class="goal">프롬프트와 스킬이 어떻게 다른지 보고, 쓰실 기능만 골라 스킬을 받은 뒤, 5단계에서 만든 화면의 규칙도 내 스킬로 묶어보겠습니다!</p>
 
     <div class="blk">
       <p class="kw">프롬프트, MD 파일, 스킬은 무엇이 다를까요?</p>
@@ -762,6 +800,46 @@ html[data-mode="present"] .keys{display:block}
         <p>오늘 쓴 3장판 프롬프트는 3,000자 남짓입니다. 20장짜리 한 차시를 만들려면 설계서와 과목별 규칙까지 더해야 해서, 매번 붙여 넣기에는 너무 깁니다. 그래서 저는 이 규칙들을 스킬로 묶어 두고 「칠판 강의 화면 만들어 줘」라고만 부탁합니다.</p>
         <p>위 zip 파일을 올리는 순서는 바로 아래 「나만의 스킬」 4번에 적었습니다. 스킬 기능이 없는 AI에서는 웹채팅판 프롬프트를 쓰거나, 규칙 파일(.md)을 대화에 첨부해 그 대화 안에서 따르게 합니다. 메뉴 이름과 요금제별로 열려 있는 기능은 자주 바뀌어서, 저는 쓰기 직전에 한 번 확인합니다.</p>
       </div>
+    </div>
+
+    <div class="blk" id="skillpick">
+      <p class="kw">쓰실 기능만 골라 스킬 받기</p>
+      <p class="brief">화면 종류와 기능을 체크하고 단추를 누르면, 고른 기능만 넣은 스킬 zip이 바로 만들어집니다. 빈칸 없이 설명만 하는 화면도 여기서 고릅니다.</p>
+      <form class="mk pick" id="pick" autocomplete="off">
+        <div class="row"><span class="lb">화면 종류</span><div class="seg">
+          <label><input type="radio" name="shape" value="lb" checked>칠판 강의</label>
+          <label><input type="radio" name="shape" value="hand">손글씨 노트</label>
+        </div></div>
+        <div class="row" data-show="lb"><span class="lb">빈칸</span><div class="seg">
+          <label><input type="radio" name="blank" value="1" checked>학습지 빈칸 있게</label>
+          <label><input type="radio" name="blank" value="0">빈칸 없이 설명만</label>
+        </div></div>
+        <div class="row"><span class="lb">넣을 기능</span><div class="fl">
+          <label><input type="checkbox" name="laser" checked><span><b>레이저<kbd>L</kbd></b><span>누르는 동안 빨간 궤적이 남고, 떼면 사라집니다.</span></span></label>
+          <label><input type="checkbox" name="pen" checked><span><b>빨간 펜<kbd>P</kbd></b><span>장면 위에 쓰고, 다른 장면으로 가면 지워집니다.</span></span></label>
+          <label><input type="checkbox" name="slate"><span><b>남는 판서<kbd>K</kbd></b><span>판서 칸과 메모 화면입니다. 장면을 오가도 글씨가 남습니다.</span></span></label>
+          <label><input type="checkbox" name="sound" checked><span><b>효과음<kbd>M</kbd></b><span>정답이나 문장이 나올 때 짧은 소리가 납니다.</span></span></label>
+          <label><input type="checkbox" name="script" checked><span><b>대본<kbd>T</kbd></b><span>장면마다 할 말을 화면 아래 칸에 띄웁니다. 손글씨 노트에서는 발표자 메모(N)입니다.</span></span></label>
+          <label data-avail="lb"><input type="checkbox" name="review" checked><span><b>학생 복습판</b><span>주소 끝에 ?s=1을 붙이면 대본을 숨긴 학생용 화면이 됩니다.</span></span></label>
+          <label data-avail="lb"><input type="checkbox" name="media" checked><span><b>가상실험실·영상</b><span>PhET이나 유튜브 주소를 주면 장면 안에 넣습니다.</span></span></label>
+          <label data-avail="lb"><input type="checkbox" name="d3" checked><span><b>3D 모형</b><span>3D 모형(GLB)을 장면 안에서 돌려 봅니다.</span></span></label>
+        </div></div>
+        <p class="small" data-show="hand">손글씨 노트는 노트를 한 줄씩 써 내려가는 화면이라 빈칸을 고르지 않습니다. 학생 모드(?s=1)는 늘 들어 있고, 흐린 칸은 칠판 강의에만 있는 기능입니다.</p>
+        <p class="sum" id="pickSum"></p>
+        <div class="go"><button type="button" class="btn primary big" id="pickGo">고른 대로 스킬 받기</button><span class="small" id="pickSt" role="status"></span></div>
+      </form>
+      <ol class="steps" data-key="pick">
+        <li><input type="checkbox"><div><span class="what">화면 종류와 넣을 기능 체크하기</span><span class="how">흐린 칸은 고른 화면 종류에 없는 기능입니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">스킬 zip 받기</span><span class="how">[고른 대로 스킬 받기] → lecture-board.zip 또는 handwritten-note-lecture.zip 이 내려받기 폴더에 저장됩니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">Claude에 올리기</span><span class="how">바로 아래 「나만의 스킬」 4번과 같습니다. 먼저 올린 같은 이름의 스킬이 있으면 지우고 올립니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">새 대화에서 부탁하기</span><span class="how">「칠판 강의 화면 만들어 줘」 또는 「손글씨 노트 강의 만들어줘」와 함께 학습지나 교과서 쪽을 첨부합니다.</span></div></li>
+      </ol>
+      <div class="detail">
+        <p>레이저와 펜을 쓰지 않는 선생님께는 도구 상자가 화면 구석을 차지하는 단추일 뿐이고, 학습지 없이 설명만 하시는 분께는 빈칸 규칙이 오히려 걸림돌이 됩니다. 그래서 설계서를 기능마다 나눠 적어 두고, 체크한 기능만 남겨 묶게 했습니다. 뺀 기능은 설계서와 SKILL.md에 「넣지 않는다」로 적혀서, AI가 습관처럼 다시 넣지 않습니다.</p>
+        <p>받은 zip의 SKILL.md 앞부분 「이 스킬에 고른 기능」에 넣은 것과 뺀 것이 적혀 있습니다. 손글씨 노트는 뺀 기능의 엔진 파일까지 빠져 있어서, 빌드하면 고른 기능만 들어갑니다. 아무것도 바꾸지 않고 받으면 위에서 받는 스킬과 내용이 같고, SKILL.md 앞에 이 목록만 더해집니다.</p>
+        <p>남는 판서는 제가 판서식 수업에 쓰려고 따로 만든 모듈입니다. 판서 칸에 쓴 글씨가 장면을 오가도 남고, D 키로 메모 화면을 띄워 풀이를 쓸 수 있습니다. AI가 새로 짜기에는 길어서, 스킬에 모듈 파일을 넣고 그대로 붙이게 했습니다.</p>
+      </div>
+      <div class="cue">체크 칸을 앞 화면에서 한 번 바꿔 보이고 각자 받기 · 고른 기능은 이 기기에 저장됨</div>
     </div>
 
     <div class="blk" id="myskill">
@@ -934,7 +1012,7 @@ description: (언제 쓰는 스킬인지 200자 안으로) 중학교 과학 칠�
 
 </main>
 
-<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-11-20</span></footer>
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-12</span></footer>
 
 <div class="follow-bar" id="followBar" hidden><span id="followMsg"></span><button id="followGo">그리로 가기</button></div>
 
@@ -1385,6 +1463,187 @@ document.addEventListener('click', e=>{
   const tabs=box.querySelectorAll('.tabs button');
   tabs.forEach(t=>t.addEventListener('click',()=>{ tabs.forEach(x=>x.classList.toggle('on',x===t)); MODES[t.dataset.m](); }));
   MODES.refr();
+})();
+</script>
+<script>
+/* ── 6단계 「쓰실 기능만 골라 스킬 받기」 (2026-12-12) ──
+   바탕 zip(files/lecture-board.zip · handwritten-note-lecture.zip)은 그대로 두고, 그 안의 SKILL.md · 설계서를
+   files/skill-pick/ 의 틀로 바꿔 새 zip 을 묶는다. 틀의 표시 「?[기능]줄」 「?[기능]{글}」은
+   Desktop/11_웹앱개발/수업페이지연수/build_skill_pick.py 의 render 와 같은 규칙으로 푼다(둘을 같이 고친다). */
+/* skillpick-core:start */
+const SP=(()=>{
+  const cond=(expr,f)=>expr.split('|').some(alt=>alt.split('&').every(t=>{ t=t.trim(); const neg=t[0]==='!'; return !!f[neg?t.slice(1):t]!==neg; }));
+  function render(text,f){
+    const out=[];
+    for(let line of text.replace(/\r\n/g,'\n').split('\n')){
+      const m=/^\?\[([^\]]+)\](.*)$/.exec(line);
+      if(m){ if(!cond(m[1],f)) continue; line=m[2]; }
+      line=line.replace(/\?\[([^\]]+)\]\{([^}]*)\}/g,(_,c,t)=>cond(c,f)?t:'');
+      out.push(line.replace(/[ \t]+$/,''));
+    }
+    const t=out.join('\n').replace(/\n{3,}/g,'\n\n');
+    if(t.includes('?[')) throw new Error('풀리지 않은 표시: '+t.slice(t.indexOf('?['),t.indexOf('?[')+40));
+    return t;
+  }
+  /* zip: 바탕 zip 의 압축된 내용은 풀지 않고 그대로 옮기고, 바꾼 글만 새로(압축 없이) 넣는다 */
+  const TB=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+  const crc32=u=>{ let c=0xFFFFFFFF; for(let i=0;i<u.length;i++) c=TB[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; };
+  const enc=s=>new TextEncoder().encode(s), dec=u=>new TextDecoder().decode(u);
+  function readZip(buf){
+    const u=new Uint8Array(buf), dv=new DataView(u.buffer,u.byteOffset,u.byteLength); let p=u.length-22;
+    while(p>=0 && dv.getUint32(p,true)!==0x06054b50) p--;
+    if(p<0) throw new Error('zip 파일이 아닙니다');
+    const n=dv.getUint16(p+10,true), es=[]; let q=dv.getUint32(p+16,true);
+    for(let i=0;i<n;i++){
+      if(dv.getUint32(q,true)!==0x02014b50) throw new Error('zip 목록이 깨졌습니다');
+      const nl=dv.getUint16(q+28,true), xl=dv.getUint16(q+30,true), cl=dv.getUint16(q+32,true), cs=dv.getUint32(q+20,true), lo=dv.getUint32(q+42,true);
+      const nameB=u.slice(q+46,q+46+nl), at=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);
+      es.push({name:dec(nameB), nameB, flags:dv.getUint16(q+8,true)&~8, method:dv.getUint16(q+10,true), time:dv.getUint16(q+12,true), date:dv.getUint16(q+14,true),
+               crc:dv.getUint32(q+16,true), cs, us:dv.getUint32(q+24,true), ext:dv.getUint32(q+38,true), data:u.subarray(at,at+cs)});
+      q+=46+nl+xl+cl;
+    }
+    return es;
+  }
+  function fileEntry(name,bytes){
+    if(typeof bytes==='string') bytes=enc(bytes);
+    const d=new Date();
+    return {name, nameB:enc(name), flags:0x800, method:0, time:(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),
+            date:((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(), crc:crc32(bytes), cs:bytes.length, us:bytes.length, ext:0, data:bytes};
+  }
+  function writeZip(es){
+    const parts=[], cen=[]; let off=0;
+    for(const e of es){
+      const h=new DataView(new ArrayBuffer(30)), c=new DataView(new ArrayBuffer(46));
+      h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true);                                   // 지역 머리: 서명 · 풀 때 필요한 판
+      c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true);           // 목록 머리: 서명 · 만든 판 · 풀 때 필요한 판
+      [[h,6],[c,8]].forEach(([v,b])=>{ v.setUint16(b,e.flags,true); v.setUint16(b+2,e.method,true); v.setUint16(b+4,e.time,true); v.setUint16(b+6,e.date,true);
+        v.setUint32(b+8,e.crc,true); v.setUint32(b+12,e.cs,true); v.setUint32(b+16,e.us,true); v.setUint16(b+20,e.nameB.length,true); });
+      c.setUint32(38,e.ext,true); c.setUint32(42,off,true);
+      parts.push(new Uint8Array(h.buffer), e.nameB, e.data); cen.push(new Uint8Array(c.buffer), e.nameB);
+      off+=30+e.nameB.length+e.cs;
+    }
+    const z=new DataView(new ArrayBuffer(22)), size=cen.reduce((s,x)=>s+x.length,0);
+    z.setUint32(0,0x06054b50,true); z.setUint16(8,es.length,true); z.setUint16(10,es.length,true); z.setUint32(12,size,true); z.setUint32(16,off,true);
+    return [...parts, ...cen, new Uint8Array(z.buffer)];
+  }
+  /* 기능 이름: SKILL.md 「이 스킬에 고른 기능」에 들어가는 글 · 요약 줄 */
+  const FEATS=[
+    ['laser','레이저',{lb:'레이저(L)',hand:'레이저(L)'}],
+    ['pen','빨간 펜',{lb:'빨간 펜(P · Z · C)',hand:'빨간 펜(P · C · Z)'}],
+    ['slate','남는 판서',{lb:'남는 판서(K · E · A · D · X, `assets/board.js`)',hand:'남는 판서(K · E · A · D · X, `engine/objects/95_board.js`)'}],
+    ['sound','효과음',{lb:'효과음(M)',hand:'효과음(M)'}],
+    ['script','대본',{lb:'대본 패널(T)',hand:'발표자 메모(N)'}],
+    ['review','학생 복습판',{lb:'학생 복습판(?s=1)'}],
+    ['media','가상실험실·영상',{lb:'가상실험실 · 유튜브 영상(`references/embed-media.md`)'}],
+    ['d3','3D 모형',{lb:'3D 모형(model-viewer)'}],
+  ];
+  function split(sel){
+    const on=[], off=[];
+    FEATS.forEach(([k,short,long])=>{ if(!long[sel.shape]) return; (sel[k]?on:off).push({k, short:k==='script'&&sel.shape==='hand'?'발표자 메모':short, long:long[sel.shape]}); });
+    return {on, off};
+  }
+  function featSection(sel){
+    const {on,off}=split(sel), L=['## 이 스킬에 고른 기능',''];
+    if(sel.shape==='lb'){
+      L.push('선생님이 이 스킬을 받을 때 고른 기능입니다. 설계서(`references/lecture-spec.md`)도 이 목록에 맞춰 적혀 있습니다. 「넣지 않는다」에 있는 기능은 단추 · 키 · 코드 · 도움말 글을 만들지 않습니다.','');
+      L.push('- 화면: '+(sel.blank?'학습지 빈칸이 있는 화면(학습지와 같은 번호)':'빈칸 없이 핵심 문장과 움직이는 그림으로 설명하는 화면'));
+    } else {
+      L.push('선생님이 이 스킬을 받을 때 고른 기능입니다. 넣지 않기로 한 기능의 엔진 파일은 `engine/objects/`에서 빠져 있어서, 빌드하면 고른 기능만 들어갑니다'+(!sel.sound||!sel.script?'(엔진이 늘 그리는 소리 · 대본 단추는 `engine/objects/02_off.js`가 숨깁니다)':'')+'. `engine/완성/`의 예시 화면은 모든 기능을 넣고 빌드한 것이라, 새로 빌드하면 고른 기능만 남습니다.','');
+    }
+    L.push('- 넣는다: '+(on.map(x=>x.long).join(', ')||'없음'), '- 넣지 않는다: '+(off.map(x=>x.long).join(', ')||'없음'));
+    return L.join('\n');
+  }
+  /* 손글씨 엔진(core.js)은 소리 · 대본 단추와 도움말 줄을 늘 그린다 → 뺀 기능이면 이 파일이 숨긴다 */
+  const offJs=sel=>`/* 기능 골라 받기: 이 스킬에서 뺀 기능(${[!sel.sound&&'효과음',!sel.script&&'발표자 메모'].filter(Boolean).join(' · ')})의 단추와 도움말 줄을 숨긴다 */
+(function () {
+  var S = ${sel.sound?'false':'true'}, N = ${sel.script?'false':'true'};
+  var st = document.createElement('style');
+  st.textContent = (S ? '#hud [data-a="sound"]{display:none!important}' : '') + (N ? '#hud [data-a="notes"]{display:none!important}#notes{display:none!important}' : '');
+  document.head.appendChild(st);
+  function trim(n) {
+    var h = document.getElementById('help');
+    if (!h) { if (n < 40) setTimeout(function () { trim(n + 1); }, 50); return; }
+    h.querySelectorAll('tr').forEach(function (tr) {
+      var k = tr.querySelector('kbd'), t = k ? k.textContent.trim() : '';
+      if ((S && t === 'M') || (N && t === 'N')) tr.remove();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { trim(0); }, 0); });
+  else setTimeout(function () { trim(0); }, 0);
+})();
+`;
+  function flags(sel){
+    const f=Object.assign({},sel);
+    f.trim=sel.shape==='lb' && !['blank','laser','pen','sound','script','review','media','d3'].every(k=>sel[k]);
+    return f;
+  }
+  /* get(경로, 'text'|'buf') 은 files/ 기준 파일을 읽는 함수(페이지는 fetch, 시험은 디스크) */
+  async function build(sel,get){
+    const hand=sel.shape==='hand', root=hand?'handwritten-note-lecture/':'lecture-board/', f=flags(sel);
+    const [zipBuf,skillT,specT,board]=await Promise.all([
+      get(hand?'handwritten-note-lecture.zip':'lecture-board.zip','buf'),
+      get('skill-pick/'+(hand?'hand.SKILL.md':'lecture-board.SKILL.md'),'text'),
+      hand?null:get('skill-pick/lecture-spec.md','text'),
+      sel.slate?get('skill-pick/board.js','buf'):null]);
+    const drop=new Set(), o=root+'engine/objects/';
+    if(hand){
+      if(!sel.laser) drop.add(o+'90_laser.js');
+      if(!sel.pen) drop.add(o+'91_pen.js');
+      if(!sel.sound) drop.add(o+'03_sfx.js');
+      if(!sel.laser && !sel.pen && !sel.slate){ drop.add(o+'89_ink.js'); drop.add(o+'93_toolbox.js'); }
+    } else if(!sel.media && !sel.d3){ drop.add(root+'references/embed-media.md'); drop.add(root+'references/open-resources.md'); }
+    let swapped=0;
+    const es=readZip(zipBuf).filter(e=>!drop.has(e.name)).map(e=>{
+      if(e.name===root+'SKILL.md'){ swapped++; return fileEntry(e.name, render(skillT.replace('{{FEATURES}}',featSection(sel)),f)); }
+      if(!hand && e.name===root+'references/lecture-spec.md'){ swapped++; return fileEntry(e.name, render(specT,f)); }
+      return e;
+    });
+    if(swapped!==(hand?1:2)) throw new Error('바탕 zip 에서 SKILL.md 나 설계서를 찾지 못했습니다');
+    if(board) es.push(fileEntry(hand?o+'95_board.js':root+'assets/board.js', new Uint8Array(board)));
+    if(hand && (!sel.sound || !sel.script)) es.push(fileEntry(o+'02_off.js', offJs(sel)));
+    return {name:hand?'handwritten-note-lecture.zip':'lecture-board.zip', parts:writeZip(es), dropped:[...drop]};
+  }
+  return {render, readZip, writeZip, fileEntry, crc32, featSection, flags, split, build};
+})();
+/* skillpick-core:end */
+
+(function(){
+  const f=document.getElementById('pick'); if(!f) return;
+  const K=(typeof CONFIG!=='undefined'?CONFIG.key:'lecture-board-ai')+':pick';
+  const DEF={shape:'lb',blank:1,laser:1,pen:1,slate:0,sound:1,script:1,review:1,media:1,d3:1};
+  let st=Object.assign({},DEF); try{ Object.assign(st, JSON.parse(localStorage.getItem(K)||'{}')); }catch(e){}
+  f.querySelectorAll('input').forEach(el=>{ if(el.type==='radio') el.checked=String(st[el.name])===el.value; else el.checked=!!st[el.name]; });
+  const sum=document.getElementById('pickSum'), msg=document.getElementById('pickSt'), go=document.getElementById('pickGo');
+  function read(){
+    const v={shape:f.querySelector('input[name=shape]:checked').value, blank:+f.querySelector('input[name=blank]:checked').value};
+    f.querySelectorAll('input[type=checkbox]').forEach(el=>{ v[el.name]=el.checked?1:0; });
+    return v;
+  }
+  function sync(){
+    const v=read();
+    f.querySelectorAll('[data-show]').forEach(el=>{ el.hidden=el.dataset.show!==v.shape; });
+    f.querySelectorAll('[data-avail]').forEach(el=>{ const ok=el.dataset.avail===v.shape; el.classList.toggle('off',!ok); el.querySelector('input').disabled=!ok; });
+    try{ localStorage.setItem(K, JSON.stringify(v)); }catch(e){}
+    const {on,off}=SP.split(v), kind=v.shape==='hand'?'손글씨 노트':(v.blank?'칠판 강의, 학습지 빈칸 있게':'칠판 강의, 빈칸 없이 설명만');
+    sum.innerHTML='<b>'+kind+'</b><br>넣는 것: '+(on.map(x=>x.short).join(', ')||'없음')+'<br>빼는 것: '+(off.map(x=>x.short).join(', ')||'없음');
+    msg.textContent='';
+  }
+  f.addEventListener('change', sync); sync();
+  const get=async(p,type)=>{ const r=await fetch('files/'+p,{cache:'no-cache'}); if(!r.ok) throw new Error(p+' '+r.status); return type==='text'?r.text():r.arrayBuffer(); };
+  go.addEventListener('click', async()=>{
+    go.disabled=true; msg.textContent='묶는 중입니다…';
+    try{
+      const r=await SP.build(read(),get);
+      const url=URL.createObjectURL(new Blob(r.parts,{type:'application/zip'}));
+      const a=document.createElement('a'); a.href=url; a.download=r.name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),5000);
+      msg.textContent=r.name+'을 받았습니다.';
+    }catch(e){
+      console.error(e);
+      msg.textContent=location.protocol==='file:'?'내 컴퓨터에서 연 페이지에서는 묶을 수 없습니다. 인터넷 주소(https://)로 연 이 페이지에서 다시 눌러 주세요.':'파일을 묶지 못했습니다. 새로고침한 뒤 다시 눌러 주세요.';
+    }
+    go.disabled=false;
+  });
 })();
 </script>
 </body>
