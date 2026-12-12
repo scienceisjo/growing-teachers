@@ -6,6 +6,7 @@
 <title>AI로 라이브 슬라이드 1~3장 만들기 · 해누리중 조승재</title>
 <meta name="description" content="미리 만들어 둔 스킬에 내 학습지 한 쪽을 넣어 라이브 슬라이드 3장과 단권화 2쪽을 만드는 과학 선생님 연수 자료입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/NanumBaReunHiPi/subsets/NanumBaReunHiPi-dynamic-subset.css">
 <style>
 /* ─────────────────────────────────────────────────────────────
    연수 페이지 템플릿 · 흰 바탕 · 파란 강조 하나 · 그림자 0
@@ -235,6 +236,68 @@ html[data-mode="present"] .pr .txt{max-height:170px;font-size:.78em}
 .figs img{display:block;width:100%;height:auto;background:var(--bg2)}
 .figs figcaption{padding:10px 12px;font-size:.88em;color:var(--ink2);border-top:1px solid var(--line)}
 .figs figcaption b{display:block;color:var(--ink);margin-bottom:2px}
+/* 단권화가 만들어지는 원리: 네 단계 그림(.sfw) + 쪽 맞추기 시뮬레이션(.snfit) */
+.sfw{border:1px solid var(--line);border-radius:var(--r3);background:#fff;padding:14px 16px 12px;margin:14px 0}
+.sfw-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.sfw svg{display:block;width:100%;height:auto}
+.sfw svg text{font-family:var(--sans)}
+.sfw .sf-cap{margin:6px 0 0;min-height:3.1em}
+.sfw .sf-cap b{color:var(--blue);margin-right:6px}
+.sf-n{opacity:0;transition:opacity .5s}
+.sfw svg[data-s="1"] .sf-n1,.sfw svg[data-s="2"] .sf-n2,.sfw svg[data-s="3"] .sf-n3,.sfw svg[data-s="4"] .sf-n4{opacity:1}
+.sf-frame{opacity:0;transform:translateY(-8px);transition:opacity .5s,transform .5s}
+.sfw svg:not([data-s="1"]) .sf-frame{opacity:1;transform:none}
+.sf-code{opacity:0;transition:opacity .4s}
+.sfw svg[data-s="1"] .sf-code{opacity:1}
+.sf-sheet{fill:#fff;stroke:var(--line);transition:stroke .4s}
+.sfw svg[data-s="1"] .sf-sheet{stroke:var(--ink3);stroke-dasharray:5 4}
+.sf-grid{opacity:0;transition:opacity .7s}
+.sfw svg[data-s="3"] .sf-grid,.sfw svg[data-s="4"] .sf-grid{opacity:1}
+.sf-t1,.sf-t2{transition:opacity .5s}
+.sf-t2{opacity:0}
+.sfw svg[data-s="3"] .sf-t1,.sfw svg[data-s="4"] .sf-t1{opacity:0}
+.sfw svg[data-s="3"] .sf-t2,.sfw svg[data-s="4"] .sf-t2{opacity:1}
+.sf-it{transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .35s}
+.sf-h0{fill:var(--blue-t);transition:fill .5s}
+.sf-hb{fill:var(--blue);transition:opacity .5s}
+.sfw svg[data-s="3"] .sf-h0,.sfw svg[data-s="4"] .sf-h0{fill:var(--ok-t)}
+.sfw svg[data-s="3"] .sf-hb,.sfw svg[data-s="4"] .sf-hb{opacity:0}
+.sf-flow{stroke:var(--ink3);stroke-width:1.6;fill:none}
+.sfw svg[data-s="1"] .sf-flow{stroke:var(--blue);stroke-dasharray:6 4;animation:sfDash 1s linear infinite}
+.sf-dash{stroke:var(--blue);stroke-width:1.6;fill:none;stroke-dasharray:5 4;animation:sfDash 1s linear infinite}
+@keyframes sfDash{to{stroke-dashoffset:-20}}
+.snfit{border:1px solid var(--line);border-radius:var(--r3);background:#fff;padding:16px 18px;margin:14px 0}
+.snfit-ctl{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:0 0 14px}
+.snfit-ctl label{display:flex;align-items:center;gap:10px;font-weight:600}
+.snfit-ctl input[type=range]{accent-color:var(--blue);width:170px}
+.snfit-seg{display:flex;align-items:center;gap:6px}
+.snfit-seg>span{font-weight:600;margin-right:4px}
+.snfit-body{display:flex;flex-wrap:wrap;gap:20px 26px;align-items:flex-start}
+.snpage{position:relative;flex:none;width:250px;height:354px;border:1px solid var(--line);background:#fff;padding:11px 13px 9px;display:flex;flex-direction:column}
+.snpage.over{outline:3px solid var(--bad);outline-offset:2px}
+.snpage .sb,.snpage .sft{display:flex;justify-content:space-between;font-size:7px;line-height:1.3;color:var(--ink3)}
+.snpage .sb{border-bottom:1px solid var(--line);padding-bottom:2px}
+.snpage .sh{font-size:15px;font-weight:700;line-height:1.15;margin:4px 0 5px;padding-bottom:3px;border-bottom:1.5px solid var(--ink)}
+.snpage .sft{border-top:1px solid var(--line);padding-top:2px;margin-top:3px}
+.snpage .sc{flex:1;min-height:0;font-size:7.4px;line-height:1;column-count:2;column-gap:9px;column-fill:auto;column-rule:1px solid var(--line2);overflow:hidden;--g:0px}
+.snpage .sc.memo{column-count:1;width:50%;align-self:flex-start;padding-right:5px;border-right:1px solid var(--line)}
+.snpage .sm{display:none;position:absolute;right:13px;top:46%;width:calc(50% - 18px);text-align:center;font-size:11px;color:var(--ink3)}
+.snpage.memo .sm{display:block}
+.snpage .sec+.sec{margin-top:calc(1.1em + var(--g)*2.5)}
+.snpage .sec>:first-child{margin-top:0}
+.snpage .h{height:1.7em;background:var(--blue-t);border-left:2px solid var(--blue);margin:0 0 .55em;break-after:avoid}
+.snpage .l{height:.55em;background:var(--line);border-radius:2px;margin:0 0 .95em}
+.snpage .f{border:1px solid var(--line);border-radius:3px;margin:calc(.4em + var(--g)*.6) 0 .7em;break-inside:avoid;background:radial-gradient(circle at 28% 50%,var(--blue-t) 0 1em,transparent 1.05em),radial-gradient(circle at 72% 50%,var(--bg2) 0 1em,transparent 1.05em)}
+.snpage .t{margin:calc(.4em + var(--g)*.6) 0 .7em;break-inside:avoid;border-top:1px solid var(--ink3);background:repeating-linear-gradient(#fff 0 1.45em,var(--line) 1.45em calc(1.45em + 1px))}
+.snpage .k{height:1.5em;background:var(--warn-t);margin:.35em 0 .6em;break-inside:avoid}
+.snread{flex:1;min-width:220px;max-width:26em}
+.snread p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:8px 0;border-bottom:1px solid var(--line2)}
+.snread p span{color:var(--ink2)}
+.snread b{font-variant-numeric:tabular-nums}
+.snread .snst{display:block;border:0;padding-top:12px;color:var(--ink)}
+.snread .snst.bad{color:var(--bad);font-weight:600}
+html[data-mode="present"] .snpage{zoom:1.25}
+@media (prefers-reduced-motion:reduce){.sfw svg *{transition:none!important;animation:none!important}}
 /* 재료 칸 */
 .mk{border:1px solid var(--line);border-radius:var(--r3);padding:16px 18px;margin:12px 0;background:#fff;display:grid;gap:10px}
 .mk .row{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:start}
@@ -700,6 +763,116 @@ html[data-mode="present"] .keys{display:block}
         <p>연수에서는 2쪽만 부탁합니다. 쪽 수를 말하지 않으면 한 단원을 여섯 쪽(본문 다섯 쪽과 「찐막 정리」 한 쪽)으로 만들고, 마지막 쪽에는 앞쪽의 핵심 문장과 헷갈리는 짝 비교 표를 모읍니다.</p>
       </div>
       <div class="cue">라이브 슬라이드 보낸 뒤 · 두 모양 예시와 제 단권화 PDF 보여 주기 5분 · 각자 새 대화에 보내 두기 · 결과는 아래 고치기 블록으로</div>
+    </div>
+
+    <div class="blk" id="snwhy">
+      <p class="kw">단권화가 만들어지는 원리</p>
+      <p class="brief">AI는 쪽 안의 내용만 씁니다. 틀을 붙이는 일은 스킬 파일이, 쪽 맞추기와 PDF 만들기는 크롬이 맡습니다.</p>
+      <div class="sfw" id="sfFig">
+        <div class="sfw-steps" role="group" aria-label="만들어지는 단계">
+          <button type="button" class="btn on" data-s="1">1 AI가 쓰기</button>
+          <button type="button" class="btn" data-s="2">2 틀에 끼우기</button>
+          <button type="button" class="btn" data-s="3">3 크롬에서 열기</button>
+          <button type="button" class="btn" data-s="4">4 PDF로 저장</button>
+        </div>
+        <svg viewBox="0 0 720 340" data-s="1" role="img" aria-label="자료에서 단권화 PDF가 만들어지는 네 단계 그림">
+          <defs>
+            <pattern id="sfGrid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="var(--line)" stroke-width=".6"/></pattern>
+            <marker id="sfArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink3)"/></marker>
+            <marker id="sfArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker>
+            <marker id="sfArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink2)"/></marker>
+          </defs>
+          <g>
+            <rect x="52" y="94" width="84" height="112" rx="5" fill="var(--bg2)" stroke="var(--line)"/>
+            <rect x="40" y="104" width="84" height="112" rx="5" fill="#fff" stroke="var(--ink3)"/>
+            <g fill="var(--line)"><rect x="50" y="118" width="62" height="4" rx="2"/><rect x="50" y="130" width="54" height="4" rx="2"/><rect x="50" y="142" width="60" height="4" rx="2"/><rect x="86" y="158" width="28" height="4" rx="2"/><rect x="86" y="170" width="24" height="4" rx="2"/><rect x="50" y="196" width="58" height="4" rx="2"/></g>
+            <rect x="50" y="154" width="30" height="32" rx="3" fill="none" stroke="var(--ink3)"/>
+            <circle cx="65" cy="170" r="7" fill="none" stroke="var(--ink3)"/>
+            <text x="82" y="240" font-size="14" text-anchor="middle" fill="var(--ink2)">교과서 쪽, 학습지</text>
+          </g>
+          <path class="sf-flow" d="M136 162 H236" marker-end="url(#sfArr)"/>
+          <text x="186" y="150" font-size="13" text-anchor="middle" fill="var(--ink2)">AI가 읽고 씀</text>
+          <g>
+            <rect class="sf-sheet" x="250" y="16" width="220" height="311" rx="3"/>
+            <rect class="sf-grid" x="250.5" y="16.5" width="219" height="310" fill="url(#sfGrid)"/>
+            <g class="sf-code" font-size="10" fill="var(--blue)"><text x="262" y="40" font-family="ui-monospace,Consolas,monospace">&lt;section class="page"&gt;</text><text x="262" y="320" font-family="ui-monospace,Consolas,monospace">&lt;/section&gt;</text></g>
+            <g class="sf-frame">
+              <text x="262" y="31" font-size="8" fill="var(--ink3)">VII. 전기와 자기</text><text x="458" y="31" font-size="8" fill="var(--ink3)" text-anchor="end">01</text>
+              <path d="M262 35 H458" stroke="var(--line)"/>
+              <text class="sf-t1" x="262" y="60" font-size="17" font-weight="700" fill="var(--ink)">마찰 전기</text>
+              <text class="sf-t2" x="262" y="61" font-size="20" fill="var(--ink)" style="font-family:'NanumBaReunHiPi',cursive">마찰 전기</text>
+              <text x="458" y="60" font-size="8" fill="var(--ink3)" text-anchor="end">대전, 전기력</text>
+              <path d="M262 68 H458" stroke="var(--ink)" stroke-width="1.2"/>
+              <path d="M360 80 V306" stroke="var(--line2)"/>
+              <path d="M262 312 H458" stroke="var(--line)"/>
+              <text x="262" y="322" font-size="7.5" fill="var(--ink3)">중2 과학</text><text x="458" y="322" font-size="7.5" fill="var(--ink3)" text-anchor="end">1 / 2</text>
+            </g>
+            <g class="sf-ct"></g>
+          </g>
+          <g class="sf-n sf-n1">
+            <text x="500" y="112" font-size="15" font-weight="600" fill="var(--ink)">AI가 쓰는 것</text>
+            <g font-size="13" fill="var(--ink2)"><text x="500" y="140">소제목과 문장</text><text x="500" y="163">선과 도형으로 그린 그림</text><text x="500" y="186">띠, 쪽 번호는 쓰지 않음</text></g>
+          </g>
+          <g class="sf-n sf-n2">
+            <text x="500" y="92" font-size="15" font-weight="600" fill="var(--ink)">틀에 끼우며 검사</text>
+            <g font-size="13" fill="var(--ink2)"><text x="500" y="120"><tspan fill="var(--ok)">✓</tspan> 위 띠, 큰 제목, 쪽 번호</text><text x="500" y="144"><tspan fill="var(--ok)">✓</tspan> 두 단 나누기</text><text x="500" y="168"><tspan fill="var(--ok)">✓</tspan> 그림 파일, 생략 검사</text><text x="500" y="192"><tspan fill="var(--ok)">✓</tspan> 넘침 어림</text></g>
+            <text x="500" y="222" font-size="11" fill="var(--ink3)">스킬 안의 <tspan font-family="ui-monospace,Consolas,monospace">build.py</tspan>가 합니다</text>
+          </g>
+          <g class="sf-n sf-n3">
+            <path d="M606 92 h62 a14 14 0 0 0 0 -28 a20 20 0 0 0 -36 -10 a16 16 0 0 0 -26 14 a12 12 0 0 0 0 24 z" fill="#fff" stroke="var(--ink3)" stroke-width="1.4"/>
+            <text x="636" y="82" font-size="12" text-anchor="middle" fill="var(--ink)">손글씨 글꼴</text>
+            <text x="636" y="112" font-size="11" text-anchor="middle" fill="var(--ink3)">인터넷에서 불러옴</text>
+            <path class="sf-dash" d="M592 78 C560 78 520 58 480 58" marker-end="url(#sfArrB)"/>
+            <path d="M484 238 V300" stroke="var(--ink2)" stroke-width="1.4" marker-start="url(#sfArrG)" marker-end="url(#sfArrG)"/>
+            <text x="496" y="262" font-size="13" fill="var(--ink2)">남는 높이만큼</text>
+            <text x="496" y="280" font-size="13" fill="var(--ink2)">글자와 간격을 늘림</text>
+          </g>
+          <g class="sf-n sf-n4">
+            <path class="sf-dash" d="M476 170 H512" marker-end="url(#sfArrB)"/>
+            <path d="M520 128 H576 L590 142 V212 H520 Z" fill="#fff" stroke="var(--ink2)" stroke-width="1.4"/>
+            <path d="M576 128 V142 H590" fill="none" stroke="var(--ink2)" stroke-width="1.4"/>
+            <text x="555" y="166" font-size="16" font-weight="700" text-anchor="middle" fill="var(--bad)">PDF</text>
+            <rect x="525" y="178" width="60" height="20" rx="10" fill="var(--blue-t)"/>
+            <text x="555" y="192" font-size="10.5" text-anchor="middle" fill="var(--blue)">글꼴 포함</text>
+            <path class="sf-dash" d="M594 150 L640 104" marker-end="url(#sfArrB)"/>
+            <path class="sf-dash" d="M594 192 L636 226" marker-end="url(#sfArrB)"/>
+            <rect x="650" y="52" width="32" height="56" rx="6" fill="#fff" stroke="var(--ink2)" stroke-width="1.4"/>
+            <g fill="var(--line)"><rect x="656" y="64" width="20" height="3" rx="1.5"/><rect x="656" y="72" width="16" height="3" rx="1.5"/><rect x="656" y="80" width="20" height="3" rx="1.5"/><rect x="656" y="88" width="12" height="3" rx="1.5"/></g>
+            <text x="666" y="126" font-size="12" text-anchor="middle" fill="var(--ink2)">휴대폰</text>
+            <rect x="652" y="214" width="30" height="13" fill="#fff" stroke="var(--ink2)" stroke-width="1.2"/>
+            <rect x="644" y="226" width="46" height="24" rx="4" fill="#fff" stroke="var(--ink2)" stroke-width="1.4"/>
+            <rect x="652" y="246" width="30" height="20" fill="#fff" stroke="var(--ink2)" stroke-width="1.2"/>
+            <text x="667" y="284" font-size="12" text-anchor="middle" fill="var(--ink2)">인쇄</text>
+            <text x="555" y="240" font-size="13" text-anchor="middle" fill="var(--ink2)">어디서 열어도</text>
+            <text x="555" y="258" font-size="13" text-anchor="middle" fill="var(--ink2)">손글씨 그대로</text>
+          </g>
+        </svg>
+        <p class="sf-cap" aria-live="polite"></p>
+      </div>
+      <p class="brief">3단계의 쪽 맞추기는 아래 그림에서 내용 양과 짜임을 바꿔 가며 볼 수 있게 만들었습니다. 계산은 실제 단권화 파일에 든 것과 같습니다.</p>
+      <div class="snfit" id="snfit">
+        <div class="snfit-ctl">
+          <label>내용 양 <input type="range" min="2" max="6" step="1" value="4" aria-label="내용 양(소제목 덩어리 수)"></label>
+          <div class="snfit-seg" data-k="memo"><span>짜임</span><button type="button" class="btn on" data-v="0">두 단</button><button type="button" class="btn" data-v="1">필기 칸</button></div>
+          <div class="snfit-seg" data-k="fit"><span>쪽 맞추기</span><button type="button" class="btn on" data-v="1">켬</button><button type="button" class="btn" data-v="0">끔</button></div>
+        </div>
+        <div class="snfit-body">
+          <div class="snpage" aria-hidden="true"><div class="sb"><span>VII. 전기와 자기</span><span>01</span></div><div class="sh">마찰 전기</div><div class="sc"></div><div class="sm">필기 칸<br>(비워 둠)</div><div class="sft"><span>중2 과학</span><span>1 / 2</span></div></div>
+          <div class="snread">
+            <p><span>소제목 덩어리</span><b data-o="n">4개</b></p>
+            <p><span>글자 크기</span><b data-o="k">×1.00</b></p>
+            <p><span>덩어리 사이 더 벌림</span><b data-o="g">0mm</b></p>
+            <p><span>채운 높이</span><b data-o="fill">-</b></p>
+            <p class="snst" data-o="st" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <div class="detail">
+        <p>AI에게 A4 쪽을 통째로 맡기면 띠 위치, 글자 크기, 쪽 번호가 대화마다 달라질 수 있습니다. 그래서 AI가 쓰는 것은 쪽 안의 내용으로 줄이고, 띠와 큰 제목, 쪽 번호는 스킬 안의 스크립트(build.py)가 늘 같은 틀에 붙이게 했습니다. 스크립트는 붙이면서 그림 파일이 들어갔는지, 「이하 생략」 같은 생략이 있는지, 쪽이 넘칠 것 같은지도 봅니다.</p>
+        <p>처음 만든 예시 PDF는 쪽 아래가 4분의 1쯤 비어 있었습니다. 지금은 크롬이 파일을 열 때 쪽마다 남는 높이를 재서 글자를 최대 14%까지 키우고 소제목 덩어리 사이를 벌립니다. 반대로 조금 넘치면 글자를 10%까지 줄이고, 그래도 넘치면 빨간 테두리를 띄웁니다. 필기 칸 짜임은 왼쪽 단 하나만 쓰므로, 같은 내용을 넣으면 두 단 짜임보다 먼저 넘칩니다.</p>
+        <p>PDF를 AI가 바로 만들지 않고 크롬에 맡긴 까닭은 글꼴입니다. 웹 채팅의 코드 실행 공간에서 손글씨 글꼴을 쓸 수 있다고 장담할 수 없습니다. 크롬은 인터넷에서 글꼴을 불러와 화면에 그리고, [PDF로 저장]을 누르면 그 글꼴을 PDF 안에 함께 넣습니다. 그래서 글꼴이 없는 학생 휴대폰에서 열어도 손글씨로 보입니다.</p>
+      </div>
+      <div class="cue">단권화 보내 둔 뒤 3분 · 네 단계 그림은 저절로 넘어가게 두고 짚기 · 시뮬레이션: 쪽 맞추기 끔 → 켬, 내용 양 끝까지 → 빨간 테두리, 필기 칸 → 같은 양도 넘침</div>
     </div>
 
     <div class="blk">
@@ -1675,6 +1848,146 @@ const SP=(()=>{
     }
     go.disabled=false;
   });
+})();
+</script>
+<script>
+/* 단권화가 만들어지는 원리: 네 단계 그림 */
+(function(){
+  const fig=document.getElementById('sfFig'); if(!fig) return;
+  const svg=fig.querySelector('svg'), ct=svg.querySelector('.sf-ct'), cap=fig.querySelector('.sf-cap');
+  const btns=[...fig.querySelectorAll('.sfw-steps button')];
+  const NS='http://www.w3.org/2000/svg';
+  const CAP=['',
+    '<b>1. AI가 쓰기</b>AI는 자료를 읽고 쪽 안의 내용만 씁니다. 소제목과 문장, 선과 도형으로 그린 그림입니다.',
+    '<b>2. 틀에 끼우기</b>스킬 안의 스크립트가 위 띠, 큰 제목, 두 단, 쪽 번호를 붙이고 그림 파일과 생략, 넘침을 검사합니다.',
+    '<b>3. 크롬에서 열기</b>크롬이 손글씨 글꼴을 인터넷에서 불러오고, 남는 높이만큼 글자와 간격을 늘려 쪽 아래까지 채웁니다.',
+    '<b>4. PDF로 저장</b>글꼴이 PDF 안에 들어가서, 글꼴이 없는 휴대폰에서 열거나 인쇄해도 손글씨로 보입니다.'];
+  const W=92, TOP=84, BOT=304;
+  const COLS=[
+    {x:262, secs:[[['h'],['l',.95],['l',.8],['l',.9],['f',34],['l',.85],['l',.6],['k']], [['h'],['l',.9],['l',.7],['f',28]]]},
+    {x:366, secs:[[['h'],['l',.9],['l',.75],['t',30],['l',.8],['k']], [['h'],['l',.95],['l',.85],['l',.5],['f',30],['l',.7]]]}
+  ];
+  const mk=(tag,a,p)=>{const e=document.createElementNS(NS,tag); for(const k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e;};
+  const items=[];
+  COLS.forEach(c=>{
+    const recs=[]; let y=0, wsum=0;
+    c.secs.forEach((sec,si)=>{
+      if(si>0) y+=8;
+      sec.forEach(([t,a],ii)=>{
+        const adv=t==='h'?13:t==='l'?7:t==='k'?11:a+6;
+        const w=(si>0&&ii===0)?2.5:(t==='f'||t==='t'||t==='k')?0.6:0;
+        wsum+=w; recs.push({t,a,y,w}); y+=adv;
+      });
+    });
+    const u=((BOT-TOP)-y)/wsum; let add=0;
+    recs.forEach(r=>{
+      add+=r.w*u;
+      const g=mk('g',{class:'sf-it'},ct);
+      if(r.t==='h'){ mk('rect',{class:'sf-h0',x:0,y:0,width:W,height:9,rx:1.5},g); mk('rect',{class:'sf-hb',x:0,y:0,width:2.5,height:9},g); mk('rect',{x:6,y:3,width:38,height:3,rx:1.5,fill:'var(--ink2)',opacity:.55},g); }
+      else if(r.t==='l'){ mk('rect',{x:0,y:0,width:W*r.a,height:3,rx:1.5,fill:'var(--line)'},g); }
+      else if(r.t==='k'){ mk('rect',{x:0,y:0,width:80,height:7,rx:1,fill:'var(--warn-t)'},g); mk('rect',{x:3,y:2,width:52,height:3,rx:1.5,fill:'var(--warn)',opacity:.5},g); }
+      else if(r.t==='f'){ mk('rect',{x:0,y:0,width:W,height:r.a,rx:3,fill:'#fff',stroke:'var(--line)'},g);
+        for(let j=0;j<3;j++){ mk('circle',{cx:14+j*11,cy:r.a/2,r:4,fill:'none',stroke:'var(--blue)'},g); mk('circle',{cx:62+j*11,cy:r.a/2,r:4,fill:'none',stroke:'var(--ink3)'},g); }
+        mk('path',{d:`M44 ${r.a/2} H53`,stroke:'var(--ink2)'},g); }
+      else { mk('rect',{x:0,y:0,width:W,height:6,fill:'var(--bg2)'},g); [13,21,29].forEach(yy=>mk('path',{d:`M0 ${yy} H${W}`,stroke:'var(--line)'},g)); }
+      items.push({g,x:c.x,ty:TOP+r.y,fy:TOP+r.y+add});
+    });
+  });
+  let cur=0;
+  const place=(s,anim)=>items.forEach((it,i)=>{
+    it.g.style.transitionDelay=anim&&s>=3?(i*14)+'ms':'0ms';
+    it.g.style.transform=`translate(${it.x}px,${s>=3?it.fy:it.ty}px)`;
+  });
+  function setStage(s){
+    if(s===cur) return; const prev=cur; cur=s;
+    svg.dataset.s=s;
+    btns.forEach(b=>b.classList.toggle('on',+b.dataset.s===s));
+    cap.innerHTML=CAP[s];
+    place(s,prev!==0);
+    if(s===1&&prev!==0){
+      items.forEach(it=>{it.g.style.transition='none'; it.g.style.opacity=0;});
+      void svg.getBoundingClientRect();
+      items.forEach((it,i)=>{it.g.style.transition=''; it.g.style.transitionDelay=(i*35)+'ms'; it.g.style.opacity=1;});
+    }
+  }
+  items.forEach(it=>it.g.style.transition='none'); setStage(1); void svg.getBoundingClientRect(); items.forEach(it=>it.g.style.transition='');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let auto=!still, seen=false;
+  btns.forEach(b=>b.addEventListener('click',()=>{auto=false; setStage(+b.dataset.s);}));
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>{seen=es[0].isIntersecting;},{threshold:.35}).observe(svg);
+  setInterval(()=>{ if(auto&&seen&&!document.hidden) setStage(cur%4+1); },3600);
+  const vb=()=>svg.setAttribute('viewBox',fig.clientWidth<560?'24 4 470 332':'0 0 720 340');
+  vb(); addEventListener('resize',vb);
+})();
+
+/* 단권화가 만들어지는 원리: 쪽 맞추기 시뮬레이션 (단권화 틀 template.html 의 fitPages 와 같은 계산) */
+(function(){
+  const root=document.getElementById('snfit'); if(!root) return;
+  const page=root.querySelector('.snpage'), cols=root.querySelector('.sc'), amt=root.querySelector('input[type=range]');
+  const out=k=>root.querySelector(`[data-o="${k}"]`);
+  const SECS=[
+    [['l',.95],['l',.8],['l',.9],['f',6],['l',.85],['l',.55],['k']],
+    [['l',.9],['l',.7],['f',5]],
+    [['l',.95],['l',.75],['t',4.8],['l',.8],['k']],
+    [['l',.9],['l',.85],['l',.5],['f',5.5],['l',.7]],
+    [['l',.95],['l',.9],['l',.8],['l',.6],['k']],
+    [['l',.85],['f',6],['l',.9],['l',.6]],
+    [['l',.9],['t',4.2],['l',.75]],
+    [['l',.95],['l',.7],['f',5],['l',.8],['k']],
+    [['l',.9],['l',.85],['l',.6]]
+  ];
+  const st={memo:0, fit:1};
+  const MAX=1.14, MIN=0.90, STEP=0.02;
+  function build(n){
+    cols.innerHTML='';
+    for(let i=0;i<n;i++){
+      const sec=document.createElement('div'); sec.className='sec';
+      const h=document.createElement('div'); h.className='h'; sec.appendChild(h);
+      SECS[i].forEach(([t,a])=>{ const d=document.createElement('div'); d.className=t;
+        if(t==='l') d.style.width=(a*100)+'%'; else if(t!=='k') d.style.height=a+'em'; else d.style.width='88%';
+        sec.appendChild(d); });
+      cols.appendChild(sec);
+    }
+  }
+  const over=()=>cols.scrollWidth>cols.clientWidth+1;
+  function run(){
+    const n=+amt.value; build(n);
+    cols.classList.toggle('memo',!!st.memo); page.classList.toggle('memo',!!st.memo);
+    cols.style.fontSize=''; const base=parseFloat(getComputedStyle(cols).fontSize);
+    const secs=[...cols.children], setK=k=>cols.style.fontSize=(base*k)+'px', setG=(grp,g)=>grp.forEach(x=>x.style.setProperty('--g',g+'px'));
+    const GMAX=base*0.9;
+    let k=1;
+    if(st.fit){
+      k=MAX; setK(k); while(over()&&k>MIN+1e-6){ k-=STEP; setK(k); }
+      if(!over()){
+        let groups=[secs];
+        if(!st.memo){ const r=cols.getBoundingClientRect(), mid=r.left+r.width/2; const right=secs.filter(x=>x.getBoundingClientRect().left>mid); groups=[right,secs.filter(x=>!right.includes(x))]; }
+        groups.forEach(grp=>{ if(!grp.length) return; let lo=0,hi=GMAX; for(let i=0;i<9;i++){ const m=(lo+hi)/2; setG(grp,m); if(over()) hi=m; else lo=m; } setG(grp,lo); });
+      }
+    }
+    const ov=over(); page.classList.toggle('over',ov);
+    const r=cols.getBoundingClientRect(), mid=r.left+r.width/2, bottom=[r.top,r.top];
+    cols.querySelectorAll('.sec>*').forEach(e=>{ const q=e.getBoundingClientRect(); if(q.left>=r.right-1) return; const c=(st.memo||q.left<mid)?0:1; bottom[c]=Math.max(bottom[c],q.bottom); });
+    const pc=c=>Math.min(100,Math.round((bottom[c]-r.top)/r.height*100));
+    const g0=secs[0]?parseFloat(secs[0].style.getPropertyValue('--g'))||0:0, g1=secs.length?parseFloat(secs[secs.length-1].style.getPropertyValue('--g'))||0:0;
+    const zoom=r.width/cols.clientWidth||1, mmPerPx=210/(page.getBoundingClientRect().width/zoom);
+    out('n').textContent=n+'개';
+    out('k').textContent='×'+k.toFixed(2);
+    out('g').textContent=(Math.max(g0,g1)*2.5*mmPerPx).toFixed(1)+'mm';
+    out('fill').textContent=ov?'넘침':(st.memo?'왼쪽 단 '+pc(0)+'%':'왼쪽 '+pc(0)+'%, 오른쪽 '+pc(1)+'%');
+    const s=out('st'); s.classList.toggle('bad',ov);
+    s.textContent= ov ? '넘칩니다. 단권화 파일에서는 이 쪽에 빨간 테두리가 뜹니다. AI에게 문장을 줄여 달라고 보냅니다.'
+      : !st.fit ? 'AI가 쓴 그대로입니다. 남는 높이는 쪽 아래에 빈 곳으로 남습니다.'
+      : k<1 ? '조금 넘쳐서 글자를 줄여 맞췄습니다.'
+      : '남는 높이만큼 글자를 키우고 덩어리 사이를 벌려 쪽 아래까지 채웠습니다.';
+  }
+  amt.addEventListener('input',run);
+  root.querySelectorAll('.snfit-seg').forEach(seg=>seg.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    st[seg.dataset.k]=+b.dataset.v; seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); run();
+  }));
+  if('ResizeObserver' in window){ let w=0; new ResizeObserver(()=>{ const nw=page.getBoundingClientRect().width; if(nw!==w){ w=nw; run(); } }).observe(page); }
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(run);
 })();
 </script>
 </body>
