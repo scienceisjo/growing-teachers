@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI로 라이브 슬라이드 1~3장 만들기 · 해누리중 조승재</title>
-<meta name="description" content="같은 프롬프트를 무료·유료 AI에 넣어 견주고, 내 수업 개념 하나로 라이브 슬라이드 1~3장을 만드는 과학 선생님 연수 자료입니다.">
+<meta name="description" content="미리 만들어 둔 스킬에 내 학습지 한 쪽을 넣어 라이브 슬라이드 3장을 만드는 과학 선생님 연수 자료입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ─────────────────────────────────────────────────────────────
@@ -143,6 +143,8 @@ details.stuck summary::before{content:"▸ ";color:var(--blue)}
 details.stuck[open] summary::before{content:"▾ "}
 details.stuck .body{padding:0 0 14px;color:var(--ink2);font-size:.95em}
 details.stuck .body b{color:var(--ink)}
+details.later .body{color:var(--ink);font-size:1em}
+html[data-mode="present"] details.later{display:none}
 
 /* 나눔 · 실시간 벽 */
 .live{border:1px solid var(--line);border-radius:var(--r3);padding:18px 20px;margin:14px 0;background:#fff}
@@ -439,13 +441,13 @@ html[data-mode="present"] .keys{display:block}
       <li><b>여러 가지 디자인</b>기본판, 손글씨 노트판, 디자인 서랍판 가운데 고를 수 있습니다. 같은 내용에 겉모습만 바꿔 다시 만들 수도 있습니다.</li>
       <li><b>쓰던 수업 자료에서 시작</b>교과서 쪽, 쓰시던 학습지, 설명 순서를 적은 메모를 AI에 주면 그 내용으로 만들어집니다. 선생님이 가르쳐 온 순서와 강조하는 점이 화면에 들어갑니다.</li>
     </ul>
-    <p class="lead">같은 프롬프트를 무료 모델과 유료 모델에 넣어 결과를 견주고, 내 수업 개념 하나로 라이브 슬라이드를 만들어보겠습니다!</p>
-    <div class="pipe" aria-label="오늘의 흐름"><span class="n">프롬프트 하나</span><span class="a">→</span><span class="n">무료·유료 두 모델</span><span class="a">→</span><span class="n">디자인 바꾸기</span><span class="a">→</span><span class="n hi">내 개념 1~3장</span></div>
+    <p class="lead">제가 미리 만들어 둔 스킬에 내 학습지 한 쪽을 넣어, 내 수업 라이브 슬라이드를 한 편씩 만들어보겠습니다!</p>
+    <div class="pipe" aria-label="오늘의 흐름"><span class="n">예시 보기</span><span class="a">→</span><span class="n">스킬과 디자인</span><span class="a">→</span><span class="n hi">내 학습지로 3장</span><span class="a">→</span><span class="n">더 해 볼 것</span></div>
     <p class="lead">연수가 끝난 뒤에도 다시 과정을 살펴보며 따라하실 수 있도록 이 페이지에 순서대로 정리해두었습니다^^</p>
     <div class="meta">
       <span>⏱ <b>135분</b> (쉬는 시간 10분 포함)</span>
       <span>👩‍🏫 <b>중·고등학교 과학 선생님</b></span>
-      <span>💻 <b>노트북 · 크롬 · AI 계정(무료 하나, 유료 하나)</b></span>
+      <span>💻 <b>노트북 · 크롬 · Claude 계정(무료도 됩니다) · 학습지 한 쪽</b></span>
     </div>
     <div class="flow" id="flow"><!-- 단계 목록은 스크립트가 .step 에서 만듭니다 --></div>
     <div class="actions">
@@ -458,11 +460,11 @@ html[data-mode="present"] .keys{display:block}
 
 <main>
 
-<!-- ═══════════ 1 보기·준비 ═══════════ -->
-<section class="step" id="s1" data-title="보기·준비" data-min="10">
+<!-- ═══════════ 1 보기 ═══════════ -->
+<section class="step" id="s1" data-title="보기" data-min="15">
   <div class="wrap">
-    <div class="step-h"><span class="num">1</span><h2>라이브 슬라이드 보기와 준비</h2><span class="min"><b>10</b>분</span></div>
-    <p class="goal">라이브 슬라이드를 한 번 넘겨 보고 오늘 쓸 파일과 AI 탭 두 개를 준비해보겠습니다!</p>
+    <div class="step-h"><span class="num">1</span><h2>라이브 슬라이드와 AI가 만든 예시 보기</h2><span class="min"><b>15</b>분</span></div>
+    <p class="goal">제가 수업에 쓰는 라이브 슬라이드와 AI 모델 네 개가 만든 화면을 넘겨 보며, 오늘 만들 화면을 먼저 살펴보겠습니다!</p>
 
     <div class="blk">
       <p class="kw">라이브 슬라이드는 PPT와 무엇이 다를까요?</p>
@@ -472,93 +474,10 @@ html[data-mode="present"] .keys{display:block}
       <div class="detail">
         <p>라이브 슬라이드는 전자칠판에 띄워 두고 제가 설명하며 넘기는 HTML 한 파일입니다. 1920×1080 무대 하나에 장면이 이어지고, → 키를 누를 때마다 그림이 움직이거나 빈칸 하나가 열립니다. 학생은 종이 개념정리 학습지를 들고 있다가, 화면에 열린 빈칸을 같은 번호 칸에 받아 적습니다. 프롬프트와 스킬 안에서는 AI가 무엇을 만들지 알아듣게 「칠판 강의 화면」이라고 적었습니다.</p>
         <p>제가 PPT 대신 이 화면을 쓰는 까닭은 그림이 실제로 움직이기 때문입니다. 기체 입자가 벽에 부딪히는 모습이나 전류가 도는 모습을 애니메이션 설정 없이 그대로 보여 줄 수 있습니다. 설명하면서 빨간 펜과 레이저로 화면 위에 표시하고, 주소 뒤에 <code>?s=1</code>을 붙이면 학생이 혼자 넘겨 보는 복습판이 됩니다.</p>
-        <p>지금까지 만든 화면은 <a href="../boards/" target="_blank">칠판 강의 모음</a>에 단원별로 모아 두었습니다. 한 차시 화면은 20장 안팎이라, 오늘 실습에서는 개념 하나만 골라 1~3장으로 줄였습니다. 3장이면 AI가 2~6분 안에 끝까지 쓰기 때문입니다.</p>
+        <p>지금까지 만든 화면은 <a href="../boards/" target="_blank">칠판 강의 모음</a>에 단원별로 모아 두었습니다. 한 차시 화면은 20장 안팎이라, 오늘 실습에서는 학습지 한 쪽으로 3장만 만듭니다.</p>
       </div>
       <div class="cue">화면 하나 넘겨 보이기(빈칸 열기 · 펜 · ?s=1) 3분</div>
     </div>
-
-    <div class="blk">
-      <p class="kw">오늘 쓰는 파일</p>
-      <p class="brief">아래 꾸러미를 받고, 브라우저에 AI 탭을 두 개 열어 두시길 바랍니다~!</p>
-      <div class="dl">
-        <a class="dlb main" href="files/칠판강의_3장판_꾸러미.zip" download><b>꾸러미 한 번에 받기</b><span>3장판 프롬프트 세 가지 · SVG 그림 프롬프트 · 점검표 · 재료 목록 · 라이브 슬라이드 스킬 (zip)</span></a>
-        <a class="dlb" href="files/3장판_프롬프트.txt" download><b>3장판 프롬프트 · 기본</b><span>txt</span></a>
-        <a class="dlb" href="files/3장판_프롬프트_손글씨.txt" download><b>3장판 프롬프트 · 손글씨</b><span>txt</span></a>
-        <a class="dlb" href="files/3장판_프롬프트_디자인서랍.txt" download><b>3장판 프롬프트 · 디자인 서랍</b><span>txt</span></a>
-        <a class="dlb" href="files/비교_점검표.md" download><b>비교 점검표</b><span>md · 종이로 쓰실 때</span></a>
-        <a class="dlb" href="files/가져다쓸_재료_목록.md" download><b>가져다 쓸 재료 목록</b><span>md · PhET·GeoGebra·3D 주소</span></a>
-        <a class="dlb" href="files/SVG_과학그림_프롬프트.txt" download><b>과학 그림 SVG 프롬프트</b><span>txt · 그림 한 장을 계산해서 받을 때</span></a>
-      </div>
-      <ol class="steps" data-key="prep">
-        <li><input type="checkbox"><div><span class="what">꾸러미 받기</span><span class="how">[꾸러미 한 번에 받기]를 누릅니다. 프롬프트는 이 페이지에서 바로 복사할 수도 있습니다.</span></div></li>
-        <li><input type="checkbox"><div><span class="what">무료 AI 탭 열기</span><span class="how">ChatGPT, Gemini, Claude 가운데 하나에 무료 계정으로 로그인합니다.</span></div></li>
-        <li><input type="checkbox"><div><span class="what">유료 AI 탭 열기</span><span class="how">유료 계정이 없으시면 옆 선생님 화면을 함께 봅니다.</span></div></li>
-        <li><input type="checkbox"><div><span class="what">결과가 바로 보이는 창 켜기</span><span class="how">Gemini는 입력칸 아래 [Canvas]를 켭니다. 결과가 코드로만 나오면 「코드 말고 .html 파일로 만들어 줘」라고 한 번 더 보냅니다.</span></div></li>
-      </ol>
-      <div class="detail">
-        <p>탭 두 개를 한꺼번에 여는 까닭은 기다리는 시간 때문입니다. 3장짜리도 모델에 따라 2분에서 6분이 걸려서, 저는 두 모델에 같은 프롬프트를 동시에 보내 두고 그동안 프롬프트를 같이 읽습니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ 2 두 모델 비교 ═══════════ -->
-<section class="step" id="s2" data-title="두 모델 비교" data-min="25">
-  <div class="wrap">
-    <div class="step-h"><span class="num">2</span><h2>같은 프롬프트를 두 모델에</h2><span class="min"><b>25</b>분</span></div>
-    <p class="goal">같은 프롬프트를 무료 모델과 유료 모델에 동시에 보내고 나온 화면을 끝까지 넘겨보겠습니다!</p>
-
-    <div class="blk">
-      <p class="kw">프롬프트 하나를 두 탭에 붙여 넣기</p>
-      <p class="brief">아래 프롬프트를 복사해 두 탭에 똑같이 붙여 넣어보겠습니다!</p>
-      <div class="pr" data-p="base"><span class="pl">3장판 프롬프트 · 기본 (중1 기체의 압력, 빈칸 ①~⑤)</span><button class="btn cp" type="button">복사</button><div class="txt"></div></div>
-      <ol class="steps" data-key="do1">
-        <li><input type="checkbox"><div><span class="what">프롬프트 복사하기</span><span class="how">위 상자의 [복사]</span></div></li>
-        <li><input type="checkbox"><div><span class="what">무료 탭에 붙여 넣고 보내기</span><span class="how">입력칸에 Ctrl+V, 보내기 화살표</span></div></li>
-        <li><input type="checkbox"><div><span class="what">유료 탭에도 똑같이 보내기</span><span class="how">같은 글을 한 글자도 고치지 않고 보냅니다.</span></div></li>
-        <li><input type="checkbox"><div><span class="what">결과 화면 열기</span><span class="how">오른쪽 창(Claude 아티팩트, Gemini 캔버스)에서 봅니다. ChatGPT는 코드 상자의 미리 보기로 봅니다. 창이 없으면 코드를 복사해 메모장에 붙이고 강의.html 로 저장해 더블클릭합니다.</span></div></li>
-        <li><input type="checkbox"><div><span class="what">끝까지 넘겨 보기</span><span class="how">화면을 한 번 누르고 →, 끝에서 ← 로 처음까지</span></div></li>
-      </ol>
-      <details class="stuck"><summary>막혔을 때</summary>
-        <div class="body">
-          <p><b>코드가 중간에 끊겼습니다.</b> 무료 모델은 한 번에 쓰는 길이가 짧아 끊길 수 있습니다. 같은 대화에 「이어서 써 줘」를 보내 끊긴 곳부터 쓰게 합니다. 그래도 이어지지 않으면 다른 쪽 결과로 넘어갑니다.</p>
-          <p><b>→ 키를 눌러도 넘어가지 않습니다.</b> 커서가 채팅 입력칸에 있으면 키가 화면으로 가지 않습니다. 화면을 한 번 누른 뒤 → 키를 누릅니다.</p>
-          <p><b>메모장으로 저장한 파일이 글자로만 보입니다.</b> 이름이 강의.html.txt 로 저장된 경우입니다. 저장할 때 파일 형식을 「모든 파일」로 바꾸고 이름을 강의.html 로 적습니다.</p>
-        </div>
-      </details>
-      <div class="detail">
-        <p>같은 글을 두 모델에 넣어야 결과의 차이가 모델의 차이로 보입니다. 그래서 두 탭에 보낼 때 한 글자도 고치지 않습니다.</p>
-        <p>저는 연수 전에 이 프롬프트를 Claude의 네 모델(Haiku·Sonnet·Opus·Fable)에 같은 조건으로 넣어 봤습니다. 넷 모두 3장을 끝까지 썼고, 걸린 시간은 2분에서 5분 50초였습니다. ChatGPT와 Gemini의 무료 모델은 제가 미리 돌려 보지 못해서, 오늘 선생님들 결과로 함께 보려고 합니다.</p>
-      </div>
-      <div class="cue">보내고 기다리는 동안 다음 블록(프롬프트 칸 읽기) · 5분</div>
-    </div>
-
-    <div class="blk">
-      <p class="kw">프롬프트는 어떤 칸으로 되어 있을까요?</p>
-      <p class="brief">기다리는 동안 프롬프트를 칸별로 읽어보겠습니다!</p>
-      <div class="anat" aria-label="3장판 프롬프트의 칸">
-        <div class="ly"><b>화면</b><span>1920×1080 무대, 장면 3장, 글자 크기 CSS 한 줄</span><em>규칙</em></div>
-        <div class="ly"><b>넘기기</b><span>→ · ← · Space, 한 단계에 움직임 하나, 장면마다 4~7단계</span><em>규칙</em></div>
-        <div class="ly"><b>빈칸</b><span>밑줄과 파란 번호, 학습지와 같은 번호·정답, 관찰 뒤에 열기</span><em>규칙</em></div>
-        <div class="ly design"><b>디자인</b><span>글꼴, 면 색, 강조색, 뜻마다 색 하나</span></div>
-        <div class="ly"><b>내용 정확성</b><span>주의할 점을 하나씩 지키기, 재료에 없는 숫자·용어 넣지 않기</span><em>규칙</em></div>
-        <div class="ly opt"><b>(선택) 실험실·영상·3D·학생 참여</b><span>주소를 채우거나 「넣음」으로 바꿀 때만 쓰는 칸</span><em>선택</em></div>
-        <div class="ly"><b>다 쓴 뒤</b><span>코드를 끊기지 않게 한 번에, 빈칸 표 붙이기</span><em>규칙</em></div>
-        <div class="ly mat"><b>재료</b><span>학년·주제, 표지 질문, 학습지 문장, 그림, 주의할 점</span><em>5단계에서 내 것으로 바꾸는 칸</em></div>
-      </div>
-      <div class="detail">
-        <p>글자 크기는 처음에 숫자로만 적었습니다. 그랬더니 같은 프롬프트인데도 결과마다 제목이 60px, 64px, 68px, 72px로 달랐습니다. 그래서 그대로 넣을 CSS 한 줄을 주었고, 그다음 시험에서는 네 결과 모두 그 줄을 글자 그대로 넣었습니다.</p>
-        <p>「주의할 점」에는 입자 모형에서 학생이 잘못 알기 쉬운 것을 적었습니다. 부피를 줄여도 입자 수와 크기, 빠르기는 그대로이고, 압력은 아래로만이 아니라 모든 벽에 작용합니다. 이 칸을 적어 두었더니 Haiku도 이 규칙을 지켰습니다. 「그림으로 먼저 보여 준 뒤 빈칸을 연다」는 줄은 Haiku가 피스톤을 누르기 전에 정답부터 연 것을 보고 더했습니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ 3 결과 견주기 ═══════════ -->
-<section class="step" id="s3" data-title="결과 견주기" data-min="10">
-  <div class="wrap">
-    <div class="step-h"><span class="num">3</span><h2>두 결과에서 달랐던 점</h2><span class="min"><b>10</b>분</span></div>
-    <p class="goal">두 결과에서 달랐던 점을 제가 미리 돌려 본 네 모델 결과와 나란히 놓아보겠습니다!</p>
 
     <div class="blk">
       <p class="kw">제가 미리 돌려 본 네 모델</p>
@@ -570,34 +489,68 @@ html[data-mode="present"] .keys{display:block}
         <figure><a href="img/m-fable.webp" target="_blank"><img src="img/m-fable.webp" width="1920" height="1350" alt="Fable 결과를 단계마다 찍어 이어 붙인 그림" loading="lazy"></a><figcaption><b>Fable · 3분 40초</b>충돌 기록 띠로 횟수가 늘어나는 것을 보여 주고, 표지 질문에 답하는 문장으로 끝냈습니다.</figcaption></figure>
       </div>
       <div class="detail">
-        <p>11월 13일에 Claude의 네 모델에 오늘과 같은 프롬프트를 넣고, 스킬 없이 한 번에 쓰게 했습니다. 위 그림은 결과 화면을 단계마다 찍어 이어 붙인 것입니다. 넷 모두 빈칸 ①~⑤의 번호와 정답을 지켰고, 부피를 줄여도 입자 수와 빠르기가 그대로였습니다.</p>
+        <p>11월 13일에 Claude의 네 모델에 같은 3장판 프롬프트(중1 기체의 압력, 빈칸 ①~⑤)를 넣고, 스킬 없이 한 번에 쓰게 했습니다. 위 그림은 결과 화면을 단계마다 찍어 이어 붙인 것입니다. 넷 모두 빈칸 ①~⑤의 번호와 정답을 지켰고, 부피를 줄여도 입자 수와 빠르기가 그대로였습니다.</p>
         <p>Haiku는 피스톤을 누르기도 전에 빈칸 정답을 열어서, 학생이 부피가 줄어드는 모습을 보기 전에 답이 나왔습니다. Opus는 입자마다 움직이는 방향을 화살표로 그렸고, Fable은 입자가 벽에 부딪힌 횟수를 세는 띠를 넣었습니다. 이 화살표와 띠는 프롬프트에 없던 그림입니다.</p>
         <p>그 전에 학습지 한 장(빈칸 24개)으로 시험했을 때는, 스킬 없이 시킨 Sonnet은 학습지에 없는 정답을 지어냈고, 스킬을 준 Haiku는 빈칸 번호와 정답을 다 지켰습니다. 그래서 저는 모델을 고르기 전에 학습지 문장과 정답, 주의할 점부터 챙깁니다.</p>
         <p class="note">무료 요금제에서 어떤 모델이 답하는지는 서비스마다 달라서, 위 결과는 무료·유료로 나누지 않고 모델 이름으로 적었습니다.</p>
       </div>
       <div class="box" style="margin-top:14px"><b><a href="examples/" target="_blank">예시 모음 24개 보기 ↗</a></b><p>중1·중2·중3·통합과학 교과서 쪽만 주고 네 모델에게 만들게 한 라이브 슬라이드를 모아 두었습니다. 학년·영역·모델·디자인으로 골라 보실 수 있고, 모두 시뮬레이터가 들어 있습니다.</p></div>
+      <details class="stuck later"><summary>따라 하는 순서 · 같은 프롬프트를 두 모델에 넣어 보기</summary>
+        <div class="body">
+      <div class="pr" data-p="base"><span class="pl">3장판 프롬프트 · 기본 (중1 기체의 압력, 빈칸 ①~⑤)</span><button class="btn cp" type="button">복사</button><div class="txt"></div></div>
+      <ol class="steps" data-key="do1">
+        <li><input type="checkbox"><div><span class="what">프롬프트 복사하기</span><span class="how">위 상자의 [복사]</span></div></li>
+        <li><input type="checkbox"><div><span class="what">무료 탭에 붙여 넣고 보내기</span><span class="how">입력칸에 Ctrl+V, 보내기 화살표</span></div></li>
+        <li><input type="checkbox"><div><span class="what">유료 탭에도 똑같이 보내기</span><span class="how">같은 글을 한 글자도 고치지 않고 보냅니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">결과 화면 열기</span><span class="how">오른쪽 창(Claude 아티팩트, Gemini 캔버스)에서 봅니다. ChatGPT는 코드 상자의 미리 보기로 봅니다. 창이 없으면 코드를 복사해 메모장에 붙이고 강의.html 로 저장해 더블클릭합니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">끝까지 넘겨 보기</span><span class="how">화면을 한 번 누르고 →, 끝에서 ← 로 처음까지</span></div></li>
+      </ol>
+          <p>같은 글을 두 모델에 넣어야 결과의 차이가 모델의 차이로 보입니다. 그래서 두 탭에 보낼 때 한 글자도 고치지 않습니다. 3장짜리도 모델에 따라 2분에서 6분이 걸려서, 저는 두 탭에 동시에 보내 두고 기다립니다.</p>
+        </div>
+      </details>
+      <div class="cue">네 그림 훑기 · 예시 모음에서 한두 개 열어 넘겨 보이기 · 5분</div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ 4 디자인 바꾸기 ═══════════ -->
-<section class="step" id="s4" data-title="디자인 바꾸기" data-min="15">
+<!-- ═══════════ 2 스킬과 디자인 ═══════════ -->
+<section class="step" id="s2" data-title="스킬과 디자인" data-min="20">
   <div class="wrap">
-    <div class="step-h"><span class="num">4</span><h2>디자인만 바꿔 보기</h2><span class="min"><b>15</b>분</span></div>
-    <p class="goal">디자인 칸만 다른 프롬프트를 같은 모델에 넣어, 손글씨 노트나 디자인 서랍의 모습으로 바꿔보겠습니다!</p>
+    <div class="step-h"><span class="num">2</span><h2>스킬과 디자인 살펴보기</h2><span class="min"><b>20</b>분</span></div>
+    <p class="goal">실습에 쓸 스킬이 프롬프트와 어떻게 다른지, 같은 내용을 어떤 디자인으로 바꿀 수 있는지 살펴보겠습니다!</p>
 
     <div class="blk">
-      <p class="kw">손글씨 노트판</p>
-      <p class="brief">모눈종이 위에 손글씨 글꼴로 한 줄씩 써지고, 형광펜이 그어지는 판입니다.</p>
-      <div class="pr" data-p="hand"><span class="pl">3장판 프롬프트 · 손글씨</span><button class="btn cp" type="button">복사</button><div class="txt"></div></div>
+      <p class="kw">프롬프트, MD 파일, 스킬은 무엇이 다를까요?</p>
+      <p class="brief">셋 다 AI에게 주는 글이고, 다른 점은 얼마나 오래 두고 쓰는가입니다.</p>
+      <table>
+        <thead><tr><th></th><th>쓰는 법</th><th>통하는 범위</th></tr></thead>
+        <tbody>
+          <tr><td><b>프롬프트</b></td><td>만들 때마다 입력칸에 붙여 넣습니다.</td><td>그 메시지 한 번</td></tr>
+          <tr><td><b>MD 파일 첨부</b></td><td>규칙을 적은 .md 파일을 대화에 첨부합니다.</td><td>그 대화 안에서</td></tr>
+          <tr><td><b>프로젝트·Gem 지침</b></td><td>ChatGPT 프로젝트나 Gemini Gem의 지침 칸에 넣어 둡니다.</td><td>그 프로젝트·Gem 안에서</td></tr>
+          <tr><td><b>스킬</b></td><td>한 번 올려 두면 관련된 부탁을 할 때 AI가 꺼내 읽습니다.</td><td>다음 대화에도</td></tr>
+        </tbody>
+      </table>
       <div class="detail">
-        <p>이 판은 제가 유튜브 개념 강의에 쓰는 손글씨 단권화 노트의 모습을 3장판으로 옮긴 것입니다. 글꼴(나눔손글씨 바른히피)은 인터넷에서 불러오므로, 이 판으로 만든 화면은 열 때 인터넷이 연결되어 있어야 손글씨로 보입니다.</p>
+        <p>1단계에서 네 모델에 넣은 3장판 프롬프트는 3,000자 남짓입니다. 20장짜리 한 차시를 만들려면 설계서와 과목별 규칙까지 더해야 해서, 매번 붙여 넣기에는 너무 깁니다. 그래서 저는 이 규칙들을 스킬로 묶어 두고 「칠판 강의 화면 만들어 줘」라고만 부탁합니다.</p>
+        <p>스킬 zip은 3단계에서 쓰실 기능만 골라 받고 Claude에 올립니다. 스킬 기능이 없는 AI에서는 5단계 「오늘 소개한 파일」의 웹채팅판 프롬프트를 쓰거나, 규칙 파일(.md)을 대화에 첨부해 그 대화 안에서 따르게 합니다. 메뉴 이름과 요금제별로 열려 있는 기능은 자주 바뀌어서, 저는 쓰기 직전에 한 번 확인합니다.</p>
       </div>
     </div>
 
     <div class="blk">
-      <p class="kw">디자인 서랍판</p>
-      <p class="brief">디자인 서랍에서 DESIGN.md를 하나 받아, 프롬프트와 함께 보내보겠습니다!</p>
+      <p class="kw">같은 규칙, 다른 겉모습</p>
+      <p class="brief">같은 모델(Sonnet)에 세 판을 넣었더니 넘기기·빈칸·순서는 같고 겉모습만 달라졌습니다.</p>
+      <div class="figs">
+        <figure><a href="img/d-base.webp" target="_blank"><img src="img/d-base.webp" width="1950" height="1110" alt="기본판 결과를 단계마다 찍어 이어 붙인 그림" loading="lazy"></a><figcaption><b>기본</b>흰색·회색·검정 면을 번갈아 쓰고 파랑 하나로 강조했습니다.</figcaption></figure>
+        <figure><a href="img/d-hand.webp" target="_blank"><img src="img/d-hand.webp" width="1920" height="1350" alt="손글씨판 결과를 단계마다 찍어 이어 붙인 그림" loading="lazy"></a><figcaption><b>손글씨</b>모눈종이에 손글씨와 형광펜을 썼고, 고친 프롬프트로 만들어 17단계가 됐습니다.</figcaption></figure>
+        <figure><a href="img/d-sunny.webp" target="_blank"><img src="img/d-sunny.webp" width="1950" height="1110" alt="햇살 게시판 디자인 결과를 단계마다 찍어 이어 붙인 그림" loading="lazy"></a><figcaption><b>디자인 서랍 · 햇살 게시판</b>노랑·하늘·민트 면에 둥근 카드를 썼습니다.</figcaption></figure>
+        <figure><a href="img/d-violet.webp" target="_blank"><img src="img/d-violet.webp" width="1950" height="1110" alt="보랏빛 밤 디자인 결과를 단계마다 찍어 이어 붙인 그림" loading="lazy"></a><figcaption><b>디자인 서랍 · 보랏빛 밤</b>보라와 한지 면을 번갈아 쓰고 그림을 점선으로 그렸습니다.</figcaption></figure>
+      </div>
+      <details class="stuck later"><summary>따라 하는 순서 · 프롬프트로 손글씨판, 디자인 서랍판 만들기</summary>
+        <div class="body">
+          <p><b>손글씨판</b> 아래 프롬프트를 복사해 보냅니다.</p>
+      <div class="pr" data-p="hand"><span class="pl">3장판 프롬프트 · 손글씨</span><button class="btn cp" type="button">복사</button><div class="txt"></div></div>
+          <p><b>디자인 서랍판</b> DESIGN.md를 하나 받아 프롬프트와 함께 보냅니다.</p>
       <ol class="steps" data-key="drawer">
         <li><input type="checkbox"><div><span class="what">디자인 서랍 열기</span><span class="how"><a href="../vibecoding/design.html" target="_blank">디자인 서랍</a>을 새 탭으로 엽니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">마음에 드는 디자인의 DESIGN.md 받기</span><span class="how">카드의 [DESIGN.md 받기]</span></div></li>
@@ -605,8 +558,14 @@ html[data-mode="present"] .keys{display:block}
         <li><input type="checkbox"><div><span class="what">DESIGN.md를 첨부하고 보내기</span><span class="how">입력칸의 첨부 단추(＋ 또는 클립)로 파일을 올리고 프롬프트를 붙여 넣습니다.</span></div></li>
       </ol>
       <div class="pr" data-p="drawer"><span class="pl">3장판 프롬프트 · 디자인 서랍 (DESIGN.md 첨부)</span><button class="btn cp" type="button">복사</button><div class="txt"></div></div>
+        </div>
+      </details>
       <div class="detail">
-        <p>DESIGN.md는 한 웹사이트의 색, 글꼴 크기, 간격 같은 규칙을 적은 글입니다. 이 프롬프트는 DESIGN.md의 색과 모양은 따르되, 글자 크기와 넘기기·빈칸 규칙은 프롬프트 쪽을 따르게 적어 두었습니다. DESIGN.md에 적힌 웹 페이지 글자 크기는 교실 맨 뒤에서 읽기에 작기 때문입니다.</p>
+        <p>11월 13일에 Sonnet 하나로 기본판, 손글씨판, 디자인 서랍판 두 가지(햇살 게시판, 보랏빛 밤)를 만들었습니다. 넷 모두 받은 글자 크기 CSS를 그대로 넣었고, 화면에 쓰인 글자 크기도 그 안에서만 나왔습니다.</p>
+        <p>손글씨판은 처음에 상자를 그리고 입자를 넣고 이름표를 붙이는 일을 단계마다 따로 나눠 단계가 20개까지 늘었습니다. 그래서 「그림은 처음부터 보이고 움직인다」는 줄을 더해 다시 만들었고, 17단계로 줄었습니다. 위 손글씨 그림은 고친 프롬프트로 만든 결과입니다.</p>
+        <p>손글씨 노트판은 제가 유튜브 개념 강의에 쓰는 손글씨 단권화 노트의 모습을 3장판으로 옮긴 것입니다. 글꼴(나눔손글씨 바른히피)은 인터넷에서 불러오므로, 이 판으로 만든 화면은 열 때 인터넷이 연결되어 있어야 손글씨로 보입니다.</p>
+        <p>디자인 서랍판에는 디자인 서랍에서 받은 DESIGN.md를 함께 첨부합니다. DESIGN.md는 한 웹사이트의 색, 글꼴 크기, 간격 같은 규칙을 적은 글입니다. 프롬프트에는 DESIGN.md의 색과 모양은 따르되 글자 크기와 넘기기, 빈칸 규칙은 프롬프트 쪽을 따르게 적어 두었습니다. DESIGN.md에 적힌 웹 페이지 글자 크기는 교실 맨 뒤에서 읽기에 작기 때문입니다.</p>
+        <p>3단계에서 받는 스킬에도 DESIGN.md를 학습지와 함께 첨부하면, 그 색과 모양으로 화면을 만듭니다.</p>
       </div>
     </div>
 
@@ -630,35 +589,109 @@ html[data-mode="present"] .keys{display:block}
         <p>디자인 서랍의 DESIGN.md는 색, 글꼴, 모양, 할 것과 하지 말 것을 정해진 순서로 적은 글입니다. 마음에 드는 디자인이 서랍에 없을 때 이 짜임을 틀로 주고 내 그림을 같은 짜임으로 정리해 달라고 하면, 서랍에서 받은 파일처럼 위 디자인 서랍판 프롬프트에 첨부해 쓸 수 있습니다.</p>
         <p>디자인을 대화로 「더 밝게」라고 고치면 그 대화 안에서만 바뀝니다. 그래서 저는 마음에 들 때까지 DESIGN.md 파일을 고쳐 달라고 해서 다시 받고, 다음 화면을 만들 때 그 파일을 첨부합니다. 글자 크기를 적지 않게 한 까닭은 위에 적은 것처럼 웹 페이지용 크기가 교실 맨 뒤에서 읽기에 작기 때문입니다.</p>
       </div>
-    </div>
-
-    <div class="blk">
-      <p class="kw">같은 규칙, 다른 겉모습</p>
-      <p class="brief">같은 모델(Sonnet)에 세 판을 넣었더니 넘기기·빈칸·순서는 같고 겉모습만 달라졌습니다.</p>
-      <div class="figs">
-        <figure><a href="img/d-base.webp" target="_blank"><img src="img/d-base.webp" width="1950" height="1110" alt="기본판 결과를 단계마다 찍어 이어 붙인 그림" loading="lazy"></a><figcaption><b>기본</b>흰색·회색·검정 면을 번갈아 쓰고 파랑 하나로 강조했습니다.</figcaption></figure>
-        <figure><a href="img/d-hand.webp" target="_blank"><img src="img/d-hand.webp" width="1920" height="1350" alt="손글씨판 결과를 단계마다 찍어 이어 붙인 그림" loading="lazy"></a><figcaption><b>손글씨</b>모눈종이에 손글씨와 형광펜을 썼고, 고친 프롬프트로 만들어 17단계가 됐습니다.</figcaption></figure>
-        <figure><a href="img/d-sunny.webp" target="_blank"><img src="img/d-sunny.webp" width="1950" height="1110" alt="햇살 게시판 디자인 결과를 단계마다 찍어 이어 붙인 그림" loading="lazy"></a><figcaption><b>디자인 서랍 · 햇살 게시판</b>노랑·하늘·민트 면에 둥근 카드를 썼습니다.</figcaption></figure>
-        <figure><a href="img/d-violet.webp" target="_blank"><img src="img/d-violet.webp" width="1950" height="1110" alt="보랏빛 밤 디자인 결과를 단계마다 찍어 이어 붙인 그림" loading="lazy"></a><figcaption><b>디자인 서랍 · 보랏빛 밤</b>보라와 한지 면을 번갈아 쓰고 그림을 점선으로 그렸습니다.</figcaption></figure>
-      </div>
-      <div class="detail">
-        <p>11월 13일에 Sonnet 하나로 기본판, 손글씨판, 디자인 서랍판 두 가지(햇살 게시판, 보랏빛 밤)를 만들었습니다. 넷 모두 받은 글자 크기 CSS를 그대로 넣었고, 화면에 쓰인 글자 크기도 그 안에서만 나왔습니다.</p>
-        <p>손글씨판은 처음에 상자를 그리고 입자를 넣고 이름표를 붙이는 일을 단계마다 따로 나눠 단계가 20개까지 늘었습니다. 그래서 「그림은 처음부터 보이고 움직인다」는 줄을 더해 다시 만들었고, 17단계로 줄었습니다. 위 손글씨 그림은 고친 프롬프트로 만든 결과입니다.</p>
-      </div>
-      <div class="cue">이 단계 끝 · 쉬는 시간 10분 · 그동안 5단계에 쓸 학습지 문장 하나 골라 두시길 안내</div>
+      <div class="cue">이 단계 끝 · 쉬는 시간 10분 · 그동안 3단계에 쓸 학습지 한 쪽(PDF나 사진)을 준비해 두시길 안내</div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ 5 내 개념으로 ═══════════ -->
-<section class="step" id="s5" data-title="내 개념으로" data-min="40">
+<!-- ═══════════ 3 내 화면 만들기 ═══════════ -->
+<section class="step" id="s3" data-title="내 화면 만들기" data-min="50">
   <div class="wrap">
-    <div class="step-h"><span class="num">5</span><h2>내 개념으로 1~3장 만들고 고치기</h2><span class="min"><b>40</b>분</span></div>
-    <p class="goal">내 수업의 개념 하나로 재료 칸을 채워 라이브 슬라이드를 만들고, 고칠 곳을 두세 군데 고쳐보겠습니다!</p>
+    <div class="step-h"><span class="num">3</span><h2>내 학습지로 라이브 슬라이드 만들기</h2><span class="min"><b>50</b>분</span></div>
+    <p class="goal">쓰실 기능만 골라 스킬을 받고, 내 학습지 한 쪽으로 라이브 슬라이드 3장을 만들어보겠습니다!</p>
+
+    <div class="blk" id="skillpick">
+      <p class="kw">기능 골라 스킬 받고, 내 학습지로 만들기</p>
+      <p class="brief">화면 종류와 기능을 체크해 스킬을 받고, Claude에 올린 뒤 학습지 한 쪽을 첨부해 부탁합니다. 빈칸 없이 설명만 하는 화면도 여기서 고릅니다.</p>
+      <form class="mk pick" id="pick" autocomplete="off">
+        <div class="row"><span class="lb">화면 종류</span><div class="seg">
+          <label><input type="radio" name="shape" value="lb" checked>칠판 강의</label>
+          <label><input type="radio" name="shape" value="hand">손글씨 노트</label>
+        </div></div>
+        <div class="row" data-show="lb"><span class="lb">빈칸</span><div class="seg">
+          <label><input type="radio" name="blank" value="1" checked>학습지 빈칸 있게</label>
+          <label><input type="radio" name="blank" value="0">빈칸 없이 설명만</label>
+        </div></div>
+        <div class="row"><span class="lb">넣을 기능</span><div class="fl">
+          <label><input type="checkbox" name="laser" checked><span><b>레이저<kbd>L</kbd></b><span>누르는 동안 빨간 궤적이 남고, 떼면 사라집니다.</span></span></label>
+          <label><input type="checkbox" name="pen" checked><span><b>빨간 펜<kbd>P</kbd></b><span>장면 위에 쓰고, 다른 장면으로 가면 지워집니다.</span></span></label>
+          <label><input type="checkbox" name="slate"><span><b>남는 판서<kbd>K</kbd></b><span>판서 칸과 메모 화면입니다. 장면을 오가도 글씨가 남습니다.</span></span></label>
+          <label><input type="checkbox" name="sound" checked><span><b>효과음<kbd>M</kbd></b><span>정답이나 문장이 나올 때 짧은 소리가 납니다.</span></span></label>
+          <label><input type="checkbox" name="script" checked><span><b>대본<kbd>T</kbd></b><span>장면마다 할 말을 화면 아래 칸에 띄웁니다. 손글씨 노트에서는 발표자 메모(N)입니다.</span></span></label>
+          <label data-avail="lb"><input type="checkbox" name="review" checked><span><b>학생 복습판</b><span>주소 끝에 ?s=1을 붙이면 대본을 숨긴 학생용 화면이 됩니다.</span></span></label>
+          <label data-avail="lb"><input type="checkbox" name="media" checked><span><b>가상실험실·영상</b><span>PhET이나 유튜브 주소를 주면 장면 안에 넣습니다.</span></span></label>
+          <label data-avail="lb"><input type="checkbox" name="d3" checked><span><b>3D 모형</b><span>3D 모형(GLB)을 장면 안에서 돌려 봅니다.</span></span></label>
+        </div></div>
+        <p class="small" data-show="hand">손글씨 노트는 노트를 한 줄씩 써 내려가는 화면이라 빈칸을 고르지 않습니다. 학생 모드(?s=1)는 늘 들어 있고, 흐린 칸은 칠판 강의에만 있는 기능입니다.</p>
+        <p class="sum" id="pickSum"></p>
+        <div class="go"><button type="button" class="btn primary big" id="pickGo">고른 대로 스킬 받기</button><span class="small" id="pickSt" role="status"></span></div>
+      </form>
+      <div class="pr"><span class="pl">부탁하기 · 칠판 강의 · 학습지 한 쪽을 첨부하고 보냅니다</span><button class="btn cp" type="button">복사</button><div class="txt">칠판 강의 화면 만들어 줘. 첨부한 학습지 1쪽만, 장면 3장으로.</div></div>
+      <div class="pr"><span class="pl">부탁하기 · 손글씨 노트 · 학습지 한 쪽을 첨부하고 보냅니다</span><button class="btn cp" type="button">복사</button><div class="txt">손글씨 노트 강의 만들어줘. 첨부한 학습지 1쪽만, 장면 3장으로.</div></div>
+      <ol class="steps" data-key="pick2">
+        <li><input type="checkbox"><div><span class="what">학습지 한 쪽 준비하기</span><span class="how">빈칸 서너 개가 든 한 쪽을 PDF에서 잘라 내거나 휴대폰으로 찍습니다. 빈칸 없이 설명만 하는 화면이면 교과서 한 쪽도 됩니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">화면 종류와 넣을 기능 체크하기</span><span class="how">흐린 칸은 고른 화면 종류에 없는 기능입니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">스킬 zip 받기</span><span class="how">[고른 대로 스킬 받기] → lecture-board.zip 또는 handwritten-note-lecture.zip 이 내려받기 폴더에 저장됩니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">Claude에서 코드 실행 켜기</span><span class="how">claude.ai 의 [Settings] → [Capabilities]에서 Code execution and file creation 을 켭니다. 무료 요금제도 됩니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">스킬 올리기</span><span class="how">[Customize] → [Skills] → ＋ → [Create skill] → [Upload a skill]에서 받은 zip을 압축을 풀지 않고 올립니다. 같은 이름의 스킬이 이미 있으면 지우고 올립니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">새 대화에서 부탁하기</span><span class="how">학습지를 첨부하고 위 부탁하기 카드를 붙여 넣어 보냅니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">끝까지 넘겨 보기</span><span class="how">결과 창에서 보거나 HTML 파일을 내려받아 더블클릭합니다. 화면을 한 번 누르고 → 로 넘기며 빈칸 번호와 정답을 학습지와 맞춰 봅니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">한 곳 고치기</span><span class="how">아래 「고칠 때는 한 장면씩」처럼 장면 번호를 적고 하나만 고쳐 달라고 합니다.</span></div></li>
+      </ol>
+      <details class="stuck"><summary>막혔을 때</summary>
+        <div class="body">
+          <p><b>Claude 계정이 없거나 스킬이 올라가지 않습니다.</b> ChatGPT나 Gemini에서는 스킬 대신 <a href="files/3장판_프롬프트_자료만_기본.txt" download>자료만 넣는 판 프롬프트</a>를 붙여 넣고 학습지를 첨부합니다. AI가 장면 계획을 먼저 보여 주면 「좋아」라고 답합니다. 손글씨나 디자인 서랍 모습으로 만드는 판은 <a href="guide/#mine" target="_blank">매뉴얼 4절</a>에 있습니다.</p>
+          <p><b>스킬을 쓰지 않고 바로 만듭니다.</b> 답에 SKILL.md를 읽는 과정이 보이지 않으면, 새 대화에서 부탁 앞에 「lecture-board 스킬로」(손글씨 노트는 「handwritten-note-lecture 스킬로」)를 붙여 다시 보냅니다.</p>
+          <p><b>쓸 수 있는 양을 다 썼다는 안내가 뜹니다.</b> 무료 요금제는 정해진 시간마다 쓸 수 있는 양이 있습니다. 옆 선생님 화면을 함께 봅니다.</p>
+          <p><b>코드가 중간에 끊겼습니다.</b> 무료 모델은 한 번에 쓰는 길이가 짧아 끊길 수 있습니다. 같은 대화에 「이어서 써 줘」를 보내 끊긴 곳부터 쓰게 합니다. 그래도 이어지지 않으면 다른 쪽 결과로 넘어갑니다.</p>
+          <p><b>→ 키를 눌러도 넘어가지 않습니다.</b> 커서가 채팅 입력칸에 있으면 키가 화면으로 가지 않습니다. 화면을 한 번 누른 뒤 → 키를 누릅니다.</p>
+          <p><b>메모장으로 저장한 파일이 글자로만 보입니다.</b> 이름이 강의.html.txt 로 저장된 경우입니다. 저장할 때 파일 형식을 「모든 파일」로 바꾸고 이름을 강의.html 로 적습니다.</p>
+        </div>
+      </details>
+      <div class="detail">
+        <p>실습에 스킬을 쓰면 학습지 문장과 정답을 칸에 옮겨 적지 않아도 됩니다. 스킬 안에 설계서와 과목별 규칙이 들어 있어서, 학습지 한 쪽을 첨부하고 한 줄로 부탁하면 빈칸 번호와 정답을 학습지에서 읽어 화면을 만듭니다. 1단계에 적은 시험에서도 스킬을 준 Haiku는 학습지의 빈칸 번호와 정답을 다 지켰습니다.</p>
+        <p>부탁에 장면 3장을 적는 까닭은 웹 채팅에서 한 번에 받을 수 있는 길이 때문입니다. 스킬에는 웹 채팅이면 장면을 10~12장으로 잡으라고 적혀 있는데, 이 길이는 무료 요금제에서 중간에 끊기기 쉽습니다. 학습지 한 쪽이면 3장으로도 빈칸을 다 담습니다.</p>
+        <p>레이저와 펜을 쓰지 않는 선생님께는 도구 상자가 화면 구석을 차지하는 단추일 뿐이고, 학습지 없이 설명만 하시는 분께는 빈칸 규칙이 오히려 걸림돌이 됩니다. 그래서 설계서를 기능마다 나눠 적어 두고, 체크한 기능만 남겨 묶게 했습니다. 뺀 기능은 설계서와 SKILL.md에 「넣지 않는다」로 적혀서, AI가 습관처럼 다시 넣지 않습니다.</p>
+        <p>받은 zip의 SKILL.md 앞부분 「이 스킬에 고른 기능」에 넣은 것과 뺀 것이 적혀 있습니다. 손글씨 노트는 뺀 기능의 엔진 파일까지 빠져 있어서, 빌드하면 고른 기능만 들어갑니다. 아무것도 바꾸지 않고 받으면 꾸러미에 든 스킬과 내용이 같고, SKILL.md 앞에 이 목록만 더해집니다.</p>
+        <p>남는 판서는 제가 판서식 수업에 쓰려고 따로 만든 모듈입니다. 판서 칸에 쓴 글씨가 장면을 오가도 남고, D 키로 메모 화면을 띄워 풀이를 쓸 수 있습니다. AI가 새로 짜기에는 길어서, 스킬에 모듈 파일을 넣고 그대로 붙이게 했습니다.</p>
+      </div>
+      <div class="cue">체크 칸을 앞 화면에서 한 번 바꿔 보이기 → 각자 받아 올리기까지 10분 · 보내고 기다리는 동안 「고칠 때는 한 장면씩」 · 끝나기 10분 전 두세 분 화면을 앞에서 넘겨 보기</div>
+    </div>
 
     <div class="blk">
-      <p class="kw">재료 칸 채우기</p>
-      <p class="brief">아래 칸을 채우면 고른 디자인의 프롬프트가 완성됩니다.</p>
+      <p class="kw">고칠 때는 한 장면씩</p>
+      <p class="brief">고칠 곳은 한 번에 하나만, 장면 번호와 함께 보내보겠습니다!</p>
+      <div class="pr"><span class="pl">고치기 예시 1</span><button class="btn cp" type="button">복사</button><div class="txt">2번 장면만 고쳐 줘. 입자가 벽에 부딪힐 때 반짝임이 더 잘 보이게 해 줘. 다른 장면은 그대로 둬.</div></div>
+      <div class="pr"><span class="pl">고치기 예시 2</span><button class="btn cp" type="button">복사</button><div class="txt">빈칸 ③이 열리기 전에 그림 이름표에 정답이 먼저 보여. 이름표에서 그 낱말을 빼 줘. 다른 곳은 그대로 둬.</div></div>
+      <div class="pr"><span class="pl">고치기 예시 3</span><button class="btn cp" type="button">복사</button><div class="txt">글자 크기 CSS는 그대로 두고, 3번 장면의 그림만 화면 오른쪽 절반으로 옮겨 줘. 다른 장면은 그대로 둬.</div></div>
+      <div class="detail">
+        <p>한꺼번에 여러 곳을 고쳐 달라고 하면 AI가 파일 전체를 다시 쓰면서 잘 되던 장면까지 바뀌는 일이 생깁니다. 그래서 저는 장면 번호를 적고, 「다른 장면은 그대로 둬」를 붙여 하나씩 고칩니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 4 더 해 볼 것 ═══════════ -->
+<section class="step" id="s4" data-title="더 해 볼 것" data-min="25">
+  <div class="wrap">
+    <div class="step-h"><span class="num">4</span><h2>더 해 볼 수 있는 것</h2><span class="min"><b>25</b>분</span></div>
+    <p class="goal">프롬프트 속 칸, 계산해서 그리는 과학 그림, 실험실과 영상 붙이기, 내 스킬 만들기를 차례로 보여드리겠습니다!</p>
+
+    <div class="blk">
+      <p class="kw">프롬프트에는 무엇이 들어 있을까요?</p>
+      <p class="brief">스킬이 없는 AI에서 쓰는 3장판 프롬프트는 아래 칸으로 되어 있습니다. 맨 아래 재료 칸만 내 것으로 바꿔 보냅니다.</p>
+      <div class="anat" aria-label="3장판 프롬프트의 칸">
+        <div class="ly"><b>화면</b><span>1920×1080 무대, 장면 3장, 글자 크기 CSS 한 줄</span><em>규칙</em></div>
+        <div class="ly"><b>넘기기</b><span>→ · ← · Space, 한 단계에 움직임 하나, 장면마다 4~7단계</span><em>규칙</em></div>
+        <div class="ly"><b>빈칸</b><span>밑줄과 파란 번호, 학습지와 같은 번호·정답, 관찰 뒤에 열기</span><em>규칙</em></div>
+        <div class="ly design"><b>디자인</b><span>글꼴, 면 색, 강조색, 뜻마다 색 하나</span></div>
+        <div class="ly"><b>내용 정확성</b><span>주의할 점을 하나씩 지키기, 재료에 없는 숫자·용어 넣지 않기</span><em>규칙</em></div>
+        <div class="ly opt"><b>(선택) 실험실·영상·3D·학생 참여</b><span>주소를 채우거나 「넣음」으로 바꿀 때만 쓰는 칸</span><em>선택</em></div>
+        <div class="ly"><b>다 쓴 뒤</b><span>코드를 끊기지 않게 한 번에, 빈칸 표 붙이기</span><em>규칙</em></div>
+        <div class="ly mat"><b>재료</b><span>학년·주제, 표지 질문, 학습지 문장, 그림, 주의할 점</span><em>내 것으로 바꾸는 칸</em></div>
+      </div>
+      <details class="stuck later"><summary>따라 하는 순서 · 재료 칸을 채워 내 프롬프트 만들기</summary>
+        <div class="body">
       <form class="mk" id="mk" autocomplete="off">
         <div class="row"><span class="lb">디자인</span>
           <div class="seg">
@@ -686,17 +719,21 @@ html[data-mode="present"] .keys{display:block}
       <p class="small" id="mkSt">칸을 채우면 아래 프롬프트가 바로 바뀝니다. 적은 내용은 이 기기에만 저장됩니다.</p>
       <div class="pr" data-p="mine"><span class="pl" id="mineLabel">내 3장판 프롬프트 · 기본</span><button class="btn cp" type="button">복사</button><div class="txt"></div></div>
       <ol class="steps" data-key="mine">
-        <li><input type="checkbox"><div><span class="what">디자인 고르기</span><span class="how">4단계에서 마음에 든 판</span></div></li>
+        <li><input type="checkbox"><div><span class="what">디자인 고르기</span><span class="how">2단계에서 본 세 판 가운데 하나</span></div></li>
         <li><input type="checkbox"><div><span class="what">학습지 문장과 정답 적기</span><span class="how">장면 ②에 1~2개, 장면 ③에 1~2개. 번호는 학습지 번호 그대로</span></div></li>
         <li><input type="checkbox"><div><span class="what">주의할 점 적기</span><span class="how">학생이 자주 헷갈리는 것 2~3개, 아직 배우지 않은 낱말</span></div></li>
         <li><input type="checkbox"><div><span class="what">완성된 프롬프트 복사해 보내기</span><span class="how">디자인 서랍판이면 DESIGN.md도 함께 첨부</span></div></li>
         <li><input type="checkbox"><div><span class="what">빈칸 번호와 정답 맞춰 보기</span><span class="how">→ 로 넘기며 학습지와 한 줄씩</span></div></li>
-        <li><input type="checkbox"><div><span class="what">고칠 곳 두세 군데 고치기</span><span class="how">아래 고치기 예시처럼 장면 번호를 적고 한 번에 하나씩</span></div></li>
+        <li><input type="checkbox"><div><span class="what">고칠 곳 두세 군데 고치기</span><span class="how">3단계 고치기 예시처럼 장면 번호를 적고 한 번에 하나씩</span></div></li>
       </ol>
+        </div>
+      </details>
       <div class="detail">
-        <p>장면은 3장, 빈칸은 3~5개로 잡았습니다. 이 정도면 어느 모델이든 2~6분 안에 끝까지 쓰고, 남은 시간에 두세 번 고쳐 볼 수 있습니다. 처음 나온 화면을 그대로 쓰는 일은 드물어서, 이 단계의 시간 절반은 고치는 데 씁니다.</p>
-        <p>결과를 가장 크게 바꾸는 칸은 「주의할 점」입니다. 기체의 압력에서 입자 수와 빠르기를 적어 두었더니 네 모델이 모두 지켰습니다. 그래서 저는 내 개념에서 학생들이 자주 틀리는 그림과 아직 배우지 않은 낱말을 이 칸에 먼저 적습니다.</p>
+        <p>글자 크기는 처음에 숫자로만 적었습니다. 그랬더니 같은 프롬프트인데도 결과마다 제목이 60px, 64px, 68px, 72px로 달랐습니다. 그래서 그대로 넣을 CSS 한 줄을 주었고, 그다음 시험에서는 네 결과 모두 그 줄을 글자 그대로 넣었습니다.</p>
+        <p>「주의할 점」에는 입자 모형에서 학생이 잘못 알기 쉬운 것을 적었습니다. 부피를 줄여도 입자 수와 크기, 빠르기는 그대로이고, 압력은 아래로만이 아니라 모든 벽에 작용합니다. 이 칸을 적어 두었더니 Haiku도 이 규칙을 지켰습니다. 「그림으로 먼저 보여 준 뒤 빈칸을 연다」는 줄은 Haiku가 피스톤을 누르기 전에 정답부터 연 것을 보고 더했습니다. 그래서 저는 내 개념에서 학생들이 자주 틀리는 그림과 아직 배우지 않은 낱말을 이 칸에 먼저 적습니다.</p>
+        <p>장면은 3장, 빈칸은 3~5개로 잡았습니다. 이 정도면 어느 모델이든 2~6분 안에 끝까지 쓰고, 남은 시간에 두세 번 고쳐 볼 수 있습니다. 학습지를 칸에 옮겨 적지 않고 그대로 첨부하려면 3단계 「막혔을 때」의 자료만 넣는 판을 씁니다.</p>
       </div>
+      <div class="cue">칸 그림만 보여 주기 · 글자 크기 CSS 이야기 1분</div>
     </div>
 
     <div class="blk" id="svgfig">
@@ -712,6 +749,8 @@ html[data-mode="present"] .keys{display:block}
         <div class="ctl"></div>
         <p class="readout"></p>
       </div>
+      <details class="stuck later"><summary>따라 하는 순서 · 그림 한 장을 SVG로 받아 보기</summary>
+        <div class="body">
       <div class="pr" data-p="svg"><span class="pl">과학 그림 SVG 프롬프트 · 괄호 안을 내 그림으로 바꿉니다</span><button class="btn cp" type="button">복사</button><div class="txt"></div></div>
       <div class="grid2">
         <div class="box"><b>볼록 렌즈의 상이라면</b><p>그림 칸에 「물체가 2F 밖에 있을 때 볼록 렌즈의 상, 광선 세 개」, 식 칸에 「상 거리 = 물체 거리 × 초점 거리 ÷ (물체 거리 − 초점 거리)」를 적습니다.</p></div>
@@ -723,6 +762,8 @@ html[data-mode="present"] .keys{display:block}
         <li><input type="checkbox"><div><span class="what">보내고 열어 보기</span><span class="how">결과 창에서 보거나 HTML로 저장해 더블클릭</span></div></li>
         <li><input type="checkbox"><div><span class="what">AI가 다시 잰 값 확인하기</span><span class="how">마지막 보고의 각도·위치가 식으로 계산한 값과 같은지 봅니다.</span></div></li>
       </ol>
+        </div>
+      </details>
       <div class="detail">
         <p>라이브 슬라이드를 만들면서 써 보니, 과학 그림은 SVG로 그리게 할 때 가장 정확했습니다. SVG는 선의 시작점과 끝점, 호의 각도를 숫자로 적는 그림이라, AI가 삼각함수로 계산한 값을 그대로 좌표에 넣을 수 있기 때문입니다. 위 세 그림도 슬라이더를 움직일 때마다 굴절, 렌즈, 남중 고도의 식으로 각도와 위치를 다시 계산해서 그립니다.</p>
         <p>그래서 저는 그림을 부탁할 때 「눈대중으로 그리지 말고 계산해서 좌표로 넣는다」와 「쓴 식은 코드 주석으로 남긴다」를 꼭 넣습니다. 쓸 식과 값(굴절률, 초점 거리, 위도)을 같이 주면 AI가 값을 지어내지 않습니다. 글자와 선이 겹치지 않게 한다는 줄도 넣습니다. 그림 속 글자가 화살표에 걸리면 교실 뒤에서 읽히지 않기 때문입니다.</p>
@@ -732,19 +773,8 @@ html[data-mode="present"] .keys{display:block}
     </div>
 
     <div class="blk">
-      <p class="kw">고칠 때는 한 장면씩</p>
-      <p class="brief">고칠 곳은 한 번에 하나만, 장면 번호와 함께 보내보겠습니다!</p>
-      <div class="pr"><span class="pl">고치기 예시 1</span><button class="btn cp" type="button">복사</button><div class="txt">2번 장면만 고쳐 줘. 입자가 벽에 부딪힐 때 반짝임이 더 잘 보이게 해 줘. 다른 장면은 그대로 둬.</div></div>
-      <div class="pr"><span class="pl">고치기 예시 2</span><button class="btn cp" type="button">복사</button><div class="txt">빈칸 ③이 열리기 전에 그림 이름표에 정답이 먼저 보여. 이름표에서 그 낱말을 빼 줘. 다른 곳은 그대로 둬.</div></div>
-      <div class="pr"><span class="pl">고치기 예시 3</span><button class="btn cp" type="button">복사</button><div class="txt">글자 크기 CSS는 그대로 두고, 3번 장면의 그림만 화면 오른쪽 절반으로 옮겨 줘. 다른 장면은 그대로 둬.</div></div>
-      <div class="detail">
-        <p>한꺼번에 여러 곳을 고쳐 달라고 하면 AI가 파일 전체를 다시 쓰면서 잘 되던 장면까지 바뀌는 일이 생깁니다. 그래서 저는 장면 번호를 적고, 「다른 장면은 그대로 둬」를 붙여 하나씩 고칩니다.</p>
-      </div>
-    </div>
-
-    <div class="blk">
       <p class="kw">가상실험실·영상·3D 모형 붙이기</p>
-      <p class="brief">주소를 위 (선택) 칸에 넣으면 AI가 장면 안에 칸을 만들어 줍니다.</p>
+      <p class="brief">PhET이나 유튜브 주소를 부탁에 함께 적으면 AI가 장면 안에 칸을 만들어 줍니다.</p>
       <table class="res">
         <thead><tr><th>과목</th><th>자료</th><th></th></tr></thead>
         <tbody>
@@ -769,78 +799,6 @@ html[data-mode="present"] .keys{display:block}
         <p>과목별 주소는 <a href="files/가져다쓸_재료_목록.md" download>가져다 쓸 재료 목록</a>에 PhET 16개, GeoGebra·Desmos, 3D 모형 출처까지 모아 두었습니다. PhET를 넣은 장면 아래에는 출처 한 줄(PhET Interactive Simulations, University of Colorado Boulder)을 붙입니다.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ═══════════ 6 나만의 스킬 ═══════════ -->
-<section class="step" id="s6" data-title="나만의 스킬" data-min="15">
-  <div class="wrap">
-    <div class="step-h"><span class="num">6</span><h2>나만의 스킬 만들기</h2><span class="min"><b>15</b>분</span></div>
-    <p class="goal">프롬프트와 스킬이 어떻게 다른지 보고, 쓰실 기능만 골라 스킬을 받은 뒤, 5단계에서 만든 화면의 규칙도 내 스킬로 묶어보겠습니다!</p>
-
-    <div class="blk">
-      <p class="kw">프롬프트, MD 파일, 스킬은 무엇이 다를까요?</p>
-      <p class="brief">셋 다 AI에게 주는 글이고, 다른 점은 얼마나 오래 두고 쓰는가입니다.</p>
-      <table>
-        <thead><tr><th></th><th>쓰는 법</th><th>통하는 범위</th></tr></thead>
-        <tbody>
-          <tr><td><b>프롬프트</b></td><td>만들 때마다 입력칸에 붙여 넣습니다.</td><td>그 메시지 한 번</td></tr>
-          <tr><td><b>MD 파일 첨부</b></td><td>규칙을 적은 .md 파일을 대화에 첨부합니다.</td><td>그 대화 안에서</td></tr>
-          <tr><td><b>프로젝트·Gem 지침</b></td><td>ChatGPT 프로젝트나 Gemini Gem의 지침 칸에 넣어 둡니다.</td><td>그 프로젝트·Gem 안에서</td></tr>
-          <tr><td><b>스킬</b></td><td>한 번 올려 두면 관련된 부탁을 할 때 AI가 꺼내 읽습니다.</td><td>다음 대화에도</td></tr>
-        </tbody>
-      </table>
-      <div class="dl">
-        <a class="dlb" href="files/lecture-board.zip" download><b>라이브 슬라이드 스킬</b><span>lecture-board.zip · 설계서, 과목별 규칙, 실험실·영상·3D 넣기 규칙</span></a>
-        <a class="dlb" href="files/칠판강의_웹채팅판_프롬프트.txt" download><b>라이브 슬라이드 웹채팅판 프롬프트</b><span>txt · 스킬 기능이 없는 AI용</span></a>
-        <a class="dlb" href="files/handwritten-note-lecture.zip" download><b>손글씨 노트 강의 스킬</b><span>zip · 엔진, 예시, 글꼴 포함</span></a>
-        <a class="dlb" href="files/handwritten-note-request.zip" download><b>손글씨 노트 요청서판</b><span>zip · 스킬 기능이 없는 AI용</span></a>
-      </div>
-      <div class="detail">
-        <p>오늘 쓴 3장판 프롬프트는 3,000자 남짓입니다. 20장짜리 한 차시를 만들려면 설계서와 과목별 규칙까지 더해야 해서, 매번 붙여 넣기에는 너무 깁니다. 그래서 저는 이 규칙들을 스킬로 묶어 두고 「칠판 강의 화면 만들어 줘」라고만 부탁합니다.</p>
-        <p>위 zip 파일을 올리는 순서는 바로 아래 「나만의 스킬」 4번에 적었습니다. 스킬 기능이 없는 AI에서는 웹채팅판 프롬프트를 쓰거나, 규칙 파일(.md)을 대화에 첨부해 그 대화 안에서 따르게 합니다. 메뉴 이름과 요금제별로 열려 있는 기능은 자주 바뀌어서, 저는 쓰기 직전에 한 번 확인합니다.</p>
-      </div>
-    </div>
-
-    <div class="blk" id="skillpick">
-      <p class="kw">쓰실 기능만 골라 스킬 받기</p>
-      <p class="brief">화면 종류와 기능을 체크하고 단추를 누르면, 고른 기능만 넣은 스킬 zip이 바로 만들어집니다. 빈칸 없이 설명만 하는 화면도 여기서 고릅니다.</p>
-      <form class="mk pick" id="pick" autocomplete="off">
-        <div class="row"><span class="lb">화면 종류</span><div class="seg">
-          <label><input type="radio" name="shape" value="lb" checked>칠판 강의</label>
-          <label><input type="radio" name="shape" value="hand">손글씨 노트</label>
-        </div></div>
-        <div class="row" data-show="lb"><span class="lb">빈칸</span><div class="seg">
-          <label><input type="radio" name="blank" value="1" checked>학습지 빈칸 있게</label>
-          <label><input type="radio" name="blank" value="0">빈칸 없이 설명만</label>
-        </div></div>
-        <div class="row"><span class="lb">넣을 기능</span><div class="fl">
-          <label><input type="checkbox" name="laser" checked><span><b>레이저<kbd>L</kbd></b><span>누르는 동안 빨간 궤적이 남고, 떼면 사라집니다.</span></span></label>
-          <label><input type="checkbox" name="pen" checked><span><b>빨간 펜<kbd>P</kbd></b><span>장면 위에 쓰고, 다른 장면으로 가면 지워집니다.</span></span></label>
-          <label><input type="checkbox" name="slate"><span><b>남는 판서<kbd>K</kbd></b><span>판서 칸과 메모 화면입니다. 장면을 오가도 글씨가 남습니다.</span></span></label>
-          <label><input type="checkbox" name="sound" checked><span><b>효과음<kbd>M</kbd></b><span>정답이나 문장이 나올 때 짧은 소리가 납니다.</span></span></label>
-          <label><input type="checkbox" name="script" checked><span><b>대본<kbd>T</kbd></b><span>장면마다 할 말을 화면 아래 칸에 띄웁니다. 손글씨 노트에서는 발표자 메모(N)입니다.</span></span></label>
-          <label data-avail="lb"><input type="checkbox" name="review" checked><span><b>학생 복습판</b><span>주소 끝에 ?s=1을 붙이면 대본을 숨긴 학생용 화면이 됩니다.</span></span></label>
-          <label data-avail="lb"><input type="checkbox" name="media" checked><span><b>가상실험실·영상</b><span>PhET이나 유튜브 주소를 주면 장면 안에 넣습니다.</span></span></label>
-          <label data-avail="lb"><input type="checkbox" name="d3" checked><span><b>3D 모형</b><span>3D 모형(GLB)을 장면 안에서 돌려 봅니다.</span></span></label>
-        </div></div>
-        <p class="small" data-show="hand">손글씨 노트는 노트를 한 줄씩 써 내려가는 화면이라 빈칸을 고르지 않습니다. 학생 모드(?s=1)는 늘 들어 있고, 흐린 칸은 칠판 강의에만 있는 기능입니다.</p>
-        <p class="sum" id="pickSum"></p>
-        <div class="go"><button type="button" class="btn primary big" id="pickGo">고른 대로 스킬 받기</button><span class="small" id="pickSt" role="status"></span></div>
-      </form>
-      <ol class="steps" data-key="pick">
-        <li><input type="checkbox"><div><span class="what">화면 종류와 넣을 기능 체크하기</span><span class="how">흐린 칸은 고른 화면 종류에 없는 기능입니다.</span></div></li>
-        <li><input type="checkbox"><div><span class="what">스킬 zip 받기</span><span class="how">[고른 대로 스킬 받기] → lecture-board.zip 또는 handwritten-note-lecture.zip 이 내려받기 폴더에 저장됩니다.</span></div></li>
-        <li><input type="checkbox"><div><span class="what">Claude에 올리기</span><span class="how">바로 아래 「나만의 스킬」 4번과 같습니다. 먼저 올린 같은 이름의 스킬이 있으면 지우고 올립니다.</span></div></li>
-        <li><input type="checkbox"><div><span class="what">새 대화에서 부탁하기</span><span class="how">「칠판 강의 화면 만들어 줘」 또는 「손글씨 노트 강의 만들어줘」와 함께 학습지나 교과서 쪽을 첨부합니다.</span></div></li>
-      </ol>
-      <div class="detail">
-        <p>레이저와 펜을 쓰지 않는 선생님께는 도구 상자가 화면 구석을 차지하는 단추일 뿐이고, 학습지 없이 설명만 하시는 분께는 빈칸 규칙이 오히려 걸림돌이 됩니다. 그래서 설계서를 기능마다 나눠 적어 두고, 체크한 기능만 남겨 묶게 했습니다. 뺀 기능은 설계서와 SKILL.md에 「넣지 않는다」로 적혀서, AI가 습관처럼 다시 넣지 않습니다.</p>
-        <p>받은 zip의 SKILL.md 앞부분 「이 스킬에 고른 기능」에 넣은 것과 뺀 것이 적혀 있습니다. 손글씨 노트는 뺀 기능의 엔진 파일까지 빠져 있어서, 빌드하면 고른 기능만 들어갑니다. 아무것도 바꾸지 않고 받으면 위에서 받는 스킬과 내용이 같고, SKILL.md 앞에 이 목록만 더해집니다.</p>
-        <p>남는 판서는 제가 판서식 수업에 쓰려고 따로 만든 모듈입니다. 판서 칸에 쓴 글씨가 장면을 오가도 남고, D 키로 메모 화면을 띄워 풀이를 쓸 수 있습니다. AI가 새로 짜기에는 길어서, 스킬에 모듈 파일을 넣고 그대로 붙이게 했습니다.</p>
-      </div>
-      <div class="cue">체크 칸을 앞 화면에서 한 번 바꿔 보이고 각자 받기 · 고른 기능은 이 기기에 저장됨</div>
-    </div>
 
     <div class="blk" id="myskill">
       <p class="kw">나만의 스킬은 어떻게 만들까요?</p>
@@ -857,7 +815,9 @@ html[data-mode="present"] .keys{display:block}
         <div class="box"><b>잘 된 프롬프트를 옮기기</b><p>몇 번 고쳐서 잘 된 프롬프트를 SKILL.md 본문에 넣고, 맨 위에 name과 description만 더합니다.</p></div>
         <div class="box"><b>고칠 점을 한 줄씩 더하기</b><p>AI가 같은 실수를 하면 그 고칠 점을 스킬 파일에 더합니다. 다음 대화부터는 같은 지적을 다시 하지 않아도 됩니다.</p></div>
       </div>
-      <div class="pr"><span class="pl">스킬로 묶어 달라고 하기 · 5단계에서 쓴 대화에 이어서 보냅니다</span><button class="btn cp" type="button">복사</button><div class="txt">지금까지 이 대화에서 정한 규칙(화면 크기, 넘기기, 빈칸, 디자인, 주의할 점, 고친 내용)으로 칠판 강의 화면을 만드는 스킬을 만들어 줘.
+      <details class="stuck later"><summary>따라 하는 순서 · 대화를 내 스킬로 묶기</summary>
+        <div class="body">
+      <div class="pr"><span class="pl">스킬로 묶어 달라고 하기 · 화면을 만들고 고친 대화에 이어서 보냅니다</span><button class="btn cp" type="button">복사</button><div class="txt">지금까지 이 대화에서 정한 규칙(화면 크기, 넘기기, 빈칸, 디자인, 주의할 점, 고친 내용)으로 칠판 강의 화면을 만드는 스킬을 만들어 줘.
 - 폴더 이름과 name 은 영어 소문자와 하이픈으로 짓는다.
 - SKILL.md 맨 위에 name 과 description 을 넣고, description 은 언제 쓰는 스킬인지 200자 안으로 쓴다.
 - 본문에는 받을 것, 순서, 꼭 지킬 것, 다 쓴 뒤 보고할 것을 적는다.
@@ -886,18 +846,20 @@ description: (언제 쓰는 스킬인지 200자 안으로) 중학교 과학 칠�
 ## 다 쓴 뒤
 - 빈칸 표와 스스로 점검한 결과를 짧게 보고한다.</div></div>
       <ol class="steps" data-key="myskill">
-        <li><input type="checkbox"><div><span class="what">스킬로 묶어 달라고 하기</span><span class="how">5단계에서 쓴 대화에 위 「스킬로 묶어 달라고 하기」 카드를 보냅니다. 직접 쓰실 때는 SKILL.md 틀을 씁니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">스킬로 묶어 달라고 하기</span><span class="how">화면을 만들고 고친 대화에 위 「스킬로 묶어 달라고 하기」 카드를 보냅니다. 직접 쓰실 때는 SKILL.md 틀을 씁니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">받은 SKILL.md 읽고 고치기</span><span class="how">name 은 영어 소문자와 하이픈, 폴더 이름과 같게. description 은 200자 안에서 언제 쓰는지 구체적으로</span></div></li>
         <li><input type="checkbox"><div><span class="what">폴더째 압축하기</span><span class="how">폴더를 오른쪽 클릭해 [압축(ZIP)]. zip 을 열면 폴더 하나가 보이고, 그 안에 SKILL.md 가 있어야 합니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">Claude에 올리기</span><span class="how">[Settings] → [Capabilities]에서 Code execution and file creation 을 켜고, [Customize] → [Skills] → ＋ → [Create skill] → [Upload a skill]</span></div></li>
         <li><input type="checkbox"><div><span class="what">부탁해서 시험하기</span><span class="how">새 대화에서 부탁해 보고, 스킬을 쓰지 않으면 description 을 고칩니다.</span></div></li>
       </ol>
+        </div>
+      </details>
       <div class="detail">
         <p>스킬에서 가장 중요한 줄은 description입니다. AI는 처음에 스킬의 이름과 설명만 읽고, 부탁이 설명과 맞을 때 본문을 펼쳐 읽기 때문입니다. 그래서 저는 description에 선생님들이 실제로 할 법한 말(「칠판 강의 화면 만들어 줘」)을 그대로 넣습니다.</p>
         <p>제 스킬은 대부분 Claude와 대화하며 규칙을 정한 뒤, 그 규칙을 스킬로 묶어 달라고 해서 시작했습니다. 그 뒤로 AI가 같은 실수를 하면 고칠 점을 스킬 파일에 한 줄씩 더합니다. 제 말투 검사 스킬은 AI가 쓴 글에서 제가 직접 지적한 표현을 모아 만든 것입니다.</p>
         <p>여기 적은 메뉴 이름과 요금제는 제가 2026년 11월 14일에 Claude 도움말(영어 화면)을 확인해 정리했습니다. Claude는 무료 요금제에서도 스킬을 올릴 수 있고, 설정에서 코드 실행 기능을 켜야 합니다. ChatGPT도 SKILL.md로 스킬을 만드는 기능을 안내하고 있지만, 어떤 요금제에서 쓸 수 있는지는 아직 확인하지 못했습니다. 스킬 기능이 없는 AI에서는 SKILL.md를 대화에 첨부하거나 Gem·프로젝트의 지침 칸에 넣어 씁니다.</p>
       </div>
-      <div class="cue">15분 중 실습 10분 · 5단계 대화에 이어 「묶어 달라고 하기」 카드부터 · Claude 계정이 없는 분은 SKILL.md 저장까지 · GitHub 블록은 키워드만</div>
+      <div class="cue">폴더 그림과 만드는 길 세 가지만 · 3단계 대화에 「묶어 달라고 하기」를 보내면 된다는 것까지 · GitHub 블록은 키워드만</div>
     </div>
 
     <div class="blk" id="ghskill">
@@ -912,27 +874,30 @@ description: (언제 쓰는 스킬인지 200자 안으로) 중학교 과학 칠�
           <tr><td><a href="https://github.com/scienceisjo/growing-teachers/tree/main/lecture-board-ai/files" target="_blank" rel="noopener">scienceisjo/growing-teachers</a></td><td>이 페이지에서 받는 라이브 슬라이드 스킬과 손글씨 노트 강의 스킬도 GitHub의 이 폴더에 들어 있습니다.</td></tr>
         </tbody>
       </table>
+      <details class="stuck later"><summary>따라 하는 순서 · GitHub 스킬 받아 올리기</summary>
+        <div class="body">
       <ol class="steps" data-key="ghskill">
         <li><input type="checkbox"><div><span class="what">저장소 열고 스킬 폴더 찾기</span><span class="how">예) anthropics/skills 에서 skills 폴더를 열고 쓰고 싶은 스킬 폴더를 고릅니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">저장소 내려받기</span><span class="how">저장소 첫 화면의 초록 [Code] 단추 → [Download ZIP]</span></div></li>
         <li><input type="checkbox"><div><span class="what">압축 풀고 SKILL.md 읽기</span><span class="how">메모장으로 열어 무슨 일을 하는 스킬인지, scripts 폴더(실행되는 코드)가 있는지 봅니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">스킬 폴더 하나만 다시 압축하기</span><span class="how">SKILL.md가 든 폴더 하나만 골라 압축합니다.</span></div></li>
-        <li><input type="checkbox"><div><span class="what">Claude에 올리기</span><span class="how">위 「나만의 스킬」 4번과 같습니다. Claude Code 는 폴더를 내 사용자 폴더의 .claude/skills/ 안에 넣습니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">Claude에 올리기</span><span class="how">3단계 실습 4·5번과 같습니다. Claude Code 는 폴더를 내 사용자 폴더의 .claude/skills/ 안에 넣습니다.</span></div></li>
       </ol>
+        </div>
+      </details>
       <p class="note warn">스킬에는 AI가 실행하는 코드(scripts 폴더)가 들어 있을 수 있습니다. 저는 출처를 아는 저장소에서 받은 것만 올리고, 올리기 전에 SKILL.md와 scripts를 열어 봅니다. Claude 도움말도 받은 스킬은 켜기 전에 살펴보라고 안내합니다.</p>
       <div class="detail">
         <p>저장소 전체를 압축한 파일을 그대로 올리지 않고 스킬 폴더 하나를 따로 압축하는 까닭은, Claude 도움말이 zip 안에 스킬 폴더가 바로 들어 있어야 한다고 안내하기 때문입니다. Claude Code를 쓰시면 <code>/plugin marketplace add anthropics/skills</code> 한 줄로 Anthropic 예시 스킬을 한꺼번에 받을 수도 있습니다.</p>
         <p>남이 만든 스킬을 고쳐서 다시 나눌 때는 저장소의 LICENSE 파일을 보고 출처를 남깁니다. 제 말투 검사 스킬도 위 두 한국어 저장소(MIT)의 패턴을 일부 빌려 와 우리 말투에 맞게 고쳤고, 스킬 안에 두 저장소의 주소와 라이선스를 적어 두었습니다.</p>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- ═══════════ 7 정리 ═══════════ -->
-<section class="step" id="s7" data-title="정리" data-min="10">
+<!-- ═══════════ 5 정리 ═══════════ -->
+<section class="step" id="s5" data-title="정리" data-min="15">
   <div class="wrap">
-    <div class="step-h"><span class="num">7</span><h2>배포와 다시 보실 곳</h2><span class="min"><b>10</b>분</span></div>
+    <div class="step-h"><span class="num">5</span><h2>배포와 다시 보실 곳</h2><span class="min"><b>15</b>분</span></div>
     <p class="goal">배포하지 않고 파일로 열어도 어디까지 되는지 보고, 다시 보실 곳을 정리해보겠습니다!</p>
 
     <div class="blk">
@@ -962,14 +927,14 @@ description: (언제 쓰는 스킬인지 200자 안으로) 중학교 과학 칠�
       <p class="brief">AI 계정 하나, 컴퓨터, 수업 재료, 오늘 받은 파일이면 시작할 수 있습니다. 나머지는 쓰임에 따라 더합니다.</p>
       <p style="margin:14px 0 0"><b>꼭 있어야 하는 것</b></p>
       <ol class="steps" data-key="kit1">
-        <li><input type="checkbox"><div><span class="what">AI 계정 하나</span><span class="how">ChatGPT, Gemini, Claude 가운데 하나면 됩니다. 재료가 분명한 1~3장은 무료 요금제로도 만들어졌습니다. 시뮬레이터나 비유가 중요한 화면, 한 차시 20장 안팎은 유료 상위 모델이 낫습니다. 6단계 스킬 파일은 웹 채팅에서도 올려 씁니다(Claude 설정에서 코드 실행을 켭니다, 무료 요금제도 됩니다).</span></div></li>
+        <li><input type="checkbox"><div><span class="what">AI 계정 하나</span><span class="how">ChatGPT, Gemini, Claude 가운데 하나면 됩니다. 재료가 분명한 1~3장은 무료 요금제로도 만들어졌습니다. 시뮬레이터나 비유가 중요한 화면, 한 차시 20장 안팎은 유료 상위 모델이 낫습니다. 3단계 스킬 파일은 웹 채팅에서도 올려 씁니다(Claude 설정에서 코드 실행을 켭니다, 무료 요금제도 됩니다).</span></div></li>
         <li><input type="checkbox"><div><span class="what">컴퓨터와 크롬(또는 엣지)</span><span class="how">AI가 준 HTML 파일을 내려받아 더블클릭으로 열고, 넘겨 보며 점검합니다. 태블릿만으로는 파일을 저장하고 여는 일이 번거롭습니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">수업 재료</span><span class="how">학습지(빈칸 번호와 정답), 교과서 해당 쪽 캡처, 대본이나 수업 흐름 메모를 준비합니다. 교과서 쪽은 PDF에서 잘라 내거나 휴대폰으로 찍어도 됩니다.</span></div></li>
-        <li><input type="checkbox"><div><span class="what">오늘 받은 파일을 한 폴더에</span><span class="how">3장판 프롬프트 세 가지와 스킬 zip을 한 폴더에 모아 둡니다. 1단계 꾸러미에 모두 들어 있습니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">오늘 받은 파일을 한 폴더에</span><span class="how">3단계에서 받은 스킬 zip과 아래 「오늘 소개한 파일」의 꾸러미를 한 폴더에 모아 둡니다.</span></div></li>
       </ol>
       <p style="margin:14px 0 0"><b>있으면 좋은 것</b></p>
       <ol class="steps" data-key="kit2">
-        <li><input type="checkbox"><div><span class="what">내 틀</span><span class="how">마음에 든 디자인 서랍 DESIGN.md와 내 규칙 메모(과목 용어, 색 약속, 쓰지 않을 말)입니다. 6단계처럼 스킬로 묶어 두면 다음부터는 재료만 넣어도 됩니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">내 틀</span><span class="how">마음에 든 디자인 서랍 DESIGN.md와 내 규칙 메모(과목 용어, 색 약속, 쓰지 않을 말)입니다. 4단계 「나만의 스킬」처럼 묶어 두면 다음부터는 재료만 넣어도 됩니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">보여 줄 기기</span><span class="how">전자칠판이나 TV에 연결한 노트북입니다. 넘기기 리모컨(프레젠터)이 있으면 편합니다. 화면 위에 판서하시려면 아이패드와 펜슬, 또는 전자칠판 손가락으로 씁니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">GitHub 계정(필요할 때만)</span><span class="how">학생에게 링크로 나눠 주실 때, 유튜브를 칸 안에서 트실 때, 내 컴퓨터의 3D 파일을 쓰실 때만 필요합니다. 수업 컴퓨터 한 대에서 쓰실 때는 위 표처럼 파일로 열면 됩니다.</span></div></li>
       </ol>
@@ -996,6 +961,25 @@ description: (언제 쓰는 스킬인지 200자 안으로) 중학교 과학 칠�
     </div>
 
     <div class="blk">
+      <p class="kw">오늘 소개한 파일</p>
+      <p class="brief">프롬프트, 점검표, 스킬을 꾸러미 하나에 모아 두었습니다. 기능을 고른 스킬은 3단계에서 다시 받을 수 있습니다.</p>
+      <div class="dl">
+        <a class="dlb main" href="files/칠판강의_3장판_꾸러미.zip" download><b>꾸러미 한 번에 받기</b><span>3장판 프롬프트 세 가지 · SVG 그림 프롬프트 · 점검표 · 재료 목록 · 라이브 슬라이드 스킬 (zip)</span></a>
+        <a class="dlb" href="files/3장판_프롬프트.txt" download><b>3장판 프롬프트 · 기본</b><span>txt</span></a>
+        <a class="dlb" href="files/3장판_프롬프트_손글씨.txt" download><b>3장판 프롬프트 · 손글씨</b><span>txt</span></a>
+        <a class="dlb" href="files/3장판_프롬프트_디자인서랍.txt" download><b>3장판 프롬프트 · 디자인 서랍</b><span>txt</span></a>
+        <a class="dlb" href="files/비교_점검표.md" download><b>비교 점검표</b><span>md · 종이로 쓰실 때</span></a>
+        <a class="dlb" href="files/가져다쓸_재료_목록.md" download><b>가져다 쓸 재료 목록</b><span>md · PhET·GeoGebra·3D 주소</span></a>
+        <a class="dlb" href="files/SVG_과학그림_프롬프트.txt" download><b>과학 그림 SVG 프롬프트</b><span>txt · 그림 한 장을 계산해서 받을 때</span></a>
+        <a class="dlb" href="files/3장판_프롬프트_자료만_기본.txt" download><b>자료만 넣는 판 프롬프트 · 기본</b><span>txt · 스킬이 없는 AI에 학습지를 그대로 첨부할 때</span></a>
+        <a class="dlb" href="files/lecture-board.zip" download><b>라이브 슬라이드 스킬</b><span>lecture-board.zip · 설계서, 과목별 규칙, 실험실·영상·3D 넣기 규칙</span></a>
+        <a class="dlb" href="files/칠판강의_웹채팅판_프롬프트.txt" download><b>라이브 슬라이드 웹채팅판 프롬프트</b><span>txt · 스킬 기능이 없는 AI용</span></a>
+        <a class="dlb" href="files/handwritten-note-lecture.zip" download><b>손글씨 노트 강의 스킬</b><span>zip · 엔진, 예시, 글꼴 포함</span></a>
+        <a class="dlb" href="files/handwritten-note-request.zip" download><b>손글씨 노트 요청서판</b><span>zip · 스킬 기능이 없는 AI용</span></a>
+      </div>
+    </div>
+
+    <div class="blk">
       <p class="kw">다시 보실 곳</p>
       <div class="grid2">
         <div class="box"><b><a href="../boards/" target="_blank">칠판 강의 모음</a></b><p>제가 만든 라이브 슬라이드와 손글씨 노트 강의를 단원별로 모아 두었습니다.</p></div>
@@ -1004,7 +988,7 @@ description: (언제 쓰는 스킬인지 200자 안으로) 중학교 과학 칠�
         <div class="box"><b><a href="examples/" target="_blank">예시 모음</a></b><p>교과서 쪽으로 만든 라이브 슬라이드 24개를 시뮬레이터와 함께 모아 두었습니다.</p></div>
       </div>
       <div class="detail">
-        <p>오늘 쓴 프롬프트는 2단계에, 스킬 파일은 6단계에 두었습니다. 다시 열어 보실 때 바로 내 수업 화면으로 이어지도록, 5단계 재료 칸에 적으신 내용은 이 기기에 저장해두었습니다.</p>
+        <p>스킬은 3단계에서 기능을 골라 다시 받을 수 있고, 고르신 기능과 4단계 재료 칸에 적으신 내용은 이 기기에 저장해두었습니다. 프롬프트와 꾸러미는 바로 위 「오늘 소개한 파일」에 있습니다.</p>
       </div>
     </div>
   </div>
@@ -1466,7 +1450,7 @@ document.addEventListener('click', e=>{
 })();
 </script>
 <script>
-/* ── 6단계 「쓰실 기능만 골라 스킬 받기」 (2026-12-12) ──
+/* ── 3단계 「기능 골라 스킬 받기」 (2026-12-12) ──
    바탕 zip(files/lecture-board.zip · handwritten-note-lecture.zip)은 그대로 두고, 그 안의 SKILL.md · 설계서를
    files/skill-pick/ 의 틀로 바꿔 새 zip 을 묶는다. 틀의 표시 「?[기능]줄」 「?[기능]{글}」은
    Desktop/11_웹앱개발/수업페이지연수/build_skill_pick.py 의 render 와 같은 규칙으로 푼다(둘을 같이 고친다). */
