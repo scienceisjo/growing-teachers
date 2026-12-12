@@ -822,6 +822,61 @@ html[data-mode="present"] .rp2 .ptext{max-height:none}
 </style>
 <link rel="stylesheet" href="service-marks.css">
 <link rel="stylesheet" href="workshop-motion.css">
+<script>/* 진행 화면 비밀번호(2026-12-12): 따라가기 신호는 서버의 yeonsu_follow 함수가 관리 비밀번호를 확인한 뒤에만 쓴다.
+   서버에 그 함수를 아직 만들지 않았으면 예전처럼 표에 바로 쓴다(SETUP_진행화면비밀번호.sql 을 돌리기 전까지). */
+(function(){
+  if (window.yeonsuHostSend) return;
+  var KEY='yeonsu:hostpass', asking=null, off=false;
+  function badge(t,bad){ var b=document.getElementById('hostBadge'); if(!b) return; b.textContent=t; b.style.color=bad?'#c4391b':''; b.style.borderColor=bad?'#c4391b':''; }
+  function getPass(){ try{ return sessionStorage.getItem(KEY)||''; }catch(e){ return ''; } }
+  function setPass(v){ try{ if(v) sessionStorage.setItem(KEY,v); else sessionStorage.removeItem(KEY); }catch(e){} }
+  function ask(msg){
+    if(asking) return asking;
+    asking=new Promise(function(res){
+      var d=document.createElement('div');
+      d.setAttribute('data-ls-nonav','');
+      d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font:16px/1.5 "Pretendard Variable",Pretendard,system-ui,"Malgun Gothic",sans-serif';
+      d.innerHTML='<form style="background:#fff;color:#1d1d1f;border-radius:14px;padding:22px 24px;width:min(380px,90vw);box-shadow:0 10px 40px rgba(0,0,0,.3)">'
+        +'<b style="display:block;font-size:18px;margin-bottom:6px">진행 화면</b>'
+        +'<p style="margin:0 0 12px;color:#555">'+(msg||'관리 비밀번호를 넣으면 참여자 화면이 이 화면을 따라옵니다.')+'</p>'
+        +'<input type="password" autocomplete="current-password" aria-label="관리 비밀번호" style="width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #c7c7cc;border-radius:9px">'
+        +'<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">'
+        +'<button type="button" data-x style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid #c7c7cc;background:#fff;color:#1d1d1f;cursor:pointer">따라가기 없이 보기</button>'
+        +'<button type="submit" style="font:inherit;padding:8px 18px;border-radius:999px;border:0;background:#0066cc;color:#fff;cursor:pointer">확인</button></div></form>';
+      document.body.appendChild(d);
+      var f=d.querySelector('form'), i=d.querySelector('input');
+      setTimeout(function(){ i.focus(); }, 30);
+      ['keydown','keyup','click','pointerdown'].forEach(function(ev){ d.addEventListener(ev,function(e){ e.stopPropagation(); }); });
+      function done(v){ d.remove(); asking=null; res(v); }
+      f.addEventListener('submit',function(e){ e.preventDefault(); var v=i.value.trim(); if(v) done(v); else i.focus(); });
+      d.querySelector('[data-x]').addEventListener('click',function(){ done(''); });
+    });
+    return asking;
+  }
+  window.yeonsuHostSend=async function(url,key,s,body){
+    if(off) return {ok:false};
+    var pass=getPass();
+    if(!pass){ pass=await ask(); if(!pass){ off=true; badge('진행 화면 · 따라가기 꺼짐',true); return {ok:false}; } }
+    var h={'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json'};
+    var r;
+    try{ r=await fetch(url+'/rest/v1/rpc/yeonsu_follow',{method:'POST',headers:h,body:JSON.stringify({p_s:s,p_pass:pass,p_body:body})}); }
+    catch(e){ return {ok:false}; }
+    if(r.ok){ setPass(pass); badge('진행 화면'); return r; }
+    var t=''; try{ t=await r.text(); }catch(e){}
+    if(r.status===404 || /PGRST202|Could not find the function/i.test(t)){
+      setPass(pass);
+      return fetch(url+'/rest/v1/yeonsu_live',{method:'POST',headers:h,body:JSON.stringify({s:s,kind:'follow',name:'host',body:body})});
+    }
+    if(/wrong pass/.test(t)){
+      setPass(''); badge('진행 화면 · 비밀번호가 맞지 않습니다',true);
+      var again=await ask('비밀번호가 맞지 않습니다. 다시 넣어 주세요.');
+      if(!again){ off=true; badge('진행 화면 · 따라가기 꺼짐',true); return {ok:false}; }
+      setPass(again); return window.yeonsuHostSend(url,key,s,body);
+    }
+    return r;
+  };
+})();
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2358,7 +2413,7 @@ function hostSend(){
     const id = current<0 ? 'top' : steps[current].id + (isSlide() ? '#'+curBlk : '');
     if(id===hostLast) return;
     try{
-      const r=await fetch(`${SB.url}/rest/v1/yeonsu_live`,{method:'POST',headers:sbHeaders(),body:JSON.stringify({s:CODE,kind:'follow',name:'host',body:id})});
+      const r=await yeonsuHostSend(SB.url,SB.key,CODE,id);
       if(r.ok) hostLast=id;
     }catch(e){}
   }, 500);
