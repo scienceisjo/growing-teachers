@@ -82,6 +82,11 @@ table.pick{width:100%;border-collapse:collapse;margin-top:16px;font-size:.95rem}
 .pick td:first-child{font-weight:600;white-space:nowrap}
 .pick td q{quotes:"「" "」";color:var(--blue)}
 h3.mini{font-size:1.1rem;margin-top:28px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.modes figure{margin:0}
+.modes img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg2)}
+.modes figcaption{margin-top:6px;font-size:.88rem;line-height:1.4;color:var(--ink2)}
+.modes figcaption b{display:block;color:var(--ink);font-weight:600;font-size:.96rem}
 
 .maker{margin-top:16px;border:1px solid var(--line);border-radius:var(--r3);padding:18px 20px}
 .maker fieldset{border:0;margin:0 0 12px;padding:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -134,6 +139,9 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
   .hero h1{font-size:2rem}
   .three,.cols2{grid-template-columns:1fr}
   .gal{grid-template-columns:repeat(2,1fr)}
+  .modes{grid-template-columns:1fr}
+  .modes figure{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:center}
+  .modes figcaption{margin-top:0}
   .dl{flex-wrap:wrap;gap:4px 14px}
   .dl i{margin-left:0}
   .maker legend{float:none;width:100%;margin-bottom:6px}
@@ -152,6 +160,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
   <nav aria-label="이 페이지 안에서 이동">
     <a class="chip" href="#subjects">과목별 스킬</a>
     <a class="chip" href="#versions">모양과 짜임</a>
+    <a class="chip" href="#study">빈칸과 백지 인출</a>
     <a class="chip" href="#maker">부탁하는 말</a>
     <a class="chip" href="#how">쓰는 순서</a>
     <a class="chip" href="#open">붙여 넣어 열기</a>
@@ -166,7 +175,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
   <ol class="three">
     <li><b>스킬 받기</b>과목 스킬을 받아 Claude에 올립니다. ChatGPT와 Gemini는 채팅용 파일을 받습니다.</li>
     <li><b>자료 첨부하고 부탁하기</b>교과서 쪽이나 학습지를 첨부하고 한 줄을 보냅니다.</li>
-    <li><b>PDF로 저장하기</b>받은 파일을 크롬에서 열어 PDF로 저장합니다.</li>
+    <li><b>PDF로 저장하기</b>받은 파일을 크롬에서 열어 PDF로 저장합니다. 같은 파일에서 빈칸 학습지와 백지 인출 판도 뽑습니다.</li>
   </ol>
 </div></div>
 
@@ -295,7 +304,8 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
       <tr><td>시험 전에 나눠 주는 정리본</td><td>두 단. 왼쪽 단을 채우고 오른쪽 단으로 이어 정리합니다.</td><td>말이 없으면 이 짜임입니다.</td></tr>
       <tr><td>수업 시간에 필기하며 듣는 노트</td><td>필기 칸. 왼쪽 단에만 정리하고 오른쪽은 비워 둡니다. 줄이나 점 모눈을 깔 수 있습니다.</td><td><q>오른쪽은 필기 칸으로 비워 줘</q><br><q>필기 칸에는 줄을 넣어 줘</q></td></tr>
       <tr><td>스스로 묻고 답하는 복습</td><td>코넬 노트. 왼쪽에 질문 칸, 오른쪽에 정리, 아래에 한 줄 요약 칸이 있습니다.</td><td><q>코넬 노트로</q></td></tr>
-      <tr><td>외웠는지 확인하는 쪽지 시험</td><td>빈칸 채우기 판. 형광펜 낱말이 번호 붙은 빈칸이 되고 정답 쪽이 따로 붙습니다.</td><td><q>빈칸 채우기 판도 같이 만들어 줘</q></td></tr>
+      <tr><td>외웠는지 확인하는 쪽지 시험</td><td>파일 맨 위 [빈칸]. 형광펜 낱말이 번호 붙은 빈칸이 되고 정답 쪽이 따로 붙습니다.</td><td>부탁하지 않아도 어느 파일에나 있습니다.</td></tr>
+      <tr><td>아무것도 보지 않고 써 보는 복습</td><td>파일 맨 위 [백지 인출]. 소제목과 질문만 보이고 나머지는 빈 자리가 됩니다.</td><td>부탁하지 않아도 어느 파일에나 있습니다.</td></tr>
     </tbody>
   </table>
   <h3 class="mini">한 쪽에 몰아 담는 짜임</h3>
@@ -308,6 +318,28 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
     </tbody>
   </table>
   <p class="sub">세 짜임은 글자가 작습니다(손글씨 노트 10pt, 깔끔한 정리 8pt 안팎). 만다라트와 가지 지도에는 그림이 들어가지 않으니, 그림이 꼭 있어야 하는 단원은 촘촘 세 단으로 만듭니다.</p>
+</div></section>
+
+<section class="blk" id="study"><div class="wrap">
+  <h2>빈칸과 백지 인출</h2>
+  <p class="sub">받은 단권화 파일을 크롬에서 열면 맨 위에 단추가 있습니다. 같은 파일이 빈칸 학습지와 백지 인출 판으로 바뀌고, 보이는 모습 그대로 PDF로 저장됩니다. AI에게 다시 부탁하지 않습니다.</p>
+  <div class="modes">
+    <figure><img src="try/mode-note.webp" alt="정리본 모드. 통합사회1 문화 변동 단원을 손글씨 두 단으로 정리한 첫 쪽" loading="lazy" width="827" height="1170"><figcaption><b>정리본</b>처음 열리는 모습입니다.</figcaption></figure>
+    <figure><img src="try/mode-blank.webp" alt="빈칸 모드. 같은 쪽에서 형광펜 낱말이 번호 붙은 빈칸으로 바뀐 모습" loading="lazy" width="827" height="1170"><figcaption><b>빈칸</b>형광펜 낱말이 번호 붙은 빈칸이 되고, 맨 뒤에 정답 쪽이 붙습니다.</figcaption></figure>
+    <figure><img src="try/mode-recall.webp" alt="백지 인출 모드. 같은 쪽에서 소제목과 질문만 남고 나머지가 비어 있는 모습" loading="lazy" width="827" height="1170"><figcaption><b>백지 인출</b>소제목과 질문만 보입니다. 글이 있던 자리는 그대로 비어 있습니다.</figcaption></figure>
+  </div>
+  <div class="get"><a class="btn pri" href="try/soc-hand-two.html" target="_blank" rel="noopener">이 예시를 열어 눌러 보기</a><a class="btn" href="try/sci-lined-cornell.html" target="_blank" rel="noopener">코넬 노트 예시</a><a class="btn" href="try/khist-gungseo-tree.html" target="_blank" rel="noopener">가지 지도 예시</a></div>
+  <h3 class="mini">단추가 하는 일</h3>
+  <table class="pick">
+    <thead><tr><th>단추</th><th>하는 일</th><th>함께 고르는 것</th></tr></thead>
+    <tbody>
+      <tr><td>[빈칸]</td><td>형광펜 낱말이 번호 붙은 빈칸이 됩니다. 화면에서는 빈칸을 누르면 답이 보이고, 인쇄하면 빈칸으로 나옵니다.</td><td>첫 글자 힌트<br>그림 속 글자도 가리기<br>정답 쪽도 뽑기</td></tr>
+      <tr><td>[백지 인출]</td><td>소제목만 남기고 나머지를 가립니다. 코넬 노트는 왼쪽 질문 칸이, 가지 지도는 이름표가, 만다라트는 칸의 낱말이 그대로 보입니다.</td><td>질문과 이름표 남기기<br>그림 남기기</td></tr>
+      <tr><td>[고치기]</td><td>글자를 눌러 바로 고칩니다. 낱말을 끌어서 고르고 [형광펜(빈칸 낱말)]을 누르면 그 낱말이 빈칸이 됩니다. 그림 속 글자는 누르면 고치는 창이 뜹니다.</td><td>형광펜(빈칸 낱말)<br>굵게</td></tr>
+      <tr><td>[저장]</td><td>고친 내용을 HTML 파일로 저장합니다. 빈칸이나 백지 인출 모드에서 저장한 파일은 다음에 그 모드로 열립니다.</td><td>저장 창에서 같은 이름을 고르면 덮어씁니다.</td></tr>
+    </tbody>
+  </table>
+  <p class="sub">전에 받은 스킬로 만든 파일에는 이 단추가 없습니다. Claude에 올려 둔 스킬을 지우고 다시 받아 올립니다. 그림을 새로 넣거나 쪽을 늘리는 일은 [고치기]로 되지 않아 AI에게 부탁합니다.</p>
 </div></section>
 
 <section class="blk" id="maker"><div class="wrap">
@@ -347,7 +379,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
       <label class="opt"><input type="radio" name="pad" value="dots"><span>점 모눈</span></label>
     </fieldset>
     <fieldset><legend>더하기</legend>
-      <label class="opt"><input type="checkbox" name="blank"><span>빈칸 채우기 판도</span></label>
+      <label class="opt"><input type="checkbox" name="blank"><span>빈칸 학습지로</span></label>
       <label style="font-size:.9rem;color:var(--ink2)">쪽 수 <input type="number" name="n" min="1" max="8" value="2" aria-label="쪽 수"></label>
     </fieldset>
     <div class="say"><p id="sayText" aria-live="polite"></p><button type="button" class="btn pri" id="sayCopy">복사</button></div>
@@ -364,14 +396,14 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
     <li><b>자료 첨부하고 부탁하기</b><span>새 대화에 교과서 쪽이나 학습지를 첨부하고, 위에서 만든 문장을 보냅니다. PDF, 사진, 붙여 넣은 글 모두 됩니다.</span></li>
     <li><b>PDF로 저장하기</b><span>받은 HTML 파일을 크롬에서 열고 맨 위 [PDF로 저장]을 누릅니다. 대상은 「PDF로 저장」, 여백은 「없음」으로 고릅니다.</span></li>
     <li><b>내용 확인하기</b><span>그림의 개수와 화살표 방향, 예와 발음이 본문과 맞는지 봅니다. AI가 만든 것이라 나눠 주기 전에 한 번은 읽어 봅니다.</span></li>
-    <li><b>모양만 바꾸기</b><span>같은 대화에 「줄노트로도 만들어 줘」, 「빈칸 채우기 판도 만들어 줘」라고 보냅니다. 내용은 그대로 두고 모양과 짜임만 바뀝니다. 「만다라트로도 만들어 줘」, 「가지 지도로도 만들어 줘」라고 보내면 같은 내용을 한 쪽에 다시 담습니다.</span></li>
+    <li><b>모양만 바꾸기</b><span>같은 대화에 「줄노트로도 만들어 줘」, 「코넬 노트로도 만들어 줘」라고 보냅니다. 내용은 그대로 두고 모양과 짜임만 바뀝니다. 빈칸 학습지와 백지 인출 판은 부탁하지 않고 파일 맨 위 단추로 바꿉니다. 「만다라트로도 만들어 줘」, 「가지 지도로도 만들어 줘」라고 보내면 같은 내용을 한 쪽에 다시 담습니다.</span></li>
   </ol>
   <h3 class="mini">ChatGPT나 Gemini 채팅에 파일로 올려 쓸 때</h3>
   <ol class="how">
     <li><b>채팅용 파일 받기</b><span>과목 칸의 [ChatGPT, Gemini 채팅용 파일 받기]를 누릅니다. 결과 예시를 크게 본 화면의 [채팅용 파일 받기]를 누르면 그 모양이 기본값인 파일을 받습니다. txt 파일 하나입니다.</span></li>
     <li><b>파일과 자료를 첨부하고 부탁하기</b><span>새 채팅에 받은 txt 파일과 교과서 쪽을 함께 첨부합니다. 「부탁하는 말 만들기」에서 쓰는 곳을 「ChatGPT, Gemini」로 고른 문장을 보냅니다.</span></li>
     <li><b>받은 코드를 붙여 넣어 열기</b><span>AI 답의 코드 블록에서 [복사]를 누르고, 아래 「붙여 넣어 열기」에 붙여 넣은 뒤 [단권화 열기]를 누릅니다. 종이 모양을 입힌 단권화가 새 창에 열립니다.</span></li>
-    <li><b>PDF로 저장하기</b><span>새 창 맨 위 [PDF로 저장]을 누릅니다. 대상은 「PDF로 저장」, 여백은 「없음」으로 고릅니다.</span></li>
+    <li><b>PDF로 저장하기</b><span>새 창 맨 위 [PDF로 저장]을 누릅니다. 대상은 「PDF로 저장」, 여백은 「없음」으로 고릅니다. 같은 줄의 [빈칸], [백지 인출]을 누른 뒤 저장하면 그 모습으로 나옵니다.</span></li>
     <li><b>고칠 때</b><span>넘친 쪽이 있으면 「붙여 넣어 열기」가 알려 주는 글을 채팅에 그대로 보내고, 다시 받은 코드를 붙여 넣습니다. 모양과 짜임은 AI에게 다시 묻지 않고 「붙여 넣어 열기」에서 바꿉니다.</span></li>
   </ol>
   <h3 class="mini">막혔을 때</h3>
@@ -382,14 +414,17 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
     <dt>한 장 짜임의 글자가 작아서 읽기 어렵습니다.</dt><dd>한 쪽에 담은 내용이 많은 것입니다. 「두 쪽으로 나눠 줘」라고 보냅니다. 깔끔한 정리보다 손글씨 노트 모양이 글자가 큽니다.</dd>
     <dt>ChatGPT나 Gemini가 코드 블록 없이 설명만 줍니다.</dt><dd>「첨부한 스킬 파일대로, 코드 블록 하나에 처음부터 끝까지 담아서 다시 줘」라고 보냅니다.</dd>
     <dt>붙여 넣었는데 쪽 내용이 보이지 않는다고 나옵니다.</dt><dd>코드 블록의 일부만 복사된 것입니다. 답이 중간에 끊겼으면 「이어서 써 줘」라고 보내고, 두 답을 차례로 붙여 넣습니다.</dd>
-    <dt>빈칸 판을 뽑았더니 정답 쪽이 같이 나옵니다.</dt><dd>파일 맨 위 [정답 쪽도 뽑기]를 끄고 다시 저장합니다.</dd>
+    <dt>빈칸으로 뽑았더니 정답 쪽이 같이 나옵니다.</dt><dd>파일 맨 위 [정답 쪽도 뽑기]를 끄고 다시 저장합니다.</dd>
+    <dt>[빈칸]을 눌렀는데 빈칸이 적거나 엉뚱한 낱말에 생깁니다.</dt><dd>빈칸은 형광펜 낱말에서 나옵니다. [고치기]를 누르고 낱말을 끌어서 고른 뒤 [형광펜(빈칸 낱말)]을 누릅니다. 형광펜 낱말 안을 누르고 같은 단추를 누르면 형광펜이 풀립니다.</dd>
+    <dt>파일 맨 위에 [빈칸], [백지 인출] 단추가 없습니다.</dt><dd>전에 받은 스킬로 만든 파일입니다. 스킬을 다시 받아 올리고, 같은 대화에 「새 스킬로 다시 묶어 줘」라고 보냅니다.</dd>
+    <dt>[저장]을 눌렀는데 원래 파일이 그대로입니다.</dt><dd>저장 창에서 원래 파일을 고르면 덮어씁니다. 저장 창이 뜨지 않는 브라우저에서는 내려받기 폴더에 새 파일로 저장됩니다.</dd>
   </dl>
   <p class="sub" style="margin-top:22px">연수에서 다룬 과정은 <a href="../lecture-board-ai/#snwhy">「단권화가 만들어지는 원리」</a>에 있습니다.</p>
 </div></section>
 
 <section class="blk" id="open"><div class="wrap">
   <h2>붙여 넣어 열기</h2>
-  <p class="sub">ChatGPT나 Gemini가 준 코드를 붙여 넣으면 종이 모양을 입혀 새 창에 엽니다. 모양과 짜임은 여기서 바꿔 다시 열 수 있습니다.</p>
+  <p class="sub">ChatGPT나 Gemini가 준 코드를 붙여 넣으면 종이 모양을 입혀 새 창에 엽니다. 모양과 짜임은 여기서 바꿔 다시 열 수 있습니다. 열린 단권화에도 [빈칸], [백지 인출], [고치기], [저장] 단추가 있습니다.</p>
   <form class="maker" id="op" onsubmit="return false">
     <textarea id="opSrc" rows="6" spellcheck="false" aria-label="AI가 준 쪽 내용" placeholder="AI 답의 코드 블록에서 [복사]를 누르고 여기에 붙여 넣습니다."></textarea>
     <fieldset><legend>모양</legend>
@@ -415,7 +450,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
       <label class="opt"><input type="radio" name="opad" value="dots"><span>점 모눈</span></label>
     </fieldset>
     <fieldset><legend>더하기</legend>
-      <label class="opt"><input type="checkbox" name="oblank"><span>빈칸 채우기 판</span></label>
+      <label class="opt"><input type="checkbox" name="oblank"><span>빈칸 모드로 열기</span></label>
     </fieldset>
     <div class="get"><button type="button" class="btn pri" id="opGo">단권화 열기</button><button type="button" class="btn" id="opSave">HTML 파일로 저장</button><span class="gmsg" id="opMsg" aria-live="polite"></span></div>
     <div class="oplog" id="opLog" hidden><p id="opLogT"></p><button type="button" class="btn" id="opLogCopy">복사</button></div>
@@ -446,7 +481,7 @@ const VAR=[
   {t:'clean-memo-lines',style:'clean',name:'필기 칸에 줄',n:2,o:{layout:'memo',pad:'lines'}},
   {t:'mono-memo-dots',style:'mono',name:'필기 칸에 점 모눈',n:2,o:{layout:'memo',pad:'dots'}},
   {t:'lined-cornell',style:'lined',name:'코넬 노트',n:2,o:{layout:'cornell'}},
-  {t:'clean-blank',style:'clean',name:'빈칸 채우기 판',n:3,o:{layout:'two',blank:true}},
+  {t:'clean-blank',style:'clean',name:'빈칸 학습지',n:3,o:{layout:'two',blank:true}},
   {t:'hand-dense',style:'hand',name:'촘촘 세 단',n:1,o:{layout:'dense',n:1}},
   {t:'clean-dense',style:'clean',name:'촘촘 세 단',n:1,o:{layout:'dense',n:1}},
   {t:'hand-mandal',style:'hand',name:'만다라트',n:1,o:{layout:'mandal',n:1}},
@@ -476,7 +511,7 @@ function say(o){
   }
   if(o.layout==='cornell') s+=' 코넬 노트 짜임으로 왼쪽에 질문 칸을 넣어 줘.';
   if(ONE[o.layout]) s+=' 짜임은 '+ONE[o.layout]+'로 해 줘.';
-  if(o.blank) s+=' 빈칸 채우기 판도 같이 만들어 줘.';
+  if(o.blank) s+=o.ai==='chat'?' 빈칸 학습지로도 쓸 거라 외워서 쓸 낱말에 형광펜을 빠짐없이 붙여 줘.':' 빈칸 학습지로 쓸 거라 빈칸 모드로 열리게 해 줘.';
   return s+' 첨부한 자료로 '+(o.n||2)+'쪽만.';
 }
 function copy(text,btn){
@@ -562,15 +597,15 @@ const KO={sci:'통합과학',soc:'통합사회',kor:'국어문법',gen:'기본'}
 /* 고른 것(o: style, layout, pad, blank)을 글과 파일 이름으로 */
 const presetOf=o=>({style:o.style,layout:o.layout||'two',pad:o.layout==='memo'&&PADN[o.pad]?o.pad:'blank',blank:!!o.blank});
 const presetTail=p=>p.style+'-'+p.layout+(p.pad!=='blank'?'-'+p.pad:'')+(p.blank?'-blank':'');
-const presetKo=p=>STYLE[p.style]+'_'+LAYOUT[p.layout].replace(/ /g,'')+(p.pad!=='blank'?'_'+PADN[p.pad].replace(/ /g,''):'')+(p.blank?'_빈칸판':'');
+const presetKo=p=>STYLE[p.style]+'_'+LAYOUT[p.layout].replace(/ /g,'')+(p.pad!=='blank'?'_'+PADN[p.pad].replace(/ /g,''):'')+(p.blank?'_빈칸학습지':'');
 function presetText(p,chat){
   const k=chat?(a,b)=>'`'+a+'='+b+'`':(a,b)=>'`--'+a+' '+b+'`';
   let s='## 이 '+(chat?'파일':'스킬')+'의 기본 모양과 짜임\n\n선생님이 결과 예시를 보고 고른 판입니다. 기본값은 **모양 '+STYLE[p.style]+'('+k('style',p.style)+'), 짜임 '+LAYOUT[p.layout]+'('+k('layout',p.layout)+')';
   if(p.pad!=='blank') s+=', 필기 칸 '+PADN[p.pad]+'('+k('pad',p.pad)+')';
   s+='**입니다. 선생님이 다른 모양이나 짜임을 말하지 않으면 묻지 않고 '+(chat?'첫 줄 주석에 이 값을 적습니다.':'이 값으로 만듭니다.')+' 아래 표의 「따로 말이 없을 때」는 이 값으로 바꿔 읽습니다.';
   if(!chat) s+=' `assets/preset.json`에도 같은 값이 있어서 `build.py`를 옵션 없이 돌리면 이 모양과 짜임이 됩니다.';
-  if(p.blank) s+=chat?' 선생님이 빈칸 채우기 판을 쓸 것이므로 외워서 쓸 낱말에 `hl`을 빠짐없이 붙이고, 보고에 「붙여 넣어 열기에서 [빈칸 채우기 판]을 켜면 빈칸 판이 나온다」고 적습니다.'
-                     :' 정리본과 함께 빈칸 채우기 판(`--blank`)도 만들어 두 파일을 건넵니다.';
+  if(p.blank) s+=chat?' 선생님이 빈칸 학습지로 쓸 것이므로 외워서 쓸 낱말에 `hl`을 빠짐없이 붙이고, 보고에 「열린 화면 맨 위 [빈칸]을 누르면 빈칸 학습지가 된다」고 적습니다.'
+                     :' 선생님이 빈칸 학습지로 쓸 것이므로 `--blank`를 붙여 빈칸 모드로 열리는 파일을 건넵니다.';
   return s+' 다른 모양과 짜임도 말하면 그대로 만듭니다.';
 }
 const ZIPKIT=(()=>{

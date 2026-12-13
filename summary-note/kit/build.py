@@ -9,8 +9,9 @@
 - --layout 짜임: two(두 단, 기본) · memo(필기 칸: 왼쪽 단에만 정리, 오른쪽은 학생이 쓰는 칸) · cornell(코넬 노트: 왼쪽 질문 칸 + 정리 + 아래 한 줄 요약)
            한 장 짜임: dense(촘촘 세 단) · mandal(만다라트) · tree(가지 지도)
 - --pad    필기 칸 채움(memo 일 때): blank(빈칸, 기본) · lines(줄) · dots(점 모눈)
-           옵션을 빼면 hand · two 입니다(assets/preset.json 이 있으면 거기 적힌 모양과 짜임).
-- --blank  빈칸 채우기 판: 형광펜 낱말(class="hl")을 번호 붙은 빈칸으로 바꾸고 마지막에 정답 쪽을 붙입니다.
+           옵션을 빼면 hand · two 입니다(assets/preset.json 이 있으면 거기 적힌 모양과 짜임, 빈칸 모드로 열기).
+- --blank  빈칸 모드로 열리는 파일: 결과 화면이 형광펜 낱말(class="hl")을 번호 붙은 빈칸으로 바꾸고 마지막에 정답 쪽을 붙입니다.
+           결과 화면 위의 [정리본] [빈칸] [백지 인출] 단추로 언제든 바꿀 수 있으니, 이 옵션은 처음 열리는 모드만 정합니다.
 - --unit: 위 띠 왼쪽(대단원 이름), --by: 위 띠 오른쪽(만든 사람 표시, 없으면 비움)
 - --foot: 아래 띠 왼쪽(학년·과목과 짧은 한 줄)
 - --merge-title: 촘촘 세 단으로 여러 쪽을 한 쪽에 합칠 때 쓸 큰 제목(단원 이름). 없으면 쪽 제목을 쉼표로 잇습니다.
@@ -22,7 +23,6 @@
 import argparse
 import html
 import json
-import math
 import re
 import sys
 from pathlib import Path
@@ -72,7 +72,6 @@ CIRC = '①②③④⑤⑥⑦⑧⑨⑩'
 SEC = re.compile(r'<section\s+class="page([^"]*)"([^>]*)>(.*?)</section>', re.S)
 ATTR = re.compile(r'data-(\w+)="([^"]*)"')
 TAG = re.compile(r'<[^>]+>')
-HL = re.compile(r'<span class="hl">([^<]+)</span>')
 SECDIV = re.compile(r'<div class="sec"([^>]*)>')
 
 
@@ -109,12 +108,6 @@ def estimate(body, L, col_mm):
             if n:
                 mm += L['line_mm'] * max(1, -(-n // chars))
     return mm
-
-
-def blank_width(t):
-    """빈칸 너비(전각 공백 개수). 한글·한자는 1, 그 밖의 글자는 0.55 로 셉니다."""
-    w = sum(1.0 if ord(ch) > 0x2E7F else 0.55 for ch in html.unescape(t).strip())
-    return max(3, math.ceil(w * 1.15 + 0.5))
 
 
 def wrap_jamo(body):
@@ -365,7 +358,7 @@ def main():
     ap.add_argument('--style', choices=list(LAYOUT), default=pick('style', LAYOUT, 'hand'))
     ap.add_argument('--layout', choices=list(LAYOUT_NAME), default=pick('layout', LAYOUT_NAME, 'two'))
     ap.add_argument('--pad', choices=['blank', 'lines', 'dots'], default=pick('pad', ('blank', 'lines', 'dots'), 'blank'))
-    ap.add_argument('--blank', action='store_true')
+    ap.add_argument('--blank', action=argparse.BooleanOptionalAction, default=pre.get('blank') is True)   # preset.json 에 blank 가 있으면 기본으로 켜짐(--no-blank 로 끔)
     ap.add_argument('--unit', default='')
     ap.add_argument('--by', default='')
     ap.add_argument('--foot', default='')
@@ -389,7 +382,6 @@ def main():
     out_pages = []
     kinds = []    # 쪽마다 실제로 쓴 짜임
     small_fig = False
-    answers = []  # (쪽 번호, 큰 제목, [(번호, 답)])
     blank_no = 0
 
     def band(i, label=None):
@@ -448,19 +440,7 @@ def main():
             look.append(f'{i}쪽: 절반쯤 비었습니다(어림 {est:.0f}mm / {cap:.0f}mm). 결과 화면이 글자와 간격을 늘려 채우지만 많이 비면 성겨 보입니다. 자료 안의 개념을 비교 표나 그림으로 더 풀 수 있으면 풀고, 자료가 적으면 그대로 둡니다(자료 밖 내용으로 채우지 않음).')
 
         if a.blank:
-            got = []
-
-            def to_blank(m):
-                nonlocal blank_no
-                blank_no += 1
-                got.append((blank_no, m.group(1).strip()))
-                return f'<span class="bl"><i>{blank_no}</i>' + '&emsp;' * blank_width(m.group(1)) + '</span>'
-
-            body = HL.sub(to_blank, body)
-            if re.search(r'<span class="hl">', body):
-                look.append(f'{i}쪽: 형광펜 낱말(hl) 안에 다른 태그가 있어 빈칸으로 바꾸지 못한 곳이 있습니다. hl 안에는 글자만 씁니다.')
-            if got:
-                answers.append((i, title, got))
+            blank_no += len(re.findall(r'<span class="hl">', body))
 
         if a.style == 'mono':
             body = re.sub(r'<svg.*?</svg>', lambda m: re.sub(
@@ -492,26 +472,12 @@ def main():
             '</section>'
         )
 
-    if a.blank:
-        if not answers:
-            look.append('빈칸으로 바꿀 형광펜 낱말(class="hl")이 하나도 없습니다. 외워야 할 낱말에 hl 을 붙입니다.')
-        else:
-            body = ''
-            for i, title, got in answers:
-                items = ''.join(f'<li><i>{n}</i>{t}</li>' for n, t in got)
-                body += f'<div class="sec"><h2><span>{i}쪽 · {title}</span></h2><ol class="ans">{items}</ol></div>\n'
-            body = wrap_jamo(body)
-            out_pages.append(
-                '<section class="page answers">\n' + band(0, '정답')
-                + f'  <div class="head"><h1>빈칸 정답</h1><small>선생님용 · 빈칸 {blank_no}개</small></div>\n'
-                + f'  <div class="cols">\n{body}  </div>\n'
-                + f'  <div class="foot"><span>{html.escape(a.foot)}</span><span>정답</span></div>\n'
-                '</section>'
-            )
+    if a.blank and not blank_no:
+        look.append('빈칸으로 바꿀 형광펜 낱말(class="hl")이 하나도 없습니다. 외워야 할 낱말에 hl 을 붙입니다.')
 
     doc = TEMPLATE.read_text('utf-8')
     title = a.title or (a.unit + ' 단권화' if a.unit else '단권화')
-    body_cls = a.style + (' blank' if a.blank else '')
+    body_cls = a.style + ('" data-start="blank' if a.blank else '')   # 빈칸 모드로 열리게(빈칸과 정답 쪽은 결과 화면이 만든다)
     # 이 모양이 쓰지 않는 글꼴 줄은 뺀다(data-for 가 없는 줄은 모든 모양이 쓴다)
     doc = re.sub(r'<link rel="stylesheet" data-for="([^"]*)"[^>]*>\n?',
                  lambda m: m.group(0) if a.style in m.group(1).split() else '', doc)
@@ -528,7 +494,7 @@ def main():
     if a.layout == 'memo' and a.pad != 'blank':
         desc += ' (필기 칸에 ' + {'lines': '줄', 'dots': '점 모눈'}[a.pad] + ')'
     if a.blank:
-        desc += f' · 빈칸 {blank_no}개 + 정답 쪽'
+        desc += f' · 빈칸 모드로 열림(빈칸 {blank_no}개 + 정답 쪽)'
     print(desc)
     for m in notes:
         print('[알림]', m)

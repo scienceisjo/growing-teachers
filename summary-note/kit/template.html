@@ -358,20 +358,49 @@ body.round .tree>ul>li:nth-child(4n+3){--c:#c98a00;--t:#fff3c4}
 body.round .tree>ul>li:nth-child(4n){--c:#d9694f;--t:#ffe6dc}
 /* ══ 새 모양 끝 ══ */
 
+/* 공부 모드: 화면 위 단추로 바꾸고 그대로 인쇄합니다 */
+.bl{position:relative}
+@media screen{
+  body.blank .bl{cursor:pointer}
+  .bl.show{color:transparent;border-bottom-color:var(--ink)}
+  .bl.show::after{content:attr(data-a);position:absolute;left:0;right:0;top:0;text-align:center;white-space:nowrap;color:var(--red);font-weight:700}
+  body.editing [contenteditable]{outline:1px dashed rgba(47,111,208,.5);outline-offset:1px;border-radius:2px}
+  body.editing [contenteditable]:focus{outline:2px solid #2f6fd0}
+  body.editing .fig svg text{cursor:pointer}
+}
+body.blank.figblank .fig svg text{visibility:hidden}
+/* 백지 인출: 소제목만 남기고 자리는 그대로 둡니다(쪽 수가 달라지지 않음) */
+body.recall .cols>.sec{position:relative}
+body.recall .cols>.sec>:not(h2):not(.rq){visibility:hidden}
+body.recall .tree ul ul li>*{visibility:hidden}
+body.recall .mandal .mg:not(.core)>div:not(.mt)>*{visibility:hidden}
+body.recall.hint .cols>.sec>aside,body.recall.hint .tree ul ul li>b,body.recall.hint .mandal .mg:not(.core)>div:not(.mt)>b{visibility:visible}
+body.recall.keepfig .cols .fig{visibility:visible}
+.rq{display:none;position:absolute;left:0;right:0;margin:0;padding:0 .2em;font-size:.86em;line-height:1.35;color:#555;pointer-events:none}
+body.recall.hint .rq{display:block}
 /* 화면에서만 보이는 것 */
 .bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:#fff;border-bottom:1px solid #ccc;font:14px/1.4 'Pretendard','Malgun Gothic',sans-serif}
 .bar button{font:inherit;padding:6px 14px;border:1px solid #2f6fd0;background:#2f6fd0;color:#fff;border-radius:6px;cursor:pointer}
 .bar .msg{color:#444}
 .bar .msg.bad{color:#c0392b;font-weight:700}
 .bar label{display:none;align-items:center;gap:5px;color:#222}
-body.blank .bar label{display:inline-flex}
 body.noans .page.answers{display:none}
+.bar .seg{display:inline-flex}
+.bar .seg button{background:#fff;color:#2f6fd0;border-radius:0;margin-left:-1px}
+.bar .seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.bar .seg button:last-child{border-radius:0 6px 6px 0}
+.bar .seg button.on,.bar button.sub.on{background:#2f6fd0;color:#fff}
+.bar button.sub{background:#fff;color:#2f6fd0}
+.bar .opts{display:none;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .opts label{display:inline-flex}
+body.blank .bar .opts[data-for=blank],body.recall .bar .opts[data-for=recall],body.editing .bar .opts[data-for=edit]{display:inline-flex}
+.bar .msg{flex-basis:100%;text-align:center}
 .page.over{outline:3px solid #c0392b}
 @media print{body{background:#fff}.bar{display:none}.page{margin:0;break-after:page}.page.over{outline:0}}
 </style>
 </head>
 <body class="{{STYLE}}">
-<div class="bar"><button type="button" onclick="print()">PDF로 저장</button><label><input type="checkbox" id="ansT" checked> 정답 쪽도 뽑기</label><span class="msg" id="msg">인쇄 창에서 대상을 「PDF로 저장」, 여백을 「없음」으로 고릅니다.</span></div>
+<div class="bar"><span class="seg" id="modes"><button type="button" data-mode="note" class="on">정리본</button><button type="button" data-mode="blank">빈칸</button><button type="button" data-mode="recall">백지 인출</button></span><span class="opts" data-for="blank"><label><input type="checkbox" id="optHint"> 첫 글자 힌트</label><label><input type="checkbox" id="optFig"> 그림 속 글자도 가리기</label><label><input type="checkbox" id="ansT" checked> 정답 쪽도 뽑기</label><button type="button" class="sub" id="showAll">답 모두 보기</button></span><span class="opts" data-for="recall"><label><input type="checkbox" id="optCue" checked> 질문과 이름표 남기기</label><label><input type="checkbox" id="optKeep"> 그림 남기기</label></span><span class="opts" data-for="edit"><button type="button" class="sub" id="hlBtn">형광펜(빈칸 낱말)</button><button type="button" class="sub" id="boldBtn">굵게</button></span><button type="button" class="sub" id="editBtn">고치기</button><button type="button" class="sub" id="saveBtn">저장</button><button type="button" onclick="print()">PDF로 저장</button><span class="msg" id="msg">인쇄 창에서 대상을 「PDF로 저장」, 여백을 「없음」으로 고릅니다.</span></div>
 
 {{PAGES}}
 
@@ -485,6 +514,158 @@ function fitPages(){
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(fitPages,60));
 addEventListener('beforeprint',fitPages);
 (function(){ const t=document.getElementById('ansT'); if(t) t.addEventListener('change',()=>document.body.classList.toggle('noans',!t.checked)); })();
+/* 공부 모드(정리본, 빈칸, 백지 인출)와 고치기, 저장. 틀이 하는 일이니 고치지 않습니다.
+   빈칸: 형광펜 낱말(class="hl")을 번호 붙은 빈칸으로 바꾸고 맨 뒤에 정답 쪽을 붙입니다. 화면에서는 빈칸을 누르면 답이 보이고, 인쇄하면 빈칸으로 나옵니다.
+   백지 인출: 소제목(과 질문, 이름표)만 남기고 나머지를 가립니다. 자리는 그대로라 쪽 수가 달라지지 않습니다.
+   고치기: 글자를 눌러 고칩니다. [저장]을 누르면 고친 내용이 담긴 HTML 파일이 남습니다.
+   <body data-start="blank"> 나 "recall" 이면 그 모드로 열립니다. */
+(function(){
+  const B=document.body, $=id=>document.getElementById(id);
+  const MSG0=$('msg').textContent;
+  const TIP={note:MSG0, blank:'빈칸을 누르면 답이 보입니다. 인쇄하면 빈칸으로 나옵니다.', recall:'소제목만 보이게 가렸습니다. 인쇄해서 빈 곳에 써 넣습니다.',
+             edit:'글자를 눌러 고칩니다. 낱말을 끌어서 고르고 [형광펜(빈칸 낱말)]을 누르면 빈칸이 될 낱말이 됩니다. 그림 속 글자는 누르면 고치는 창이 뜹니다.'};
+  let mode='note', editing=false, dirty=false, timer=0, noteOk=true;
+  const kept=new Map();
+  const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const say=t=>{ const m=$('msg'); if(m.classList.contains('bad')) return; m.textContent=t; };
+  const width=t=>{ let w=0; for(const ch of t) w+=ch.codePointAt(0)>0x2E7F?1:0.55; return w; };
+  const pages=()=>[...document.querySelectorAll('.page:not(.answers)')];
+  /* 쪽을 다시 맞추고, 넘침이 풀렸으면 빨간 안내를 거둡니다 */
+  const fit=()=>{ fitPages(); const m=$('msg'); if(!m.classList.contains('bad')) return;
+    if(!document.querySelector('.page.over')){ m.className='msg'; m.textContent=TIP[editing?'edit':mode]; }
+    else if(mode==='blank'&&noteOk) m.textContent='빈칸이 낱말보다 넓어 넘치는 쪽이 있습니다. [고치기]에서 형광펜 낱말을 줄이거나 문장을 줄입니다.'; };
+
+  function blankOn(scale){
+    let no=0; const hint=$('optHint').checked, all=[];
+    pages().forEach((pg,pi)=>{
+      const got=[];
+      pg.querySelectorAll('span.hl').forEach(h=>{
+        const a=h.textContent.trim(); if(!a) return;
+        no++; got.push([no,h.innerHTML]); kept.set(h,h.innerHTML);
+        const n=Math.max(3,Math.ceil(width(a)*1.15*scale+0.5));
+        h.dataset.a=a; h.className='bl';
+        h.innerHTML='<i>'+no+'</i>'+(hint?esc([...a][0])+'\u2003'.repeat(Math.max(2,n-1)):'\u2003'.repeat(n));
+      });
+      const h1=pg.querySelector('.head h1');
+      if(got.length) all.push('<div class="sec"><h2><span>'+(pi+1)+'쪽 · '+esc(h1?h1.textContent:'')+'</span></h2><ol class="ans">'+got.map(([n,t])=>'<li><i>'+n+'</i>'+t+'</li>').join('')+'</ol></div>');
+    });
+    const ps=pages(); if(!no||!ps.length) return no;
+    const unit=ps[0].querySelector('.band span'), foot=ps[0].querySelector('.foot span');
+    const sec=document.createElement('section'); sec.className='page answers';
+    sec.innerHTML='<div class="band"><span>'+esc(unit?unit.textContent:'')+'</span><span>정답</span></div><div class="head"><h1>빈칸 정답</h1><small>선생님용 · 빈칸 '+no+'개</small></div><div class="cols">'+all.join('')+'</div><div class="foot"><span>'+esc(foot?foot.textContent:'')+'</span><span>정답</span></div>';
+    ps[ps.length-1].after(sec);
+    return no;
+  }
+  function blankOff(){
+    document.querySelectorAll('.bl[data-a]').forEach(h=>{ h.innerHTML=kept.has(h)?kept.get(h):esc(h.dataset.a); h.className='hl'; delete h.dataset.a; });
+    kept.clear();
+    document.querySelectorAll('.page.answers').forEach(x=>x.remove());
+    $('showAll').classList.remove('on'); $('showAll').textContent='답 모두 보기';
+  }
+  /* 빈칸이 낱말보다 넓어 쪽이 넘치면 빈칸 너비를 줄여 다시 맞춥니다 */
+  function blankFit(){
+    let n=0;
+    for(const sc of [1,.8,.62]){ blankOff(); n=blankOn(sc); fit(); if(!pages().some(p=>p.classList.contains('over'))) break; }
+    return n;
+  }
+  function hints(){
+    document.querySelectorAll('.rq').forEach(x=>x.remove());
+    if(mode!=='recall') return;
+    document.querySelectorAll('.cols:not(.cornell)>.sec[data-cue]').forEach(sec=>{
+      const h=sec.querySelector(':scope>h2'); if(!h) return;
+      const p=document.createElement('p'); p.className='rq';
+      p.textContent=sec.dataset.cue.split('|').map(x=>x.trim()).filter(Boolean).join('   ');
+      sec.append(p); p.style.top=(h.offsetTop+h.offsetHeight+3)+'px';
+    });
+  }
+  function setMode(m){
+    if(editing&&m!=='note') editOff();
+    if(mode==='blank') blankOff();
+    if(mode==='note') noteOk=!document.querySelector('.page.over');
+    mode=m;
+    B.classList.toggle('blank',m==='blank'); B.classList.toggle('recall',m==='recall');
+    B.classList.toggle('hint',m==='recall'&&$('optCue').checked); B.classList.toggle('keepfig',m==='recall'&&$('optKeep').checked);
+    B.classList.toggle('figblank',m==='blank'&&$('optFig').checked);
+    document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+    let n=1; if(m==='blank') n=blankFit(); else fit();
+    hints();
+    say(m==='blank'&&!n?'형광펜 낱말이 없어 빈칸이 생기지 않았습니다. [고치기]에서 낱말을 고르고 [형광펜(빈칸 낱말)]을 누릅니다.':TIP[m]);
+  }
+  const EDIT='.head h1,.head small,.band span:first-child,.foot span:first-child,.cols>.sec,.mandal .mg>div,.tree .rt,.tree li>b,.tree li>span';
+  function editOn(){
+    if(mode!=='note') setMode('note');
+    editing=true; B.classList.add('editing'); $('editBtn').classList.add('on'); $('editBtn').textContent='고치기 끝';
+    document.querySelectorAll(EDIT).forEach(e=>{ e.contentEditable='true'; });
+    say(TIP.edit);
+  }
+  function editOff(){
+    editing=false; B.classList.remove('editing'); $('editBtn').classList.remove('on'); $('editBtn').textContent='고치기';
+    document.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+    fit(); say(dirty?'고친 내용은 [저장]을 눌러야 파일에 들어갑니다.':TIP[mode]);
+  }
+  function mark(cls,tag){
+    const sel=getSelection(); if(!sel.rangeCount) return say('고칠 글자를 먼저 고릅니다.');
+    const r=sel.getRangeAt(0); let n=r.commonAncestorContainer; n=n.nodeType===1?n:n.parentElement;
+    if(!n||!n.closest('[contenteditable]')) return say('고칠 글자를 먼저 고릅니다.');
+    const old=n.closest(cls?tag+'.'+cls:tag);
+    if(old&&!old.hasAttribute('contenteditable')&&old.closest('[contenteditable]')){ old.replaceWith(document.createTextNode(old.textContent)); }
+    else{
+      if(r.collapsed) return say('낱말을 끌어서 고른 뒤 누릅니다.');
+      if(r.startContainer!==r.endContainer||r.startContainer.nodeType!==3) return say('한 문장 안에서, 꾸밈이 없는 글자만 고릅니다.');
+      const el=document.createElement(tag); if(cls) el.className=cls; r.surroundContents(el); sel.removeAllRanges();
+    }
+    dirty=true; clearTimeout(timer); timer=setTimeout(fit,200);
+  }
+  const unset=(root,sel,props)=>root.querySelectorAll(sel).forEach(x=>{ props.forEach(p=>x.style.removeProperty(p)); if(!x.getAttribute('style')) x.removeAttribute('style'); });
+  async function save(){
+    const keep=mode, was=editing; if(was) editOff(); if(keep!=='note') setMode('note');
+    const d=document.documentElement.cloneNode(true);
+    /* 쪽 맞춤이 화면에서 붙인 값은 빼고 저장합니다(다시 열면 새로 맞춥니다) */
+    d.querySelectorAll('.page').forEach(x=>{ x.classList.remove('over'); x.removeAttribute('data-k'); });
+    unset(d,'.cols,.pad,.mandal,.tree',['font-size']); unset(d,'.sec',['--g']); unset(d,'.fig,ol.flow,table.grid',['margin-top','margin-bottom']);
+    const body=d.querySelector('body'); body.classList.remove('editing','blank','recall','hint','keepfig','figblank','noans');
+    if(keep==='note') body.removeAttribute('data-start'); else body.setAttribute('data-start',keep);
+    d.querySelectorAll('.rq').forEach(x=>x.remove());
+    const m=d.querySelector('#msg'); m.className='msg'; m.textContent=MSG0;
+    const html='<!DOCTYPE html>\n'+d.outerHTML+'\n';
+    if(keep!=='note') setMode(keep); if(was) editOn();
+    let name=''; try{ name=decodeURIComponent(location.pathname.split('/').pop()||''); }catch(e){}
+    if(!/\.html?$/i.test(name)) name=(document.title||'단권화').replace(/[\\/:*?"<>|]/g,' ').trim()+'.html';
+    try{
+      if(window.showSaveFilePicker){
+        const h=await showSaveFilePicker({suggestedName:name,types:[{description:'HTML 문서',accept:{'text/html':['.html']}}]});
+        const w=await h.createWritable(); await w.write(html); await w.close(); dirty=false; say('저장했습니다. 파일 이름은 '+h.name+' 입니다.'); return;
+      }
+    }catch(e){ if(e&&e.name==='AbortError') return; }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'})); a.download=name; document.body.append(a); a.click(); a.remove();
+    dirty=false; say(name+' 파일로 내려받았습니다.');
+  }
+  document.querySelectorAll('#modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+  $('editBtn').addEventListener('click',()=>editing?editOff():editOn());
+  $('saveBtn').addEventListener('click',save);
+  $('hlBtn').addEventListener('mousedown',e=>e.preventDefault()); $('hlBtn').addEventListener('click',()=>mark('hl','span'));
+  $('boldBtn').addEventListener('mousedown',e=>e.preventDefault()); $('boldBtn').addEventListener('click',()=>mark('','b'));
+  $('optHint').addEventListener('change',()=>{ if(mode==='blank') setMode('blank'); });
+  $('optFig').addEventListener('change',e=>B.classList.toggle('figblank',mode==='blank'&&e.target.checked));
+  $('optCue').addEventListener('change',e=>B.classList.toggle('hint',mode==='recall'&&e.target.checked));
+  $('optKeep').addEventListener('change',e=>B.classList.toggle('keepfig',mode==='recall'&&e.target.checked));
+  $('showAll').addEventListener('click',e=>{ const on=!e.target.classList.contains('on'); e.target.classList.toggle('on',on); e.target.textContent=on?'답 모두 가리기':'답 모두 보기';
+    document.querySelectorAll('.bl[data-a]').forEach(b=>b.classList.toggle('show',on)); });
+  document.addEventListener('click',e=>{ const t=e.target; if(!t.closest) return;
+    const b=t.closest('.bl[data-a]'); if(b&&mode==='blank') return void b.classList.toggle('show');
+    const x=editing&&t.closest('.fig svg text');
+    if(x){ const el=t.closest('tspan')||x; if(el.children.length) return;
+      let v=null; try{ v=prompt('그림 속 글자를 고칩니다.',el.textContent); }catch(err){}
+      if(v!==null&&v!==el.textContent){ el.textContent=v; dirty=true; } } });
+  document.addEventListener('input',e=>{ if(!editing) return; dirty=true;
+    const t=e.target.closest&&e.target.closest('.band span:first-child,.foot span:first-child');
+    if(t){ const sel=t.parentElement.className==='band'?'.band span:first-child':'.foot span:first-child'; document.querySelectorAll(sel).forEach(x=>{ if(x!==t) x.textContent=t.textContent; }); }
+    clearTimeout(timer); timer=setTimeout(fit,400); });
+  document.addEventListener('paste',e=>{ if(!editing) return; e.preventDefault(); document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain')); });
+  addEventListener('beforeprint',hints); addEventListener('resize',hints);
+  addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{ const st=B.dataset.start; if(st==='blank'||st==='recall') setMode(st); },160));
+})();
 </script>
 </body>
 </html>
