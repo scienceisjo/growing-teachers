@@ -63,6 +63,9 @@ section.blk>.wrap>.sub{color:var(--ink2);margin-top:6px;max-width:40em}
 .dl b{color:var(--blue);font-size:1.05rem}
 .dl span{color:var(--ink2);font-size:.88rem}
 .dl i{margin-left:auto;font-style:normal;font-weight:700;color:var(--blue);white-space:nowrap}
+.dl.alt{border-color:var(--line);background:#fff;margin-top:8px}
+.dl.alt:hover{background:var(--bg2)}
+.dl.alt b{color:var(--ink);font-size:1rem}
 .exh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
 .exh h3{font-size:1.1rem}
 .exh p{color:var(--ink2);font-size:.9rem}
@@ -96,6 +99,12 @@ h3.mini{font-size:1.1rem;margin-top:28px}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.pri:hover{background:var(--blue-h)}
 
+.get{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gmsg{font-size:.88rem;color:var(--ink2)}
+.maker .note{margin-top:8px;font-size:.88rem;color:var(--ink2)}
+.maker textarea{display:block;width:100%;min-height:8.5em;margin-bottom:14px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r2);font:inherit;font-size:.88rem;line-height:1.5;color:var(--ink);resize:vertical}
+.oplog{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:var(--bg2);border-radius:var(--r2);padding:12px 14px}
+.oplog p{flex:1;font-size:.92rem;white-space:pre-wrap}
 ol.how{margin-top:16px;counter-reset:n}
 ol.how li{counter-increment:n;position:relative;padding:0 0 14px 2.4em}
 ol.how li::before{content:counter(n);position:absolute;left:0;top:.1em;display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;border:1px solid var(--ink3);font-size:.86em;font-weight:700;color:var(--ink2)}
@@ -111,6 +120,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
 .lbh h3{font-size:1.02rem;margin-right:auto}
 .lbs{padding:12px 16px 0;font-size:.95rem;color:var(--ink2)}
 .lbs q{quotes:"「" "」";color:var(--ink)}
+.lbs.lbn{padding-top:6px;font-size:.86rem}
 .lbp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;padding:14px 16px 18px;background:var(--bg2);margin-top:12px}
 .lbp img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
 
@@ -144,6 +154,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
     <a class="chip" href="#versions">모양과 짜임</a>
     <a class="chip" href="#maker">부탁하는 말</a>
     <a class="chip" href="#how">쓰는 순서</a>
+    <a class="chip" href="#open">붙여 넣어 열기</a>
   </nav>
 </div></header>
 
@@ -151,9 +162,9 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
 <div class="hero"><div class="wrap">
   <p class="eyebrow">교과서 쪽과 학습지로 만드는 A4 정리 노트</p>
   <h1>단권화 스킬 모음</h1>
-  <p class="lead">단원 자료를 첨부하고 한 줄로 부탁하면 인쇄해서 나눠 줄 정리 노트가 나옵니다. 과목마다 스킬을 따로 만들어 두었습니다.</p>
+  <p class="lead">단원 자료를 첨부하고 한 줄로 부탁하면 인쇄해서 나눠 줄 정리 노트가 나옵니다. 과목마다 스킬을 따로 만들어 두었습니다. Claude에는 스킬로 올리고, ChatGPT와 Gemini에는 채팅에 파일로 첨부합니다.</p>
   <ol class="three">
-    <li><b>스킬 받아 올리기</b>과목 스킬을 받아 Claude에 올립니다.</li>
+    <li><b>스킬 받기</b>과목 스킬을 받아 Claude에 올립니다. ChatGPT와 Gemini는 채팅용 파일을 받습니다.</li>
     <li><b>자료 첨부하고 부탁하기</b>교과서 쪽이나 학습지를 첨부하고 한 줄을 보냅니다.</li>
     <li><b>PDF로 저장하기</b>받은 파일을 크롬에서 열어 PDF로 저장합니다.</li>
   </ol>
@@ -172,6 +183,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
   <div class="panel" role="tabpanel" id="p-sci" aria-labelledby="t-sci">
     <p class="what">입자 모형, 전후 비교, 그래프를 그림으로 그리고 식과 단위를 챙깁니다. 중학교 과학 단원에도 그대로 씁니다.</p>
     <a class="dl" href="files/summary-note-science.zip" download><b>통합과학 단권화 스킬 받기</b><span>summary-note-science.zip</span><i>내려받기</i></a>
+    <a class="dl alt" href="files/chat/summary-note-science.txt" download="단권화_채팅용_통합과학.txt"><b>ChatGPT, Gemini 채팅용 파일 받기</b><span>채팅에 자료와 함께 첨부하는 txt 파일</span><i>내려받기</i></a>
     <div class="cols2">
       <div class="card"><h3>함께 올리면 좋은 자료</h3><ul>
         <li class="must">교과서 해당 단원 쪽이나 그 단원 학습지 <small>(둘 중 하나는 꼭)</small></li>
@@ -186,13 +198,14 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
         <li>식은 글자마다 뜻과 단위를 풀어 상자에 넣습니다.</li>
       </ul></div>
     </div>
-    <div class="exh"><h3>결과 예시</h3><p>중2 「전기의 발생」 단원 2쪽과, 같은 내용을 한 쪽에 담은 한 장 짜임입니다. 누르면 크게 보입니다. 제가 수업에 나눠 준 6쪽짜리는 <a href="../subject/electricity-handnote.pdf" target="_blank" rel="noopener">전기와 자기</a>, <a href="../subject/astronomy-handnote.pdf" target="_blank" rel="noopener">별과 우주</a>에 있습니다.</p></div>
+    <div class="exh"><h3>결과 예시</h3><p>중2 「전기의 발생」 단원 2쪽과, 같은 내용을 한 쪽에 담은 한 장 짜임입니다. 누르면 크게 보이고, 그 화면에서 그 모양이 기본값인 스킬을 받습니다. 제가 수업에 나눠 준 6쪽짜리는 <a href="../subject/electricity-handnote.pdf" target="_blank" rel="noopener">전기와 자기</a>, <a href="../subject/astronomy-handnote.pdf" target="_blank" rel="noopener">별과 우주</a>에 있습니다.</p></div>
     <div class="gal" data-subj="sci"></div>
   </div>
 
   <div class="panel" role="tabpanel" id="p-soc" aria-labelledby="t-soc" hidden>
     <p class="what">개념과 사례를 짝짓고, 관점과 제도는 비교 표로, 과정은 단계 흐름과 연표로 정리합니다.</p>
     <a class="dl" href="files/summary-note-social.zip" download><b>통합사회 단권화 스킬 받기</b><span>summary-note-social.zip</span><i>내려받기</i></a>
+    <a class="dl alt" href="files/chat/summary-note-social.txt" download="단권화_채팅용_통합사회.txt"><b>ChatGPT, Gemini 채팅용 파일 받기</b><span>채팅에 자료와 함께 첨부하는 txt 파일</span><i>내려받기</i></a>
     <div class="cols2">
       <div class="card"><h3>함께 올리면 좋은 자료</h3><ul>
         <li class="must">교과서 해당 단원 쪽이나 그 단원 학습지 <small>(둘 중 하나는 꼭)</small></li>
@@ -207,13 +220,16 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
         <li>견해가 갈리는 주제는 입장을 나란히 놓습니다.</li>
       </ul></div>
     </div>
-    <div class="exh"><h3>결과 예시</h3><p>「문화 변동」 단원 2쪽과, 같은 내용을 한 쪽에 담은 한 장 짜임입니다. 교과서 없이 교육과정 내용으로 쓴 것이라, 교과서로 만든 예시로 바꿀 예정입니다.</p></div>
+    <div class="exh"><h3>결과 예시</h3><p>비상교육 통합사회1 교과서 92~99쪽 「문화 변동과 전통문화의 창조적 계승」을 올려 만든 2쪽과, 같은 내용을 한 쪽에 담은 한 장 짜임입니다. 누르면 크게 보입니다.</p></div>
     <div class="gal" data-subj="soc"></div>
+    <div class="exh"><h3>통합사회2로 만든 예시</h3><p>같은 스킬에 통합사회2 교과서 8~16쪽 「인권의 의미와 발전 과정」을 올려 만든 것입니다.</p></div>
+    <div class="gal" data-subj="soc" data-set="soc2" data-name="통합사회2" data-vars="serif-two round-tree hand-dense"></div>
   </div>
 
   <div class="panel" role="tabpanel" id="p-kor" aria-labelledby="t-kor" hidden>
     <p class="what">개념마다 예를 붙이고 표기와 [발음]을 나란히 씁니다. 변동 과정은 단계 흐름으로, 자음과 모음 체계는 격자 표로 정리합니다.</p>
     <a class="dl" href="files/summary-note-korean.zip" download><b>국어 문법 단권화 스킬 받기</b><span>summary-note-korean.zip</span><i>내려받기</i></a>
+    <a class="dl alt" href="files/chat/summary-note-korean.txt" download="단권화_채팅용_국어문법.txt"><b>ChatGPT, Gemini 채팅용 파일 받기</b><span>채팅에 자료와 함께 첨부하는 txt 파일</span><i>내려받기</i></a>
     <div class="cols2">
       <div class="card"><h3>함께 올리면 좋은 자료</h3><ul>
         <li class="must">교과서 해당 단원 쪽이나 그 단원 학습지 <small>(둘 중 하나는 꼭)</small></li>
@@ -235,6 +251,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
   <div class="panel" role="tabpanel" id="p-gen" aria-labelledby="t-gen" hidden>
     <p class="what">과목을 가리지 않는 기본 스킬입니다. 위 세 과목 스킬과 틀이 같고 과목 규칙만 빠져 있습니다. 역사, 기술·가정, 정보처럼 아직 과목 스킬이 없는 단원에 씁니다.</p>
     <a class="dl" href="files/summary-note.zip" download><b>기본 단권화 스킬 받기</b><span>summary-note.zip</span><i>내려받기</i></a>
+    <a class="dl alt" href="files/chat/summary-note.txt" download="단권화_채팅용_기본.txt"><b>ChatGPT, Gemini 채팅용 파일 받기</b><span>채팅에 자료와 함께 첨부하는 txt 파일</span><i>내려받기</i></a>
     <div class="cols2">
       <div class="card"><h3>함께 올리면 좋은 자료</h3><ul>
         <li class="must">교과서 해당 단원 쪽이나 그 단원 학습지 <small>(둘 중 하나는 꼭)</small></li>
@@ -248,14 +265,17 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
         <li>쪽이 넘치면 빨간 테두리로 알려 줍니다.</li>
       </ul></div>
     </div>
-    <div class="exh"><h3>결과 예시</h3><p>결과는 앞의 세 과목 예시와 같은 모양으로 나옵니다.</p></div>
+    <div class="exh"><h3>한국사로 만든 예시</h3><p>기본 스킬에 비상교육 한국사 교과서 56~69쪽 「조선의 정치 운영과 세계관의 변화」를 올려 만든 것입니다.</p></div>
+    <div class="gal" data-subj="gen" data-set="khist" data-name="한국사" data-vars="gungseo-two gungseo-tree hand-dense"></div>
+    <div class="exh"><h3>세계사로 만든 예시</h3><p>기본 스킬에 비상교육 세계사 교과서 103~111쪽 「고대 지중해 세계」를 올려 만든 것입니다.</p></div>
+    <div class="gal" data-subj="gen" data-set="whist" data-name="세계사" data-vars="round-two serif-mandal clean-dense"></div>
   </div>
 </div></section>
 
 <section class="blk" id="versions"><div class="wrap">
   <h2>모양과 짜임</h2>
   <p class="sub">내용은 한 번만 만들고, 모양과 짜임은 말로 바꿉니다. 네 스킬 모두 같습니다.</p>
-  <h3 class="mini">모양 네 가지</h3>
+  <h3 class="mini">모양 일곱 가지</h3>
   <table class="pick">
     <thead><tr><th>모양</th><th>생김새</th><th>부탁에 넣는 말</th></tr></thead>
     <tbody>
@@ -263,6 +283,9 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
       <tr><td>줄노트</td><td>줄 공책에 손글씨 글꼴을 쓰고, 글줄이 공책 줄 위에 놓입니다.</td><td><q>줄노트로</q></td></tr>
       <tr><td>깔끔한 정리</td><td>흰 종이에 고딕 글꼴을 쓰고 소제목 왼쪽에 파란 막대를 붙입니다.</td><td><q>깔끔한 정리로</q></td></tr>
       <tr><td>흑백 인쇄</td><td>색 대신 굵기, 밑줄, 테두리로 강조합니다. 흑백 인쇄기로 뽑아도 강조한 곳이 그대로 보입니다.</td><td><q>흑백 인쇄로</q></td></tr>
+      <tr><td>궁서체</td><td>옛 책처럼 먹색 궁서체를 쓰고 쪽 둘레에 겹줄을 두릅니다. 제목 앞에 붉은 도장이 찍힙니다.</td><td><q>궁서체로</q></td></tr>
+      <tr><td>명조</td><td>책이나 신문처럼 바탕 글꼴을 쓰고 소제목 위아래에 가는 줄을 긋습니다.</td><td><q>명조로</q></td></tr>
+      <tr><td>둥근 글씨</td><td>점 모눈 종이에 둥근 글꼴을 쓰고 소제목을 알약 모양 띠로 감쌉니다.</td><td><q>둥근 글씨로</q></td></tr>
     </tbody>
   </table>
   <h3 class="mini">쓰임에 맞는 짜임</h3>
@@ -291,6 +314,10 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
   <h2>부탁하는 말 만들기</h2>
   <p class="sub">고르는 대로 아래 문장이 바뀝니다. 복사해서 자료와 함께 보냅니다.</p>
   <form class="maker" id="mk" onsubmit="return false">
+    <fieldset><legend>쓰는 곳</legend>
+      <label class="opt"><input type="radio" name="ai" value="claude" checked><span>Claude(스킬)</span></label>
+      <label class="opt"><input type="radio" name="ai" value="chat"><span>ChatGPT, Gemini(채팅에 파일)</span></label>
+    </fieldset>
     <fieldset><legend>과목</legend>
       <label class="opt"><input type="radio" name="subj" value="sci" checked><span>통합과학</span></label>
       <label class="opt"><input type="radio" name="subj" value="soc"><span>통합사회</span></label>
@@ -302,6 +329,9 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
       <label class="opt"><input type="radio" name="style" value="lined"><span>줄노트</span></label>
       <label class="opt"><input type="radio" name="style" value="clean"><span>깔끔한 정리</span></label>
       <label class="opt"><input type="radio" name="style" value="mono"><span>흑백 인쇄</span></label>
+      <label class="opt"><input type="radio" name="style" value="gungseo"><span>궁서체</span></label>
+      <label class="opt"><input type="radio" name="style" value="serif"><span>명조</span></label>
+      <label class="opt"><input type="radio" name="style" value="round"><span>둥근 글씨</span></label>
     </fieldset>
     <fieldset><legend>짜임</legend>
       <label class="opt"><input type="radio" name="layout" value="two" checked><span>두 단</span></label>
@@ -321,11 +351,14 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
       <label style="font-size:.9rem;color:var(--ink2)">쪽 수 <input type="number" name="n" min="1" max="8" value="2" aria-label="쪽 수"></label>
     </fieldset>
     <div class="say"><p id="sayText" aria-live="polite"></p><button type="button" class="btn pri" id="sayCopy">복사</button></div>
+    <div class="get"><button type="button" class="btn" id="mkZip">고른 모양 스킬 받기</button><button type="button" class="btn" id="mkTxt">고른 모양 채팅용 파일 받기</button><span class="gmsg" id="mkMsg" aria-live="polite"></span></div>
+    <p class="note">스킬은 Claude에 올리는 zip이고, 채팅용 파일은 ChatGPT나 Gemini 채팅에 첨부하는 txt입니다. 고른 모양과 짜임이 기본값으로 들어 있어서 「단권화 만들어 줘」라고만 보내도 그 모양으로 나옵니다.</p>
   </form>
 </div></section>
 
 <section class="blk" id="how"><div class="wrap">
   <h2>쓰는 순서</h2>
+  <h3 class="mini">Claude에 스킬로 올려 쓸 때</h3>
   <ol class="how">
     <li><b>스킬 받아 올리기</b><span>과목 스킬 zip을 받아 Claude의 [Customize] → [Skills] → ＋ → [Upload a skill]에 올립니다. 네 스킬은 이름이 서로 달라서 함께 올려 두어도 됩니다.</span></li>
     <li><b>자료 첨부하고 부탁하기</b><span>새 대화에 교과서 쪽이나 학습지를 첨부하고, 위에서 만든 문장을 보냅니다. PDF, 사진, 붙여 넣은 글 모두 됩니다.</span></li>
@@ -333,29 +366,76 @@ dialog#lb::backdrop{background:rgba(0,0,0,.55)}
     <li><b>내용 확인하기</b><span>그림의 개수와 화살표 방향, 예와 발음이 본문과 맞는지 봅니다. AI가 만든 것이라 나눠 주기 전에 한 번은 읽어 봅니다.</span></li>
     <li><b>모양만 바꾸기</b><span>같은 대화에 「줄노트로도 만들어 줘」, 「빈칸 채우기 판도 만들어 줘」라고 보냅니다. 내용은 그대로 두고 모양과 짜임만 바뀝니다. 「만다라트로도 만들어 줘」, 「가지 지도로도 만들어 줘」라고 보내면 같은 내용을 한 쪽에 다시 담습니다.</span></li>
   </ol>
+  <h3 class="mini">ChatGPT나 Gemini 채팅에 파일로 올려 쓸 때</h3>
+  <ol class="how">
+    <li><b>채팅용 파일 받기</b><span>과목 칸의 [ChatGPT, Gemini 채팅용 파일 받기]를 누릅니다. 결과 예시를 크게 본 화면의 [채팅용 파일 받기]를 누르면 그 모양이 기본값인 파일을 받습니다. txt 파일 하나입니다.</span></li>
+    <li><b>파일과 자료를 첨부하고 부탁하기</b><span>새 채팅에 받은 txt 파일과 교과서 쪽을 함께 첨부합니다. 「부탁하는 말 만들기」에서 쓰는 곳을 「ChatGPT, Gemini」로 고른 문장을 보냅니다.</span></li>
+    <li><b>받은 코드를 붙여 넣어 열기</b><span>AI 답의 코드 블록에서 [복사]를 누르고, 아래 「붙여 넣어 열기」에 붙여 넣은 뒤 [단권화 열기]를 누릅니다. 종이 모양을 입힌 단권화가 새 창에 열립니다.</span></li>
+    <li><b>PDF로 저장하기</b><span>새 창 맨 위 [PDF로 저장]을 누릅니다. 대상은 「PDF로 저장」, 여백은 「없음」으로 고릅니다.</span></li>
+    <li><b>고칠 때</b><span>넘친 쪽이 있으면 「붙여 넣어 열기」가 알려 주는 글을 채팅에 그대로 보내고, 다시 받은 코드를 붙여 넣습니다. 모양과 짜임은 AI에게 다시 묻지 않고 「붙여 넣어 열기」에서 바꿉니다.</span></li>
+  </ol>
   <h3 class="mini">막혔을 때</h3>
   <dl class="stuck">
     <dt>쪽에 빨간 테두리가 보입니다.</dt><dd>그 쪽 내용이 넘친 것입니다. 같은 대화에 「2쪽이 넘쳐, 문장을 줄여 줘」라고 보냅니다.</dd>
     <dt>쪽 아래가 많이 비어 있습니다.</dt><dd>첨부한 자료가 그 쪽 수를 채우기에 적은 것입니다. 자료를 더 첨부하거나 「1쪽으로 줄여 줘」라고 보냅니다.</dd>
     <dt>손글씨가 아니라 다른 글꼴로 보입니다.</dt><dd>손글씨 글꼴은 인터넷에서 불러옵니다. 인터넷이 연결된 컴퓨터에서 열고 PDF로 저장합니다.</dd>
     <dt>한 장 짜임의 글자가 작아서 읽기 어렵습니다.</dt><dd>한 쪽에 담은 내용이 많은 것입니다. 「두 쪽으로 나눠 줘」라고 보냅니다. 깔끔한 정리보다 손글씨 노트 모양이 글자가 큽니다.</dd>
+    <dt>ChatGPT나 Gemini가 코드 블록 없이 설명만 줍니다.</dt><dd>「첨부한 스킬 파일대로, 코드 블록 하나에 처음부터 끝까지 담아서 다시 줘」라고 보냅니다.</dd>
+    <dt>붙여 넣었는데 쪽 내용이 보이지 않는다고 나옵니다.</dt><dd>코드 블록의 일부만 복사된 것입니다. 답이 중간에 끊겼으면 「이어서 써 줘」라고 보내고, 두 답을 차례로 붙여 넣습니다.</dd>
     <dt>빈칸 판을 뽑았더니 정답 쪽이 같이 나옵니다.</dt><dd>파일 맨 위 [정답 쪽도 뽑기]를 끄고 다시 저장합니다.</dd>
   </dl>
   <p class="sub" style="margin-top:22px">연수에서 다룬 과정은 <a href="../lecture-board-ai/#snwhy">「단권화가 만들어지는 원리」</a>에 있습니다.</p>
 </div></section>
+
+<section class="blk" id="open"><div class="wrap">
+  <h2>붙여 넣어 열기</h2>
+  <p class="sub">ChatGPT나 Gemini가 준 코드를 붙여 넣으면 종이 모양을 입혀 새 창에 엽니다. 모양과 짜임은 여기서 바꿔 다시 열 수 있습니다.</p>
+  <form class="maker" id="op" onsubmit="return false">
+    <textarea id="opSrc" rows="6" spellcheck="false" aria-label="AI가 준 쪽 내용" placeholder="AI 답의 코드 블록에서 [복사]를 누르고 여기에 붙여 넣습니다."></textarea>
+    <fieldset><legend>모양</legend>
+      <label class="opt"><input type="radio" name="ostyle" value="hand" checked><span>손글씨 노트</span></label>
+      <label class="opt"><input type="radio" name="ostyle" value="lined"><span>줄노트</span></label>
+      <label class="opt"><input type="radio" name="ostyle" value="clean"><span>깔끔한 정리</span></label>
+      <label class="opt"><input type="radio" name="ostyle" value="mono"><span>흑백 인쇄</span></label>
+      <label class="opt"><input type="radio" name="ostyle" value="gungseo"><span>궁서체</span></label>
+      <label class="opt"><input type="radio" name="ostyle" value="serif"><span>명조</span></label>
+      <label class="opt"><input type="radio" name="ostyle" value="round"><span>둥근 글씨</span></label>
+    </fieldset>
+    <fieldset><legend>짜임</legend>
+      <label class="opt"><input type="radio" name="olayout" value="two" checked><span>두 단</span></label>
+      <label class="opt"><input type="radio" name="olayout" value="memo"><span>필기 칸</span></label>
+      <label class="opt"><input type="radio" name="olayout" value="cornell"><span>코넬 노트</span></label>
+      <label class="opt"><input type="radio" name="olayout" value="dense"><span>촘촘 세 단</span></label>
+      <label class="opt"><input type="radio" name="olayout" value="mandal"><span>만다라트</span></label>
+      <label class="opt"><input type="radio" name="olayout" value="tree"><span>가지 지도</span></label>
+    </fieldset>
+    <fieldset id="opadset" hidden><legend>필기 칸</legend>
+      <label class="opt"><input type="radio" name="opad" value="blank" checked><span>비워 두기</span></label>
+      <label class="opt"><input type="radio" name="opad" value="lines"><span>줄</span></label>
+      <label class="opt"><input type="radio" name="opad" value="dots"><span>점 모눈</span></label>
+    </fieldset>
+    <fieldset><legend>더하기</legend>
+      <label class="opt"><input type="checkbox" name="oblank"><span>빈칸 채우기 판</span></label>
+    </fieldset>
+    <div class="get"><button type="button" class="btn pri" id="opGo">단권화 열기</button><button type="button" class="btn" id="opSave">HTML 파일로 저장</button><span class="gmsg" id="opMsg" aria-live="polite"></span></div>
+    <div class="oplog" id="opLog" hidden><p id="opLogT"></p><button type="button" class="btn" id="opLogCopy">복사</button></div>
+    <p class="note">만다라트와 가지 지도는 AI가 그 꼴로 쓴 내용일 때만 그 짜임으로 열립니다. 붙여 넣은 글은 이 컴퓨터 안에서만 처리하고 어디에도 보내지 않습니다.</p>
+  </form>
+</div></section>
 </main>
 
 <dialog id="lb" aria-labelledby="lbT">
-  <div class="lbh"><h3 id="lbT"></h3><a class="btn" id="lbPdf" target="_blank" rel="noopener">PDF 열기</a><button type="button" class="btn" id="lbPrev">이전</button><button type="button" class="btn" id="lbNext">다음</button><button type="button" class="btn pri" id="lbX">닫기</button></div>
+  <div class="lbh"><h3 id="lbT"></h3><button type="button" class="btn pri" id="lbZip">이 모양 스킬 받기</button><button type="button" class="btn" id="lbTxt">채팅용 파일 받기</button><a class="btn" id="lbPdf" target="_blank" rel="noopener">PDF 열기</a><button type="button" class="btn" id="lbPrev">이전</button><button type="button" class="btn" id="lbNext">다음</button><button type="button" class="btn" id="lbX">닫기</button></div>
   <p class="lbs">이 판을 부탁하는 말: <q id="lbSay"></q> <button type="button" class="btn" id="lbCopy">복사</button></p>
+  <p class="lbs lbn">[이 모양 스킬 받기]는 Claude에 올리는 zip, [채팅용 파일 받기]는 ChatGPT나 Gemini 채팅에 첨부하는 txt입니다. 둘 다 이 모양과 짜임이 기본값입니다. <span id="lbMsg" aria-live="polite"></span></p>
   <div class="lbp" id="lbP"></div>
 </dialog>
 
-<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-13</span></footer>
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-14</span></footer>
 
 <script>
 const SUBJ={sci:'통합과학',soc:'통합사회',kor:'국어 문법',gen:'다른 과목'};
-const STYLE={hand:'손글씨 노트',lined:'줄노트',clean:'깔끔한 정리',mono:'흑백 인쇄'};
+const STYLE={hand:'손글씨 노트',lined:'줄노트',clean:'깔끔한 정리',mono:'흑백 인쇄',gungseo:'궁서체',serif:'명조',round:'둥근 글씨'};
 /* 예시 판: 파일 이름 꼬리, 모양, 짜임 이름, 쪽 수, 부탁하는 말에 들어갈 선택 */
 const VAR=[
   {t:'hand-two',style:'hand',name:'두 단',n:2,o:{layout:'two'}},
@@ -372,13 +452,23 @@ const VAR=[
   {t:'hand-mandal',style:'hand',name:'만다라트',n:1,o:{layout:'mandal',n:1}},
   {t:'mono-mandal',style:'mono',name:'만다라트',n:1,o:{layout:'mandal',n:1}},
   {t:'hand-tree',style:'hand',name:'가지 지도',n:1,o:{layout:'tree',n:1}},
-  {t:'clean-tree',style:'clean',name:'가지 지도',n:1,o:{layout:'tree',n:1}}
+  {t:'clean-tree',style:'clean',name:'가지 지도',n:1,o:{layout:'tree',n:1}},
+  {t:'gungseo-two',style:'gungseo',name:'두 단',n:2,o:{layout:'two'}},
+  {t:'serif-two',style:'serif',name:'두 단',n:2,o:{layout:'two'}},
+  {t:'round-two',style:'round',name:'두 단',n:2,o:{layout:'two'}},
+  {t:'gungseo-tree',style:'gungseo',name:'가지 지도',n:1,o:{layout:'tree',n:1}},
+  {t:'serif-mandal',style:'serif',name:'만다라트',n:1,o:{layout:'mandal',n:1}},
+  {t:'round-dense',style:'round',name:'촘촘 세 단',n:1,o:{layout:'dense',n:1}}
 ];
+/* 과목 예시에는 없고 다른 교과서 예시에만 쓰는 판 */
+const VMAP=Object.fromEntries(VAR.concat([{t:'round-tree',style:'round',name:'가지 지도',n:1,o:{layout:'tree',n:1}}]).map(v=>[v.t,v]));
+/* 궁서체는 글꼴 때문에 PDF가 3MB 안팎이라 미리보기 그림만 둡니다 */
+const hasPdf=v=>v.style!=='gungseo';
 /* 한 쪽에 몰아 담는 짜임 */
 const ONE={dense:'촘촘 세 단으',mandal:'만다라트',tree:'가지 지도'};
 function say(o){
   const subj={sci:'통합과학 ',soc:'통합사회 ',kor:'국어 문법 ',gen:''}[o.subj]||'';
-  let s=STYLE[o.style]+' 모양으로 '+subj+'단권화 만들어 줘.';
+  let s=(o.ai==='chat'?'첨부한 스킬 파일을 끝까지 읽고 그대로 따라 줘. ':'')+STYLE[o.style]+' 모양으로 '+subj+'단권화 만들어 줘.';
   if(o.layout==='memo'){
     s+=' 왼쪽 단에만 정리하고 오른쪽은 필기 칸으로 비워 줘.';
     if(o.pad==='lines') s+=' 필기 칸에는 줄을 넣어 줘.';
@@ -410,33 +500,37 @@ tabs.forEach((t,i)=>{
   });
 });
 
-/* 결과 예시 */
+/* 결과 예시: 갤러리마다 파일 머리(data-set), 스킬 과목(data-subj), 보여 줄 판(data-vars) */
 let cur=null;
+const SETS={};
 document.querySelectorAll('.gal').forEach(g=>{
-  const subj=g.dataset.subj;
-  VAR.forEach((v,i)=>{
+  const set={pre:g.dataset.set||g.dataset.subj, subj:g.dataset.subj, name:g.dataset.name||SUBJ[g.dataset.subj],
+             vars:g.dataset.vars?g.dataset.vars.split(' ').map(t=>VMAP[t]):VAR};
+  SETS[set.pre]=set;
+  set.vars.forEach((v,i)=>{
     const b=document.createElement('button'); b.type='button'; b.className='shot';
     const img=document.createElement('img'); img.loading='lazy'; img.width=827; img.height=1169;
-    img.src='ex/'+subj+'-'+v.t+'-1.webp';
-    img.alt=SUBJ[subj]+' 예시 1쪽, '+STYLE[v.style]+' 모양 '+v.name;
+    img.src='ex/'+set.pre+'-'+v.t+'-1.webp';
+    img.alt=set.name+' 예시 1쪽, '+STYLE[v.style]+' 모양 '+v.name;
     const sp=document.createElement('span'); const bb=document.createElement('b'); bb.textContent=STYLE[v.style];
     sp.append(bb,v.name); b.append(img,sp);
-    b.addEventListener('click',()=>openLb(subj,i));
+    b.addEventListener('click',()=>openLb(set.pre,i));
     g.append(b);
   });
 });
 const lb=document.getElementById('lb');
-function openLb(subj,i){
-  cur={subj,i}; const v=VAR[i]; const id=subj+'-'+v.t;
-  document.getElementById('lbT').textContent=SUBJ[subj]+' · '+STYLE[v.style]+' · '+v.name;
-  document.getElementById('lbPdf').href='ex/'+id+'.pdf';
-  document.getElementById('lbSay').textContent=say(Object.assign({subj,style:v.style,n:2},v.o));
+function openLb(pre,i){
+  const set=SETS[pre], v=set.vars[i], id=pre+'-'+v.t; cur={pre,i,subj:set.subj,v};
+  document.getElementById('lbT').textContent=set.name+' · '+STYLE[v.style]+' · '+v.name;
+  const pdf=document.getElementById('lbPdf'); pdf.hidden=!hasPdf(v); pdf.href='ex/'+id+'.pdf';
+  document.getElementById('lbSay').textContent=say(Object.assign({subj:set.subj,style:v.style,n:2},v.o));
+  document.getElementById('lbMsg').textContent='';
   const p=document.getElementById('lbP'); p.textContent='';
   for(let k=1;k<=v.n;k++){const im=document.createElement('img');im.src='ex/'+id+'-'+k+'.webp';im.width=827;im.height=1169;
-    im.alt=SUBJ[subj]+' 예시 '+(v.o.blank&&k===v.n?'빈칸 정답 쪽':k+'쪽')+', '+STYLE[v.style]+' 모양 '+v.name;p.append(im)}
+    im.alt=set.name+' 예시 '+(v.o.blank&&k===v.n?'빈칸 정답 쪽':k+'쪽')+', '+STYLE[v.style]+' 모양 '+v.name;p.append(im)}
   if(!lb.open) lb.showModal(); lb.scrollTop=0;
 }
-function step(d){ if(cur) openLb(cur.subj,(cur.i+d+VAR.length)%VAR.length) }
+function step(d){ if(cur){ const n=SETS[cur.pre].vars.length; openLb(cur.pre,(cur.i+d+n)%n) } }
 document.getElementById('lbX').addEventListener('click',()=>lb.close());
 document.getElementById('lbPrev').addEventListener('click',()=>step(-1));
 document.getElementById('lbNext').addEventListener('click',()=>step(1));
@@ -450,7 +544,7 @@ function paint(){
   const f=new FormData(mk); const layout=f.get('layout');
   document.getElementById('padset').hidden=layout!=='memo';
   const n=Math.min(8,Math.max(1,parseInt(f.get('n'),10)||2));
-  document.getElementById('sayText').textContent=say({subj:f.get('subj'),style:f.get('style'),layout,pad:f.get('pad'),blank:f.get('blank')==='on',n});
+  document.getElementById('sayText').textContent=say({ai:f.get('ai'),subj:f.get('subj'),style:f.get('style'),layout,pad:f.get('pad'),blank:f.get('blank')==='on',n});
 }
 /* 한 장 짜임을 고르면 쪽 수를 1로, 다른 짜임으로 돌아가면 2로 */
 mk.querySelectorAll('input[name=layout]').forEach(r=>r.addEventListener('change',()=>{
@@ -459,6 +553,226 @@ mk.querySelectorAll('input[name=layout]').forEach(r=>r.addEventListener('change'
 }));
 mk.addEventListener('input',paint);
 document.getElementById('sayCopy').addEventListener('click',e=>copy(document.getElementById('sayText').textContent,e.currentTarget));
+
+/* ── 결과물에 맞춘 스킬 받기 · 채팅용 파일 받기 · 붙여 넣어 열기 (2026-12-14) ── */
+const LAYOUT={two:'두 단',memo:'필기 칸',cornell:'코넬 노트',dense:'촘촘 세 단',mandal:'만다라트',tree:'가지 지도'};
+const PADN={lines:'줄',dots:'점 모눈'};
+const BASE={sci:'summary-note-science',soc:'summary-note-social',kor:'summary-note-korean',gen:'summary-note'};
+const KO={sci:'통합과학',soc:'통합사회',kor:'국어문법',gen:'기본'};
+/* 고른 것(o: style, layout, pad, blank)을 글과 파일 이름으로 */
+const presetOf=o=>({style:o.style,layout:o.layout||'two',pad:o.layout==='memo'&&PADN[o.pad]?o.pad:'blank',blank:!!o.blank});
+const presetTail=p=>p.style+'-'+p.layout+(p.pad!=='blank'?'-'+p.pad:'')+(p.blank?'-blank':'');
+const presetKo=p=>STYLE[p.style]+'_'+LAYOUT[p.layout].replace(/ /g,'')+(p.pad!=='blank'?'_'+PADN[p.pad].replace(/ /g,''):'')+(p.blank?'_빈칸판':'');
+function presetText(p,chat){
+  const k=chat?(a,b)=>'`'+a+'='+b+'`':(a,b)=>'`--'+a+' '+b+'`';
+  let s='## 이 '+(chat?'파일':'스킬')+'의 기본 모양과 짜임\n\n선생님이 결과 예시를 보고 고른 판입니다. 기본값은 **모양 '+STYLE[p.style]+'('+k('style',p.style)+'), 짜임 '+LAYOUT[p.layout]+'('+k('layout',p.layout)+')';
+  if(p.pad!=='blank') s+=', 필기 칸 '+PADN[p.pad]+'('+k('pad',p.pad)+')';
+  s+='**입니다. 선생님이 다른 모양이나 짜임을 말하지 않으면 묻지 않고 '+(chat?'첫 줄 주석에 이 값을 적습니다.':'이 값으로 만듭니다.')+' 아래 표의 「따로 말이 없을 때」는 이 값으로 바꿔 읽습니다.';
+  if(!chat) s+=' `assets/preset.json`에도 같은 값이 있어서 `build.py`를 옵션 없이 돌리면 이 모양과 짜임이 됩니다.';
+  if(p.blank) s+=chat?' 선생님이 빈칸 채우기 판을 쓸 것이므로 외워서 쓸 낱말에 `hl`을 빠짐없이 붙이고, 보고에 「붙여 넣어 열기에서 [빈칸 채우기 판]을 켜면 빈칸 판이 나온다」고 적습니다.'
+                     :' 정리본과 함께 빈칸 채우기 판(`--blank`)도 만들어 두 파일을 건넵니다.';
+  return s+' 다른 모양과 짜임도 말하면 그대로 만듭니다.';
+}
+const ZIPKIT=(()=>{
+  /* zip: 바탕 zip 의 압축된 내용은 풀지 않고 그대로 옮기고, 바꾼 글만 새로(압축 없이) 넣는다 */
+  const TB=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+  const crc32=u=>{ let c=0xFFFFFFFF; for(let i=0;i<u.length;i++) c=TB[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; };
+  const enc=s=>new TextEncoder().encode(s), dec=u=>new TextDecoder().decode(u);
+  function readZip(buf){
+    const u=new Uint8Array(buf), dv=new DataView(u.buffer,u.byteOffset,u.byteLength); let p=u.length-22;
+    while(p>=0 && dv.getUint32(p,true)!==0x06054b50) p--;
+    if(p<0) throw new Error('zip 파일이 아닙니다');
+    const n=dv.getUint16(p+10,true), es=[]; let q=dv.getUint32(p+16,true);
+    for(let i=0;i<n;i++){
+      if(dv.getUint32(q,true)!==0x02014b50) throw new Error('zip 목록이 깨졌습니다');
+      const nl=dv.getUint16(q+28,true), xl=dv.getUint16(q+30,true), cl=dv.getUint16(q+32,true), cs=dv.getUint32(q+20,true), lo=dv.getUint32(q+42,true);
+      const at=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);
+      es.push({name:dec(u.slice(q+46,q+46+nl)), flags:(dv.getUint16(q+8,true)&~8)|0x800, method:dv.getUint16(q+10,true), time:dv.getUint16(q+12,true), date:dv.getUint16(q+14,true),
+               crc:dv.getUint32(q+16,true), cs, us:dv.getUint32(q+24,true), ext:dv.getUint32(q+38,true), data:u.subarray(at,at+cs)});
+      q+=46+nl+xl+cl;
+    }
+    return es;
+  }
+  function fileEntry(name,text){
+    const bytes=enc(text), d=new Date();
+    return {name, flags:0x800, method:0, time:(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),
+            date:((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(), crc:crc32(bytes), cs:bytes.length, us:bytes.length, ext:0, data:bytes};
+  }
+  function writeZip(es){
+    const parts=[], cen=[]; let off=0;
+    for(const e of es){
+      const nameB=enc(e.name), h=new DataView(new ArrayBuffer(30)), c=new DataView(new ArrayBuffer(46));
+      h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true);
+      c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true);
+      [[h,6],[c,8]].forEach(([v,b])=>{ v.setUint16(b,e.flags,true); v.setUint16(b+2,e.method,true); v.setUint16(b+4,e.time,true); v.setUint16(b+6,e.date,true);
+        v.setUint32(b+8,e.crc,true); v.setUint32(b+12,e.cs,true); v.setUint32(b+16,e.us,true); v.setUint16(b+20,nameB.length,true); });
+      c.setUint32(38,e.ext,true); c.setUint32(42,off,true);
+      parts.push(new Uint8Array(h.buffer), nameB, e.data); cen.push(new Uint8Array(c.buffer), nameB);
+      off+=30+nameB.length+e.cs;
+    }
+    const z=new DataView(new ArrayBuffer(22)), size=cen.reduce((s,x)=>s+x.length,0);
+    z.setUint32(0,0x06054b50,true); z.setUint16(8,es.length,true); z.setUint16(10,es.length,true); z.setUint32(12,size,true); z.setUint32(16,off,true);
+    return [...parts, ...cen, new Uint8Array(z.buffer)];
+  }
+  const get=async(u,kind)=>{ const r=await fetch(u,{cache:'no-cache'}); if(!r.ok) throw new Error(u+' 을 받지 못했습니다('+r.status+')'); return kind==='buf'?r.arrayBuffer():(await r.text()).replace(/\r\n/g,'\n'); };
+  /* Claude 에 올리는 스킬 zip: 폴더와 스킬 이름을 바꾸고, SKILL.md 에 기본값 글을, assets/preset.json 에 기본값을 넣는다 */
+  async function skillZip(subj,o){
+    const base=BASE[subj], p=presetOf(o), name=base+'-'+presetTail(p);
+    const [buf,md]=await Promise.all([get('files/'+base+'.zip','buf'), get('files/chat/'+base+'.SKILL.md')]);
+    if(!md.includes('<!-- preset -->')||!/^name: .+$/m.test(md)) throw new Error('스킬 글에서 바꿀 자리를 찾지 못했습니다');
+    const skill=md.replace(/^name: .+$/m,'name: '+name)
+      .replace(/^description: /m,'description: 기본 모양 '+STYLE[p.style]+', 기본 짜임 '+LAYOUT[p.layout]+'. ')
+      .replace('<!-- preset -->',presetText(p,false));
+    let hit=0;
+    const es=readZip(buf).map(e=>{
+      if(!e.name.startsWith(base+'/')) throw new Error('바탕 zip 의 폴더 이름이 다릅니다');
+      const nn=name+e.name.slice(base.length);
+      if(e.name===base+'/SKILL.md'){ hit++; return fileEntry(nn,skill); }
+      return Object.assign({},e,{name:nn});
+    });
+    if(hit!==1) throw new Error('바탕 zip 에서 SKILL.md 를 찾지 못했습니다');
+    es.push(fileEntry(name+'/assets/preset.json',JSON.stringify({style:p.style,layout:p.layout,pad:p.pad})+'\n'));
+    return {name:name+'.zip', blob:new Blob(writeZip(es),{type:'application/zip'}), skill};
+  }
+  /* 채팅에 올리는 한 파일: 기본값 글을 넣고, 이 짜임에 쓰지 않는 예시는 뺀다 */
+  const KEEP={two:['example-pages.html'],dense:['example-pages.html'],memo:['example-pages.html','example-memo-pages.html'],cornell:['example-pages.html','example-memo-pages.html'],
+              mandal:['example-mandal-pages.html'],tree:['example-tree-pages.html']};
+  async function chatFile(subj,o){
+    const base=BASE[subj], p=presetOf(o);
+    let t=await get('files/chat/'+base+'.txt');
+    if(!t.includes('<!-- preset -->')) throw new Error('채팅용 파일에서 바꿀 자리를 찾지 못했습니다');
+    const cut=t.split(/\n\n(?=═══════ 예시: )/), keep=KEEP[p.layout];
+    t=[cut[0], ...cut.slice(1).filter(x=>keep.some(f=>x.startsWith('═══════ 예시: ')&&x.split('\n')[0].includes('examples/'+f)))].join('\n\n');
+    t=t.replace('<!-- preset -->',presetText(p,true))
+       .replace('<!-- 단권화 style=hand layout=two ','<!-- 단권화 style='+p.style+' layout='+p.layout+(p.pad!=='blank'?' pad='+p.pad:'')+' ');
+    return {name:'단권화_채팅용_'+KO[subj]+'_'+presetKo(p)+'.txt', blob:new Blob([t],{type:'text/plain;charset=utf-8'}), text:t};
+  }
+  function save(f){ const a=document.createElement('a'); a.href=URL.createObjectURL(f.blob); a.download=f.name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+  return {skillZip, chatFile, save, readZip, get};
+})();
+/* 받기 단추: 누르면 묶어서 내려받고, 옆 글에 파일 이름을 알린다 */
+function wireGet(btn,msg,kind,pickFn){
+  btn.addEventListener('click',async()=>{
+    const {subj,o}=pickFn(); btn.disabled=true; msg.textContent='묶는 중입니다.';
+    try{ const f=await (kind==='zip'?ZIPKIT.skillZip(subj,o):ZIPKIT.chatFile(subj,o)); ZIPKIT.save(f); msg.textContent=f.name+' 파일을 받았습니다.'; }
+    catch(e){ msg.textContent='받지 못했습니다. '+e.message; }
+    btn.disabled=false;
+  });
+}
+
+/* ── 붙여 넣어 열기: 스킬 zip 안의 build.py 와 틀을 브라우저(Pyodide)에서 그대로 돌린다 ── */
+const OPEN=(()=>{
+  let py=null;
+  const PYODIDE='https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
+  async function load(say){
+    if(py) return py;
+    say('묶는 도구를 불러옵니다. 처음 한 번은 10초쯤 걸립니다.');
+    py=(async()=>{
+      if(!window.loadPyodide) await new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=PYODIDE+'pyodide.js'; s.onload=ok; s.onerror=()=>no(new Error('묶는 도구를 받지 못했습니다. 인터넷 연결을 확인해 주세요.')); document.head.append(s); });
+      const [p,b,t]=await Promise.all([loadPyodide({indexURL:PYODIDE}), ZIPKIT.get('kit/build.py'), ZIPKIT.get('kit/template.html')]);
+      p.FS.mkdirTree('/kit/scripts'); p.FS.mkdirTree('/kit/assets'); p.FS.mkdirTree('/work');
+      p.FS.writeFile('/kit/scripts/build.py',b); p.FS.writeFile('/kit/assets/template.html',t);
+      return p;
+    })().catch(e=>{ py=null; throw e; });
+    return py;
+  }
+  /* AI 답에서 쪽 내용만 고르고, 쪽 내용에 필요 없는 태그와 속성은 뺀다 */
+  function clean(raw){
+    let s=String(raw).replace(/\r\n?/g,'\n');
+    const fences=[...s.matchAll(/```[a-zA-Z]*\n([\s\S]*?)```/g)].map(m=>m[1]).filter(x=>x.includes('class="page"')||x.includes("class='page'"));
+    if(fences.length) s=fences.join('\n');   /* 답이 둘로 나뉘어 온 것을 차례로 붙여 넣어도 잇는다 */
+    const head=(s.match(/<!--\s*단권화\s[^>]*-->/)||[''])[0];
+    let secs=s.match(/<section\b[^>]*class=["'][^"']*\bpage\b[^"']*["'][\s\S]*?<\/section>/g);
+    if(!secs) return null;
+    secs=secs.filter((x,i)=>secs.indexOf(x)===i);
+    let body=secs.join('\n\n')
+      .replace(/<(script|style|iframe|object|embed|template|noscript)\b[\s\S]*?<\/\1\s*>/gi,'')
+      .replace(/<\/?(script|style|iframe|object|embed|link|meta|base|form|input|button|textarea|img|video|audio|source)\b[^>]*>/gi,'')
+      .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,'')
+      .replace(/(href|xlink:href|src)\s*=\s*("\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi,'');
+    return {head, body, pages:secs.length};
+  }
+  function readHead(head){
+    const o={}; for(const m of head.matchAll(/([a-z]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) o[m[1]]=m[2]??m[3]??m[4];
+    return o;
+  }
+  async function build(src,opt,say){
+    const p=await load(say); say('종이 모양을 입히는 중입니다.');
+    const args=['/work/pages.html','--style',opt.style,'--layout',opt.layout,'--out','/work/out.html'];
+    if(opt.layout==='memo'&&opt.pad&&opt.pad!=='blank') args.push('--pad',opt.pad);
+    if(opt.blank) args.push('--blank');
+    for(const k of ['unit','foot','by']) if(opt[k]) args.push('--'+k,opt[k]);
+    if(opt.title&&opt.layout==='dense') args.push('--merge-title',opt.title);
+    p.FS.writeFile('/work/pages.html',src); try{ p.FS.unlink('/work/out.html'); }catch(e){}
+    p.globals.set('KIT_ARGS',p.toPy(args));
+    const log=await p.runPythonAsync(`
+import sys, io, runpy
+sys.argv = ['build.py'] + list(KIT_ARGS)
+_buf = io.StringIO(); _old = (sys.stdout, sys.stderr); sys.stdout = sys.stderr = _buf
+try:
+    runpy.run_path('/kit/scripts/build.py', run_name='__main__')
+except SystemExit as e:
+    if e.code not in (None, 0): print('[끝남]', e.code)
+except Exception as e:
+    print('[고칠 것] 쪽 내용을 읽지 못했습니다:', e)
+finally:
+    sys.stdout, sys.stderr = _old
+_buf.getvalue()
+`);
+    let html=null; try{ html=p.FS.readFile('/work/out.html',{encoding:'utf8'}); }catch(e){}
+    return {html, log:String(log)};
+  }
+  return {clean, readHead, build};
+})();
+
+/* 받기 단추: 크게 보기 화면과 부탁하는 말 만들기 */
+const lbPick=()=>({subj:cur.subj,o:Object.assign({style:cur.v.style},cur.v.o)});
+wireGet(document.getElementById('lbZip'),document.getElementById('lbMsg'),'zip',lbPick);
+wireGet(document.getElementById('lbTxt'),document.getElementById('lbMsg'),'txt',lbPick);
+const mkPick=()=>{ const f=new FormData(mk); return {subj:f.get('subj'),o:{style:f.get('style'),layout:f.get('layout'),pad:f.get('pad'),blank:f.get('blank')==='on'}}; };
+wireGet(document.getElementById('mkZip'),document.getElementById('mkMsg'),'zip',mkPick);
+wireGet(document.getElementById('mkTxt'),document.getElementById('mkMsg'),'txt',mkPick);
+
+/* 붙여 넣어 열기 */
+(()=>{
+  const op=document.getElementById('op'), src=document.getElementById('opSrc'), msg=document.getElementById('opMsg');
+  const logBox=document.getElementById('opLog'), logT=document.getElementById('opLogT');
+  const setR=(name,val)=>{ const r=op.querySelector('input[name='+name+'][value="'+val+'"]'); if(r) r.checked=true; return !!r; };
+  const padShow=()=>{ document.getElementById('opadset').hidden=new FormData(op).get('olayout')!=='memo'; };
+  /* 붙여 넣으면 첫 줄 주석에 적힌 모양과 짜임을 단추에 옮긴다 */
+  src.addEventListener('input',()=>{
+    const c=OPEN.clean(src.value); logBox.hidden=true;
+    if(!c){ msg.textContent=src.value.trim()?'쪽 내용이 보이지 않습니다. 코드 블록을 처음부터 끝까지 복사해 다시 붙여 넣습니다.':''; return; }
+    const h=OPEN.readHead(c.head); if(h.style) setR('ostyle',h.style); if(h.layout) setR('olayout',h.layout); if(h.pad) setR('opad',h.pad);
+    padShow(); msg.textContent='쪽 '+c.pages+'개를 읽었습니다.';
+  });
+  op.addEventListener('change',padShow);
+  async function run(mode){
+    const c=OPEN.clean(src.value); logBox.hidden=true;
+    if(!c){ msg.textContent='쪽 내용이 보이지 않습니다. 코드 블록을 처음부터 끝까지 복사해 다시 붙여 넣습니다.'; return; }
+    const h=OPEN.readHead(c.head), f=new FormData(op);
+    const opt={style:f.get('ostyle'),layout:f.get('olayout'),pad:f.get('opad'),blank:f.get('oblank')==='on',unit:h.unit||'',foot:h.foot||'',by:h.by||'',title:h.title||''};
+    let w=null;
+    if(mode==='open'){ w=window.open('','_blank'); if(w) w.document.write('<title>단권화</title><p style="font:16px/1.6 sans-serif;padding:28px">단권화를 만드는 중입니다.</p>'); }
+    document.getElementById('opGo').disabled=document.getElementById('opSave').disabled=true;
+    try{
+      const r=await OPEN.build(c.body,opt,t=>{ msg.textContent=t; });
+      const lines=r.log.split('\n').filter(x=>/^\[(고칠 것|살펴볼 것|알림)\]/.test(x)).map(x=>x.replace(/\(references\/parts\.md\)/,'(이 파일의 「부품」)'));
+      if(lines.length){ logT.textContent=lines.join('\n'); logBox.hidden=false; }
+      if(!r.html){ if(w) w.close(); msg.textContent=/짜임인데/.test(r.log)?'이 내용은 '+LAYOUT[opt.layout]+' 짜임으로 쓴 것이 아닙니다. AI에게 「'+LAYOUT[opt.layout]+'로 다시 써 줘」라고 보내 새 코드를 받습니다.':'이대로는 열 수 없습니다. 아래 글을 AI에게 그대로 보냅니다.'; }
+      else{
+        const blob=new Blob([r.html],{type:'text/html;charset=utf-8'});
+        if(mode==='open'&&w){ w.location.replace(URL.createObjectURL(blob)); msg.textContent='새 창에 열었습니다. 맨 위 [PDF로 저장]을 누릅니다.'; }
+        else if(mode==='open'){ msg.textContent='새 창이 막혀 있습니다. [HTML 파일로 저장]으로 받은 파일을 크롬에서 엽니다.'; }
+        else{ const name='단권화_'+(opt.foot||opt.unit||'정리').replace(/[\\/:*?"<>|·]/g,' ').replace(/\s+/g,'_')+'_'+STYLE[opt.style].replace(/ /g,'')+'.html'; ZIPKIT.save({name,blob}); msg.textContent=name+' 파일을 받았습니다.'; }
+      }
+    }catch(e){ if(w) w.close(); msg.textContent='열지 못했습니다. '+e.message; }
+    document.getElementById('opGo').disabled=document.getElementById('opSave').disabled=false;
+  }
+  document.getElementById('opGo').addEventListener('click',()=>run('open'));
+  document.getElementById('opSave').addEventListener('click',()=>run('save'));
+  document.getElementById('opLogCopy').addEventListener('click',e=>copy(logT.textContent,e.currentTarget));
+})();
 
 const h=location.hash.slice(1); if(SUBJ[h]) pick(h); else paint();
 </script>
