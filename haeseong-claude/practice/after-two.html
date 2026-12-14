@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12월 특강 신청</title>
+<style>
+/* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+   Every element reads its colors from these --ux-* tokens and uses the .ux base rules below. */
+/* lucianLabs UI 요소 — 공통 테마 토큰 (라이트 / 다크)
+   라이트 기본값 → 시스템이 다크면 다크 → data-theme으로 명시하면 그 값을 우선합니다.
+   요소 CSS는 --ux-* 토큰만 참조하므로, 프로젝트 테마 변수에 이 값을 매핑하면 됩니다. */
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+/* 요소 공통 베이스 — 루트에 .ux 클래스를 붙입니다 */
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+/* :where()로 명시도를 0으로 둬서, 요소 클래스가 버튼·입력의 색과 글꼴을 덮어쓸 수 있게 합니다 */
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+/* 모션 줄이기: 전환은 즉시 끝나고, 무한 반복은 한 번으로 줄여 최종 상태가 보이게 합니다 */
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<h1>12월 특강 신청</h1>
+<p><a href="#list">특강 목록</a> | <a href="#mine">내 신청</a></p>
+
+<h2 id="list">특강 목록</h2>
+<ul>
+  <li>면접 말하기: 12월 17일(목) 7교시, 시청각실 <button class="apply" data-name="면접 말하기">신청</button></li>
+  <li>자소서 첫 문단: 12월 18일(금) 6교시, 도서관 <button class="apply" data-name="자소서 첫 문단">신청</button></li>
+  <li>호텔 실무 이야기: 12월 22일(화) 7교시, 놀라운지 <button class="apply" data-name="호텔 실무 이야기">신청</button></li>
+</ul>
+
+<h2>신청자</h2>
+<p><label>별명 <input id="nick" type="text"></label></p>
+<p id="nick-hint" role="alert" hidden>별명을 먼저 적어 주세요.</p>
+<!-- Lucian UX/UI Prompt #013 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#013 -->
+<style>
+.u013{--on:linear-gradient(135deg,#2FD8A8,#14B8A6 55%,#0EA5E9);position:relative;width:300px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.u013-sw{position:relative;width:140px;height:76px;border:0;padding:0;border-radius:999px;background:var(--ux-surface-3);touch-action:none;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.12),inset 0 0 0 1px var(--ux-line);transition:box-shadow .5s var(--ux-ease)}
+.u013-sw::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--on);opacity:0;transition:opacity .45s var(--ux-ease)}
+.u013-sw:focus-visible{outline:2px solid var(--ux-accent);outline-offset:4px}
+.u013.is-on .u013-sw::before{opacity:1}
+.u013.is-on .u013-sw{box-shadow:inset 0 2px 6px rgba(0,0,0,.12),0 16px 30px -16px rgba(20,184,166,.8)}
+/* 손잡이: 왼쪽(left)과 폭(width)을 따로 움직여, 이동하는 동안 늘어났다가 줄어듭니다 */
+.u013-knob{position:absolute;top:8px;left:8px;width:60px;height:60px;border-radius:999px;background:#fff;display:grid;place-items:center;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 14px -4px rgba(0,0,0,.28),0 0 0 .5px rgba(0,0,0,.06);
+  transition:left .5s var(--ux-spring),width .32s var(--ux-ease)}
+.u013.is-on .u013-knob{left:72px}
+.u013.is-stretch .u013-knob{width:84px;transition:left .5s var(--ux-spring),width .18s var(--ux-ease)}
+.u013.is-on.is-stretch .u013-knob{left:48px}
+.u013.is-drag .u013-knob{transition:width .2s var(--ux-ease)}
+.u013-knob svg{width:24px;height:24px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.u013-x{stroke:#A3A0AA;stroke-dasharray:14;stroke-dashoffset:0;transition:stroke-dashoffset .3s var(--ux-ease) .1s}
+.u013-v{stroke:#14B8A6;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s var(--ux-ease)}
+.u013.is-on .u013-x{stroke-dashoffset:14;transition-delay:0s}
+.u013.is-on .u013-v{stroke-dashoffset:0;transition-delay:.18s}
+.u013-txt{width:260px;text-align:center}
+.u013-txt b{display:block;font-size:18px;font-weight:740;letter-spacing:-.03em}
+.u013-sub{position:relative;display:block;height:20px;margin-top:5px;overflow:hidden;font-size:14px;color:var(--ux-ink-3)}
+.u013-sub span{display:block;line-height:20px;transition:transform .5s var(--ux-spring),opacity .3s var(--ux-ease)}
+.u013-sub span+span{position:absolute;left:0;right:0;top:0;transform:translateY(100%);opacity:0;color:var(--ux-mint);font-weight:620}
+.u013.is-on .u013-sub span:first-child{transform:translateY(-100%);opacity:0}
+.u013.is-on .u013-sub span+span{transform:none;opacity:1}
+</style>
+<div class="ux u013" id="remind">
+  <button class="u013-sw" type="button" role="switch" aria-checked="false">
+    <span class="u013-knob" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path class="u013-x" d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><path class="u013-v" d="M5.5 12.5l4.5 4.5 8.5-9"/></svg>
+    </span>
+  </button>
+  <div class="u013-txt">
+    <b class="u013-lab">전날 알림 받기</b>
+    <span class="u013-sub" aria-live="polite"><span>알림을 받지 않아요</span><span>특강 전날 알려 드려요</span></span>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var sw = root.querySelector('.u013-sw');
+  var knob = root.querySelector('.u013-knob');
+  var lab = root.querySelector('.u013-lab');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var id = 'u013-l-' + Math.random().toString(36).slice(2, 7);
+  lab.id = id;
+  sw.setAttribute('aria-labelledby', id);
+  var on = false, t = 0;
+
+  function set(v) {
+    on = v;
+    root.classList.toggle('is-on', v);
+    sw.setAttribute('aria-checked', String(v));
+    // 이동하는 처음 순간에 늘어나고, 도착하면서 원래 폭으로 튕깁니다
+    if (!rm) {
+      root.classList.add('is-stretch');
+      clearTimeout(t);
+      t = setTimeout(function () { root.classList.remove('is-stretch'); }, 170);
+    }
+  }
+  // 손잡이를 끌면 따라오고, 놓은 위치가 절반을 넘으면 그쪽으로 붙습니다
+  var drag = null;
+  sw.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    drag = { x: e.clientX, moved: false, start: on ? 72 : 8 };
+    sw.setPointerCapture(e.pointerId);
+  });
+  sw.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var k = sw.getBoundingClientRect().width / sw.offsetWidth || 1;
+    var dx = (e.clientX - drag.x) / k;
+    if (Math.abs(dx) > 4) drag.moved = true;
+    if (!drag.moved) return;
+    root.classList.add('is-drag');
+    var x = Math.max(8, Math.min(72, drag.start + dx));
+    knob.style.left = x + 'px';
+    knob.style.width = (60 + Math.min(18, Math.abs(dx) * 0.25)) + 'px';
+  });
+  function end(e) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    root.classList.remove('is-drag');
+    var x = parseFloat(knob.style.left || (on ? 72 : 8));
+    knob.style.left = ''; knob.style.width = '';
+    if (d.moved) { set(x > 40); sw._skip = true; }
+  }
+  sw.addEventListener('pointerup', end);
+  sw.addEventListener('pointercancel', end);
+  sw.addEventListener('click', function () {
+    if (sw._skip) { sw._skip = false; return; }
+    set(!on);
+  });
+})();
+</script>
+
+<h2 id="mine">내 신청</h2>
+<p id="empty">아직 신청한 특강이 없습니다.</p>
+<ul id="mine-list"></ul>
+
+<!-- Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 -->
+<style>
+.u435{position:relative;width:340px;height:300px}
+.u435-tr{position:absolute;left:50%;top:46px;height:40px;padding:0 22px;border:0;border-radius:999px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line-2),0 6px 14px -8px var(--ux-shadow-strong);font-size:14px;font-weight:650;color:var(--ux-ink);transform:translateX(-50%) scale(var(--k,1));transition:transform .45s cubic-bezier(.34,1.7,.5,1),box-shadow .2s}
+.u435-tr:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--ux-ink) 28%,transparent),0 8px 18px -8px var(--ux-shadow-strong)}
+.u435-tr:active{--k:.92;transition:transform .1s var(--ux-ease)}
+.u435 .u435-tr:focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.u435-rg{position:absolute;left:22px;right:22px;bottom:20px;height:76px}
+.u435-t{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:11px;padding:0 8px 0 14px;border-radius:16px;background:var(--ux-surface);background:light-dark(var(--ux-surface),var(--ux-surface-2));box-shadow:0 0 0 1px var(--ux-line-2),0 14px 30px -14px var(--ux-shadow-strong),0 2px 6px -2px var(--ux-shadow);transform-origin:50% 100%;transform:translate3d(var(--x,0px),var(--y,0px),0) scale(var(--s,1));opacity:var(--o,1);transition:transform .62s cubic-bezier(.3,1.42,.52,1),opacity .3s var(--ux-ease);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.u435-t.is-drag{transition:opacity .3s var(--ux-ease);cursor:grabbing}
+.u435-t>*{transition:opacity .25s var(--ux-ease)}
+.u435-t.is-back>*{opacity:0}
+.u435-ic{position:relative;flex:none;width:22px;height:22px}
+.u435-ic>span{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;transition:opacity .25s var(--ux-ease),transform .45s cubic-bezier(.34,1.6,.5,1)}
+.u435-ic .ok{background:var(--ux-mint);color:var(--ux-surface)}
+.u435-ic .bk{background:var(--ux-surface-3);color:var(--ux-ink-2);opacity:0;transform:scale(.4) rotate(-90deg)}
+.u435-ic svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.u435-ic .ok path{stroke-dasharray:18;stroke-dashoffset:18;animation:u435-draw .4s var(--ux-ease) .22s forwards}
+.u435-t.is-in .u435-ic .ok{animation:u435-pop .5s cubic-bezier(.34,1.7,.5,1) .08s both}
+@keyframes u435-draw{to{stroke-dashoffset:0}}
+@keyframes u435-pop{from{transform:scale(.3)}}
+.u435-t.is-undo .u435-ic .ok{opacity:0;transform:scale(.4) rotate(90deg)}
+.u435-t.is-undo .u435-ic .bk{opacity:1;transform:none}
+.u435-tx{flex:1;min-width:0;display:grid}
+.u435-tx b{grid-area:1/1;font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s var(--ux-ease),transform .35s var(--ux-ease),filter .25s var(--ux-ease)}
+.u435-tx b+b{opacity:0;transform:translateY(7px);filter:blur(3px)}
+.u435-t.is-undo .u435-tx b:first-child{opacity:0;transform:translateY(-7px);filter:blur(3px)}
+.u435-t.is-undo .u435-tx b+b{opacity:1;transform:none;filter:none}
+.u435-un{flex:none;height:28px;padding:0 10px;border:0;border-radius:8px;background:var(--ux-surface-2);background:light-dark(var(--ux-surface-2),var(--ux-surface-3));font-size:12.5px;font-weight:650;color:var(--ux-ink);transition:opacity .2s var(--ux-ease),transform .3s var(--ux-ease),background-color .15s}
+.u435-un:hover{background:var(--ux-surface-3)}
+.u435-t.is-undo .u435-un{opacity:0;transform:scale(.9);pointer-events:none}
+.u435-x{flex:none;width:26px;height:26px;padding:0;border:0;border-radius:8px;display:grid;place-items:center;background:none;color:var(--ux-ink-3);transition:background-color .15s,color .15s}
+.u435-x:hover{background:var(--ux-surface-2);color:var(--ux-ink)}
+.u435-x svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.u435 .u435-un:focus-visible,.u435 .u435-x:focus-visible{outline:2px solid var(--ux-accent);outline-offset:1px}
+.u435-pb{position:absolute;left:16px;right:16px;bottom:0;height:2px;border-radius:2px;overflow:hidden}
+.u435-pb i{display:block;height:100%;border-radius:inherit;background:var(--ux-mint);opacity:.75;transform-origin:0 50%;animation:u435-pb linear forwards}
+.u435-t.is-undo .u435-pb i{background:var(--ux-ink-3)}
+@keyframes u435-pb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.u435-rg.is-paused .u435-pb i{animation-play-state:paused}
+.u435-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.u435-pb{display:none}}
+</style>
+<div class="ux u435 toast-slot">
+  <section class="u435-rg" aria-label="알림"></section>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var rg = root.querySelector('.u435-rg');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var T = { undo: '신청 취소', close: '알림 닫기' };
+  var H = 56, GAP = 8, LIFE = 4500, MAX = 3;
+  var toasts = [], open = false, paused = false;
+
+  // 모든 토스트의 자리: 접히면 카드 더미처럼 뒤로 작아지고, 펼치면 위로 나란히 섭니다
+  function layout() {
+    var live = toasts.filter(function (t) { return !t.gone; }), n = live.length;
+    live.forEach(function (t, k) {
+      var i = n - 1 - k;
+      var y = open ? -i * (H + GAP) : -i * 11, s = open ? 1 : 1 - i * 0.055;
+      t.el.style.setProperty('--y', y + 'px');
+      t.el.style.setProperty('--s', s.toFixed(3));
+      t.el.style.setProperty('--o', i < MAX ? 1 : 0);
+      t.el.style.zIndex = String(20 - i);
+      t.el.classList.toggle('is-back', !open && i > 0);
+    });
+    rg.style.height = (open && n > 1 ? n * H + (n - 1) * GAP : H + 20) + 'px';
+  }
+  function timer(t) {
+    clearTimeout(t.tm);
+    t.t0 = Date.now();
+    if (!paused) t.tm = setTimeout(function () { if (root.isConnected) dismiss(t); }, t.left);
+  }
+  function bar(t, ms) {
+    var pb = t.el.querySelector('.u435-pb');
+    pb.innerHTML = '<i style="animation-duration:' + ms + 'ms"></i>';
+    t.left = ms;
+    timer(t);
+  }
+  function make(animate, text, undoneText, onUndo) {
+    var el = document.createElement('div');
+    el.className = 'u435-t';
+    el.setAttribute('role', 'status');
+    el.innerHTML = '<span class="u435-ic" aria-hidden="true"><span class="ok"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="bk"><svg viewBox="0 0 24 24"><path d="M9 14 4.5 9.5 9 5"/><path d="M4.5 9.5h9a5.5 5.5 0 0 1 0 11H11"/></svg></span></span>' +
+      '<span class="u435-tx"><b></b><b aria-hidden="true"></b></span><button type="button" class="u435-un"></button><button type="button" class="u435-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="u435-pb" aria-hidden="true"></span>';
+    var bs = el.querySelectorAll('.u435-tx b');
+    bs[0].textContent = text; bs[1].textContent = undoneText || '';
+    el.querySelector('.u435-un').textContent = T.undo;
+    el.querySelector('.u435-x').setAttribute('aria-label', T.close);
+    var t = { el: el, from: document.activeElement };
+    if (!onUndo) el.querySelector('.u435-un').hidden = true;
+    el.querySelector('.u435-x').addEventListener('click', function () { dismiss(t); });
+    // 실행 취소: 같은 토스트가 ‘되돌렸어요’로 모양을 바꾸고 조금 뒤에 사라집니다
+    el.querySelector('.u435-un').addEventListener('click', function () {
+      if (t.undone) return;
+      t.undone = true;
+      onUndo();
+      el.classList.add('is-undo');
+      bs[0].setAttribute('aria-hidden', 'true'); bs[1].removeAttribute('aria-hidden');
+      el.querySelector('.u435-x').focus({ preventScroll: true });
+      bar(t, 2000);
+    });
+    swipe(t);
+    toasts.push(t);
+    if (animate && !rm) {
+      el.classList.add('is-in');
+      el.style.setProperty('--y', '84px'); el.style.setProperty('--s', '.9'); el.style.setProperty('--o', '0');
+      el.style.transition = 'none';
+      rg.appendChild(el);
+      void el.offsetWidth;
+      el.style.transition = '';
+    } else rg.appendChild(el);
+    bar(t, LIFE);
+    var live = toasts.filter(function (x) { return !x.gone; });
+    if (live.length > MAX) dismiss(live[0], 0, true);
+    layout();
+    return t;
+  }
+  // 닫기: 옆으로 밀었으면 그 속도 그대로 날아가고, 아니면 살짝 가라앉으며 흐려집니다
+  function dismiss(t, dir, quiet) {
+    if (t.gone) return;
+    t.gone = true;
+    clearTimeout(t.tm);
+    var el = t.el;
+    if (el.contains(document.activeElement)) { var other = toasts.filter(function (x) { return !x.gone; }).pop(); var back = other ? other.el.querySelector('.u435-x') : t.from; if (back && back.isConnected) back.focus({ preventScroll: true }); }
+    el.style.pointerEvents = 'none';
+    var done = function () { el.remove(); var i = toasts.indexOf(t); if (i >= 0) toasts.splice(i, 1); };
+    layout();
+    if (rm || !el.animate) { done(); return; }
+    var y = el.style.getPropertyValue('--y') || '0px', s = el.style.getPropertyValue('--s') || '1';
+    if (dir) {
+      var v = Math.max(1.2, Math.abs(t.v || 0)), dist = 380, dur = Math.max(160, Math.min(320, dist / v));
+      el.classList.add('is-drag');
+      el.animate([{ transform: 'translate3d(' + (t.dx || 0) + 'px,' + y + ',0) scale(' + s + ')', opacity: 1 }, { transform: 'translate3d(' + dir * dist + 'px,' + y + ',0) scale(' + s + ') rotate(' + dir * 6 + 'deg)', opacity: 0 }], { duration: dur, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }).onfinish = done;
+    } else {
+      el.animate([{ opacity: quiet ? 0 : 1 }, { transform: 'translate3d(0,calc(' + y + ' + 14px),0) scale(' + (s * 0.94) + ')', opacity: 0 }], { duration: 260, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }).onfinish = done;
+    }
+  }
+  // 밀어서 닫기: 마지막 움직임의 속도를 재서, 충분히 빠르거나 멀리 밀었으면 날려 보냅니다
+  function swipe(t) {
+    var el = t.el, on = false, x0 = 0, last = [];
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || e.target.closest('button') || t.gone) return;
+      on = true; x0 = e.clientX; t.dx = 0; t.v = 0; last = [[e.clientX, e.timeStamp]];
+      el.classList.add('is-drag');
+      try { el.setPointerCapture(e.pointerId); } catch (er) { /* 무시 */ }
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!on) return;
+      var k = root.getBoundingClientRect().width / root.offsetWidth || 1;
+      t.dx = (e.clientX - x0) / k;
+      last.push([e.clientX, e.timeStamp]);
+      if (last.length > 5) last.shift();
+      el.style.setProperty('--x', t.dx.toFixed(1) + 'px');
+      el.style.opacity = String(Math.max(0.35, 1 - Math.abs(t.dx) / 320));
+    });
+    var end = function () {
+      if (!on) return;
+      on = false;
+      var a = last[0], b = last[last.length - 1], k = root.getBoundingClientRect().width / root.offsetWidth || 1;
+      t.v = b && a && b[1] > a[1] ? (b[0] - a[0]) / k / (b[1] - a[1]) : 0;
+      el.style.opacity = '';
+      if (Math.abs(t.dx) > 80 || Math.abs(t.v) > 0.6) { dismiss(t, (Math.abs(t.v) > 0.6 ? t.v : t.dx) > 0 ? 1 : -1); return; }
+      el.classList.remove('is-drag');
+      el.style.setProperty('--x', '0px');
+      t.dx = 0;
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  }
+  // 커서를 올리거나 초점이 들어오면 펼치고 시간을 멈춥니다
+  function setOpen(v) {
+    if (open === v) return;
+    open = v;
+    paused = v;
+    rg.classList.toggle('is-paused', v);
+    toasts.forEach(function (t) {
+      if (t.gone) return;
+      if (v) { clearTimeout(t.tm); t.left = Math.max(500, t.left - (Date.now() - t.t0)); } else timer(t);
+    });
+    layout();
+  }
+  var leaveT = 0;
+  rg.addEventListener('pointerenter', function () { clearTimeout(leaveT); setOpen(true); });
+  rg.addEventListener('pointerleave', function () { clearTimeout(leaveT); leaveT = setTimeout(function () { if (!rg.contains(document.activeElement)) setOpen(false); }, 120); });
+  rg.addEventListener('focusin', function () { setOpen(true); });
+  rg.addEventListener('focusout', function (e) { if (!rg.contains(e.relatedTarget)) setOpen(false); });
+  rg.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var el = e.target.closest('.u435-t'), t = toasts.filter(function (x) { return x.el === el; })[0];
+    if (t && !t.gone) { e.preventDefault(); e.stopPropagation(); dismiss(t); }
+  });
+  // 페이지에서 부르는 입구: 글, 되돌린 뒤의 글, 되돌릴 때 할 일
+  root.lucianToast = function (text, undoneText, onUndo) { make(true, text, undoneText, onUndo); };
+})();
+</script>
+
+<style>
+/* 페이지 쪽 배치. 요소의 CSS 는 손대지 않고, 여기서는 자리만 잡습니다 */
+body { font-family: sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px 140px; line-height: 1.6; background: var(--ux-page); color: var(--ux-ink); }
+a { color: var(--ux-accent); }
+#nick-hint { margin: 0; color: var(--ux-danger); }
+.toast-slot { position: fixed; left: 50%; bottom: 0; width: 400px; max-width: 100%; transform: translateX(-50%); pointer-events: none; z-index: 50; }
+.toast-slot .u435-t { pointer-events: auto; }
+</style>
+<script>
+(function () {
+  var nick = document.getElementById('nick');
+  var hint = document.getElementById('nick-hint');
+  var remindSw = document.querySelector('#remind .u013-sw');
+  var toastEl = document.querySelector('.toast-slot');
+  var empty = document.getElementById('empty');
+  var mineList = document.getElementById('mine-list');
+
+  function showEmpty() {
+    empty.hidden = mineList.children.length > 0;
+  }
+  nick.addEventListener('input', function () { if (nick.value.trim() !== '') hint.hidden = true; });
+
+  document.querySelectorAll('.apply').forEach(function (button) {
+    button.addEventListener('click', function () {
+      if (nick.value.trim() === '') {
+        hint.hidden = false;
+        nick.focus();
+        return;
+      }
+
+      var name = button.dataset.name;
+      var remind = remindSw.getAttribute('aria-checked') === 'true';
+      var item = document.createElement('li');
+      item.textContent = name + ' (' + nick.value.trim() + (remind ? ', 전날 알림' : '') + ') ';
+
+      function cancel(announce) {
+        if (!item.isConnected) return;
+        item.remove();
+        button.disabled = false;
+        button.textContent = '신청';
+        showEmpty();
+        if (announce) toastEl.lucianToast(name + ' 신청을 취소했어요');
+      }
+
+      var cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.textContent = '취소';
+      cancelBtn.addEventListener('click', function () { cancel(true); });
+      item.appendChild(cancelBtn);
+      mineList.appendChild(item);
+
+      button.disabled = true;
+      button.textContent = '신청함';
+      showEmpty();
+      toastEl.lucianToast(name + ' 신청했어요', name + ' 신청을 취소했어요', function () { cancel(false); });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
