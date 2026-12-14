@@ -293,6 +293,131 @@ html[data-mode="present"] .only-detail-inline{display:none}
   };
 })();
 </script>
+<link rel="stylesheet" href="dg.css">
+<link rel="stylesheet" href="claude-theme.css">
+<style>
+/* ── 모듈 7 그림 ── */
+.dg{word-break:keep-all;overflow-wrap:break-word}
+.m7-n{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.72rem;font-weight:600;line-height:1}
+
+/* 1단계 · 같은 정보를 두고 기준 막대가 가장 예민한 사람 쪽으로 옮겨 감 */
+.m7-scale{--cyc:8s;margin:4px 22px 0}
+.m7-sc-ppl{position:relative;height:60px}
+.m7-pin{position:absolute;bottom:0;left:var(--x,50%);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink3)}
+.m7-pin.me{left:0;transform:none;align-items:flex-start}
+.m7-pin.end{left:auto;right:0;transform:none;align-items:flex-end}
+.m7-pin b{font-size:.8rem;font-weight:600;color:var(--ink);white-space:nowrap}
+.m7-pin.me .ic{animation:m7PinA var(--cyc) infinite}
+.m7-pin.end .ic{animation:m7PinB var(--cyc) infinite}
+.m7-sc-track{position:relative;height:8px;margin-top:6px;border:1px solid var(--line);border-radius:4px;background:var(--bg2)}
+.m7-sc-mark{position:absolute;top:-9px;left:13px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:var(--blue);animation:m7Mark var(--cyc) ease-in-out infinite}
+.m7-sc-mark em{position:absolute;top:28px;left:50%;transform:translateX(-50%);font-style:normal;font-size:.72rem;font-weight:600;white-space:nowrap;color:var(--blue);background:var(--blue-t);border:1px solid var(--blue);border-radius:9999px;padding:1px 8px}
+.m7-sc-ends{display:flex;justify-content:space-between;gap:8px;margin-top:40px;font-size:.74rem;color:var(--ink2)}
+.m7-sc-ends .mid{color:var(--ink3);text-align:center}
+@keyframes m7Mark{0%,16%{left:13px}52%,90%{left:calc(100% - 13px)}100%{left:13px}}
+@keyframes m7PinA{0%,16%{color:var(--blue)}26%,100%{color:var(--ink3)}}
+@keyframes m7PinB{0%,48%{color:var(--ink3)}54%,90%{color:var(--blue)}96%,100%{color:var(--ink3)}}
+.dg.still .m7-sc-mark{left:calc(100% - 13px)}
+.dg.still .m7-pin.end .ic{color:var(--blue)}
+.m7-two{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:4px 0 2px}
+
+/* 1단계 · 배포 전 점검표(한 줄씩 켜지고 지난 줄에 확인 표시) */
+.m7-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.m7-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;border:1px solid var(--line);border-radius:var(--r2);padding:10px 11px 11px;background:var(--bg)}
+.m7-card .hd{display:flex;align-items:center;gap:8px;width:100%}
+.m7-card .hd .ic{color:var(--ink2)}
+.m7-card .tick{margin-left:auto;width:20px;height:20px;color:var(--ok);opacity:0;transition:opacity .3s}
+.m7-card b{font-size:.9rem;line-height:1.3}
+.m7-mini{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:.74rem;color:var(--ink2)}
+.m7-mini .dg-chip{white-space:normal}
+.m7-mini s{color:var(--ink3)}
+.m7-chk.stepping .m7-card.hit{border-color:var(--blue);background:var(--blue-t)}
+.m7-chk.stepping .m7-card.hit .hd .ic{color:var(--blue)}
+.dg.m7-chk.stepping .m7-card.done[data-s]{opacity:.85}
+.m7-card.done .tick{opacity:1}
+.m7-swap{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--ink3)}
+
+/* 1단계 · 학교 절차 */
+.m7-docs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:.8rem;color:var(--ink2)}
+.m7-doc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:var(--bg);color:var(--ink)}
+.m7-doc .ic{width:18px;height:18px;color:var(--warn)}
+
+/* 2단계 · 앱이 가져가는 것 다섯 단계 */
+.m7-lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.m7-lv-i{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;border:1px solid var(--line);border-radius:var(--r2);padding:9px 10px 10px;background:var(--bg)}
+.m7-lv-i .hd{display:flex;align-items:center;width:100%}
+.m7-lv-i b{font-size:.88rem;line-height:1.3}
+.m7-lv-i small{font-size:.74rem;color:var(--ink2);line-height:1.35}
+.m7-lv-i .dg-chip{white-space:normal;margin-top:auto;border-radius:8px}
+.m7-bars{display:flex;align-items:flex-end;gap:2px;margin-left:auto}
+.m7-bars i{display:block;width:4px;border-radius:1px;background:var(--line)}
+.m7-bars i:nth-child(1){height:5px}.m7-bars i:nth-child(2){height:8px}.m7-bars i:nth-child(3){height:11px}.m7-bars i:nth-child(4){height:14px}.m7-bars i:nth-child(5){height:17px}
+.m7-lv-i.l1 .m7-bars i:nth-child(1){background:var(--ok)}
+.m7-lv-i.l2 .m7-bars i:nth-child(-n+2),.m7-lv-i.l3 .m7-bars i:nth-child(-n+3),.m7-lv-i.l4 .m7-bars i:nth-child(-n+4){background:var(--warn)}
+.m7-lv-i.l5 .m7-bars i{background:var(--bad)}
+.m7-take.stepping .m7-lv-i.hit{border-color:var(--blue);background:var(--blue-t)}
+.m7-take [data-show]{display:none;margin-top:14px}
+.m7-take [data-show].vis{display:block}
+.m7-note{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.m7-note .dg-chip{white-space:normal}
+.dg-wire.m7-off{height:0;background:none;border-top:2px dashed var(--line)}
+.dg-wire.m7-off>i{display:none}
+.dg-wire.m7-off::before{top:-6px}
+.dg-wire.m7-off .ic{position:absolute;left:50%;top:-1px;transform:translate(-50%,-50%);width:20px;height:20px;padding:2px;border:1px solid var(--bad);border-radius:50%;background:var(--bad-t);color:var(--bad)}
+.m7-test{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:.8rem;color:var(--ink2)}
+
+/* 2단계 · 하지 않는 세 가지(막히는 선) */
+.m7-qs{display:flex;flex-direction:column;gap:6px}
+.dg-node.m7-q{display:grid;grid-template-columns:26px 1fr;column-gap:10px;row-gap:1px;align-items:center;justify-items:start;text-align:left;padding:8px 10px}
+.m7-q .ic{grid-row:1/span 2}
+.m7-q b,.m7-q small{grid-column:2}
+.m7-nopanel{display:flex;flex-direction:column}
+.m7-nos{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.m7-no{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:center;gap:6px}
+.m7-nb{display:flex;align-items:center;gap:6px;min-width:0;border:1px solid var(--line);border-radius:var(--r1);padding:7px 9px;background:var(--bg);font-size:.8rem;line-height:1.3;color:var(--ink)}
+.m7-nb .ic{width:20px;height:20px;color:var(--ink2)}
+.m7-stop{position:relative;height:2px;background:var(--line)}
+.m7-stop .ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;padding:3px;border:1px solid var(--bad);border-radius:50%;background:var(--bad-t);color:var(--bad)}
+.m7-stop>i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--bad);opacity:0;animation:m7Stop 2.6s ease-in infinite;animation-delay:var(--dl,0s)}
+@keyframes m7Stop{0%{left:0;opacity:0}12%{opacity:1}55%{left:calc(50% - 16px);opacity:1}70%,100%{left:calc(50% - 16px);opacity:0}}
+.dg.still .m7-stop>i{display:none}
+
+/* 2단계 · AI 기능이 붙은 앱(단순하게 그린 화면) */
+.m7-app{flex:1.4 1 0;min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.m7-app .bar{padding:5px 10px;border-bottom:1px solid var(--line2);background:var(--bg2);font-size:.72rem;color:var(--ink2)}
+.m7-app .body{display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px}
+.m7-app .ln{display:block;height:6px;border-radius:3px;background:var(--line);width:var(--lw,80%)}
+.m7-app .row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.m7-app .cnt{font-size:.74rem;color:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.m7-app .cnt.on{border-color:var(--ok);background:var(--ok-t);color:var(--ok)}
+.m7-app .ai{font-size:.74rem;color:var(--ink);border:1px solid var(--line);border-radius:9999px;padding:3px 10px}
+.m7-app .ai.on{border-color:var(--bad);background:var(--bad-t);color:var(--bad)}
+.m7-cur{position:absolute;right:4px;bottom:-14px;width:18px;height:18px;fill:var(--bg);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;animation:m7Tap 2.4s infinite}
+@keyframes m7Tap{0%,40%{transform:translate(8px,8px)}55%,100%{transform:none}}
+.dg.still .m7-cur{transform:none}
+
+html[data-mode="present"] .m7-card b,html[data-mode="present"] .m7-lv-i b{font-size:1rem}
+html[data-mode="present"] .m7-nb{font-size:.9rem}
+@media (max-width:860px){.m7-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+  .m7-scale{margin:4px 16px 0}
+  .m7-sc-ends{flex-wrap:wrap}
+  .m7-sc-ends .mid{order:3;flex-basis:100%}
+  .m7-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m7-lv{grid-template-columns:1fr}
+  .m7-lv-i{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
+  .m7-lv-i .hd{grid-row:1/span 3;flex-direction:column;gap:6px;width:auto}
+  .m7-lv-i .m7-bars{margin-left:0}
+  .m7-lv-i .dg-chip{justify-self:start}
+  .dg-flow>.dg-wire.m7-off{height:auto;border-top:0;border-left:2px dashed var(--line);width:0}
+  .dg-flow>.dg-wire.m7-off::before{top:auto;left:-6px}
+  .dg-flow>.dg-wire.m7-off .ic{left:-1px;top:50%}
+  .dg-flow>.m7-app{flex:none}
+  .m7-no{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr)}
+}
+@media (max-width:420px){.m7-nb .ic{display:none}.m7-no{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}}
+@media (max-width:340px){.m7-cards{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -334,6 +459,36 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw">심의와 동의 절차에 대한 <span class="hot">제 생각</span></p>
       <p class="brief">절차가 느린 것은 맞습니다. 그런데 개인정보를 얼마나 예민하게 여기는지는 학생, 학부모, 동료마다 달라서, 저는 기준을 가장 예민한 사람에게 맞춥니다.</p>
+      <div class="dg" role="img" aria-label="같은 정보를 두고 나는 아무렇지 않아도 누군가에게는 큰일일 수 있어서, 기준 막대를 나에게서 가장 예민한 사람 쪽으로 옮기는 그림">
+        <span class="dg-t">같은 정보를 두고 · 기준을 어디에 맞출까요</span>
+        <div class="m7-scale">
+          <div class="m7-sc-ppl">
+            <span class="m7-pin me"><b>나</b><svg class="ic"><use href="#i-person"/></svg></span>
+            <span class="m7-pin" style="--x:34%"><svg class="ic"><use href="#i-person"/></svg></span>
+            <span class="m7-pin" style="--x:52%"><svg class="ic"><use href="#i-person"/></svg></span>
+            <span class="m7-pin" style="--x:70%"><svg class="ic"><use href="#i-person"/></svg></span>
+            <span class="m7-pin end"><b>가장 예민한 사람</b><svg class="ic"><use href="#i-person"/></svg></span>
+          </div>
+          <div class="m7-sc-track"><span class="m7-sc-mark"><em>기준</em></span></div>
+          <div class="m7-sc-ends"><span>아무렇지 않음</span><span class="mid">학생, 학부모, 동료마다 다릅니다</span><span>큰일일 수 있음</span></div>
+        </div>
+        <p class="dg-cap">기준을 저에게 맞추지 않고, 가장 예민한 사람에게 맞춥니다.</p>
+      </div>
+      <div class="dg" role="img" aria-label="학생, 학부모, 동료가 물을 것을 심의와 동의 절차가 대신 만든 사람에게 묻고, 교사가 만든 앱과 회사가 만든 앱이 같은 기준으로 그 절차를 밟는 그림">
+        <span class="dg-t">절차가 하는 일</span>
+        <div class="dg-fan">
+          <div class="dg-node src"><svg class="ic"><use href="#i-person"/></svg><b>학생</b></div>
+          <div class="dg-wire w1"><i></i></div>
+          <div class="dg-node src"><svg class="ic"><use href="#i-person"/></svg><b>학부모</b></div>
+          <div class="dg-wire w1"><i style="--dl:.7s"></i></div>
+          <div class="dg-node src"><svg class="ic"><use href="#i-teacher"/></svg><b>동료</b></div>
+          <div class="dg-wire w1"><i style="--dl:1.4s"></i></div>
+          <div class="dg-vwire fanv"><i></i></div>
+          <div class="dg-node on hub"><svg class="ic"><use href="#i-shield"/></svg><b>심의와 동의 절차</b><small>그분들을 대신해 묻습니다</small><span class="m7-two"><span class="dg-chip">교사가 만든 앱</span><span class="dg-chip">회사가 만든 앱</span></span><small>같은 기준, 같은 절차</small></div>
+          <div class="dg-wire w2"><i style="--dl:2s"></i></div>
+          <div class="dg-node dst"><svg class="ic"><use href="#i-pencil"/></svg><b>만든 사람</b><small>나</small></div>
+        </div>
+      </div>
       <div class="detail">
         <p>심의와 동의 절차가 AI로 만든 프로그램을 교실에 들이는 속도를 늦추는 것은 사실입니다. 저도 만들고 나면 바로 쓰고 싶습니다. 그런데 저에게 아무렇지 않은 정보가 어떤 학부모님께는 큰일일 수 있습니다.</p>
         <p>제가 그분들의 마음을 다 알 수는 없습니다. 그래서 기준을 저에게 맞추지 않고 가장 예민한 사람에게 맞춥니다. 절차는 그분들을 대신해 저에게 물어 주는 장치라고 생각합니다.</p>
@@ -344,6 +499,42 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw">배포하기 전에 묻는 <span class="hot">일곱 가지</span></p>
       <p class="brief">모듈 6에서 주소를 내보내기 전에 이 표를 한 번 읽습니다.</p>
+      <div class="dg m7-chk" data-steps data-auto="4200" role="group" aria-label="배포하기 전에 묻는 일곱 가지를 한 줄씩 켜 보는 점검표">
+        <span class="dg-t">배포 전 점검표</span>
+        <div class="m7-cards">
+          <div class="m7-card" data-s="1"><span class="hd"><span class="m7-n">1</span><svg class="ic"><use href="#i-person"/></svg><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>꼭 모아야 하나요?</b><span class="m7-mini"><s>이름</s><span class="dg-chip ok">번호, 별명</span></span></div>
+          <div class="m7-card" data-s="2"><span class="hd"><span class="m7-n">2</span><svg class="ic"><use href="#i-db"/></svg><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>어느 나라에 쌓이나요?</b><span class="m7-mini"><span class="dg-chip ok">지역은 서울</span></span></div>
+          <div class="m7-card" data-s="3"><span class="hd"><span class="m7-n">3</span><svg class="ic"><use href="#i-eye"/></svg><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>누가 열 수 있나요?</b><span class="m7-mini"><span class="dg-chip">다른 계정으로 열어 보기</span></span></div>
+          <div class="m7-card" data-s="4"><span class="hd"><span class="m7-n">4</span><svg class="ic"><use href="#i-key"/></svg><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>열쇠가 코드에 있나요?</b><span class="m7-mini"><span class="dg-chip bad">코드, GitHub에 두지 않기</span></span></div>
+          <div class="m7-card" data-s="5"><span class="hd"><span class="m7-n">5</span><svg class="ic"><use href="#i-ai"/></svg><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>AI에게 무엇을 보내나요?</b><span class="m7-mini"><span class="dg-chip">이름 빼고</span><span class="dg-chip">AI가 쓴 글 표시</span></span></div>
+          <div class="m7-card" data-s="6"><span class="hd"><span class="m7-n">6</span><svg class="ic"><use href="#i-paper"/></svg><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>적은 대로 움직이나요?</b><span class="m7-mini"><span class="dg-chip">처리방침</span>=<span class="dg-chip">실제 동작</span></span></div>
+          <div class="m7-card" data-s="7"><span class="hd"><span class="m7-n">7</span><svg class="ic"><use href="#i-clock"/></svg><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>끝나면 어떻게 하나요?</b><span class="m7-mini"><span class="dg-chip">학년 말에 지우기</span><span class="dg-chip">담당자에게 넘기기</span></span></div>
+        </div>
+        <div class="dg-say">
+          <p data-say="0"><b>일곱 가지 한눈에</b><span>주소를 내보내기 전에 한 번 읽는 점검표입니다. 단추로 넘기면 한 줄씩 켜지고, 지나온 줄에는 확인 표시가 붙습니다.</span></p>
+          <p data-say="1"><b>모으기</b><span>꼭 모아야 하나요? 이름 대신 번호나 별명을 쓰고, 로그인 없이 쓸 수 있으면 그렇게 만듭니다. 오늘 실습한 특강 신청 페이지가 별명을 받은 까닭입니다.</span></p>
+          <p data-say="2"><b>쌓이는 곳</b><span>어느 나라에 쌓이나요? 데이터베이스를 만들 때 지역을 서울로 고릅니다.</span></p>
+          <p data-say="3"><b>여는 사람</b><span>누가 열 수 있나요? 다른 계정으로 직접 열어 보고, 남의 기록이 보이지 않는지 확인합니다.</span></p>
+          <p data-say="4"><b>열쇠</b><span>열쇠가 코드에 있나요? AI 열쇠와 데이터베이스 관리자 열쇠는 코드와 GitHub에 두지 않습니다. 「이 폴더에서 비밀 열쇠가 코드에 들어 있는지 찾아 줘」처럼 Claude에게 맡겨 찾을 수 있습니다.</span></p>
+          <p data-say="5"><b>AI에 보내는 것</b><span>AI에게 무엇을 보내나요? 이름을 빼고 보내고, 결과에는 AI가 쓴 글이라는 표시를 남깁니다.</span></p>
+          <p data-say="6"><b>적은 대로</b><span>적은 대로 움직이나요? 개인정보 처리방침에 쓴 내용과 앱의 실제 동작이 같아야 합니다.</span></p>
+          <p data-say="7"><b>끝난 뒤</b><span>끝나면 어떻게 하나요? 학년 말에 지우는 방법과, 담당자가 바뀔 때 넘길 방법을 정합니다.</span></p>
+        </div>
+      </div>
+      <div class="dg" role="img" aria-label="특강 참여 기록으로 생활기록부 문구를 만들 때, 학생 이름을 번호로 바꿔 AI에 보내고, 받은 글에 이름을 다시 붙이고, 마지막 문장은 선생님이 고치는 순서">
+        <span class="dg-t">다섯째 줄을 먼저 보는 앱 · 특강 참여 기록으로 생활기록부 문구 만들기</span>
+        <div class="dg-flow">
+          <div class="dg-node"><svg class="ic"><use href="#i-list"/></svg><b>특강 참여 기록</b><small>이름과 참여 내용</small></div>
+          <div class="dg-wire"><i></i></div>
+          <div class="dg-node on"><svg class="ic"><use href="#i-pencil"/></svg><b>이름을 번호로</b><span class="m7-swap"><s>이름</s><span class="dg-chip blue">번호</span></span></div>
+          <div class="dg-wire"><em>번호로</em><i style="--dl:.6s"></i></div>
+          <div class="dg-node"><svg class="ic"><use href="#i-ai"/></svg><b>AI</b><small>문구를 씀</small></div>
+          <div class="dg-wire"><i style="--dl:1.2s"></i></div>
+          <div class="dg-node on"><svg class="ic"><use href="#i-file"/></svg><b>이름 다시 붙이기</b><small>받은 글에</small></div>
+          <div class="dg-wire"><i style="--dl:1.8s"></i></div>
+          <div class="dg-node ok"><svg class="ic"><use href="#i-teacher"/></svg><b>마지막 문장</b><small>선생님이 고침</small></div>
+        </div>
+      </div>
       <div class="tw"><table>
         <tr><th>묻는 것</th><th>지킬 것</th></tr>
         <tr><td><b>꼭 모아야 하나요?</b></td><td>이름 대신 번호나 별명을 씁니다. 로그인 없이 쓸 수 있으면 그렇게 만듭니다.</td></tr>
@@ -363,6 +554,35 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw">학교 절차가 묻는 <span class="hot">두 가지</span></p>
       <p class="brief">정규 수업이나 평가에 쓰는 앱이 학생 개인정보를 다루거나 학습 내용을 담고 있으면 학교운영위원회 심의 대상이 될 수 있습니다.</p>
+      <div class="dg" role="group" aria-label="정규 수업이나 평가에 쓰고 학생 개인정보나 학습 내용이 든 앱은 학교운영위원회 심의 대상이 될 수 있고, 학생 정보 없이 교사 혼자 쓰는 업무용 앱은 대상이 아닌 것을 바꿔 보는 그림">
+        <span class="dg-t">심의 대상이 되는 앱과 아닌 앱</span>
+        <div class="dg-tabs"><button type="button" data-v="cls" aria-pressed="true" class="bad">정규 수업이나 평가에 쓰는 앱</button><button type="button" data-v="solo" aria-pressed="false" class="ok">교사 혼자 쓰는 업무용 앱</button></div>
+        <div data-view="cls">
+          <div class="dg-flow">
+            <div class="dg-node"><svg class="ic"><use href="#i-app"/></svg><b>앱</b><small>누가 만들었는지는 따지지 않음</small></div>
+            <div class="dg-wire"><i></i></div>
+            <div class="dg-node on"><i>어디에 쓰나</i><svg class="ic"><use href="#i-board"/></svg><b>정규 수업이나 평가</b></div>
+            <div class="dg-wire"><i style="--dl:.7s"></i></div>
+            <div class="dg-node on"><i>무엇이 들어 있나</i><svg class="ic"><use href="#i-person"/></svg><b>학생 개인정보나 학습 내용</b></div>
+            <div class="dg-wire bad"><i style="--dl:1.4s"></i></div>
+            <div class="dg-node db"><svg class="ic"><use href="#i-list"/></svg><b>학교운영위원회 심의</b><small>대상이 될 수 있음</small></div>
+          </div>
+          <div class="m7-docs"><span>준비하는 서류</span><span class="m7-doc"><svg class="ic"><use href="#i-paper"/></svg>학습지원 소프트웨어 필수기준 체크리스트</span><span class="m7-doc"><svg class="ic"><use href="#i-paper"/></svg>개인정보 처리방침</span></div>
+        </div>
+        <div data-view="solo">
+          <div class="dg-flow">
+            <div class="dg-node"><svg class="ic"><use href="#i-app"/></svg><b>앱</b></div>
+            <div class="dg-wire ok"><i></i></div>
+            <div class="dg-node"><i>어디에 쓰나</i><svg class="ic"><use href="#i-teacher"/></svg><b>교사 혼자 업무에</b></div>
+            <div class="dg-wire ok"><i style="--dl:.7s"></i></div>
+            <div class="dg-node"><i>무엇이 들어 있나</i><svg class="ic"><use href="#i-x"/></svg><b>학생 정보 없음</b></div>
+            <div class="dg-wire ok"><i style="--dl:1.4s"></i></div>
+            <div class="dg-node ok"><svg class="ic"><use href="#i-check"/></svg><b>심의 대상이 아님</b><small>첫 앱으로 권함</small></div>
+          </div>
+        </div>
+        <p class="dg-cap" data-vsay="cls">누가 만들었는지와 상관없이, 정규 수업이나 평가에 쓰고 학생 개인정보나 학습 내용이 들어 있으면 심의 대상이 될 수 있습니다. 서류는 두 가지를 준비합니다.</p>
+        <p class="dg-cap" data-vsay="solo" hidden>학생 정보 없이 교사 혼자 쓰는 업무용 앱은 대상이 아닙니다. 그래서 첫 앱은 학생 정보가 들어가지 않는 것으로 권합니다.</p>
+      </div>
       <div class="grid2">
         <div class="box"><b>대상이 되는 경우</b><p>정규 수업이나 평가에 쓰는 앱이고, 학생 개인정보를 다루거나 학습 내용이 들어 있는 경우입니다. 누가 만들었는지는 따지지 않습니다.</p></div>
         <div class="box"><b>대상이 아닌 경우</b><p>학생 정보 없이 교사 혼자 쓰는 업무용 앱입니다. 그래서 첫 앱은 학생 정보가 들어가지 않는 것으로 권합니다.</p></div>
@@ -389,6 +609,96 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw">이 앱은 나에게서 <span class="hot">무엇을</span> 가져갈까요?</p>
       <p class="brief">아래로 갈수록 조심할 것이 커집니다. 다섯째 단계는 나이스와 업무포털에 붙이지 않습니다.</p>
+      <div class="dg m7-take" data-steps data-auto="5200" role="group" aria-label="앱이 가져가는 것 다섯 단계: 없음, 적어 넣는 글, 올리는 파일, 내 계정, 내 화면과 내 손. 단계를 고르면 내가 주는 것이 앱을 지나 어디에 닿는지 보여 줍니다">
+        <span class="dg-t">앱이 가져가는 것 다섯 단계 · 막대가 높을수록 조심할 것이 큽니다</span>
+        <div class="m7-lv">
+          <div class="m7-lv-i l1" data-s="1"><span class="hd"><span class="m7-n">1</span><span class="m7-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><b>없음</b><small>화면만 봄</small><span class="dg-chip ok">편하게 씀</span></div>
+          <div class="m7-lv-i l2" data-s="2"><span class="hd"><span class="m7-n">2</span><span class="m7-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><b>적어 넣는 글</b><small>문구 다듬기, 퀴즈 만들기</small><span class="dg-chip key">학생 이름 빼고</span></div>
+          <div class="m7-lv-i l3" data-s="3"><span class="hd"><span class="m7-n">3</span><span class="m7-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><b>올리는 파일</b><small>명렬표, 성적 엑셀</small><span class="dg-chip key">나이스 파일은 넣지 않기</span></div>
+          <div class="m7-lv-i l4" data-s="4"><span class="hd"><span class="m7-n">4</span><span class="m7-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><b>내 계정</b><small>구글 로그인, 드라이브 연결</small><span class="dg-chip key">학교 계정은 연결하지 않기</span></div>
+          <div class="m7-lv-i l5" data-s="5"><span class="hd"><span class="m7-n">5</span><span class="m7-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><b>내 화면과 내 손</b><small>확장 프로그램, AI 브라우저</small><span class="dg-chip bad">나이스, 업무포털에 붙이지 않기</span></div>
+        </div>
+        <div class="m7-scene" data-show="1">
+          <div class="dg-flow">
+            <div class="dg-node ghost"><i>내가 주는 것</i><svg class="ic"><use href="#i-eye"/></svg><b>없음</b><small>화면만 봅니다</small></div>
+            <div class="dg-wire m7-off"></div>
+            <div class="dg-node ok"><i>앱</i><svg class="ic"><use href="#i-clock"/></svg><b>타이머, 자리 뽑기</b></div>
+            <div class="dg-wire m7-off"></div>
+            <div class="dg-node ghost"><i>닿는 곳</i><svg class="ic"><use href="#i-x"/></svg><b>없음</b></div>
+          </div>
+        </div>
+        <div class="m7-scene" data-show="2">
+          <div class="dg-flow">
+            <div class="dg-node"><i>내가 주는 것</i><svg class="ic"><use href="#i-pencil"/></svg><b>적어 넣는 글</b></div>
+            <div class="dg-wire"><em>글</em><i></i></div>
+            <div class="dg-node"><i>앱</i><svg class="ic"><use href="#i-app"/></svg><b>문구 다듬기, 퀴즈 만들기</b></div>
+            <div class="dg-wire"><i style="--dl:.8s"></i></div>
+            <div class="dg-node ghost"><i>닿는 곳</i><svg class="ic"><use href="#i-cloud"/></svg><b>적혀 있지 않으면</b><small>밖으로 간다고 생각합니다</small></div>
+          </div>
+        </div>
+        <div class="m7-scene" data-show="3">
+          <div class="dg-flow">
+            <div class="dg-node"><i>내가 주는 것</i><svg class="ic"><use href="#i-file"/></svg><b>올리는 파일</b><small>명렬표, 성적 엑셀</small></div>
+            <div class="dg-wire"><em>파일</em><i></i></div>
+            <div class="dg-node"><i>앱</i><svg class="ic"><use href="#i-app"/></svg><b>파일을 올리는 앱</b></div>
+            <div class="dg-wire bad"><i style="--dl:.8s"></i></div>
+            <div class="dg-node bad"><i>닿는 곳</i><svg class="ic"><use href="#i-globe"/></svg><b>내 컴퓨터 밖</b></div>
+          </div>
+        </div>
+        <div class="m7-scene" data-show="4">
+          <div class="dg-flow">
+            <div class="dg-node"><i>내가 주는 것</i><svg class="ic"><use href="#i-key"/></svg><b>내 계정</b><small>구글 로그인</small></div>
+            <div class="dg-wire"><em>로그인</em><i></i></div>
+            <div class="dg-node"><i>앱</i><svg class="ic"><use href="#i-app"/></svg><b>드라이브를 연결하는 앱</b></div>
+            <div class="dg-wire"><em>권한</em><i style="--dl:.8s"></i></div>
+            <div class="dg-node db"><i>닿는 곳</i><svg class="ic"><use href="#i-folder"/></svg><b>내 드라이브</b><small>허락한 만큼</small></div>
+          </div>
+          <div class="m7-note"><span class="dg-chip key">요구하는 권한을 읽습니다</span></div>
+        </div>
+        <div class="m7-scene" data-show="5">
+          <div class="dg-flow">
+            <div class="dg-node"><i>내가 주는 것</i><svg class="ic"><use href="#i-cursor"/></svg><b>내 화면과 내 손</b></div>
+            <div class="dg-wire"><i></i></div>
+            <div class="dg-node"><i>앱</i><svg class="ic"><use href="#i-browser"/></svg><b>확장 프로그램, AI 브라우저</b></div>
+            <div class="dg-wire bad wide"><em>읽기, 누르기</em><i style="--dl:.8s"></i></div>
+            <div class="dg-node bad"><i>닿는 곳</i><svg class="ic"><use href="#i-lock"/></svg><b>나이스, 업무포털</b><small>인증서로 로그인한 화면</small></div>
+          </div>
+          <div class="m7-note"><span class="dg-chip">반 전체 성적과 기록이 보임</span><span class="dg-chip">누른 것은 내가 한 일로 남음</span><span class="dg-chip">저절로 업데이트됨</span></div>
+        </div>
+        <div class="dg-say">
+          <p data-say="0"><b>다섯 단계 한눈에</b><span>오른쪽으로 갈수록 앱이 가져가는 것이 커지고, 조심할 것도 커집니다. 단추로 넘기면 단계마다 내가 주는 것이 어디에 닿는지 나옵니다.</span></p>
+          <p data-say="1"><b>화면만</b><span>타이머, 자리 뽑기처럼 화면만 보는 앱은 가져가는 것이 없어서 편하게 씁니다.</span></p>
+          <p data-say="2"><b>적어 넣는 글</b><span>문구 다듬기, 퀴즈 만들기에 적은 글은 앱으로 갑니다. 어디로 가는지 적혀 있지 않으면 밖으로 간다고 생각하고, 학생 이름을 빼고 씁니다.</span></p>
+          <p data-say="3"><b>올리는 파일</b><span>명렬표나 성적 엑셀을 올리는 앱입니다. 나이스에서 받은 파일은 내 컴퓨터 밖으로 보내는 앱에 넣지 않습니다.</span></p>
+          <p data-say="4"><b>내 계정</b><span>구글 로그인이나 드라이브 연결을 달라는 앱입니다. 요구하는 권한을 읽고, 학교 계정은 연결하지 않습니다.</span></p>
+          <p data-say="5"><b>내 화면과 내 손</b><span>화면에 뜬 반 전체의 성적과 기록을 읽을 수 있고, 인증서로 로그인한 상태에서 누른 것은 제가 한 일로 남습니다. 저절로 업데이트되어 다음 달에도 같다는 보장이 없습니다.</span></p>
+        </div>
+      </div>
+      <div class="dg" role="group" aria-label="셋째 단계의 예외: 파일을 내 컴퓨터 밖으로 보내는 앱과 내 컴퓨터 안에서만 도는 앱을 바꿔 보고, 인터넷을 끊고 확인하는 순서를 보여 주는 그림">
+        <span class="dg-t">셋째 단계의 예외 · 파일은 어디에서 처리되나요</span>
+        <div class="dg-tabs"><button type="button" data-v="out" aria-pressed="true" class="bad">밖으로 보내는 앱</button><button type="button" data-v="in" aria-pressed="false" class="ok">내 컴퓨터 안에서만 도는 앱</button></div>
+        <div data-view="out">
+          <div class="dg-flow">
+            <div class="dg-node"><svg class="ic"><use href="#i-file"/></svg><b>내 파일</b><small>명렬표, 성적 엑셀</small></div>
+            <div class="dg-wire"><i></i></div>
+            <div class="dg-node"><svg class="ic"><use href="#i-browser"/></svg><b>앱</b></div>
+            <div class="dg-wire bad"><i style="--dl:.8s"></i></div>
+            <div class="dg-node bad"><svg class="ic"><use href="#i-globe"/></svg><b>내 컴퓨터 밖</b><small>셋째 단계</small></div>
+          </div>
+        </div>
+        <div data-view="in">
+          <div class="dg-flow">
+            <div class="dg-node"><svg class="ic"><use href="#i-file"/></svg><b>내 파일</b></div>
+            <div class="dg-wire"><i></i></div>
+            <div class="dg-node ok"><svg class="ic"><use href="#i-browser"/></svg><b>앱</b><small>글자 수 세기, 금지어 찾기</small></div>
+            <div class="dg-wire m7-off"><svg class="ic"><use href="#i-x"/></svg></div>
+            <div class="dg-node ghost"><svg class="ic"><use href="#i-globe"/></svg><b>내 컴퓨터 밖</b><small>가는 것 없음, 첫째 단계와 같음</small></div>
+          </div>
+          <div class="m7-test"><span>확인하는 순서</span><span class="dg-chip">1 페이지 열기</span><span class="dg-chip">2 인터넷 끊기</span><span class="dg-chip">3 파일 넣기</span><span class="dg-chip ok">4 결과가 나오면 내 컴퓨터에서 처리</span></div>
+        </div>
+        <p class="dg-cap" data-vsay="out">나이스에서 받은 파일은 이런 앱에 넣지 않습니다.</p>
+        <p class="dg-cap" data-vsay="in" hidden>페이지를 연 다음 인터넷을 끊고 파일을 넣어 봅니다. 그래도 결과가 나오면 내 컴퓨터에서 처리하는 앱입니다.</p>
+      </div>
       <div class="tw"><table>
         <tr><th>단계</th><th>앱이 가져가는 것</th><th>예</th><th>판단</th></tr>
         <tr><td><b>1</b></td><td>없습니다. 화면만 봅니다.</td><td>타이머, 자리 뽑기</td><td>편하게 씁니다.</td></tr>
@@ -407,6 +717,57 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw">쓰기 전에 묻는 <span class="hot">여섯 가지</span>와 하지 않는 세 가지</p>
       <p class="brief">링크를 받으면 여섯 가지를 묻고, 세 가지는 어떤 앱이든 하지 않습니다.</p>
+      <div class="dg" role="img" aria-label="링크를 받으면 묻는 여섯 가지가 차례로 켜지고, 어떤 앱이든 하지 않는 세 가지는 가는 길이 막혀 있는 그림">
+        <div class="dg-g2">
+          <div class="dg-panel">
+            <span class="dg-t">묻는 여섯 가지</span>
+            <div class="m7-qs dg-seq" style="--n:6;--cyc:12s">
+              <div class="dg-node m7-q" style="--i:0"><svg class="ic"><use href="#i-person"/></svg><b>누가 만들었나요?</b></div>
+              <div class="dg-node m7-q" style="--i:1"><svg class="ic"><use href="#i-cloud"/></svg><b>내가 넣은 것이 어디로 가나요?</b><small>적혀 있지 않으면 밖으로 간다고 봄</small></div>
+              <div class="dg-node m7-q" style="--i:2"><svg class="ic"><use href="#i-eye"/></svg><b>학생을 알아볼 수 있는 것이 들어가나요?</b></div>
+              <div class="dg-node m7-q" style="--i:3"><svg class="ic"><use href="#i-key"/></svg><b>무엇을 허락해 달라고 하나요?</b><small>「드라이브 전체 보기」는 큰 권한</small></div>
+              <div class="dg-node m7-q" style="--i:4"><svg class="ic"><use href="#i-clock"/></svg><b>내일 없어져도 괜찮나요?</b><small>그 앱에만 있는 자료가 없게</small></div>
+              <div class="dg-node m7-q" style="--i:5"><svg class="ic"><use href="#i-teacher"/></svg><b>학생에게 쓰게 할 건가요?</b><small>학교 절차가 다시 나옴</small></div>
+            </div>
+          </div>
+          <div class="dg-panel m7-nopanel">
+            <span class="dg-t">하지 않는 세 가지</span>
+            <div class="m7-nos">
+              <div class="m7-no"><span class="m7-nb"><svg class="ic"><use href="#i-cursor"/></svg>확장 프로그램, AI 브라우저</span><span class="m7-stop"><i></i><svg class="ic"><use href="#i-x"/></svg></span><span class="m7-nb"><svg class="ic"><use href="#i-browser"/></svg>나이스, 업무포털이 열린 브라우저</span></div>
+              <div class="m7-no"><span class="m7-nb"><svg class="ic"><use href="#i-file"/></svg>나이스에서 받은 파일</span><span class="m7-stop"><i style="--dl:.9s"></i><svg class="ic"><use href="#i-x"/></svg></span><span class="m7-nb"><svg class="ic"><use href="#i-globe"/></svg>내 컴퓨터 밖으로 보내는 앱</span></div>
+              <div class="m7-no"><span class="m7-nb"><svg class="ic"><use href="#i-lock"/></svg>인증서 비밀번호, 업무포털 비밀번호</span><span class="m7-stop"><i style="--dl:1.8s"></i><svg class="ic"><use href="#i-x"/></svg></span><span class="m7-nb"><svg class="ic"><use href="#i-app"/></svg>앱</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dg" role="group" aria-label="AI 기능이 붙은 앱에서 글자 수만 셀 때와 AI로 다듬기 단추를 눌렀을 때, 그리고 Claude에게 나이스 파일을 읽힐 때 글이 어디로 가는지 바꿔 보는 그림">
+        <span class="dg-t">글이 밖으로 나가는 순간 · 앱 화면은 단순하게 그린 그림</span>
+        <div class="dg-tabs"><button type="button" data-v="cnt" aria-pressed="true" class="ok">글자 수만 셀 때</button><button type="button" data-v="ai" aria-pressed="false" class="bad">「AI로 다듬기」를 누르면</button><button type="button" data-v="neis" aria-pressed="false" class="bad">Claude에게 나이스 파일을 읽히면</button></div>
+        <div data-view="cnt">
+          <div class="dg-flow">
+            <div class="m7-app"><div class="bar">AI 기능이 붙은 앱</div><div class="body"><span class="ln" style="--lw:92%"></span><span class="ln" style="--lw:78%"></span><span class="ln" style="--lw:60%"></span><div class="row"><span class="cnt on">글자 수</span><span class="ai">AI로 다듬기</span></div></div></div>
+            <div class="dg-wire m7-off wide"><svg class="ic"><use href="#i-x"/></svg></div>
+            <div class="dg-node ghost"><svg class="ic"><use href="#i-globe"/></svg><b>내 컴퓨터 밖</b><small>가는 것 없음</small></div>
+          </div>
+        </div>
+        <div data-view="ai">
+          <div class="dg-flow">
+            <div class="m7-app"><div class="bar">AI 기능이 붙은 앱</div><div class="body"><span class="ln" style="--lw:92%"></span><span class="ln" style="--lw:78%"></span><span class="ln" style="--lw:60%"></span><div class="row"><span class="cnt">글자 수</span><span class="ai on">AI로 다듬기</span><svg class="m7-cur" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cursor"/></svg></div></div></div>
+            <div class="dg-wire bad wide"><em>글</em><i style="--dl:.4s"></i></div>
+            <div class="dg-node bad"><svg class="ic"><use href="#i-ai"/></svg><b>내 컴퓨터 밖</b><small>글이 나감</small></div>
+          </div>
+        </div>
+        <div data-view="neis">
+          <div class="dg-flow">
+            <div class="dg-node"><svg class="ic"><use href="#i-file"/></svg><b>나이스에서 받은 파일</b><small>내 컴퓨터</small></div>
+            <div class="dg-wire bad wide"><em>읽히기</em><i></i></div>
+            <div class="dg-node bad"><svg class="ic"><use href="#i-ai"/></svg><b>Claude</b><small>내 컴퓨터 밖</small></div>
+          </div>
+        </div>
+        <p class="dg-cap" data-vsay="cnt">글자 수 세기처럼 내 컴퓨터 안에서 도는 기능만 쓰면 글이 밖으로 나가지 않습니다.</p>
+        <p class="dg-cap" data-vsay="ai" hidden>같은 앱이라도 「AI로 다듬기」 단추를 누르는 순간 글이 밖으로 나갑니다.</p>
+        <p class="dg-cap" data-vsay="neis" hidden>Claude에게 나이스 파일을 읽히는 것도 같은 이유로 밖으로 나가는 일입니다.</p>
+      </div>
       <div class="grid2">
         <div class="box"><b>묻는 여섯 가지</b><p>누가 만들었는지, 내가 넣은 것이 어디로 가는지, 학생을 알아볼 수 있는 것이 들어가는지, 무엇을 허락해 달라고 하는지, 내일 없어져도 괜찮은지, 학생에게 쓰게 할 것인지 묻습니다.</p></div>
         <div class="box"><b>하지 않는 세 가지</b><p>나이스와 업무포털이 열린 브라우저에 확장 프로그램이나 AI 브라우저를 붙이지 않습니다. 나이스에서 받은 파일을 내 컴퓨터 밖으로 보내는 앱에 넣지 않습니다. 인증서 비밀번호와 업무포털 비밀번호를 앱에 넣지 않습니다.</p></div>
@@ -714,6 +1075,21 @@ function drawQRs(){
   });
 }
 if(window.qrcode) drawQRs(); else { document.querySelector('script[src*="qrcode"]').addEventListener('load', drawQRs); setTimeout(()=>{ if(!window.qrcode) drawQRs(); },2500); }
+</script>
+<script src="dg.js"></script>
+<script>
+/* 모듈 7 그림: 배포 전 점검표에서 지나온 줄에 확인 표시를 붙입니다(dg.js 가 고친 data-at 을 봅니다) */
+(function () {
+  document.querySelectorAll('.m7-chk').forEach(function (d) {
+    var cards = [].slice.call(d.querySelectorAll('.m7-card'));
+    function up() {
+      var at = +d.dataset.at || 0;
+      cards.forEach(function (c) { c.classList.toggle('done', at > 0 && +c.dataset.s < at); });
+    }
+    new MutationObserver(up).observe(d, { attributes: true, attributeFilter: ['data-at'] });
+    up();
+  });
+})();
 </script>
 <script src="slides.js"></script>
 </body>

@@ -293,6 +293,140 @@ html[data-mode="present"] .only-detail-inline{display:none}
   };
 })();
 </script>
+<link rel="stylesheet" href="dg.css">
+<link rel="stylesheet" href="claude-theme.css">
+<style>
+/* ── 모듈 4 그림 ── */
+/* 글자를 모르는 자리는 회색 막대로 비워 둔다 */
+.m4-skill,.m4-iv,.m4-flow,.m4-ba{word-break:keep-all;overflow-wrap:break-word}
+.m4-bar{display:inline-block;vertical-align:middle;height:7px;border-radius:4px;background:var(--line);width:var(--lw,60%)}
+@keyframes m4In{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.m4-no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--blue);color:var(--bg);font-size:.7rem;font-weight:600;font-style:normal;line-height:1}
+
+/* 1단계 · 스킬 파일 펼쳐 보기 */
+.m4-sk{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.m4-tree{display:flex;flex-direction:column}
+.m4-files{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:4px}
+.m4-np{border:1px solid var(--ink3);border-radius:10px;background:var(--bg);overflow:hidden;min-width:0}
+.m4-np-bar{padding:6px 12px;border-bottom:1px solid var(--line2);background:var(--bg2);font-size:.76rem;color:var(--ink2)}
+.m4-np-bar>[data-show]{display:none}
+.m4-np-bar>.vis{display:inline}
+.m4-np-body{padding:10px 12px;font-family:var(--mono);font-size:.78rem;line-height:1.5}
+.m4-np-body>[data-show]{display:none}
+.m4-np-body>.vis{display:flex;flex-direction:column;gap:6px;animation:m4In .3s ease-out both}
+.m4-z{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;border:1px solid transparent;border-radius:8px;padding:6px 8px}
+.m4-z .tx{display:flex;flex-direction:column;gap:5px;min-width:0}
+.m4-z code{background:none;padding:0;font-size:1em;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m4-z .ln{display:block;height:6px;border-radius:3px;background:var(--line);width:var(--lw,80%)}
+.m4-z .lab{font-family:var(--sans);font-size:.72rem;font-weight:600;color:var(--blue);background:var(--blue-t);border-radius:9999px;padding:1px 8px;white-space:nowrap}
+.m4-skill.stepping .m4-z.hit{border-color:var(--blue);background:var(--blue-t)}
+.m4-skill.stepping .m4-z.hit .lab{background:var(--bg)}
+.m4-more{font-family:var(--sans);font-size:.72rem;color:var(--ink3);padding:0 8px}
+.m4-up{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:var(--r2)}
+.m4-up .lb{font-size:.8rem;font-weight:600;color:var(--ink2)}
+.m4-up small{font-size:.76rem;color:var(--ink2)}
+.m4-up .ic{width:14px;height:14px}
+.m4-up .dg-wire{flex:0 0 40px}
+.m4-skill.stepping .m4-up.hit{border-color:var(--blue);background:var(--blue-t)}
+@media (max-width:640px){.m4-sk{grid-template-columns:1fr}}
+
+/* 1단계 · 스킬 없이와 interview-me 로 */
+.m4-iv .dg-tabs{align-items:center}
+.m4-replay{margin-left:auto}
+.m4-chat{display:flex;flex-direction:column;gap:8px}
+.m4-chat>*{animation:m4In .4s ease-out both;animation-delay:calc(var(--i,0) * .8s)}
+.m4-chat>p{margin:0;max-width:88%;align-self:flex-start;border:1px solid var(--line);border-radius:14px 14px 14px 4px;background:var(--bg);padding:7px 12px;font-size:.86rem;line-height:1.5}
+.m4-chat>p.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:var(--blue-t)}
+.m4-chat>p>b{display:flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;color:var(--ink2);margin-bottom:2px}
+.m4-chat .g{display:block;font-size:.78rem;color:var(--ink2);margin-top:2px}
+.m4-cf{display:inline-block;width:4.5em;height:6px;border-radius:3px;background:var(--line);overflow:hidden;vertical-align:middle}
+.m4-cf>i{display:block;height:100%;width:var(--w,30%);background:var(--ok)}
+.m4-chat>.dg-code{max-width:88%;min-height:72px}
+.m4-guess{display:flex;flex-wrap:wrap;gap:6px}
+
+/* 2단계 · 부탁 한 줄이 페이지에 닿기까지 */
+.m4-flow-sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0 0}
+.m4-eval{border:1px solid var(--line);border-radius:var(--r2);background:var(--bg);padding:10px 12px}
+.m4-eval .dg-t{margin:0 0 8px}
+.m4-eval p{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;animation:m4In .35s ease-out both;animation-delay:calc(var(--i,0) * .5s + .2s)}
+.m4-eval p:last-child{margin:0}
+.m4-flow.stepping .m4-eval.hit{border-color:var(--blue);background:var(--blue-t)}
+.m4-picks{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px}
+.m4-picks .ic{width:14px;height:14px}
+@media (max-width:640px){.m4-flow-sub{grid-template-columns:1fr}}
+
+/* 2단계 · 고치기 전과 두 군데 바꾼 뒤 */
+.m4-ba{--cyc:8s}
+.m4-pg{max-width:540px;margin:0 auto;border:1px solid var(--ink3);border-radius:10px;overflow:hidden;background:var(--bg)}
+.m4-pg-bar{display:flex;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line2);background:var(--bg2)}
+.m4-pg-bar .url{flex:1;min-width:0;border:1px solid var(--line);border-radius:9999px;background:var(--bg);padding:1px 10px;font-family:var(--mono);font-size:.72rem;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m4-pg-body{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:12px 14px 78px;font-size:.84rem;line-height:1.4}
+.m4-pg-body .h{font-size:1.02rem;font-weight:700}
+.m4-row{display:flex;align-items:center;gap:8px}
+.m4-row .lt{flex:1;min-width:0}
+.m4-btn{flex:none;display:inline-grid;border:1px solid var(--ink3);border-radius:6px;padding:1px 10px;font-size:.78rem;background:var(--bg)}
+.m4-btn>span{grid-area:1/1;text-align:center}
+.m4-btn .t2{opacity:0;color:var(--ink3)}
+.m4-inp{flex:none;width:8em;border:1px solid var(--ink3);border-radius:4px;padding:1px 8px;font-size:.8rem}
+.m4-apply{animation:m4Press var(--cyc) infinite}
+.m4-apply .t1{animation:m4T1 var(--cyc) infinite}
+.m4-apply .t2{animation:m4T2 var(--cyc) infinite}
+@keyframes m4Press{0%,28%{border-color:var(--ink3);background:var(--bg)}30%,34%{border-color:var(--blue);background:var(--blue-t)}36%,96%{border-color:var(--line);background:var(--bg2)}100%{border-color:var(--ink3);background:var(--bg)}}
+@keyframes m4T1{0%,34%{opacity:1}36%,96%{opacity:0}100%{opacity:1}}
+@keyframes m4T2{0%,34%{opacity:0}36%,96%{opacity:1}100%{opacity:0}}
+/* 고치기 전: 체크박스와 브라우저 알림 창 */
+.m4-cb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.05rem;height:1.05rem;border:1.5px solid var(--ink2);border-radius:3px;background:var(--bg);animation:m4Cb var(--cyc) infinite}
+.m4-cb .ic{width:12px;height:12px;color:var(--bg);stroke-width:2.6;opacity:0;animation:m4On var(--cyc) infinite}
+@keyframes m4Cb{0%,14%{background:var(--bg);border-color:var(--ink2)}16%,96%{background:var(--ink);border-color:var(--ink)}100%{background:var(--bg);border-color:var(--ink2)}}
+@keyframes m4On{0%,14%{opacity:0}16%,96%{opacity:1}100%{opacity:0}}
+@keyframes m4Off{0%,14%{opacity:1}16%,96%{opacity:0}100%{opacity:1}}
+.m4-alert{position:absolute;inset:0;opacity:0;animation:m4Al var(--cyc) infinite}
+.m4-alert .dim{position:absolute;inset:0;background:var(--ink);opacity:.12}
+.m4-alert .box{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(300px,88%);display:flex;flex-direction:column;gap:8px;border:1px solid var(--ink3);border-radius:10px;background:var(--bg);padding:12px 14px}
+.m4-alert .box p{display:flex;align-items:center;gap:6px;margin:0;font-size:.86rem}
+.m4-alert .okb{align-self:flex-end;border-radius:9999px;background:var(--ink);color:var(--bg);padding:2px 14px;font-size:.78rem}
+@keyframes m4Al{0%,35%{opacity:0}37%,92%{opacity:1}95%,100%{opacity:0}}
+/* 두 군데 바꾼 뒤: 스위치와 토스트 */
+.m4-sw{flex:none;position:relative;width:2.6rem;height:1.45rem;border-radius:9999px;background:var(--line);animation:m4Sw var(--cyc) infinite}
+.m4-sw::after{content:"";position:absolute;top:3px;left:3px;width:calc(1.45rem - 6px);height:calc(1.45rem - 6px);border-radius:50%;background:var(--bg);animation:m4Kn var(--cyc) infinite}
+@keyframes m4Sw{0%,14%{background:var(--line)}17%,96%{background:var(--ok)}100%{background:var(--line)}}
+@keyframes m4Kn{0%,14%{left:3px}17%,96%{left:calc(100% - 1.45rem + 3px)}100%{left:3px}}
+.m4-swt{flex:1;min-width:0;display:flex;flex-direction:column}
+.m4-swt b{font-size:.86rem}
+.m4-sub{display:grid;font-size:.76rem;color:var(--ink2)}
+.m4-sub>span{grid-area:1/1}
+.m4-sub .s1{animation:m4Off var(--cyc) infinite}
+.m4-sub .s2{color:var(--ok);opacity:0;animation:m4On var(--cyc) infinite}
+.m4-toast{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;border:1px solid var(--ink3);border-radius:14px;background:var(--bg);padding:8px 10px 10px;overflow:hidden;opacity:0;transform:translateY(120%);animation:m4To var(--cyc) infinite}
+@keyframes m4To{0%,35%{opacity:0;transform:translateY(120%)}39%,88%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(30%)}}
+.m4-toast .okc{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--ok)}
+.m4-toast .okc .ic{width:13px;height:13px;color:var(--bg);stroke-width:2.6}
+.m4-toast .tx{flex:1;min-width:0;font-size:.84rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m4-toast .un{flex:none;border-radius:8px;background:var(--bg2);padding:2px 9px;font-size:.76rem;font-weight:600}
+.m4-toast .x{width:16px;height:16px;color:var(--ink3)}
+.m4-toast .pb{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--ink3);transform-origin:left center;animation:m4Pb var(--cyc) linear infinite}
+@keyframes m4Pb{0%,39%{transform:scaleX(1)}88%,100%{transform:scaleX(0)}}
+/* 움직임을 줄이면 바뀐 뒤의 모습으로 멈춤 */
+.dg.still .m4-cb{background:var(--ink);border-color:var(--ink)}
+.dg.still .m4-cb .ic,.dg.still .m4-sub .s2,.dg.still .m4-apply .t2,.dg.still .m4-alert{opacity:1}
+.dg.still .m4-sub .s1,.dg.still .m4-apply .t1{opacity:0}
+.dg.still .m4-apply{background:var(--bg2);border-color:var(--line)}
+.dg.still .m4-sw{background:var(--ok)}
+.dg.still .m4-sw::after{left:calc(100% - 1.45rem + 3px)}
+.dg.still .m4-toast{opacity:1;transform:none}
+.dg.still .m4-toast .pb{transform:scaleX(.5)}
+
+/* 발표 모드에서 조금 크게 */
+html[data-mode="present"] .m4-chat>p,html[data-mode="present"] .m4-pg-body{font-size:.95rem}
+html[data-mode="present"] .m4-np-body{font-size:.86rem}
+@media print{
+  .m4-chat>*,.m4-eval p{animation:none!important;opacity:1!important}
+  .m4-cb{background:var(--ink)}.m4-cb .ic,.m4-sub .s2,.m4-apply .t2,.m4-alert,.m4-toast{opacity:1!important}
+  .m4-sub .s1,.m4-apply .t1{opacity:0!important}
+  .m4-sw{background:var(--ok)}.m4-sw::after{left:calc(100% - 1.45rem + 3px)}
+  .m4-toast{transform:none!important}
+}
+</style>
 </head>
 <body>
 
@@ -334,6 +468,41 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw"><span class="hot">스킬 파일</span> 안에는 무엇이 들어 있을까요?</p>
       <p class="brief">스킬은 글로 쓴 작업 설명서입니다. 메모장으로 열어 확인한 다음 내 계정에 올려보겠습니다!</p>
+      <div class="dg m4-skill" data-steps data-auto="5200" role="group" aria-label="interview-me.zip 을 풀면 SKILL.md 와 LICENSE 가 나오고, SKILL.md 에는 이름과 설명, 쓰는 때, 일하는 순서가 글로 적혀 있음을 하나씩 짚는 그림">
+        <span class="dg-t">interview-me.zip 펼쳐 보기</span>
+        <div class="m4-sk">
+          <div class="m4-tree">
+            <div class="dg-node" data-s="1 6"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M10 5h2M10 8h2M10 11h2"/><rect x="9.5" y="14" width="3" height="4" rx=".8"/></svg><b>interview-me.zip</b><small>내려받은 파일</small></div>
+            <div class="dg-vwire" data-s="1"><em>압축 풀기</em><i></i></div>
+            <div class="dg-node" data-s="1 2 3 4 5"><svg class="ic"><use href="#i-folder"/></svg><b>interview-me 폴더</b><span class="m4-files"><span class="dg-chip" data-s="1 2 3 4">SKILL.md</span><span class="dg-chip" data-s="1 5">LICENSE</span></span></div>
+          </div>
+          <div class="m4-np">
+            <div class="m4-np-bar"><span data-show="0 1 2 3 4 6">SKILL.md · 메모장</span><span data-show="5">LICENSE · 메모장</span></div>
+            <div class="m4-np-body">
+              <div data-show="0 1 2 3 4 6">
+                <div class="m4-z" data-s="2"><div class="tx"><code>---</code><code>name: interview-me</code><code>description: <i class="m4-bar" style="--lw:7em"></i></code><span class="ln" style="--lw:94%"></span><span class="ln" style="--lw:72%"></span><code>---</code></div><span class="lab">이름과 설명</span></div>
+                <div class="m4-z" data-s="3"><div class="tx"><code>## <i class="m4-bar" style="--lw:5em"></i></code><span class="ln" style="--lw:90%"></span><span class="ln" style="--lw:82%"></span><span class="ln" style="--lw:60%"></span></div><span class="lab">쓰는 때</span></div>
+                <div class="m4-z" data-s="4"><div class="tx"><code>## <i class="m4-bar" style="--lw:5.5em"></i></code><code>### <i class="m4-bar" style="--lw:8em"></i></code><span class="ln" style="--lw:88%"></span><code>### <i class="m4-bar" style="--lw:7em"></i></code><span class="ln" style="--lw:76%"></span><code>### <i class="m4-bar" style="--lw:7.5em"></i></code><span class="ln" style="--lw:84%"></span></div><span class="lab">일하는 순서</span></div>
+                <span class="m4-more">아래로 예시와 확인 목록이 이어집니다</span>
+              </div>
+              <div data-show="5">
+                <div class="m4-z" data-s="5"><div class="tx"><code>MIT License</code><code>Copyright (c) 2025 Addy Osmani</code><span class="ln" style="--lw:92%"></span><span class="ln" style="--lw:86%"></span><span class="ln" style="--lw:90%"></span><span class="ln" style="--lw:64%"></span></div><span class="lab">라이선스</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="m4-up" data-s="6"><span class="lb">올릴 때</span><span class="dg-chip">interview-me.zip</span><span class="dg-wire"><i></i></span><span class="dg-chip blue"><svg class="ic"><use href="#i-upload"/></svg>플러그인 업로드</span><small>압축을 풀지 않고 그대로</small></div>
+        <div class="dg-say">
+          <p data-say="0"><b>zip 하나에 든 것</b><span>아래 단추로 넘기면 압축을 푼 폴더와 SKILL.md 의 짜임이 차례로 켜집니다.</span></p>
+          <p data-say="1"><b>압축을 풀면</b><span>interview-me 폴더 안에 SKILL.md 와 LICENSE 두 파일이 있습니다.</span></p>
+          <p data-say="2"><b>이름과 설명</b><span>SKILL.md 맨 위 몇 줄에 스킬 이름과, 어떤 부탁에 쓰는 스킬인지 적은 설명이 있습니다.</span></p>
+          <p data-say="3"><b>쓰는 때</b><span>누구를 위한 것인지, 왜 원하는지, 무엇이 되면 성공인지 같은 것이 빠진 부탁에 쓰라고 적혀 있습니다. 쓰지 않을 때도 함께 적혀 있습니다.</span></p>
+          <p data-say="4"><b>일하는 순서</b><span>짐작과 확신 정도를 먼저 적고, 짐작을 붙인 질문을 한 번에 하나씩 묻고, 원하는 것을 다시 정리해 분명한 대답을 받는 순서가 문장으로 적혀 있습니다.</span></p>
+          <p data-say="5"><b>LICENSE</b><span>MIT 라이선스 글입니다. 나눠 줄 때 이 파일을 함께 넣는 것이 조건이라 zip 에 같이 넣었습니다.</span></p>
+          <p data-say="6"><b>올릴 때는 zip 그대로</b><span>읽을 때는 압축을 풀고, 올릴 때는 압축을 풀기 전의 interview-me.zip 을 [플러그인 업로드]에 끌어다 놓습니다.</span></p>
+        </div>
+        <p class="dg-cap">회색 줄은 영어 문장입니다. 메모장으로 열면 코드가 아니라 글이 보입니다.</p>
+      </div>
       <div class="dl">
         <a class="btn big primary" href="files/interview-me.zip" download>interview-me.zip 내려받기</a>
       </div>
@@ -345,6 +514,29 @@ html[data-mode="present"] .only-detail-inline{display:none}
         <li><input type="checkbox"><div><span class="what">새 대화에서 스킬 불러 보기</span><span class="how">Claude가 질문을 하나씩 던지면 두세 개만 답해 봅니다.</span>
           <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>interview me로 내 계획을 다듬어 줘. 다음 달에 쓸 특강 신청 페이지를 만들려고 해.</div><button class="btn copy" type="button">복사</button></div></div></li>
       </ol>
+      <div class="dg m4-iv" role="group" aria-label="같은 부탁을 스킬 없이 보낼 때와 interview-me 를 불러 보낼 때 Claude의 첫 답을 비교하는 예시 대화">
+        <span class="dg-t">같은 부탁, 다른 첫 답 · 예시 대화</span>
+        <div class="dg-tabs"><button type="button" data-v="no" aria-pressed="false">스킬 없이</button><button type="button" data-v="yes" aria-pressed="true" class="ok">interview-me 로</button><button type="button" class="m4-replay" data-replay>다시 보기</button></div>
+        <div data-view="no">
+          <div class="m4-chat">
+            <p class="me" style="--i:0">다음 달에 쓸 특강 신청 페이지를 만들려고 해.</p>
+            <p style="--i:1">특강 신청 페이지를 만들겠습니다.</p>
+            <div class="dg-code tick" style="--i:2"><span class="hd">index.html 만드는 중</span><span class="ln" style="--lw:70%"></span><span class="ln" style="--lw:86%"></span><span class="ln" style="--lw:58%"></span><span class="ln" style="--lw:80%"></span><span class="ln" style="--lw:64%"></span></div>
+            <div class="m4-guess" style="--i:3"><span class="dg-chip key">짐작으로 채운 곳</span><span class="dg-chip">누가 신청하는지</span><span class="dg-chip">자리가 다 차면</span><span class="dg-chip">명단은 누가 보는지</span></div>
+          </div>
+        </div>
+        <div data-view="yes">
+          <div class="m4-chat">
+            <p class="me" style="--i:0">interview me로 내 계획을 다듬어 줘. 다음 달에 쓸 특강 신청 페이지를 만들려고 해.</p>
+            <p style="--i:1"><b>지금 짐작 <span class="m4-cf" style="--w:30%"><i></i></span> 확신 30%</b>학생이 특강을 골라 신청하고, 선생님이 명단을 받아 보는 페이지</p>
+            <p style="--i:2"><b>질문 하나</b>신청은 누가 하나요?<span class="g">제 짐작: 한 학년 학생들</span></p>
+            <p class="me" style="--i:3">1, 2학년 모두요.</p>
+            <p style="--i:4"><b>확신 <span class="m4-cf" style="--w:55%"><i></i></span> 55% · 다음 질문</b>자리가 다 차면 어떻게 할까요?<span class="g">제 짐작: 신청 단추를 막기</span></p>
+          </div>
+        </div>
+        <p class="dg-cap" data-vsay="no" hidden>비어 있는 조건을 짐작으로 채우고 바로 만들기 시작할 수 있습니다. 나중에 「이게 아닌데」가 나오는 자리입니다.</p>
+        <p class="dg-cap" data-vsay="yes">짐작을 붙인 질문이 한 번에 하나씩 옵니다. 답할수록 확신이 올라가고, 다 모이면 원하는 것을 다시 정리해 확인받습니다. 질문은 그때그때 다릅니다.</p>
+      </div>
       <div class="detail">
         <p>스킬은 Claude에게 일을 어떻게 해 달라고 적어 둔 글입니다. SKILL.md 를 열어 보면 코드가 아니라 문장으로 되어 있습니다. interview-me 는 내가 부탁한 것이 모호할 때 Claude가 질문을 하나씩 던져 정말 원하는 것을 찾아 주는 스킬입니다.</p>
         <p>이 스킬은 Addy Osmani 님이 MIT 라이선스로 공개한 것입니다. MIT 라이선스는 복사와 수정과 배포를 허용하고, 나눠 줄 때 LICENSE 파일을 함께 넣는 것을 조건으로 둡니다. 그래서 zip 안에 LICENSE 를 같이 넣었습니다. 본문은 영어이지만 한국어로 말을 걸면 한국어로 질문합니다.</p>
@@ -363,6 +555,38 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw">같은 페이지에 스킬을 써서 <span class="hot">두 군데</span> 바꾸기</p>
       <p class="brief">실습 파일을 새 폴더에 넣고 코드 탭에서 열어, 설치부터 고치기까지 말로 맡겨보겠습니다!</p>
+      <div class="dg m4-ba" role="group" aria-label="실습 페이지의 체크박스와 알림 창이 스킬로 스위치와 토스트 알림으로 바뀌는 전후를 비교하는 그림">
+        <span class="dg-t">특강 신청 페이지 · 실습 결과를 단순하게 다시 그린 그림</span>
+        <div class="dg-tabs"><button type="button" data-v="before" aria-pressed="true">고치기 전</button><button type="button" data-v="after" aria-pressed="false" class="ok">두 군데 바꾼 뒤</button></div>
+        <div data-view="before">
+          <div class="m4-pg">
+            <div class="m4-pg-bar"><span class="url">skill-practice/index.html</span></div>
+            <div class="m4-pg-body">
+              <b class="h">12월 특강 신청</b>
+              <div class="m4-row"><span class="lt">면접 말하기 · 12월 17일(목) 7교시</span><span class="m4-btn m4-apply"><span class="t1">신청</span><span class="t2">신청함</span></span></div>
+              <div class="m4-row"><span class="lt">자소서 첫 문단 · 12월 18일(금) 6교시</span><span class="m4-btn"><span>신청</span></span></div>
+              <div class="m4-row"><span class="lt">별명</span><span class="m4-inp">민지</span></div>
+              <div class="m4-row"><span class="m4-no">1</span><span class="m4-cb"><svg class="ic"><use href="#i-check"/></svg></span><span class="lt">전날 알림 받기</span></div>
+              <div class="m4-alert"><div class="dim"></div><div class="box"><i class="m4-bar" style="--lw:45%"></i><p><span class="m4-no">2</span>면접 말하기 신청했습니다.</p><span class="okb">확인</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div data-view="after">
+          <div class="m4-pg">
+            <div class="m4-pg-bar"><span class="url">skill-practice/index.html</span></div>
+            <div class="m4-pg-body">
+              <b class="h">12월 특강 신청</b>
+              <div class="m4-row"><span class="lt">면접 말하기 · 12월 17일(목) 7교시</span><span class="m4-btn m4-apply"><span class="t1">신청</span><span class="t2">신청함</span></span></div>
+              <div class="m4-row"><span class="lt">자소서 첫 문단 · 12월 18일(금) 6교시</span><span class="m4-btn"><span>신청</span></span></div>
+              <div class="m4-row"><span class="lt">별명</span><span class="m4-inp">민지</span></div>
+              <div class="m4-row"><span class="m4-no">1</span><span class="m4-sw"></span><span class="m4-swt"><b>전날 알림 받기</b><span class="m4-sub"><span class="s1">알림을 받지 않아요</span><span class="s2">특강 전날 알려 드려요</span></span></span></div>
+              <div class="m4-toast"><span class="m4-no">2</span><span class="okc"><svg class="ic"><use href="#i-check"/></svg></span><span class="tx">면접 말하기 신청했어요</span><span class="un">신청 취소</span><svg class="ic x"><use href="#i-x"/></svg><span class="pb"></span></div>
+            </div>
+          </div>
+        </div>
+        <p class="dg-cap" data-vsay="before"><b>1</b> 작은 네모 체크박스와 <b>2</b> 화면 위쪽을 막는 브라우저 알림 창입니다. 알림 창은 [확인]을 눌러야 닫힙니다.</p>
+        <p class="dg-cap" data-vsay="after" hidden><b>1</b> 체크박스 자리에 013번 스위치, <b>2</b> 알림 창 자리에 435번 토스트가 들어갑니다. 토스트는 화면 아래에 떴다가 저절로 사라지고, 「신청 취소」 단추가 붙어 있습니다.</p>
+      </div>
       <div class="dl">
         <a class="btn big primary" href="practice/index.html" download="index.html">실습 파일 내려받기</a>
         <a class="btn big" href="practice/index.html" target="_blank" rel="noopener">고치기 전 모습 ↗</a>
@@ -380,6 +604,37 @@ html[data-mode="present"] .only-detail-inline{display:none}
           <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>신청하거나 취소할 때 뜨는 알림 창을 lucian-uxui의 435번 토스트 알림으로 바꿔 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
         <li><input type="checkbox"><div><span class="what">브라우저 창에서 달라진 모습 확인하기</span><span class="how">새로 고친 뒤 스위치를 켜고 신청을 눌러, 화면 아래에 토스트가 뜨는지 봅니다.</span></div></li>
       </ol>
+      <div class="dg m4-flow" data-steps data-auto="5200" role="group" aria-label="lucian-uxui 스킬 설치를 맡기고 013번 스위치와 435번 토스트를 받아 실습 페이지에 넣기까지 거치는 자리를 하나씩 짚는 그림">
+        <span class="dg-t">부탁 한 줄이 페이지에 닿기까지</span>
+        <div class="dg-flow">
+          <div class="dg-node" data-s="1 3 4"><svg class="ic"><use href="#i-chat"/></svg><b>말로 부탁</b><small>코드 탭 입력칸</small></div>
+          <div class="dg-wire" data-s="1"><i></i></div>
+          <div class="dg-node" data-s="1 2"><svg class="ic"><use href="#i-shield"/></svg><b>승인 창</b><small>설치 명령을 읽고 허용</small></div>
+          <div class="dg-wire" data-s="2"><i style="--dl:.5s"></i></div>
+          <div class="dg-node" data-s="2 3 4"><svg class="ic"><use href="#i-folder"/></svg><b>lucian-uxui 스킬</b><small>내 스킬 폴더에 설치</small></div>
+          <div class="dg-wire" data-s="3 4"><i style="--dl:1s"></i></div>
+          <div class="dg-node" data-s="3 4"><svg class="ic"><use href="#i-globe"/></svg><b>요소 받아 오기</b><small>바깥 사이트에서 번호로</small></div>
+          <div class="dg-wire" data-s="3 4 5"><i style="--dl:1.5s"></i></div>
+          <div class="dg-node" data-s="3 4 5"><svg class="ic"><use href="#i-file"/></svg><b>index.html</b><small>페이지에 맞게 고쳐 넣음</small></div>
+        </div>
+        <div class="m4-flow-sub">
+          <div class="m4-eval" data-s="2" data-show="2">
+            <span class="dg-t">설치 중에 지나가는 보안 평가 세 줄</span>
+            <p style="--i:0"><i class="m4-bar" style="--lw:40%"></i><span class="dg-chip"><i class="m4-bar" style="--lw:3em"></i></span></p>
+            <p style="--i:1"><i class="m4-bar" style="--lw:52%"></i><span class="dg-chip"><i class="m4-bar" style="--lw:3em"></i></span></p>
+            <p style="--i:2"><i class="m4-bar" style="--lw:46%"></i><span class="dg-chip key">중간 위험</span></p>
+          </div>
+          <div class="m4-picks"><span class="dg-chip blue" data-s="3">013 스위치</span><span class="dg-chip blue" data-s="4">435 토스트</span><span class="dg-chip ok" data-s="5"><svg class="ic"><use href="#i-browser"/></svg>브라우저 창에서 확인</span></div>
+        </div>
+        <div class="dg-say">
+          <p data-say="0"><b>거치는 자리 다섯</b><span>아래 단추로 넘기면 설치부터 확인까지 차례로 켜집니다. 보안 평가의 이름과 결과는 모르는 자리라 회색으로 비워 두었습니다.</span></p>
+          <p data-say="1"><b>설치 맡기기</b><span>설치 명령을 적어 말로 맡기면 승인 창에 npx skills add Seokwoooo/lucian-uxui 가 뜹니다. 명령을 읽고 허용합니다.</span></p>
+          <p data-say="2"><b>보안 평가 세 줄</b><span>설치 중에 평가가 세 줄 지나가고, 그 가운데 한 곳이 중간 위험으로 표시합니다. 스킬이 실행 중에 바깥 사이트에서 코드를 받아 와 폴더에 넣기 때문입니다.</span></p>
+          <p data-say="3"><b>013번 스위치</b><span>번호를 적어 부탁하면 스킬이 그 요소를 받아 오고, Claude가 「전날 알림 받기」 체크박스 자리에 넣습니다. 번호를 적지 않으면 다른 요소를 고를 수 있습니다.</span></p>
+          <p data-say="4"><b>435번 토스트</b><span>신청하거나 취소할 때 뜨는 알림 창 자리에 토스트를 넣습니다. 스크립트를 페이지에 맞게 고치느라 스위치보다 시간이 더 걸립니다.</span></p>
+          <p data-say="5"><b>브라우저 창에서 확인</b><span>새로 고친 뒤 스위치를 켜고 [신청]을 눌러, 화면 아래에 토스트가 뜨는지 봅니다.</span></p>
+        </div>
+      </div>
       <details class="stuck"><summary>막혔을 때</summary>
         <div class="body">
           <p><b>npx 를 찾을 수 없다는 오류가 나옵니다.</b> 컴퓨터에 Node.js 가 없을 때 나오는 오류입니다. 「Node.js 없이 GitHub의 Seokwoooo/lucian-uxui 저장소에서 스킬 폴더를 받아 내 스킬 폴더에 넣어 줘」라고 다시 부탁합니다.</p>
@@ -692,6 +947,7 @@ function drawQRs(){
 }
 if(window.qrcode) drawQRs(); else { document.querySelector('script[src*="qrcode"]').addEventListener('load', drawQRs); setTimeout(()=>{ if(!window.qrcode) drawQRs(); },2500); }
 </script>
+<script src="dg.js"></script>
 <script src="slides.js"></script>
 </body>
 </html>
