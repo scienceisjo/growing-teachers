@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모듈 6 배포 · Claude 코드 탭 연수 · 해누리중 조승재</title>
-<meta name="description" content="Claude에 Vercel을 연결하고, 만든 페이지를 공개 주소로 내보내는 일을 Claude에게 맡깁니다.">
+<meta name="description" content="Vercel이나 GitHub Pages를 연결하고, 만든 페이지를 공개 주소로 내보내는 일을 Claude에게 맡깁니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ─────────────────────────────────────────────────────────────
@@ -293,6 +293,127 @@ html[data-mode="present"] .only-detail-inline{display:none}
   };
 })();
 </script>
+<link rel="stylesheet" href="dg.css">
+<link rel="stylesheet" href="claude-theme.css">
+<style>
+/* ── 모듈 6 그림 ── */
+/* 그림 속 회색 막대: 실제 화면의 글자를 모르는 자리 */
+.m6-ln{display:block;height:7px;border-radius:4px;background:var(--line);width:var(--lw,80%)}
+.dg-win .url .m6-ln{margin:4px 0}
+.dg .dg-chip>.ic{width:14px;height:14px;color:inherit}
+
+/* 1. Vercel 로그인 화면(단순하게): 허락 항목을 하나씩 읽고 허용 */
+.m6-login{flex:1.5 1 0}
+.m6-lg{display:flex;flex-direction:column;gap:6px;padding:10px 12px 12px}
+.m6-lg>.dg-chip{align-self:flex-start;margin-bottom:2px}
+.m6-perm{display:flex;align-items:center;gap:7px;border-radius:6px;padding:3px 5px;color:var(--ink3)}
+.m6-perm>.ic{width:16px;height:16px}
+.m6-perm .m6-ln{flex:1;width:auto;max-width:var(--lw,80%)}
+.m6-perm.p1{animation:m6P1 7s infinite}
+.m6-perm.p2{animation:m6P2 7s infinite}
+.m6-perm.p3{animation:m6P3 7s infinite}
+.m6-okb{align-self:flex-end;width:70px;height:22px;margin-top:4px;border:1px solid var(--line);border-radius:9999px;background:var(--bg);animation:m6OkB 7s infinite}
+@keyframes m6P1{0%,4%{background:transparent;color:var(--ink3)}8%,20%{background:var(--blue-t);color:var(--dgc)}24%,94%{background:transparent;color:var(--ok)}100%{background:transparent;color:var(--ink3)}}
+@keyframes m6P2{0%,24%{background:transparent;color:var(--ink3)}28%,40%{background:var(--blue-t);color:var(--dgc)}44%,94%{background:transparent;color:var(--ok)}100%{background:transparent;color:var(--ink3)}}
+@keyframes m6P3{0%,44%{background:transparent;color:var(--ink3)}48%,60%{background:var(--blue-t);color:var(--dgc)}64%,94%{background:transparent;color:var(--ok)}100%{background:transparent;color:var(--ink3)}}
+@keyframes m6OkB{0%,66%{background:var(--bg);border-color:var(--line)}70%,94%{background:var(--dgc);border-color:var(--dgc)}100%{background:var(--bg);border-color:var(--line)}}
+.dg.still .m6-perm{color:var(--ok)}
+.dg.still .m6-okb{background:var(--dgc);border-color:var(--dgc)}
+
+/* 2. 저장소 폴더와 공개 주소: 줄마다 차례로 켜짐 */
+.m6-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:2px}
+.m6-rows{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1.5fr);gap:6px 0;align-items:center;margin-top:16px}
+.m6-rows .h{font-size:.74rem;font-weight:600;color:var(--ink3)}
+.m6-rows .f,.m6-rows .u{display:block;font-family:var(--mono);font-size:.78rem;line-height:1.4;border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:var(--bg);color:var(--ink);overflow-wrap:anywhere;animation:m6Row 7.5s infinite;animation-delay:calc(var(--i,0) * 2.5s)}
+.m6-rows .dg-wire{margin:0 6px}
+.m6-rows .dg-wire>i{animation:m6Dot 7.5s linear infinite;animation-delay:calc(var(--i,0) * 2.5s)}
+@keyframes m6Row{0%{border-color:var(--line);background:var(--bg)}4%,30%{border-color:var(--dgc);background:var(--blue-t)}36%,100%{border-color:var(--line);background:var(--bg)}}
+@keyframes m6Dot{0%{left:0;opacity:0}3%{opacity:1}24%{left:calc(100% - 10px);opacity:1}28%,100%{left:calc(100% - 10px);opacity:0}}
+
+/* 3. Settings 의 Pages 화면(단순하게) */
+.m6-gh{max-width:640px;margin:0 auto}
+.m6-gtabs{display:flex;align-items:flex-end;gap:4px;padding:6px 12px 0;border-bottom:1px solid var(--line2)}
+.m6-gtabs .t{padding:4px 10px 6px;border-bottom:2px solid transparent;font-size:.78rem;color:var(--ink)}
+.m6-gtabs .t .m6-ln{width:40px;margin:3px 0}
+.m6-gtabs .t.on{font-weight:600;animation:m6G1 12s infinite}
+.m6-gcols{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:150px}
+.m6-gside{display:flex;flex-direction:column;gap:9px;padding:12px 10px;border-right:1px solid var(--line2)}
+.m6-gside .on{border:1px solid transparent;border-radius:6px;padding:2px 8px;font-size:.78rem;font-weight:600;animation:m6G2 12s infinite}
+.m6-gmain{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:12px 14px;min-width:0}
+.m6-live{align-self:stretch;border:1px solid var(--ok);border-radius:8px;padding:5px 10px;background:var(--ok-t);font-size:.78rem;color:var(--ink);overflow-wrap:anywhere;opacity:0;animation:m6Live 12s infinite}
+.m6-live code{background:none;padding:0;font-size:.74rem}
+.m6-set{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.m6-set .lb{min-width:4.4em;font-size:.78rem;font-weight:600}
+.m6-sel{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.76rem;background:var(--bg2);white-space:nowrap}
+.m6-sel::after{content:"";border:4px solid transparent;border-top:5px solid var(--ink3);border-bottom:0;margin-top:3px}
+.m6-sel.s1{animation:m6G3 12s infinite}
+.m6-sel.s2{animation:m6G4 12s infinite}
+.m6-sel.s3{animation:m6G5 12s infinite}
+.m6-save{border:1px solid var(--line);border-radius:6px;padding:2px 12px;font-size:.76rem;font-weight:600;background:var(--bg);color:var(--ink);animation:m6G6 12s infinite}
+@keyframes m6G1{0%,3%{border-bottom-color:transparent}6%,95%{border-bottom-color:var(--dgc)}100%{border-bottom-color:transparent}}
+@keyframes m6G2{0%,11%{border-color:transparent;background:transparent}15%,95%{border-color:var(--dgc);background:var(--blue-t)}100%{border-color:transparent;background:transparent}}
+@keyframes m6G3{0%,20%{border-color:var(--line);background:var(--bg2)}24%,32%{border-color:var(--dgc);background:var(--blue-t)}36%,100%{border-color:var(--line);background:var(--bg2)}}
+@keyframes m6G4{0%,34%{border-color:var(--line);background:var(--bg2)}38%,44%{border-color:var(--dgc);background:var(--blue-t)}48%,100%{border-color:var(--line);background:var(--bg2)}}
+@keyframes m6G5{0%,46%{border-color:var(--line);background:var(--bg2)}50%,56%{border-color:var(--dgc);background:var(--blue-t)}60%,100%{border-color:var(--line);background:var(--bg2)}}
+@keyframes m6G6{0%,60%{border-color:var(--line);background:var(--bg);color:var(--ink)}63%,68%{border-color:var(--dgc);background:var(--dgc);color:var(--bg)}72%,100%{border-color:var(--line);background:var(--bg);color:var(--ink)}}
+@keyframes m6Live{0%,70%{opacity:0;transform:translateY(-4px)}74%,96%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
+.dg.still .m6-gtabs .t.on{border-bottom-color:var(--dgc)}
+.dg.still .m6-gside .on{border-color:var(--dgc);background:var(--blue-t)}
+.dg.still .m6-live{opacity:1}
+
+/* 4. 처음 한 번 · 그다음부터 */
+.m6-loop .dg-node{min-height:84px}
+
+/* 5. 「배포해 줘」 뒤에서: 폴더 안의 파일 */
+.m6-files{display:flex;flex-direction:column;gap:6px;max-width:520px;margin:14px auto 0;border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px;background:var(--bg);transition:opacity .35s,border-color .35s}
+.m6-files>.dg-t{margin:0 0 2px}
+.m6-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.m6-f>.ic{width:18px;height:18px;color:var(--ink2)}
+.m6-f code{font-size:.8rem}
+.dg[data-steps].stepping .m6-files.hit{border-color:var(--dgc)}
+
+/* 6. 공개 주소 다음에 붙는 두 가지 */
+.m6-arch{display:grid;grid-template-columns:minmax(0,.9fr) 40px minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,.9fr);grid-template-rows:auto auto;row-gap:12px;align-items:center}
+.m6-arch>.dg-wire{flex:none;margin:0 4px}
+.m6-a-ppl{grid-area:1/1/3/2}
+.m6-a-w1{grid-area:1/2/3/3}
+.m6-a-app{grid-area:1/3/3/4}
+.m6-a-w2{grid-area:1/4/2/5}
+.m6-a-w3{grid-area:2/4/3/5}
+.m6-a-db{grid-area:1/5/2/6}
+.m6-a-srv{grid-area:2/5/3/6}
+.m6-a-w4{grid-area:2/6/3/7}
+.m6-a-ai{grid-area:2/7/3/8}
+.m6-ics{display:flex;gap:2px}
+.m6-ics>.ic{width:20px;height:20px}
+.m6-tworow>.dg-flow+.dg-flow{margin-top:12px}
+
+html[data-mode="present"] .m6-rows .f,html[data-mode="present"] .m6-rows .u{font-size:.86rem}
+@media (max-width:640px){
+  .dg-flow>.m6-login{flex:none}
+  .m6-rows{grid-template-columns:1fr;gap:2px}
+  .m6-rows .h,.m6-rows .dg-wire{display:none}
+  .m6-rows .u{margin:0 0 8px 18px}
+  .m6-gcols{grid-template-columns:78px minmax(0,1fr)}
+  .m6-arch{grid-template-columns:1fr 1fr;column-gap:10px;row-gap:0}
+  .m6-a-ppl{grid-area:1/1/2/3}
+  .m6-a-w1{grid-area:2/1/3/3}
+  .m6-a-app{grid-area:3/1/4/3}
+  .m6-a-w2{grid-area:4/1/5/2}
+  .m6-a-w3{grid-area:4/2/5/3}
+  .m6-a-db{grid-area:5/1/6/2}
+  .m6-a-srv{grid-area:5/2/6/3}
+  .m6-a-w4{grid-area:6/2/7/3}
+  .m6-a-ai{grid-area:7/2/8/3}
+  .m6-arch>.dg-wire{width:2px;height:30px;justify-self:center;margin:4px 0}
+  .m6-arch>.dg-wire::before{right:auto;top:auto;bottom:-1px;left:-4px;border:5px solid transparent;border-top:7px solid var(--line);border-bottom:0}
+  .m6-arch>.dg-wire>i{left:-4px;top:0;animation-name:dgV}
+  .m6-arch>.dg-wire em{left:12px;bottom:auto;top:50%;transform:translateY(-50%)}
+  .dg.still .m6-arch>.dg-wire>i{left:-4px;top:calc(50% - 5px)}
+  .dg[data-steps].stepping .m6-arch>.dg-wire.hit::before,
+  .dg[data-steps].stepping .dg-flow>.dg-wire.hit::before{border-left-color:transparent;border-top-color:var(--dgc)}
+}
+</style>
 </head>
 <body>
 
@@ -316,7 +437,7 @@ html[data-mode="present"] .only-detail-inline{display:none}
   <div class="wrap">
     <div class="eyebrow"><a href="index.html" data-nav>Claude 코드 탭 연수</a> · 모듈 6 / 8 · 실습 · 15분</div>
     <h1>배포</h1>
-    <p class="lead">모듈 4에서 고친 페이지를 다른 사람도 열 수 있는 공개 주소로 내보내보겠습니다! Claude에 Vercel을 연결해 두면 배포는 말로 맡길 수 있습니다.</p>
+    <p class="lead">모듈 4에서 고친 페이지를 다른 사람도 열 수 있는 공개 주소로 내보내보겠습니다! Vercel이나 GitHub Pages를 한 번 연결해 두면 배포는 말로 맡길 수 있습니다.</p>
     <div class="actions">
       <a class="btn big primary" href="#s1">시작하기 ↓</a>
       <a class="btn big" href="index.html" data-nav>모듈 목록</a>
@@ -326,14 +447,34 @@ html[data-mode="present"] .only-detail-inline{display:none}
 
 <main>
 
-<section class="step" id="s1" data-title="Vercel 연결" data-min="7">
+<section class="step" id="s1" data-title="배포할 곳 연결" data-min="7">
   <div class="wrap">
-    <div class="step-h"><span class="num">1</span><h2>Claude에 Vercel 연결하기</h2><span class="min"><b>7</b>분</span></div>
-    <p class="goal">플러그인 화면에서 Vercel 플러그인을 설치하고, 내 Vercel 계정으로 로그인해 연결해보겠습니다!</p>
+    <div class="step-h"><span class="num">1</span><h2>배포할 곳 연결하기</h2><span class="min"><b>7</b>분</span></div>
+    <p class="goal">Vercel과 GitHub Pages 가운데 하나를 골라 배포할 곳을 연결해보겠습니다!</p>
 
     <div class="blk">
-      <p class="kw">Vercel 플러그인 설치하고 <span class="hot">로그인</span>하기</p>
+      <p class="kw">가. Vercel 플러그인 설치하고 <span class="hot">로그인</span>하기</p>
       <p class="brief">Vercel은 웹 페이지를 올려 공개 주소를 내주는 서비스입니다. Vercel이 직접 만든 플러그인이 Claude 플러그인 목록에 있습니다.</p>
+      <div class="dg" role="img" aria-label="코드 탭에 Vercel 플러그인을 설치하고, 브라우저에 뜨는 로그인 화면에서 허락 항목을 읽고 허용하면 Claude가 내 Vercel 계정으로 배포할 수 있게 되는 그림">
+        <span class="dg-t">한 번 연결하면 생기는 길 · 로그인 화면은 단순하게 그린 그림</span>
+        <div class="dg-flow">
+          <div class="dg-node"><svg class="ic"><use href="#i-app"/></svg><b>코드 탭</b><small>플러그인 화면에서 Vercel 설치</small><span class="dg-chip blue">만든 곳 · Vercel</span></div>
+          <div class="dg-wire"><em>로그인</em><i></i></div>
+          <div class="dg-win m6-login">
+            <div class="bar"><span class="url"><span class="m6-ln" style="--lw:50%"></span></span></div>
+            <div class="m6-lg">
+              <span class="dg-chip blue">무엇을 허락하는지 읽기</span>
+              <span class="m6-perm p1"><svg class="ic"><use href="#i-check"/></svg><span class="m6-ln" style="--lw:90%"></span></span>
+              <span class="m6-perm p2"><svg class="ic"><use href="#i-check"/></svg><span class="m6-ln" style="--lw:70%"></span></span>
+              <span class="m6-perm p3"><svg class="ic"><use href="#i-check"/></svg><span class="m6-ln" style="--lw:82%"></span></span>
+              <span class="m6-okb"></span>
+            </div>
+          </div>
+          <div class="dg-wire ok"><i style="--dl:.9s"></i></div>
+          <div class="dg-node ok"><svg class="ic"><use href="#i-cloud"/></svg><b>내 Vercel 계정</b><small>Hobby · 무료</small><small>연결한 뒤에는 Claude가 이 계정으로 배포</small></div>
+        </div>
+        <p class="dg-cap">연결한 뒤에는 Claude가 내 Vercel 계정으로 배포할 수 있습니다. 그래서 로그인 화면의 허락 항목도, 배포를 맡길 때 뜨는 승인 창도 건너뛰지 않고 읽습니다. 회색 막대는 그림에서 비워 둔 자리입니다.</p>
+      </div>
       <ol class="steps" data-key="vercel">
         <li><input type="checkbox"><div><span class="what">Vercel 계정 준비하기</span><span class="how">vercel.com 에서 GitHub 계정으로 가입합니다. 요금제는 무료인 Hobby 를 고릅니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">플러그인 화면에서 Vercel 찾기</span><span class="how">왼쪽 사이드바의 [플러그인]에서 Vercel 을 검색합니다. 입력칸 옆 [+] → [플러그인 추가]로 들어가도 같은 화면입니다.</span></div></li>
@@ -346,6 +487,61 @@ html[data-mode="present"] .only-detail-inline{display:none}
       </div>
       <div class="cue">가입 안 하신 분은 앞 화면 보기 · 로그인 화면에서 허락 항목 같이 읽기</div>
     </div>
+
+    <div class="blk">
+      <p class="kw">나. GitHub 저장소에 <span class="hot">Pages</span> 켜기</p>
+      <p class="brief">제가 쓰는 방식입니다. 저장소 하나를 만들어 GitHub Pages를 켜 두고 내 컴퓨터 폴더를 그 저장소와 이어 둡니다.</p>
+      <div class="dg" role="img" aria-label="내 컴퓨터 폴더를 GitHub 저장소와 이어 두면, 저장소 안의 폴더 이름이 공개 주소 끝에 붙는 그림">
+        <span class="dg-t">저장소 하나, 폴더마다 주소 하나</span>
+        <div class="dg-flow">
+          <div class="dg-node"><svg class="ic"><use href="#i-folder"/></svg><b>내 컴퓨터 폴더</b><small>여기서 고칩니다</small></div>
+          <div class="dg-wire wide"><em>이어 둠</em><i></i></div>
+          <div class="dg-node on"><svg class="ic"><use href="#i-repo"/></svg><b>GitHub 저장소</b><small>my-class</small><span class="m6-chips"><span class="dg-chip key">Public</span><span class="dg-chip ok">Pages 켬</span></span></div>
+          <div class="dg-wire wide"><i style="--dl:.8s"></i></div>
+          <div class="dg-node"><svg class="ic"><use href="#i-globe"/></svg><b>공개 주소</b><small>폴더마다 하나</small></div>
+        </div>
+        <div class="m6-rows">
+          <span class="h">저장소 안의 파일</span><span class="h"></span><span class="h">공개 주소</span>
+          <code class="f" style="--i:0">index.html</code><div class="dg-wire" style="--i:0"><i></i></div><code class="u" style="--i:0">아이디.github.io/my-class/</code>
+          <code class="f" style="--i:1">lesson1/index.html</code><div class="dg-wire" style="--i:1"><i></i></div><code class="u" style="--i:1">아이디.github.io/my-class/lesson1/</code>
+          <code class="f" style="--i:2">lesson2/index.html</code><div class="dg-wire" style="--i:2"><i></i></div><code class="u" style="--i:2">아이디.github.io/my-class/lesson2/</code>
+        </div>
+        <p class="dg-cap">폴더를 하나 만들 때마다 그 이름이 주소 끝에 붙습니다(lesson1, lesson2 는 예). Public 저장소의 파일은 누구나 볼 수 있어서, 학생 이름이나 비밀번호가 든 파일은 두지 않습니다.</p>
+      </div>
+      <ol class="steps" data-key="ghpages">
+        <li><input type="checkbox"><div><span class="what">GitHub 가입하기</span><span class="how">github.com 에서 가입합니다. 아이디가 주소 앞부분(아이디.github.io)이 됩니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">새 저장소 만들기</span><span class="how">오른쪽 위 [+] → [New repository]. 이름은 영어 소문자로 짓고(예: my-class), [Public]을 고른 뒤 [Create repository]를 누릅니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">Pages 켜기</span><span class="how">저장소의 [Settings] → 왼쪽 [Pages] → Source 는 [Deploy from a branch], Branch 는 [main] 과 [/ (root)] 로 두고 [Save]를 누릅니다. 저장소가 비어 있어 main 이 안 보이면, 2단계에서 처음 올린 뒤에 다시 와서 켭니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">주소 확인하기</span><span class="how">켜고 1~2분 뒤 같은 화면 위쪽에 「Your site is live at https://아이디.github.io/저장소이름/」이 뜹니다.</span></div></li>
+      </ol>
+      <div class="dg" role="img" aria-label="GitHub 저장소의 Settings 에서 Pages 를 열고, Source 를 Deploy from a branch, Branch 를 main 과 / (root) 로 두고 Save 를 누르면 화면 위쪽에 주소가 뜨는 모습을 단순하게 그린 그림">
+        <span class="dg-t">Settings 의 Pages 화면을 단순하게 그린 그림</span>
+        <div class="dg-win m6-gh">
+          <div class="bar"><span class="url">github.com/아이디/저장소이름</span></div>
+          <div class="m6-gtabs"><span class="t"><span class="m6-ln"></span></span><span class="t"><span class="m6-ln"></span></span><span class="t"><span class="m6-ln"></span></span><span class="t on">Settings</span></div>
+          <div class="m6-gcols">
+            <div class="m6-gside">
+              <span class="m6-ln" style="--lw:70%"></span>
+              <span class="m6-ln" style="--lw:55%"></span>
+              <span class="on">Pages</span>
+              <span class="m6-ln" style="--lw:62%"></span>
+            </div>
+            <div class="m6-gmain">
+              <div class="m6-live">Your site is live at <code>https://아이디.github.io/저장소이름/</code></div>
+              <div class="m6-set"><span class="lb">Source</span><span class="m6-sel s1">Deploy from a branch</span></div>
+              <div class="m6-set"><span class="lb">Branch</span><span class="m6-sel s2">main</span><span class="m6-sel s3">/ (root)</span><span class="m6-save">Save</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="dg-cap">Save 를 누르고 1~2분 뒤 같은 화면 위쪽에 주소가 뜹니다. 저장소가 비어 있어 main 이 보이지 않으면, 처음 올린 뒤에 다시 와서 켭니다.</p>
+      </div>
+      <div class="detail">
+        <p>저는 연수 자료와 수업 도구를 growing-teachers 저장소 하나에 모아 둡니다. 페이지마다 폴더를 하나씩 만들면 폴더 이름이 주소 끝에 붙습니다. 지금 보고 계신 페이지도 haeseong-claude 폴더에 있어서 주소가 scienceisjo.github.io/growing-teachers/haeseong-claude/ 입니다.</p>
+        <p>무료 계정에서는 Public 저장소만 Pages 를 켤 수 있습니다. Public 저장소에 올린 파일은 누구나 볼 수 있습니다. 그래서 학생 이름이나 비밀번호가 든 파일은 이 저장소에 두지 않습니다.</p>
+        <p>둘 다 무료이고 받는 주소 모양만 다릅니다. Vercel은 플러그인 하나로 연결이 끝나서 오늘처럼 시간이 짧을 때 편합니다. GitHub Pages는 페이지가 늘어도 저장소 하나에 폴더로 쌓이고, 무엇을 언제 고쳤는지 기록이 남아서 제가 계속 쓰고 있습니다.</p>
+      </div>
+      <div class="cue">GitHub 쪽은 앞 화면에서 Settings → Pages 화면까지만 같이 · 가입은 연수 뒤에 해도 됨</div>
+    </div>
   </div>
 </section>
 
@@ -355,8 +551,41 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <p class="goal">모듈 4의 실습 폴더를 열어 Claude에게 배포를 부탁하고, 받은 주소를 폰으로 열어보겠습니다!</p>
 
     <div class="blk">
-      <p class="kw">이 폴더를 <span class="hot">공개 주소</span>로 내보내기</p>
+      <p class="kw">가. Vercel로 <span class="hot">공개 주소</span> 받기</p>
       <p class="brief">배포할 폴더를 코드 탭에서 연 다음 한 문장으로 부탁해보겠습니다!</p>
+      <div class="dg" role="group" aria-label="내 폴더를 Claude가 승인 창을 거쳐 Vercel 또는 GitHub 저장소에 올리고, 받은 공개 주소를 Claude 계정이 없는 폰에서도 여는 흐름을 두 갈래로 바꿔 보는 그림">
+        <span class="dg-t">배포를 부탁하면 생기는 길</span>
+        <div class="dg-tabs"><button type="button" data-v="vc" aria-pressed="true">가. Vercel 갈래</button><button type="button" data-v="gh" aria-pressed="false">나. GitHub Pages 갈래</button></div>
+        <div data-view="vc">
+          <div class="dg-flow">
+            <div class="dg-node"><svg class="ic"><use href="#i-folder"/></svg><b>내 폴더</b><small>skill-practice</small></div>
+            <div class="dg-wire"><i></i></div>
+            <div class="dg-node on"><svg class="ic"><use href="#i-ai"/></svg><b>Claude가 올림</b><span class="dg-chip key">승인 창</span><small>어느 폴더를 어느 계정으로</small></div>
+            <div class="dg-wire"><i style="--dl:.5s"></i></div>
+            <div class="dg-node"><svg class="ic"><use href="#i-cloud"/></svg><b>Vercel</b><small>내 계정</small></div>
+            <div class="dg-wire"><i style="--dl:1s"></i></div>
+            <div class="dg-node ok"><svg class="ic"><use href="#i-globe"/></svg><b>공개 주소</b><small>주소를 아는 사람 누구나</small></div>
+            <div class="dg-wire ok"><i style="--dl:1.5s"></i></div>
+            <div class="dg-node"><svg class="ic"><use href="#i-phone"/></svg><b>폰</b><small>Claude 계정이 없어도</small></div>
+          </div>
+        </div>
+        <div data-view="gh">
+          <div class="dg-flow">
+            <div class="dg-node"><svg class="ic"><use href="#i-folder"/></svg><b>내 폴더</b><small>저장소와 이어 둔 폴더</small></div>
+            <div class="dg-wire"><i></i></div>
+            <div class="dg-node on"><svg class="ic"><use href="#i-ai"/></svg><b>Claude가 올림</b><span class="dg-chip key">승인 창</span><small>올릴 파일 이름</small></div>
+            <div class="dg-wire"><i style="--dl:.5s"></i></div>
+            <div class="dg-node"><svg class="ic"><use href="#i-repo"/></svg><b>GitHub 저장소</b><small>main</small></div>
+            <div class="dg-wire"><i style="--dl:1s"></i></div>
+            <div class="dg-node ok"><svg class="ic"><use href="#i-globe"/></svg><b>공개 주소</b><small>아이디.github.io/저장소이름/</small></div>
+            <div class="dg-wire ok"><i style="--dl:1.5s"></i></div>
+            <div class="dg-node"><svg class="ic"><use href="#i-phone"/></svg><b>폰</b><small>1~2분 뒤 새 모습</small></div>
+          </div>
+        </div>
+        <p class="dg-cap" data-vsay="vc">Claude가 폴더를 내 Vercel 계정으로 올리고 공개 주소를 알려 줍니다. 고친 뒤에는 다시 배포를 부탁해야 공개 주소의 모습이 바뀝니다.</p>
+        <p class="dg-cap" data-vsay="gh" hidden>GitHub Pages 갈래도 길은 같습니다. Claude가 git 으로 저장소에 올리면 1~2분 뒤 같은 주소에 고친 모습이 뜹니다.</p>
+        <p class="dg-cap">학생 이름이나 기록이 들어가는 페이지는 내보내기 전에 모듈 7의 일곱 가지 질문부터 봅니다.</p>
+      </div>
       <ol class="steps" data-key="deploy">
         <li><input type="checkbox"><div><span class="what">배포할 폴더 열기</span><span class="how">코드 탭의 폴더 단추에서 모듈 4의 skill-practice 폴더를 고릅니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">배포 부탁하기</span>
@@ -369,6 +598,82 @@ html[data-mode="present"] .only-detail-inline{display:none}
         <p>페이지를 고친 뒤에는 다시 배포를 부탁해야 공개 주소의 모습이 바뀝니다.</p>
       </div>
     </div>
+
+    <div class="blk">
+      <p class="kw">나. GitHub Pages로 <span class="hot">「배포해 줘」</span> 한마디</p>
+      <p class="brief">처음 한 번 폴더를 저장소와 이어 달라고 부탁하고 배포 방법을 적어 두게 하면, 그다음부터는 「배포해 줘」 한마디로 올라갑니다.</p>
+      <div class="dg" role="group" aria-label="처음 한 번 할 일 세 가지와, 그다음부터 고치고 배포해 줘라고 말하면 같은 주소에 새 모습이 뜨는 고리를 바꿔 보는 그림">
+        <span class="dg-t">처음 한 번, 그다음부터</span>
+        <div class="dg-tabs"><button type="button" data-v="first" aria-pressed="true">처음 한 번</button><button type="button" data-v="loop" aria-pressed="false" class="ok">그다음부터</button></div>
+        <div data-view="first">
+          <div class="dg-flow dg-seq" style="--n:3;--cyc:6s">
+            <div class="dg-node" style="--i:0"><svg class="ic"><use href="#i-repo"/></svg><b>저장소와 잇기</b><small>폴더를 main 에 올림</small></div>
+            <div class="dg-wire"><i></i></div>
+            <div class="dg-node" style="--i:1"><svg class="ic"><use href="#i-lock"/></svg><b>GitHub 로그인 창</b><small>Sign in with your browser</small></div>
+            <div class="dg-wire"><i style="--dl:.7s"></i></div>
+            <div class="dg-node" style="--i:2"><svg class="ic"><use href="#i-file"/></svg><b>CLAUDE.md 에 적기</b><small>저장소 주소, 올리는 규칙, 공개 주소 모양</small></div>
+          </div>
+        </div>
+        <div data-view="loop">
+          <div class="dg-loop dg-seq m6-loop" style="--n:4;--cyc:8s">
+            <div class="dg-node" style="--i:0;grid-area:1/1"><svg class="ic"><use href="#i-pencil"/></svg><b>말로 고치기</b><small>코드 탭에서</small></div>
+            <div class="dg-wire" style="grid-area:1/2"><i style="--dl:1s"></i></div>
+            <div class="dg-node" style="--i:1;grid-area:1/3"><svg class="ic"><use href="#i-chat"/></svg><b>「배포해 줘」</b><small>고친 파일만 올림</small></div>
+            <div class="lv up" style="grid-area:2/1"><i style="--dl:7s"></i></div>
+            <div class="mid">주소는<br>그대로</div>
+            <div class="lv" style="grid-area:2/3"><i style="--dl:3s"></i></div>
+            <div class="dg-node" style="--i:3;grid-area:3/1"><svg class="ic"><use href="#i-phone"/></svg><b>폰으로 확인</b><small>그대로면 새로 고침</small></div>
+            <div class="dg-wire back" style="grid-area:3/2"><i style="--dl:5s"></i></div>
+            <div class="dg-node" style="--i:2;grid-area:3/3"><svg class="ic"><use href="#i-globe"/></svg><b>같은 주소에 새 모습</b><small>1~2분 뒤</small></div>
+          </div>
+        </div>
+        <p class="dg-cap" data-vsay="first">처음 한 번은 폴더를 저장소와 잇고, GitHub 로그인 창을 허용하고, 배포 방법을 CLAUDE.md 에 적어 두게 합니다.</p>
+        <p class="dg-cap" data-vsay="loop" hidden>그다음부터는 고치고 「배포해 줘」라고만 하면 됩니다. 학생에게 건넨 주소는 그대로이고, 1~2분 뒤 같은 주소에 고친 모습이 뜹니다.</p>
+      </div>
+      <ol class="steps" data-key="deploy-gh">
+        <li><input type="checkbox"><div><span class="what">처음 한 번, 저장소와 이어 달라고 하기</span>
+          <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>이 폴더를 내 GitHub 저장소 https://github.com/아이디/저장소이름 에 연결하고 main 에 올려 줘. 다 올리면 GitHub Pages 주소를 알려 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">GitHub 로그인 창 허용하기</span><span class="how">처음 올릴 때 GitHub 로그인 창이 한 번 뜹니다. [Sign in with your browser]를 누르고 브라우저에서 허용하면 그다음부터는 묻지 않습니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">배포 방법을 적어 두게 하기</span>
+          <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>이 저장소에 배포하는 방법을 CLAUDE.md 에 적어 둬. 다음에 「배포해 줘」라고 하면 내가 고친 파일만 올리고 공개 주소를 알려 주게.</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">고친 뒤에는 한마디로 올리기</span>
+          <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>배포해 줘.</div><button class="btn copy" type="button">복사</button></div>
+          <span class="how">1~2분 뒤 같은 주소에 고친 모습이 뜹니다. 그대로면 새로 고침을 한 번 더 누릅니다.</span></div></li>
+      </ol>
+      <div class="dg" data-steps data-auto="5200" role="group" aria-label="배포해 줘 한마디를 들은 Claude가 CLAUDE.md 를 읽고, 고친 파일만 고르고, 승인 창을 띄우고, git 으로 저장소에 올리면 1~2분 뒤 같은 주소에 새 모습이 뜨는 다섯 단계. 단계를 누르면 그 부분이 켜집니다">
+        <span class="dg-t">「배포해 줘」 한마디 뒤에서 Claude가 하는 일</span>
+        <div class="dg-flow">
+          <div class="dg-node" data-s="1"><svg class="ic"><use href="#i-file"/></svg><b>CLAUDE.md 읽기</b><small>배포 방법 메모</small></div>
+          <div class="dg-wire" data-s="2"><i></i></div>
+          <div class="dg-node" data-s="2"><svg class="ic"><use href="#i-list"/></svg><b>고친 파일 고르기</b><small>내가 고친 파일만</small></div>
+          <div class="dg-wire" data-s="3"><i style="--dl:.4s"></i></div>
+          <div class="dg-node" data-s="3"><svg class="ic"><use href="#i-eye"/></svg><b>승인 창</b><small>올릴 파일 이름</small></div>
+          <div class="dg-wire" data-s="4"><i style="--dl:.8s"></i></div>
+          <div class="dg-node" data-s="4"><svg class="ic"><use href="#i-upload"/></svg><b>git 으로 올리기</b><small>저장소의 main</small></div>
+          <div class="dg-wire" data-s="5"><i style="--dl:1.2s"></i></div>
+          <div class="dg-node ok" data-s="5"><svg class="ic"><use href="#i-globe"/></svg><b>같은 주소에 새 모습</b><small>1~2분 뒤</small></div>
+        </div>
+        <div class="m6-files" data-s="2 3">
+          <span class="dg-t">폴더 안의 파일 (이름은 예)</span>
+          <div class="m6-f"><svg class="ic"><use href="#i-file"/></svg><code>index.html</code><span class="dg-chip ok"><svg class="ic"><use href="#i-check"/></svg>내가 고친 파일 · 올림</span></div>
+          <div class="m6-f"><svg class="ic"><use href="#i-file"/></svg><code>quiz.html</code><span class="dg-chip"><svg class="ic"><use href="#i-clock"/></svg>다른 창에서 고치는 중 · 올리지 않음</span></div>
+        </div>
+        <div class="dg-say">
+          <p data-say="0"><b>「배포해 줘」 한마디 뒤에서</b><span>아래 단계를 누르거나 「차례로 보기」를 누르면, Claude가 그 순간에 하는 일이 켜집니다.</span></p>
+          <p data-say="1"><b>CLAUDE.md 읽기</b><span>폴더를 열 때마다 Claude가 먼저 읽는 메모입니다. 저장소 주소, 올리는 규칙, 공개 주소 모양을 적어 두어서 새 창에서도 같은 방식으로 올립니다.</span></p>
+          <p data-say="2"><b>고친 파일 고르기</b><span>규칙에 「내가 고친 파일만 올려 줘」를 넣어 두면, 다른 창에서 고치던 파일이 덜 된 채로 같이 올라가지 않습니다.</span></p>
+          <p data-say="3"><b>승인 창</b><span>올릴 파일 이름이 보입니다. 올리면 안 되는 파일이 섞이지 않았는지 이때 봅니다.</span></p>
+          <p data-say="4"><b>git 으로 올리기</b><span>Claude는 git 이라는 도구로 파일을 저장소의 main 에 올립니다. GitHub 로그인 창은 처음 올릴 때 한 번만 뜹니다.</span></p>
+          <p data-say="5"><b>같은 주소에 새 모습</b><span>1~2분 뒤 같은 주소에 고친 모습이 뜹니다. 그대로면 새로 고침을 한 번 더 누릅니다.</span></p>
+        </div>
+      </div>
+      <div class="detail">
+        <p>Claude는 git 이라는 도구로 파일을 저장소에 올립니다. 승인 창에 올릴 파일 이름이 보이니, 올리면 안 되는 파일이 섞이지 않았는지 이때 봅니다. git 이 없다는 말이 나오면 git-scm.com 에서 Git for Windows 를 받아 설치합니다.</p>
+        <p>CLAUDE.md 는 폴더를 열 때마다 Claude가 먼저 읽는 메모입니다. 저는 여기에 저장소 주소, 올리는 규칙, 공개 주소 모양을 적어 두었습니다. 그래서 새 창을 열어도 「배포해 줘」만으로 같은 방식으로 올라갑니다.</p>
+        <p>저는 여러 창에서 같은 저장소를 동시에 고칠 때가 많아서, 「내가 고친 파일만 올려 줘」를 규칙에 넣었습니다. 다른 창에서 고치던 파일이 덜 된 채로 같이 올라가는 일을 막으려는 것입니다.</p>
+      </div>
+      <div class="cue">앞 화면에서 growing-teachers 폴더로 「배포해 줘」 한 번 시연 · 1~2분 기다리는 동안 s3 로</div>
+    </div>
   </div>
 </section>
 
@@ -380,10 +685,75 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw">자료와 AI 기능을 같이 쓰려면 <span class="hot">무엇이 더</span> 필요할까요?</p>
       <p class="brief">자료를 같이 쓰려면 데이터베이스가 필요하고, AI 기능을 같이 쓰려면 서버에 둔 AI 열쇠가 필요합니다.</p>
+      <div class="dg" data-steps data-auto="5200" role="group" aria-label="공개 주소의 앱에 데이터베이스를 붙이면 여러 선생님이 같은 자료를 보고, 서버 설정에 AI 열쇠를 두면 모두가 AI 기능을 같이 쓰며, AI 요금은 쓴 만큼 따로 나오는 그림. 단계를 누르면 그 부분이 켜집니다">
+        <span class="dg-t">공개 주소 다음에 붙는 두 가지</span>
+        <div class="m6-arch">
+          <div class="dg-node m6-a-ppl" data-s="1 2"><span class="m6-ics"><svg class="ic"><use href="#i-phone"/></svg><svg class="ic"><use href="#i-screen"/></svg><svg class="ic"><use href="#i-phone"/></svg></span><b>여러 선생님</b><small>각자 기기로 같은 주소</small></div>
+          <div class="dg-wire m6-a-w1" data-s="1 2"><i></i></div>
+          <div class="dg-node on m6-a-app" data-s="1 2"><svg class="ic"><use href="#i-globe"/></svg><b>공개 주소의 앱</b><small>코드에 열쇠를 적지 않음</small></div>
+          <div class="dg-wire m6-a-w2" data-s="1"><em>같은 자료</em><i style="--dl:.6s"></i></div>
+          <div class="dg-wire m6-a-w3" data-s="2"><em>부탁만</em><i style="--dl:.6s"></i></div>
+          <div class="dg-node db m6-a-db" data-s="1"><svg class="ic"><use href="#i-db"/></svg><b>데이터베이스</b><small>Supabase · 지역 서울</small></div>
+          <div class="dg-node m6-a-srv" data-s="2 3"><svg class="ic"><use href="#i-server"/></svg><b>서버 설정</b><span class="dg-chip key"><svg class="ic"><use href="#i-key"/></svg>AI 열쇠</span></div>
+          <div class="dg-wire m6-a-w4" data-s="2"><em>열쇠를 붙여</em><i style="--dl:1.2s"></i></div>
+          <div class="dg-node m6-a-ai" data-s="2 3"><svg class="ic"><use href="#i-ai"/></svg><b>AI</b><small>글을 쓸 때마다</small><span class="dg-chip key" data-s="3"><svg class="ic"><use href="#i-money"/></svg>쓴 만큼 요금</span></div>
+        </div>
+        <div class="dg-say">
+          <p data-say="0"><b>공개 주소 다음에 붙는 두 가지</b><span>아래 단계를 누르거나 「차례로 보기」를 누르면 그 부분이 켜집니다.</span></p>
+          <p data-say="1"><b>자료를 같이 쓰기</b><span>Supabase 같은 데이터베이스를 앱에 붙이면, 누가 어느 기기에서 열어도 같은 자료가 보입니다. 데이터베이스를 만들 때 지역은 서울로 고릅니다.</span></p>
+          <p data-say="2"><b>AI 기능을 같이 쓰기</b><span>AI 열쇠(API 키)는 서버 설정에 두고, 앱은 그 서버만 부릅니다. 앱 주인이 넣어 둔 열쇠 하나로 모두가 같이 씁니다.</span></p>
+          <p data-say="3"><b>요금</b><span>Claude 구독과 AI 열쇠 요금은 따로입니다. 앱 안에서 AI가 글을 쓸 때마다 쓴 만큼 요금이 나옵니다.</span></p>
+        </div>
+      </div>
       <div class="grid2">
         <div class="box"><b>자료를 같이 쓰기</b><p>Supabase 같은 데이터베이스를 앱에 붙입니다. 누가 어느 기기에서 열어도 같은 자료가 보입니다. 데이터베이스를 만들 때 지역은 서울로 고릅니다.</p></div>
         <div class="box"><b>AI 기능을 같이 쓰기</b><p>AI 열쇠(API 키)를 서버 설정에 두고, 앱은 그 서버만 부르게 만듭니다. 열쇠를 앱 코드에 적으면 주소를 아는 사람 모두가 그 열쇠를 쓰게 됩니다.</p></div>
         <div class="box"><b>요금</b><p>Claude 구독과 AI 열쇠 요금은 따로입니다. 앱 안에서 AI가 글을 쓸 때마다 쓴 만큼 요금이 나옵니다.</p></div>
+      </div>
+      <div class="dg" role="group" aria-label="아티팩트 안의 AI 기능, 열쇠를 앱 코드에 적은 앱, 열쇠를 서버에 둔 앱에서 AI 기능이 누구의 계정과 열쇠로 동작하는지 바꿔 보는 그림">
+        <span class="dg-t">AI 기능은 누구의 계정과 열쇠로 동작할까</span>
+        <div class="dg-tabs"><button type="button" data-v="art" aria-pressed="true">아티팩트 안의 AI</button><button type="button" data-v="code" aria-pressed="false" class="bad">열쇠를 앱 코드에</button><button type="button" data-v="srv" aria-pressed="false" class="ok">열쇠를 서버에</button></div>
+        <div data-view="art">
+          <div class="m6-tworow">
+            <div class="dg-flow">
+              <div class="dg-node"><svg class="ic"><use href="#i-person"/></svg><b>Claude 계정이 있는 선생님</b></div>
+              <div class="dg-wire ok"><i></i></div>
+              <div class="dg-node"><svg class="ic"><use href="#i-cube"/></svg><b>아티팩트</b><small>여는 사람의 계정으로</small></div>
+              <div class="dg-wire ok"><i style="--dl:.7s"></i></div>
+              <div class="dg-node ok"><svg class="ic"><use href="#i-check"/></svg><b>AI 기능 동작</b></div>
+            </div>
+            <div class="dg-flow">
+              <div class="dg-node"><svg class="ic"><use href="#i-person"/></svg><b>Claude 계정이 없는 선생님</b></div>
+              <div class="dg-wire bad"><i></i></div>
+              <div class="dg-node"><svg class="ic"><use href="#i-cube"/></svg><b>같은 아티팩트</b></div>
+              <div class="dg-wire bad"><i style="--dl:.7s"></i></div>
+              <div class="dg-node bad"><svg class="ic"><use href="#i-x"/></svg><b>동작하지 않음</b></div>
+            </div>
+          </div>
+        </div>
+        <div data-view="code">
+          <div class="dg-flow">
+            <div class="dg-node bad"><svg class="ic"><use href="#i-file"/></svg><b>앱 코드</b><small>열쇠가 적혀 있음</small></div>
+            <div class="dg-wire bad"><i></i></div>
+            <div class="dg-node"><svg class="ic"><use href="#i-person"/></svg><b>주소를 아는 사람 모두</b><small>코드 속 열쇠가 보임</small></div>
+            <div class="dg-wire bad"><i style="--dl:.7s"></i></div>
+            <div class="dg-node"><svg class="ic"><use href="#i-ai"/></svg><b>그 열쇠로 AI</b></div>
+            <div class="dg-wire bad"><i style="--dl:1.4s"></i></div>
+            <div class="dg-node bad"><svg class="ic"><use href="#i-money"/></svg><b>요금</b><small>쓴 만큼 열쇠 주인에게</small></div>
+          </div>
+        </div>
+        <div data-view="srv">
+          <div class="dg-flow">
+            <div class="dg-node"><svg class="ic"><use href="#i-phone"/></svg><b>배포한 앱</b><small>열쇠 없이 서버만 부름</small></div>
+            <div class="dg-wire ok"><i></i></div>
+            <div class="dg-node ok"><svg class="ic"><use href="#i-lock"/></svg><b>서버 설정</b><small>앱 주인이 넣은 열쇠 하나</small><span class="dg-chip key"><svg class="ic"><use href="#i-key"/></svg>AI 열쇠</span></div>
+            <div class="dg-wire ok"><i style="--dl:.7s"></i></div>
+            <div class="dg-node"><svg class="ic"><use href="#i-ai"/></svg><b>AI</b><small>모두가 같이 씀</small></div>
+          </div>
+        </div>
+        <p class="dg-cap" data-vsay="art">아티팩트 안의 AI 기능은 여는 사람의 Claude 계정으로 동작합니다. Claude 계정이 없는 선생님이 열면 동작하지 않습니다.</p>
+        <p class="dg-cap" data-vsay="code" hidden>열쇠를 앱 코드에 적으면 주소를 아는 사람 모두가 그 열쇠를 쓰게 되고, 요금은 쓴 만큼 열쇠 주인에게 나옵니다.</p>
+        <p class="dg-cap" data-vsay="srv" hidden>배포한 앱에서는 앱 주인이 서버에 넣어 둔 열쇠 하나로 모두가 같이 씁니다.</p>
       </div>
       <div class="detail">
         <p>아티팩트 안의 AI 기능은 그 아티팩트를 여는 사람의 Claude 계정으로 동작합니다. 그래서 Claude 계정이 없는 선생님이 열면 AI 기능이 동작하지 않습니다. 배포한 앱에서는 앱 주인이 서버에 넣어 둔 열쇠 하나로 모두가 같이 씁니다.</p>
@@ -689,6 +1059,7 @@ function drawQRs(){
 }
 if(window.qrcode) drawQRs(); else { document.querySelector('script[src*="qrcode"]').addEventListener('load', drawQRs); setTimeout(()=>{ if(!window.qrcode) drawQRs(); },2500); }
 </script>
+<script src="dg.js"></script>
 <script src="slides.js"></script>
 </body>
 </html>

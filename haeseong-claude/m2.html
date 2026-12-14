@@ -293,6 +293,188 @@ html[data-mode="present"] .only-detail-inline{display:none}
   };
 })();
 </script>
+<link rel="stylesheet" href="dg.css">
+<link rel="stylesheet" href="claude-theme.css">
+<style>
+/* ── 모듈 2 그림 ── */
+@keyframes m2Pop{0%{opacity:0;transform:translateY(4px)}8%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes m2In{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* 1단계: 연 폴더가 작업 범위 (폴더 나무) */
+.m2-tree{list-style:none;margin:0;padding:10px 12px;border:1.5px dashed var(--line);border-radius:var(--r2);background:var(--bg)}
+.m2-tree li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:2px 0;padding:5px 8px;border:1.5px solid transparent;border-radius:8px;font-size:.86rem;line-height:1.35}
+.m2-tree li.sub{margin-left:22px}
+.m2-tree .ic{width:18px;height:18px;color:var(--ink2)}
+.m2-tree .dg-chip{margin-left:auto}
+.m2-tree.all{border-style:solid;border-color:var(--warn);background:var(--warn-t)}
+.m2-tree.all li.sub{animation:m2Scan 7s infinite both;animation-delay:calc(var(--i,0) * .45s)}
+@keyframes m2Scan{0%,100%{border-color:transparent}5%,15%{border-color:var(--warn)}21%{border-color:transparent}}
+.m2-tree.new li.dim{opacity:.42}
+.m2-tree li.scope{flex-direction:column;align-items:stretch;gap:4px;border-color:var(--ok);background:var(--ok-t)}
+.m2-tree li.scope .ic{color:var(--ok)}
+.m2-tree .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.m2-tree .row.kid{margin-left:22px;animation:m2Pop 6s infinite both;animation-delay:.6s}
+
+/* 코드 탭 모형 (1·2단계 같이 씀) */
+.m2-app{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:stretch}
+.m2-desk{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:9px 8px}
+.m2-desk>.t,.m2-chat>.t{font-size:.72rem;font-weight:600;color:var(--ink3)}
+.m2-fic{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border:1.5px solid transparent;border-radius:8px;font-size:.72rem;color:var(--ink2);text-align:center;overflow-wrap:anywhere}
+.m2-fic .ic{width:30px;height:30px;color:var(--ink3)}
+.m2-fic>i{display:block;width:44px;height:6px;border-radius:3px;background:var(--line)}
+.m2-fic.new{color:var(--ink);font-family:var(--mono);animation:m2Pop 7s infinite both}
+.m2-fic.new .ic{color:var(--dgc)}
+.m2-win{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);min-width:0}
+.m2-bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line2);background:var(--bg2)}
+.m2-bar .tb{display:inline-block;width:44px;height:14px;border-radius:9999px;background:var(--line)}
+.m2-bar .tb.on{width:auto;height:auto;padding:2px 12px;border:1px solid var(--line);background:var(--bg);font-size:.78rem;font-weight:600;line-height:1.4;color:var(--ink)}
+.m2-body{display:grid;grid-template-columns:84px minmax(0,1fr);min-height:190px}
+.m2-sb{display:flex;flex-direction:column;gap:7px;padding:10px 8px;border-right:1px solid var(--line2);background:var(--bg2)}
+.m2-sb i,.m2-in>i,.m2-g{display:block;height:6px;border-radius:3px;background:var(--line);width:var(--lw,70%)}
+.m2-main{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:14px 12px 12px;min-width:0}
+.m2-in{position:relative;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 12px 12px}
+.m2-in>em{position:absolute;top:-8px;left:10px;padding:0 4px;background:var(--bg);font-style:normal;font-size:.68rem;line-height:1.2;color:var(--ink3)}
+.m2-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 10px}
+.m2-k{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.m2-k>span{display:inline-flex;align-items:center;gap:5px;min-height:24px;border:1px solid var(--line);border-radius:9999px;background:var(--bg);padding:2px 10px;font-size:.76rem;color:var(--ink);white-space:nowrap;transition:border-color .35s,background-color .35s,color .35s}
+.m2-k>span .ic{width:14px;height:14px;color:var(--ink2)}
+.m2-k>span b{font-weight:500;font-family:var(--mono);font-size:.74rem}
+.m2-k>span .m2-g{width:42px}
+.m2-k>em{font-style:normal;font-size:.68rem;color:var(--ink3);padding-left:6px}
+.dg[data-steps].stepping .m2-fic.hit{border-color:var(--dgc);background:var(--blue-t)}
+.dg[data-steps].stepping .m2-bar .tb.on.hit,
+.dg[data-steps].stepping .m2-k.hit>span{border-color:var(--dgc);background:var(--blue-t);color:var(--dgc)}
+.dg[data-steps].stepping .m2-k.hit>span .ic{color:var(--dgc)}
+/* 단계마다 보이는 것 바꾸기: 전체 보기에서는 끝난 모습, 단계에서는 data-show 에 적힌 단계에만 */
+:is(.m2-app,.m2-plan) .pre{display:none}
+.dg.stepping :is(.m2-app,.m2-plan) [data-show]:not(.vis){display:none}
+.dg.stepping :is(.m2-app,.m2-plan) .pre.vis{display:block}
+.dg.stepping .m2-plan [data-show].vis{animation:m2In .35s both}
+
+/* 2단계: 계획 → 승인 → 만들기 */
+.m2-phase{margin:0 0 14px}
+.m2-phase>.dg-node{padding:8px 8px 7px}
+.m2-plan{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.m2-chat{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px 12px;min-width:0}
+.m2-msg{align-self:flex-end;max-width:88%;border:1px solid var(--line);border-radius:12px 12px 4px 12px;background:var(--blue-t);padding:6px 10px;font-size:.8rem;line-height:1.45}
+.m2-pl{align-self:flex-start;max-width:94%;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:12px 12px 12px 4px;background:var(--bg2);padding:8px 10px;font-size:.8rem;line-height:1.4}
+.m2-pl>b{font-size:.76rem;color:var(--ink2)}
+.m2-pl>span{display:flex;gap:8px}
+.m2-pl>span>em{flex:none;min-width:4.4em;padding-top:1px;font-style:normal;font-size:.72rem;color:var(--ink3)}
+.m2-pl>span.add{color:var(--dgc);font-weight:600}
+.m2-pl>.dg-chip{align-self:flex-start}
+.m2-ask{align-self:stretch;display:flex;flex-direction:column;gap:5px;border:1.5px solid var(--warn);border-radius:10px;background:var(--warn-t);padding:8px 10px}
+.m2-ask>b{font-size:.74rem;color:var(--warn)}
+.m2-ask>.f{font-family:var(--mono);font-size:.78rem}
+.m2-ask>.y{align-self:flex-end;display:inline-flex;align-items:center;justify-content:center;width:44px;height:24px;border-radius:9999px;background:var(--ok);color:var(--bg)}
+.m2-ask>.y .ic{width:16px;height:16px}
+.m2-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.m2-fold{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:10px}
+.m2-fold>.hd{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.78rem;color:var(--ink2)}
+.m2-fold .ic{width:16px;height:16px}
+.m2-fold>.emp{border:1px dashed var(--line);border-radius:8px;padding:6px 8px;font-size:.76rem;color:var(--ink3);text-align:center}
+.m2-fold>.file{display:flex;align-items:center;gap:6px;border:1px solid var(--ok);border-radius:8px;background:var(--ok-t);padding:5px 8px;font-family:var(--mono);font-size:.8rem}
+.m2-fold>.file .ic{color:var(--ok)}
+.m2-br{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.m2-br>.bar{display:flex;align-items:center;gap:6px;padding:5px 8px;border-bottom:1px solid var(--line2);background:var(--bg2);font-size:.7rem;color:var(--ink3);white-space:nowrap}
+.m2-br>.bar span{flex:1;min-width:0;border:1px solid var(--line);border-radius:9999px;background:var(--bg);padding:0 8px;font-family:var(--mono);overflow:hidden;text-overflow:ellipsis}
+.m2-grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px}
+.m2-grp>div{border:1px solid var(--line);border-radius:6px;padding:4px 5px;font-size:.66rem;line-height:1.35;text-align:center;font-variant-numeric:tabular-nums;animation:m2Pop 9s infinite both;animation-delay:calc(var(--i,0) * .25s)}
+.m2-grp b{display:block;color:var(--dgc)}
+.dg[data-steps].stepping .m2-plan .hit:not(.m2-k):not(.dg-chip){outline:2px solid var(--dgc);outline-offset:2px}
+
+/* 3단계: 고치는 고리 — 좁은 화면에서 dg.css 가 가운데 글(.mid)을 숨겨도 칸이 밀리지 않게 자리를 못 박음 */
+.m2-loop>:nth-child(1){grid-column:1;grid-row:1}
+.m2-loop>:nth-child(2){grid-column:2;grid-row:1}
+.m2-loop>:nth-child(3){grid-column:3;grid-row:1}
+.m2-loop>:nth-child(4){grid-column:1;grid-row:2}
+.m2-loop>:nth-child(5){grid-column:2;grid-row:2}
+.m2-loop>:nth-child(6){grid-column:3;grid-row:2}
+.m2-loop>:nth-child(7){grid-column:1;grid-row:3}
+.m2-loop>:nth-child(8){grid-column:2;grid-row:3}
+.m2-loop>:nth-child(9){grid-column:3;grid-row:3}
+
+/* 3단계: 되돌리기 */
+.m2-rew{display:grid;grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr);grid-template-rows:1fr 1fr;row-gap:6px;align-items:center}
+.m2-rew>.dg-node{min-height:104px}
+.m2-rew>.a{grid-column:1;grid-row:1/3;align-self:stretch;animation:m2Back 8s infinite both}
+.m2-rew>.b{grid-column:3;grid-row:1/3;align-self:stretch;animation:m2Undo 8s infinite both}
+.m2-rew>.fw{grid-column:2;grid-row:1}
+.m2-rew>.bk{grid-column:2;grid-row:2}
+.m2-rew .dg-wire{flex:none;width:auto;margin:0 6px}
+.m2-rew .fw>i{animation:m2Fw 8s linear infinite}
+.m2-rew .bk>i{animation:m2Bk 8s linear infinite}
+@keyframes m2Fw{0%{left:0;opacity:0}3%{opacity:1}17%{left:calc(100% - 10px);opacity:1}19%,100%{left:calc(100% - 10px);opacity:0}}
+@keyframes m2Bk{0%,54%{left:calc(100% - 10px);opacity:0}56%{opacity:1}70%{left:0;opacity:1}72%,100%{left:0;opacity:0}}
+@keyframes m2Undo{0%,15%{opacity:.35}20%,56%{opacity:1}66%,100%{opacity:.35}}
+@keyframes m2Back{0%,68%{border-color:var(--line)}72%,96%{border-color:var(--ok)}100%{border-color:var(--line)}}
+.m2-rewg{margin-top:14px}
+.m2-rewg .dg-panel{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.m2-rewg .dg-panel>.dg-t{margin:0 0 2px}
+.m2-rewg .dg-chip{white-space:normal}
+.dg .m2-rewg .dg-chip .ic,.dg .m2-plan .dg-chip .ic{width:14px;height:14px}
+
+/* 4단계: 참고 그림을 붙여 보내기 */
+.m2-att{gap:6px}
+.m2-attbox{display:flex;align-items:flex-start;gap:8px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 8px}
+.m2-attbox img{display:block;flex:none;width:auto;height:72px;border:1px solid var(--line);border-radius:3px}
+.m2-attbox>span{flex:1;display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.m2-attbox>span i{display:block;height:6px;border-radius:3px;background:var(--line);width:var(--lw,80%)}
+.dg-flow>.m2-pick{flex:2.4 1 0;flex-direction:row;align-items:stretch;gap:10px;text-align:left}
+.m2-pick>div{flex:1 1 0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.m2-pick>div>b{font-size:.8rem;margin-bottom:1px}
+.m2-pick .dg-chip{white-space:normal;line-height:1.3;padding:3px 9px;animation:m2Pop 9s infinite both;animation-delay:calc(var(--i,0) * .3s + .8s)}
+.m2-strip{display:flex;flex-direction:column;gap:3px;width:38px;padding:5px 4px;border-radius:4px;background:var(--blue)}
+.m2-strip i{display:block;height:15px;border-radius:2px;background:var(--bg)}
+
+/* 4단계: 포토부스가 하는 일 (12초에 네 장) */
+.m2-booth{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:12px;max-width:480px;margin:0 auto}
+.m2-cam{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--ink)}
+.dg .m2-cam>.ic{width:96px;height:96px;stroke-width:1.2;color:var(--ink3);transform:scaleX(-1)}
+.m2-cam>.lb{position:absolute;left:8px;bottom:8px;border-radius:9999px;background:var(--bg);padding:1px 9px;font-size:.68rem;color:var(--ink2)}
+.m2-cd b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.4rem;font-weight:700;color:var(--bg);opacity:0}
+.m2-cd .d3{animation:m2D3 12s infinite}
+.m2-cd .d2{animation:m2D2 12s infinite}
+.m2-cd .d1{animation:m2D1 12s infinite}
+.m2-fl{position:absolute;inset:0;background:var(--bg);opacity:0;animation:m2Fl 12s infinite}
+.m2-fr{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:6px;border-radius:6px;background:var(--blue)}
+.m2-fr>span{position:relative;aspect-ratio:4/3;border-radius:3px;background:var(--bg);overflow:hidden}
+.m2-fr>span>i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg2)}
+.dg .m2-fr .ic{width:28px;height:28px;color:var(--ink3)}
+.m2-fr>span:nth-child(1)>i{animation:m2C0 12s infinite}
+.m2-fr>span:nth-child(2)>i{animation:m2C1 12s infinite}
+.m2-fr>span:nth-child(3)>i{animation:m2C2 12s infinite}
+.m2-fr>span:nth-child(4)>i{animation:m2C3 12s infinite}
+.m2-btns{grid-column:1/3;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.m2-btns>span{border:1px solid var(--line);border-radius:9999px;background:var(--bg);padding:4px 14px;font-size:.8rem;color:var(--ink)}
+.m2-btns>.go{animation:m2Go 12s infinite}
+.m2-btns>.end{animation:m2End 12s infinite}
+@keyframes m2D3{0%,4.9%,9.2%,24.9%,29.2%,44.9%,49.2%,64.9%,69.2%,100%{opacity:0}5%,9.1%,25%,29.1%,45%,49.1%,65%,69.1%{opacity:1}}
+@keyframes m2D2{0%,9.1%,13.4%,29.1%,33.4%,49.1%,53.4%,69.1%,73.4%,100%{opacity:0}9.2%,13.3%,29.2%,33.3%,49.2%,53.3%,69.2%,73.3%{opacity:1}}
+@keyframes m2D1{0%,13.3%,17.5%,33.3%,37.5%,53.3%,57.5%,73.3%,77.5%,100%{opacity:0}13.4%,17.4%,33.4%,37.4%,53.4%,57.4%,73.4%,77.4%{opacity:1}}
+@keyframes m2Fl{0%,17.4%,20%,37.4%,40%,57.4%,60%,77.4%,80%,100%{opacity:0}17.5%,37.5%,57.5%,77.5%{opacity:.95}}
+@keyframes m2C0{0%,17.4%{opacity:0}17.5%,96%{opacity:1}100%{opacity:0}}
+@keyframes m2C1{0%,37.4%{opacity:0}37.5%,96%{opacity:1}100%{opacity:0}}
+@keyframes m2C2{0%,57.4%{opacity:0}57.5%,96%{opacity:1}100%{opacity:0}}
+@keyframes m2C3{0%,77.4%{opacity:0}77.5%,96%{opacity:1}100%{opacity:0}}
+@keyframes m2Go{0%,1%,9%,100%{border-color:var(--line);background:var(--bg);color:var(--ink)}2%,7%{border-color:var(--dgc);background:var(--dgc);color:var(--bg)}}
+@keyframes m2End{0%,80%,99%,100%{border-color:var(--line);background:var(--bg);color:var(--ink)}82%,97%{border-color:var(--dgc);background:var(--blue-t);color:var(--dgc)}}
+
+@media (max-width:640px){
+  .m2-app{grid-template-columns:1fr}
+  .m2-desk{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .m2-desk>.t{width:100%}
+  .m2-body{grid-template-columns:1fr}
+  .m2-sb{display:none}
+  .m2-plan{grid-template-columns:1fr}
+  .m2-rew{grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr)}
+  .m2-rew .dg-wire{margin:0 4px}
+  .dg-flow>.m2-pick{flex:none}
+  .m2-booth{grid-template-columns:minmax(0,1fr) 64px}
+  .dg .m2-cam>.ic{width:72px;height:72px}
+  .dg .m2-fr .ic{width:22px;height:22px}
+}
+</style>
 </head>
 <body>
 
@@ -334,6 +516,63 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw"><span class="hot">어느 폴더</span>를 열어야 할까요?</p>
       <p class="brief">학생 자료가 없는 빈 폴더를 새로 만들어 열어보겠습니다!</p>
+      <div class="dg" role="group" aria-label="바탕 화면 전체를 열면 학생 자료까지 작업 범위에 들어가고, 빈 폴더를 새로 만들어 열면 그 폴더만 작업 범위가 된다는 비교 그림. 단추로 두 경우를 바꿔 봅니다">
+        <span class="dg-t">연 폴더가 작업 범위입니다</span>
+        <div class="dg-tabs"><button type="button" data-v="all" class="bad" aria-pressed="true">바탕 화면 전체를 열면</button><button type="button" data-v="new" class="ok" aria-pressed="false">빈 폴더를 새로 만들어 열면</button></div>
+        <div data-view="all">
+          <ul class="m2-tree all">
+            <li><svg class="ic"><use href="#i-folder"/></svg><b>바탕 화면</b><span class="dg-chip key">여기 전체가 작업 범위</span></li>
+            <li class="sub" style="--i:0"><svg class="ic"><use href="#i-table"/></svg>학생 명단.xlsx<span class="dg-chip bad">학생 정보</span></li>
+            <li class="sub" style="--i:1"><svg class="ic"><use href="#i-table"/></svg>성적 처리.xlsx<span class="dg-chip bad">학생 정보</span></li>
+            <li class="sub" style="--i:2"><svg class="ic"><use href="#i-image"/></svg>체험학습 사진<span class="dg-chip bad">학생 얼굴</span></li>
+            <li class="sub" style="--i:3"><svg class="ic"><use href="#i-paper"/></svg>가정통신문.hwp</li>
+            <li class="sub" style="--i:4"><svg class="ic"><use href="#i-folder"/></svg>claude-practice</li>
+          </ul>
+        </div>
+        <div data-view="new">
+          <ul class="m2-tree new">
+            <li class="dim"><svg class="ic"><use href="#i-folder"/></svg><b>바탕 화면</b></li>
+            <li class="sub dim"><svg class="ic"><use href="#i-table"/></svg>학생 명단.xlsx</li>
+            <li class="sub dim"><svg class="ic"><use href="#i-table"/></svg>성적 처리.xlsx</li>
+            <li class="sub dim"><svg class="ic"><use href="#i-image"/></svg>체험학습 사진</li>
+            <li class="sub dim"><svg class="ic"><use href="#i-paper"/></svg>가정통신문.hwp</li>
+            <li class="sub scope"><span class="row"><svg class="ic"><use href="#i-folder"/></svg><b>claude-practice</b><span class="dg-chip ok">작업 범위</span></span><span class="row kid"><svg class="ic"><use href="#i-file"/></svg>index.html<span class="dg-chip">Claude가 만든 파일</span></span></li>
+          </ul>
+        </div>
+        <p class="dg-cap" data-vsay="all">바탕 화면을 통째로 열면 그 안의 파일이 모두 Claude가 읽고 고칠 수 있는 범위에 들어갑니다.</p>
+        <p class="dg-cap" data-vsay="new" hidden>새로 만든 빈 폴더를 열면 Claude는 그 안에서만 파일을 만들고 고칩니다. 일 하나에 폴더 하나를 씁니다.</p>
+      </div>
+      <div class="dg" data-steps data-auto="4600" role="group" aria-label="코드 탭 화면을 단순하게 그린 그림. 바탕 화면에 빈 폴더 만들기, 코드 탭 열기, 입력칸 아래 줄에서 로컬과 폴더 고르기, 모드 단추 보기를 차례로 짚습니다">
+        <span class="dg-t">코드 탭에서 폴더 열기 · 화면을 단순하게 그린 그림</span>
+        <div class="m2-app">
+          <div class="m2-desk">
+            <span class="t">바탕 화면</span>
+            <span class="m2-fic"><svg class="ic"><use href="#i-folder"/></svg><i></i></span>
+            <span class="m2-fic new" data-s="1 3"><svg class="ic"><use href="#i-folder"/></svg>claude-practice</span>
+          </div>
+          <div class="m2-win">
+            <div class="m2-bar"><span class="tb"></span><span class="tb"></span><span class="tb on" data-s="2">코드</span></div>
+            <div class="m2-body">
+              <div class="m2-sb" aria-hidden="true"><i style="--lw:86%"></i><i style="--lw:64%"></i><i style="--lw:74%"></i><i style="--lw:52%"></i></div>
+              <div class="m2-main">
+                <div class="m2-in"><em>입력칸</em><i style="--lw:52%"></i><i style="--lw:30%"></i></div>
+                <div class="m2-row">
+                  <span class="m2-k" data-s="3"><span>로컬</span><em>환경</em></span>
+                  <span class="m2-k" data-s="3"><span><svg class="ic"><use href="#i-folder"/></svg><i class="m2-g pre" data-show="1 2"></i><b data-show="3 4">claude-practice</b></span><em>폴더 단추</em></span>
+                  <span class="m2-k" data-s="4"><span><i class="m2-g"></i></span><em>모드 단추 · 기본값 그대로</em></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dg-say">
+          <p data-say="0"><b>폴더 하나를 코드 탭에서 열기</b><span>아래 단계를 누르면 실습 순서대로 누를 자리가 켜집니다. 회색 막대는 이 실습에서 쓰지 않는 자리입니다.</span></p>
+          <p data-say="1"><b>빈 폴더 만들기</b><span>바탕 화면에 claude-practice 처럼 영어 이름으로 빈 폴더를 만듭니다.</span></p>
+          <p data-say="2"><b>코드 탭 열기</b><span>Claude 앱 위쪽 탭에서 [코드]를 누릅니다.</span></p>
+          <p data-say="3"><b>로컬과 폴더 고르기</b><span>입력칸 아래 줄에서 환경은 [로컬]로 둔 채 폴더 단추를 눌러 방금 만든 폴더를 고릅니다.</span></p>
+          <p data-say="4"><b>모드 단추 보기</b><span>같은 줄의 모드 단추에 무엇이 적혀 있는지만 봅니다. 지금은 기본값 그대로 둡니다.</span></p>
+        </div>
+      </div>
       <ol class="steps" data-key="folder">
         <li><input type="checkbox"><div><span class="what">바탕 화면에 빈 폴더 만들기</span><span class="how">이름은 claude-practice 처럼 영어로 적습니다. 안에 아무 파일도 넣지 않습니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">Claude 앱에서 코드 탭 열기</span><span class="how">앱 위쪽 탭 가운데 [코드]를 누릅니다.</span></div></li>
@@ -356,6 +595,59 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw"><span class="hot">계획 모드</span>로 시작하기</p>
       <p class="brief">계획 모드에서는 Claude가 계획만 내놓고, 내가 승인한 뒤에 파일을 만들기 시작합니다.</p>
+      <div class="dg" data-steps data-auto="5200" role="group" aria-label="코드 탭에서 계획 모드로 첫 앱을 만드는 과정을 단순하게 그린 그림. 계획 모드로 바꾸고 부탁을 보내면 계획이 나오고, 말로 고친 뒤 승인하면 그때부터 폴더에 파일이 생기고 브라우저 창에 띄웁니다. 단계를 누르면 하나씩 켜집니다">
+        <span class="dg-t">계획, 승인, 만들기 · 화면을 단순하게 그린 그림</span>
+        <div class="dg-flow m2-phase">
+          <div class="dg-node" data-s="1 2 3 4"><svg class="ic"><use href="#i-list"/></svg><b>계획</b><small>읽고 말로 고칩니다</small></div>
+          <div class="dg-wire" data-s="5"><i></i></div>
+          <div class="dg-node" data-s="5"><svg class="ic"><use href="#i-check"/></svg><b>승인</b><small>내가 합니다</small></div>
+          <div class="dg-wire" data-s="5 6"><i style="--dl:.8s"></i></div>
+          <div class="dg-node ok" data-s="5 6"><svg class="ic"><use href="#i-file"/></svg><b>만들기</b><small>이때부터 파일이 생깁니다</small></div>
+        </div>
+        <div class="m2-plan">
+          <div class="m2-chat">
+            <span class="t">대화</span>
+            <div class="m2-msg" data-show="2 3 4 5 6" data-s="2">우리 반 자리 뽑기 페이지를 만들고 싶어. 1번부터 28번까지 6모둠으로. 만들기 전에 계획부터 보여 줘.</div>
+            <div class="m2-pl" data-show="3 4 5 6" data-s="3"><b>계획</b><span><em>만들 파일</em>index.html 한 장</span><span><em>화면</em>번호를 섞어 6모둠으로 보여 주기</span></div>
+            <div class="m2-msg" data-show="4 5 6" data-s="4">모둠 수를 내가 바꿀 수 있게 해 줘.</div>
+            <div class="m2-pl" data-show="4 5 6" data-s="4 5"><b>고친 계획</b><span class="add"><em>더한 것</em>모둠 수 고르기</span><span class="dg-chip ok" data-show="5 6"><svg class="ic sm"><use href="#i-check"/></svg>승인</span></div>
+            <div class="m2-ask" data-show="5 6" data-s="5"><b>승인 창</b><span class="f">index.html</span><i class="m2-g" style="--lw:64%"></i><span class="y" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></div>
+            <div class="m2-in"><em>입력칸</em><i style="--lw:46%"></i></div>
+            <div class="m2-row">
+              <span class="m2-k"><span>로컬</span></span>
+              <span class="m2-k"><span><svg class="ic"><use href="#i-folder"/></svg><b>claude-practice</b></span></span>
+              <span class="m2-k" data-s="1"><span>계획</span><em>모드 단추</em></span>
+            </div>
+          </div>
+          <div class="m2-side">
+            <div class="m2-fold" data-s="5">
+              <span class="hd"><svg class="ic"><use href="#i-folder"/></svg>claude-practice</span>
+              <span class="emp pre" data-show="1 2 3 4">아직 파일이 없습니다</span>
+              <span class="file" data-show="5 6"><svg class="ic"><use href="#i-file"/></svg>index.html</span>
+            </div>
+            <div class="m2-br" data-show="6" data-s="6">
+              <div class="bar">브라우저 창<span>index.html</span></div>
+              <div class="m2-grp">
+                <div style="--i:0"><b>1모둠</b>14 3 25 9 18</div>
+                <div style="--i:1"><b>2모둠</b>7 22 1 16 27</div>
+                <div style="--i:2"><b>3모둠</b>11 5 20 28 2</div>
+                <div style="--i:3"><b>4모둠</b>24 8 13 19 6</div>
+                <div style="--i:4"><b>5모둠</b>26 10 4 21</div>
+                <div style="--i:5"><b>6모둠</b>15 23 12 17</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dg-say">
+          <p data-say="0"><b>계획부터 받고 만들기</b><span>아래 단계를 누르면 대화와 폴더가 단계마다 어떻게 달라지는지 보입니다. 승인하기 전까지 폴더는 비어 있습니다.</span></p>
+          <p data-say="1"><b>계획 모드로</b><span>입력칸 아래 모드 단추를 눌러 [계획]을 고릅니다.</span></p>
+          <p data-say="2"><b>부탁 보내기</b><span>만들고 싶은 것을 말로 적어 보냅니다. 학생 이름 없이 번호만 씁니다.</span></p>
+          <p data-say="3"><b>계획 읽기</b><span>어떤 파일을 만들지, 화면에 무엇이 들어갈지가 적혀 나옵니다. 폴더에는 아직 아무 파일도 생기지 않았습니다.</span></p>
+          <p data-say="4"><b>말로 고치기</b><span>바꾸고 싶은 것을 말하면 고친 계획이 다시 나옵니다. 다 만든 뒤에 고치는 것보다 빠릅니다.</span></p>
+          <p data-say="5"><b>승인하고 만들기</b><span>계획을 승인하면 파일을 만들기 시작합니다. 승인 창이 뜨면 무엇을 하려는지 읽고 허용합니다.</span></p>
+          <p data-say="6"><b>브라우저 창에 띄우기</b><span>대화에 나온 index.html 경로를 누르거나 Ctrl+Shift+B 를 눌러 앱 안의 브라우저 창을 엽니다.</span></p>
+        </div>
+      </div>
       <ol class="steps" data-key="first">
         <li><input type="checkbox"><div><span class="what">모드를 계획으로 바꾸기</span><span class="how">입력칸 아래 모드 단추를 눌러 [계획](Plan)을 고릅니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">만들고 싶은 것을 말로 적어 보내기</span><span class="how">아래 글을 복사해 보내도 되고, 학생 정보가 들어가지 않는 다른 도구를 적어도 됩니다.</span>
@@ -381,12 +673,40 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw">화면을 보고 <span class="hot">말로</span> 고치기</p>
       <p class="brief">브라우저 창에 뜬 화면을 보면서 바꾸고 싶은 것을 한 번에 하나씩 말해보겠습니다!</p>
+      <div class="dg" role="img" aria-label="브라우저 창에서 화면 확인하기, 고칠 것 하나 말하기, Claude가 파일 고치기, 새로 고침하기가 한 번에 하나씩 돌고 도는 그림">
+        <span class="dg-t">화면 보고 말로 고치는 고리</span>
+        <div class="dg-loop dg-seq m2-loop" style="--n:4;--cyc:8s">
+          <div class="dg-node" style="--i:0"><svg class="ic"><use href="#i-eye"/></svg><b>화면 확인</b><small>브라우저 창</small></div>
+          <div class="dg-wire"><i style="--dl:1s"></i></div>
+          <div class="dg-node" style="--i:1"><svg class="ic"><use href="#i-chat"/></svg><b>고칠 것 하나 말하기</b><small>"모둠 이름을 내가 적게 해 줘"</small></div>
+          <div class="lv up"><i style="--dl:7s"></i></div>
+          <div class="mid">한 번에<br>하나씩</div>
+          <div class="lv"><i style="--dl:3s"></i></div>
+          <div class="dg-node" style="--i:3"><svg class="ic"><use href="#i-screen"/></svg><b>새로 고침</b><small>화면이 그대로일 때</small></div>
+          <div class="dg-wire back"><i style="--dl:5s"></i></div>
+          <div class="dg-node" style="--i:2"><svg class="ic"><use href="#i-file"/></svg><b>Claude가 파일 고치기</b><small>index.html</small></div>
+        </div>
+      </div>
       <ol class="steps" data-key="fix">
         <li><input type="checkbox"><div><span class="what">고칠 것 하나 말하기</span>
           <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>모둠 이름을 1모둠, 2모둠 대신 내가 직접 적을 수 있게 해 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
         <li><input type="checkbox"><div><span class="what">브라우저 창에서 달라졌는지 확인하기</span><span class="how">화면이 그대로면 브라우저 창의 새로 고침을 누릅니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">방금 바꾼 것 되돌리기</span><span class="how">「방금 바꾼 것 되돌려 줘」라고 말하거나 입력칸에 /rewind 를 적어 보냅니다.</span></div></li>
       </ol>
+      <div class="dg" role="img" aria-label="부탁 하나로 바뀐 페이지를 되돌리기로 한 걸음 전으로 돌리는 그림. Claude가 직접 고친 파일은 돌아오고, 명령을 실행해 지운 파일과 공개 주소로 내보낸 것과 데이터베이스에 쓴 내용은 돌아오지 않습니다">
+        <span class="dg-t">되돌리기는 한 걸음씩</span>
+        <div class="m2-rew">
+          <div class="dg-node a"><svg class="ic"><use href="#i-screen"/></svg><b>처음 만든 자리 뽑기</b><small>1모둠, 2모둠…</small></div>
+          <div class="dg-wire fw"><em>부탁 하나</em><i></i></div>
+          <div class="dg-wire back bk"><em>되돌리기</em><i></i></div>
+          <div class="dg-node on b"><svg class="ic"><use href="#i-pencil"/></svg><b>모둠 이름을 직접 적는 페이지</b><small>방금 바꾼 것</small></div>
+        </div>
+        <div class="dg-g2 m2-rewg">
+          <div class="dg-panel"><span class="dg-t">되돌리면 돌아옵니다</span><span class="dg-chip ok"><svg class="ic sm"><use href="#i-check"/></svg>Claude가 직접 고친 파일</span></div>
+          <div class="dg-panel"><span class="dg-t">되돌려도 돌아오지 않습니다</span><span class="dg-chip bad"><svg class="ic sm"><use href="#i-x"/></svg>명령을 실행해 지운 파일</span><span class="dg-chip bad"><svg class="ic sm"><use href="#i-x"/></svg>공개 주소로 내보낸 것</span><span class="dg-chip bad"><svg class="ic sm"><use href="#i-x"/></svg>데이터베이스에 쓴 내용</span></div>
+        </div>
+        <p class="dg-cap">부탁을 하나씩 보내고 확인해 두면, 되돌릴 때도 한 걸음만 돌아가면 됩니다.</p>
+      </div>
       <div class="detail">
         <p>되돌리기는 Claude가 직접 고친 파일만 예전 상태로 돌려놓습니다. Claude가 명령을 실행해 지운 파일, 이미 공개 주소로 내보낸 것, 데이터베이스에 쓴 내용은 돌아오지 않습니다. 그래서 지우는 명령과 밖으로 내보내는 일은 승인 창을 읽고 허용합니다.</p>
         <p>한 번에 여러 가지를 부탁하면 어느 부탁에서 틀어졌는지 찾기 어렵습니다. 하나를 부탁하고 화면을 확인한 다음에 다음 것을 부탁하면 되돌릴 때도 한 걸음만 돌아가면 됩니다.</p>
@@ -403,6 +723,23 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw">참고 <span class="hot">그림</span>을 같이 보내기</p>
       <p class="brief">색과 배치를 말로 길게 적는 대신 참고 그림을 보내고, 그림에서 무엇을 가져올지만 적습니다.</p>
+      <div class="dg" role="img" aria-label="참고 그림과 보낼 말을 입력칸에 같이 넣어 보내면, 색 조합과 사진 칸 네 개 배치와 위아래 장식 위치는 가져오고 사진 칸 글자와 학교 이름 자리와 장식 그리는 법은 말한 대로 바꿔 포토부스 파일 하나를 만드는 흐름">
+        <span class="dg-t">참고 그림을 붙여 보내는 흐름</span>
+        <div class="dg-flow">
+          <div class="dg-node m2-att">
+            <div class="m2-attbox"><img src="files/christmas-frame.png" alt="" width="600" height="1800" loading="lazy"><span aria-hidden="true"><i style="--lw:92%"></i><i style="--lw:74%"></i><i style="--lw:84%"></i><i style="--lw:58%"></i></span></div>
+            <b>그림 + 보낼 말</b><small>입력칸에 끌어다 놓고 보냄</small>
+          </div>
+          <div class="dg-wire"><i></i></div>
+          <div class="dg-node m2-pick">
+            <div><b>그림에서 가져올 것</b><span class="dg-chip ok" style="--i:0">색 조합</span><span class="dg-chip ok" style="--i:1">사진 칸 4개 배치</span><span class="dg-chip ok" style="--i:2">위아래 장식 위치</span></div>
+            <div><b>말한 대로 바꿀 것</b><span class="dg-chip bad" style="--i:3">「사진 1~4」 글자는 빼기</span><span class="dg-chip" style="--i:4">학교와 반은 화면에서 입력한 글자로</span><span class="dg-chip" style="--i:5">장식은 캔버스에 직접 그리기</span></div>
+          </div>
+          <div class="dg-wire"><i style="--dl:.9s"></i></div>
+          <div class="dg-node ok"><div class="m2-strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b>포토부스</b><small>photobooth 폴더의 index.html</small></div>
+        </div>
+        <p class="dg-cap">그림만 보내면 그림 속 글자까지 따라 그리려고 해서, 그림에서 가져올 것과 말한 대로 바꿀 것을 나눠 적어 보냅니다.</p>
+      </div>
       <div style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap">
         <div class="frame" style="width:150px;flex:none;margin:6px 0"><img src="files/christmas-frame.png" alt="빨간 바탕에 사진 칸 네 개가 세로로 놓인 크리스마스 4컷 프레임 예시. 위에 Merry Christmas, 아래에 날짜와 트리"></div>
         <div style="flex:1;min-width:240px">
@@ -426,6 +763,25 @@ html[data-mode="present"] .only-detail-inline{display:none}
               <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>화면에 눈이 계속 내리는 효과를 넣어 줘. 저장되는 사진에도 눈송이가 찍히게 해 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
           </ol>
         </div>
+      </div>
+      <div class="dg" role="img" aria-label="포토부스 앱 화면을 단순하게 그린 그림. 촬영 시작을 누르면 3, 2, 1 뒤에 화면이 하얗게 번쩍이며 한 장씩 찍히고, 네 장이 프레임 칸을 차례로 채운 뒤 다시 찍기와 저장하기 단추를 누릅니다">
+        <span class="dg-t">만들어질 포토부스의 한 예 · 화면을 단순하게 그린 그림</span>
+        <div class="m2-booth">
+          <div class="m2-cam">
+            <svg class="ic"><use href="#i-person"/></svg>
+            <span class="lb">좌우 뒤집은 웹캠 화면</span>
+            <span class="m2-cd" aria-hidden="true"><b class="d3">3</b><b class="d2">2</b><b class="d1">1</b></span>
+            <span class="m2-fl" aria-hidden="true"></span>
+          </div>
+          <div class="m2-fr" aria-hidden="true">
+            <span><i><svg class="ic"><use href="#i-person"/></svg></i></span>
+            <span><i><svg class="ic"><use href="#i-person"/></svg></i></span>
+            <span><i><svg class="ic"><use href="#i-person"/></svg></i></span>
+            <span><i><svg class="ic"><use href="#i-person"/></svg></i></span>
+          </div>
+          <div class="m2-btns"><span class="go">촬영 시작</span><span class="end">다시 찍기</span><span class="end">저장하기</span></div>
+        </div>
+        <p class="dg-cap">「촬영 시작」을 누르면 3, 2, 1 뒤에 한 장씩 네 장을 찍어 프레임 칸에 차례로 넣습니다. 사진은 내 컴퓨터에만 저장되게 부탁해 두었습니다. 실제 화면은 Claude가 만드는 대로 조금씩 다릅니다.</p>
       </div>
       <div class="detail">
         <p>그림만 보내고 「이렇게 만들어 줘」라고 하면 그림 속 글자까지 그대로 따라 그리려고 합니다. 그래서 색, 배치처럼 가져올 것과 글자처럼 바꿀 것을 나눠 적습니다. 종이에 손으로 그린 배치도를 사진 찍어 보내도 잘 알아봅니다.</p>
@@ -740,6 +1096,7 @@ function drawQRs(){
 }
 if(window.qrcode) drawQRs(); else { document.querySelector('script[src*="qrcode"]').addEventListener('load', drawQRs); setTimeout(()=>{ if(!window.qrcode) drawQRs(); },2500); }
 </script>
+<script src="dg.js"></script>
 <script src="slides.js"></script>
 </body>
 </html>
