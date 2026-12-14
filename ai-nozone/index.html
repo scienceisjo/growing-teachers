@@ -51,10 +51,7 @@ body{
 .mood b{color:var(--orange);font-weight:normal}
 .pintro{font-size:12px;color:var(--ink);border-top:1px dotted var(--dot);padding-top:7px;line-height:1.7}
 .pintro p{margin:0 0 6px}
-.venue{margin-top:auto;border-top:1px dotted var(--dot);padding-top:7px}
-.venue label{font-size:11px;color:var(--ink2);display:block;margin-bottom:3px}
 select,textarea,input{font:inherit;font-size:12px;color:var(--ink)}
-.venue select{width:100%;border:1px solid #aab;border-radius:2px;padding:3px;background:#fff}
 .side-menu{padding:6px 10px;font-size:12px}
 .side-menu a{display:block;color:var(--ink);text-decoration:none;padding:2px 0}
 .side-menu a:hover{color:var(--blue);text-decoration:underline}
@@ -141,7 +138,6 @@ select,textarea,input{font:inherit;font-size:12px;color:var(--ink)}
 .gb-h{background:#f2f2f2;border-bottom:1px solid #e0e0e0;padding:4px 10px;font-size:11.5px;color:var(--ink2);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .gb-h .no{color:var(--ink)}
 .gb-h .who{color:var(--blue)}
-.gb-h .at{color:var(--orange)}
 .gb-h .dt{margin-left:auto;color:var(--ink3)}
 .gb-b{display:flex;gap:12px;padding:10px;align-items:flex-start}
 .mini{flex:none;width:64px;height:76px;border:1px solid #eee;border-radius:3px;background:#fbfdff}
@@ -149,7 +145,12 @@ select,textarea,input{font:inherit;font-size:12px;color:var(--ink)}
 .gb-t{flex:1;min-width:0;font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
 .gb-tag{display:inline-block;font-size:11px;color:var(--orange);margin-bottom:4px;cursor:pointer}
 .gb-tag:hover{text-decoration:underline}
-.gb-m{font-size:11px;color:var(--ink3);margin-top:4px}
+.gb-m{font-size:11px;color:var(--ink3)}
+.gb-f{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px}
+.like{font:inherit;font-size:11.5px;border:1px solid #e9b3cc;border-radius:10px;background:#fff;color:var(--pink);padding:1px 10px;cursor:pointer}
+.like:hover{background:#fdeef5}
+.like b{font-weight:normal}
+.like.on{background:#fdeef5;border-color:var(--pink);cursor:default}
 .pager{display:flex;justify-content:center;gap:4px;margin-top:10px;flex-wrap:wrap}
 .pager button{font:inherit;font-size:11.5px;border:1px solid #ccc;background:#fff;padding:1px 7px;cursor:pointer;color:var(--ink2)}
 .pager button.on{color:var(--orange);border-color:var(--orange);font-weight:bold}
@@ -212,11 +213,7 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
         <div class="mood">오늘의 기분 <b id="todayMood">궁금</b></div>
         <div class="pintro">
           <p>교육에서 AI가 들어오면 안 되는 자리는 어디일까요?</p>
-          <p>연수에서 만난 선생님들께 같은 질문을 여쭙고, 이름 없이 남겨 주신 답을 이 방에 모읍니다. 다른 연수장 선생님들의 답도 함께 보실 수 있어요.</p>
-        </div>
-        <div class="venue">
-          <label for="venueSel">다른 연수장 구경 가기</label>
-          <select id="venueSel"><option value="">모든 연수장</option></select>
+          <p>연수에서 만난 선생님들께 같은 질문을 여쭙고, 이름 없이 남겨 주신 답을 이 방에 모읍니다. 다른 선생님들의 답을 읽다가 마음이 가는 글에는 공감을 눌러 주세요.</p>
         </div>
       </div>
       <nav class="card side-menu" aria-label="바로 가기">
@@ -333,8 +330,8 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
         <div class="gfilter">
           <label for="gQ">질문</label>
           <select id="gQ"><option value="">모든 질문</option></select>
-          <label for="gV">연수장</label>
-          <select id="gV"><option value="">모든 연수장</option></select>
+          <label for="gSort">정렬</label>
+          <select id="gSort"><option value="new">날짜순 (최근 글 먼저)</option><option value="like">공감순</option></select>
           <span class="gtotal" id="gTotal"></span>
         </div>
         <div class="gq" id="gqBox" hidden></div>
@@ -362,9 +359,10 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
    AI 출입 금지구역 — 익명 의견 모으기
    주소 뒤에 붙이는 것
      ?q=2,4,12     그날 고른 질문 번호(홈 맨 위에 카드로, 목록에 ★)
-     &at=양진중     연수장 이름(답에 「○○에서」로 남고, 연수장별로 골라 볼 수 있음)
      &admin=1      방명록 아래 CSV 내려받기 단추
-   저장: Supabase A 의 yeonsu_live 표, s='ai-nozone', kind='q번호', name=연수장, body=답, n=기분
+   저장: Supabase A 의 yeonsu_live 표, s='ai-nozone'
+     답   kind='q번호', body=답, n=기분 번호
+     공감 kind='like',  n=공감한 답의 id (한 기기에서 한 번, localStorage 로 막음)
    ───────────────────────────────────────────── */
 const CONFIG = {
   supabase: { url: 'https://vbvtnmnodeoocbbjauap.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc' },
@@ -442,7 +440,6 @@ const MOODS = ['궁금','설렘','뿌듯','고민','졸림','든든','복잡'];
 /* 주소 읽기 */
 const P = new URLSearchParams(location.search);
 const PICK = (P.get('q')||'').split(/[,\s]+/).map(Number).filter(n=>n>=1&&n<=QS.length);
-const VENUE = (P.get('at')||'').trim().slice(0,40);
 const ADMIN = P.get('admin')==='1';
 if(P.get('s')) CONFIG.code = P.get('s').slice(0,60);   // 시험용: ?s=ai-nozone-test 로 열면 진짜 답과 섞이지 않음
 
@@ -451,6 +448,8 @@ const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const short = (t,n=34)=>t.length>n?t.slice(0,n)+'…':t;
 
 let ROWS = [];          // 모은 답 (최신순)
+let LIKES = {};         // 답 id → 공감 수
+const MINE = new Set(JSON.parse(localStorage.getItem('ainz_liked')||'[]'));
 let gPage = 1; const PER = 10;
 
 /* ── 탭 ── */
@@ -476,7 +475,7 @@ function renderHome(){
   const cnt = counts();
   const list = PICK.length ? PICK : [2,4,12];
   if(PICK.length){
-    $('#todayH').textContent = (VENUE? VENUE+' ' : '오늘 ') + '연수에서 여쭙는 질문';
+    $('#todayH').textContent = '오늘 연수에서 여쭙는 질문';
     $('#todayNote').innerHTML = PICK.length>1
       ? '아래 '+PICK.length+'개 가운데 <b>하나</b>를 골라 답을 남겨 주세요. 이름은 받지 않습니다.'
       : '아래 질문에 답을 남겨 주세요. 이름은 받지 않습니다.';
@@ -490,8 +489,8 @@ function renderHome(){
     const n = +r.kind.slice(1);
     return `<li data-gq="${n}"><span class="rq">Q${n}</span><span class="rt">${esc(r.body.replace(/\s+/g,' '))}</span><span class="rd">${fmtDate(r.created_at,true)}</span></li>`;
   }).join('') : '<li class="empty">아직 남겨진 답이 없습니다. 첫 답을 남겨 주세요.</li>';
-  const venues = new Set(ROWS.map(r=>r.name).filter(Boolean));
-  $('#roomCount').textContent = ROWS.length ? `지금까지 답 ${ROWS.length}개 · 연수장 ${venues.size}곳` : '';
+  const likeSum = Object.values(LIKES).reduce((a,b)=>a+b,0);
+  $('#roomCount').textContent = ROWS.length ? `지금까지 답 ${ROWS.length}개 · 공감 ${likeSum}개` : '';
 }
 document.addEventListener('click',e=>{
   const c = e.target.closest('[data-q]');
@@ -548,7 +547,7 @@ async function send(){
     const r = await fetch(CONFIG.supabase.url+'/rest/v1/yeonsu_live',{
       method:'POST',
       headers:{...H(),'Prefer':'return=minimal'},
-      body:JSON.stringify({s:CONFIG.code, kind:'q'+curQ, name:VENUE, body:body.slice(0,600), n:+$('#wMood').value})
+      body:JSON.stringify({s:CONFIG.code, kind:'q'+curQ, name:'', body:body.slice(0,600), n:+$('#wMood').value})
     });
     if(!r.ok) throw new Error(r.status);
     localStorage.setItem('ainz_last', String(Date.now()));
@@ -584,20 +583,16 @@ function minime(seed){
     <path d="M-3 17 Q0 19.5 3 17" stroke="#c0605a" stroke-width="1.4" fill="none"/></svg>`;
 }
 function fillFilters(){
-  const keepQ = $('#gQ').value, keepV = $('#gV').value || '';
+  const keepQ = $('#gQ').value;
   const cnt = counts();
   $('#gQ').innerHTML = '<option value="">모든 질문</option>' + QS.filter(x=>cnt['q'+x.n]).map(x=>`<option value="${x.n}">Q${x.n}. ${esc(short(x.q,26))} (${cnt['q'+x.n]})</option>`).join('');
-  const vs = {}; ROWS.forEach(r=>{ if(r.name) vs[r.name]=(vs[r.name]||0)+1; });
-  const vopts = Object.keys(vs).sort((a,b)=>a.localeCompare(b,'ko')).map(v=>`<option value="${esc(v)}">${esc(v)} (${vs[v]})</option>`).join('');
-  $('#gV').innerHTML = '<option value="">모든 연수장</option>' + vopts;
-  $('#venueSel').innerHTML = '<option value="">모든 연수장</option>' + vopts;
   if(keepQ && cnt['q'+keepQ]) $('#gQ').value = keepQ; else if(keepQ){ $('#gQ').innerHTML += `<option value="${keepQ}">Q${keepQ}. ${esc(short(QS[keepQ-1].q,26))} (0)</option>`; $('#gQ').value = keepQ; }
-  if(keepV && vs[keepV]){ $('#gV').value = keepV; $('#venueSel').value = keepV; }
 }
 function renderGB(){
   fillFilters();
-  const fq = $('#gQ').value, fv = $('#gV').value;
-  const rows = ROWS.filter(r=>(!fq || r.kind==='q'+fq) && (!fv || r.name===fv));
+  const fq = $('#gQ').value, sort = $('#gSort').value;
+  let rows = ROWS.filter(r=>!fq || r.kind==='q'+fq);
+  if(sort==='like') rows = rows.slice().sort((a,b)=>(LIKES[b.id]||0)-(LIKES[a.id]||0) || b.id-a.id);
   const box = $('#gqBox');
   if(fq){ box.hidden=false; box.innerHTML = `<b>Q${fq}.</b> ${esc(QS[fq-1].q)} <button class="btn" style="margin-left:6px;padding:1px 8px;font-size:11px" data-q="${fq}">이 질문에 답하기</button>`; }
   else box.hidden = true;
@@ -607,27 +602,46 @@ function renderGB(){
   const slice = rows.slice((gPage-1)*PER, gPage*PER);
   $('#gList').innerHTML = slice.length ? slice.map(r=>{
     const n = +r.kind.slice(1), no = ROWS.length - ROWS.indexOf(r);
-    const mood = MOODS[r.n] ? `<div class="gb-m">그날의 기분: ${MOODS[r.n]}</div>` : '';
-    return `<div class="gb"><div class="gb-h"><span class="no">No.${no}</span><span class="who">익명 선생님</span>${r.name?`<span class="at">${esc(r.name)}에서</span>`:''}<span class="dt">${fmtDate(r.created_at)}</span></div>
-      <div class="gb-b"><div class="mini">${minime(r.id)}</div><div style="flex:1;min-width:0">${fq?'':`<span class="gb-tag" data-gq="${n}">Q${n}. ${esc(short(QS[n-1].q,40))}</span>`}<div class="gb-t">${esc(r.body)}</div>${mood}</div></div></div>`;
-  }).join('') : '<div class="empty">아직 이 조건에 맞는 답이 없습니다.</div>';
+    const mood = MOODS[r.n] ? `<span class="gb-m">그날의 기분: ${MOODS[r.n]}</span>` : '<span></span>';
+    const lc = LIKES[r.id]||0, mine = MINE.has(r.id);
+    return `<div class="gb"><div class="gb-h"><span class="no">No.${no}</span><span class="who">익명 선생님</span><span class="dt">${fmtDate(r.created_at)}</span></div>
+      <div class="gb-b"><div class="mini">${minime(r.id)}</div><div style="flex:1;min-width:0">${fq?'':`<span class="gb-tag" data-gq="${n}">Q${n}. ${esc(short(QS[n-1].q,40))}</span>`}<div class="gb-t">${esc(r.body)}</div>
+      <div class="gb-f">${mood}<button class="like${mine?' on':''}" data-like="${r.id}" ${mine?'disabled':''} aria-label="공감 ${lc}개">${mine?'♥':'♡'} 공감 <b>${lc}</b></button></div></div></div></div>`;
+  }).join('') : '<div class="empty">아직 이 질문에 남겨진 답이 없습니다.</div>';
   $('#gPager').innerHTML = pages>1 ? Array.from({length:pages},(_,i)=>`<button class="${i+1===gPage?'on':''}" data-pg="${i+1}">${i+1}</button>`).join('') : '';
 }
 $('#gQ').addEventListener('change',()=>{ gPage=1; renderGB(); });
-$('#gV').addEventListener('change',()=>{ gPage=1; $('#venueSel').value=$('#gV').value; renderGB(); });
-$('#venueSel').addEventListener('change',()=>{ $('#gV').value=$('#venueSel').value; gPage=1; go('gb'); window.scrollTo({top:0}); });
+$('#gSort').addEventListener('change',()=>{ gPage=1; renderGB(); });
 $('#gPager').addEventListener('click',e=>{ const b=e.target.closest('[data-pg]'); if(b){ gPage=+b.dataset.pg; renderGB(); $('#p-gb').scrollIntoView({block:'start'}); } });
+
+/* ── 공감 ── 한 기기에서 한 글에 한 번. 누르면 바로 숫자를 올리고 뒤에서 저장 */
+$('#gList').addEventListener('click',async e=>{
+  const b = e.target.closest('[data-like]'); if(!b || b.disabled) return;
+  const id = +b.dataset.like;
+  if(MINE.has(id)) return;
+  MINE.add(id); localStorage.setItem('ainz_liked', JSON.stringify([...MINE]));
+  LIKES[id] = (LIKES[id]||0)+1;
+  b.disabled = true; b.classList.add('on'); b.innerHTML = `♥ 공감 <b>${LIKES[id]}</b>`;
+  try{
+    const r = await fetch(CONFIG.supabase.url+'/rest/v1/yeonsu_live',{method:'POST',headers:{...H(),'Prefer':'return=minimal'},
+      body:JSON.stringify({s:CONFIG.code, kind:'like', name:'', body:'', n:id})});
+    if(!r.ok) throw new Error(r.status);
+  }catch(err){
+    MINE.delete(id); localStorage.setItem('ainz_liked', JSON.stringify([...MINE]));
+    LIKES[id]--; b.disabled = false; b.classList.remove('on'); b.innerHTML = `♡ 공감 <b>${LIKES[id]}</b>`;
+  }
+});
 
 /* ── CSV (admin=1) ── */
 if(ADMIN) $('#adminBox').classList.add('show');
 $('#csvBtn').addEventListener('click',()=>{
   const q = v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const lines = [['번호','시각','연수장','질문번호','질문','답','기분'].map(q).join(',')];
+  const lines = [['번호','시각','질문번호','질문','답','공감','기분'].map(q).join(',')];
   ROWS.slice().reverse().forEach((r,i)=>{
     const n = +r.kind.slice(1);
-    lines.push([i+1, fmtDate(r.created_at), r.name, n, QS[n-1]?.q, r.body, MOODS[r.n]||''].map(q).join(','));
+    lines.push([i+1, fmtDate(r.created_at), n, QS[n-1]?.q, r.body, LIKES[r.id]||0, MOODS[r.n]||''].map(q).join(','));
   });
-  const blob = new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'});
+  const blob = new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = 'AI출입금지구역_답_'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
 });
@@ -636,9 +650,12 @@ $('#csvBtn').addEventListener('click',()=>{
 function H(){ const k=CONFIG.supabase.key; return {'Content-Type':'application/json','apikey':k,'Authorization':'Bearer '+k}; }
 async function load(){
   try{
-    const r = await fetch(`${CONFIG.supabase.url}/rest/v1/yeonsu_live?s=eq.${CONFIG.code}&kind=like.q*&select=id,kind,name,body,n,created_at&order=created_at.desc&limit=2000`,{headers:H()});
+    const r = await fetch(`${CONFIG.supabase.url}/rest/v1/yeonsu_live?s=eq.${encodeURIComponent(CONFIG.code)}&select=id,kind,body,n,created_at&order=created_at.desc&limit=10000`,{headers:H()});
     if(!r.ok) throw new Error(r.status);
-    ROWS = (await r.json()).filter(x=>/^q\d+$/.test(x.kind) && +x.kind.slice(1)<=QS.length);
+    const all = await r.json();
+    ROWS = all.filter(x=>/^q\d+$/.test(x.kind) && +x.kind.slice(1)<=QS.length);
+    LIKES = {};
+    all.forEach(x=>{ if(x.kind==='like' && x.n) LIKES[x.n]=(LIKES[x.n]||0)+1; });
     if(ADMIN) $('#adminInfo').textContent = ` · 지금 ${ROWS.length}개`;
   }catch(e){
     if(!ROWS.length) $('#recent').innerHTML = '<li class="empty">답을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</li>';
@@ -687,7 +704,7 @@ if(P.get('tab')==='gb') go('gb');
     var src="", srcKey="visit_src_"+APP;
     try{
       var q=new URLSearchParams(location.search);
-      src=q.get("from")||q.get("at")||"";
+      src=q.get("from")||"";
       if(src){ localStorage.setItem(srcKey,src); }
       else{ src=localStorage.getItem(srcKey)||""; if(!src&&ref){ src=ref; localStorage.setItem(srcKey,src); } }
     }catch(e){}
