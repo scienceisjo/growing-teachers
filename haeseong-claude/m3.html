@@ -313,10 +313,26 @@ html[data-mode="present"] .only-detail-inline{display:none}
 .m3-ap-cmd code.vis{display:block;animation:m3In .35s ease-out both}
 .m3-ap-cmd mark{background:none;color:inherit;border-radius:4px;padding:0 2px}
 .m3-ap.stepping .m3-ap-cmd mark{background:var(--blue-t);color:var(--blue);outline:2px solid var(--blue);outline-offset:1px}
-.m3-ap-lines{display:flex;flex-direction:column;gap:6px}
-.m3-ap-btns{display:flex;flex-wrap:wrap;gap:6px}
-.m3-ap-btns>span{display:inline-flex;align-items:center;min-height:2em;border:1px solid var(--line);border-radius:8px;padding:2px 12px;font-size:.8rem;color:var(--ink);background:var(--bg)}
-.m3-ap-btns>span.gap{width:5.5em}
+/* 승인 창 고르는 줄: Claude Code 권한 안내 문서의 예시(Do you want to proceed? · Yes / Yes, and don't ask again for / No) */
+.m3-ap-q{margin:2px 0 0;font-size:.88rem;font-weight:600;color:var(--ink)}
+.m3-opt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.m3-opt li{display:flex;align-items:baseline;gap:8px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:.84rem;line-height:1.45;color:var(--ink);background:var(--bg)}
+.m3-opt li::before{content:"";flex:none;width:.7em;font-weight:700}
+.m3-opt li.on{border-color:var(--blue);background:var(--blue-t);color:var(--blue);font-weight:600}
+.m3-opt li.on::before{content:"›";animation:m3Cur 1.2s steps(2,jump-none) infinite}
+@keyframes m3Cur{50%{opacity:0}}
+.m3-opt .n{flex:none;font-family:var(--mono);font-size:.8rem;color:var(--ink3)}
+.m3-opt li.on .n{color:inherit}
+.m3-opt .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.m3-opt .t code{background:none;padding:0;font-size:.95em;color:inherit}
+.m3-opt .t code[data-show]{display:none}
+.m3-opt .t code.vis{display:inline}
+.m3-opt .ko{flex:none;font-size:.72rem;font-weight:400;color:var(--ink3);word-break:keep-all}
+.m3-mo{display:flex;flex-wrap:wrap;gap:5px}
+.m3-mo>span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.74rem;color:var(--ink2);background:var(--bg)}
+.m3-mo>span.on{border-color:var(--blue);background:var(--blue-t);color:var(--blue);font-weight:600}
+.m3-mini .q{flex-basis:100%;font-size:.78rem;font-weight:600;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.m3-opt li.on::before{animation:none}}
 .m3-ap-verdict{margin:10px 0 0;min-height:1.9em}
 .m3-ap-verdict>[data-show]{display:none}
 .m3-ap-verdict>.vis{display:inline-flex;animation:m3In .35s ease-out both}
@@ -387,7 +403,6 @@ html[data-mode="present"] .only-detail-inline{display:none}
 .m3-log li.wait{color:var(--ink3);border:1px dashed var(--line);border-radius:8px;padding:7px 10px;margin-top:4px;animation:m3In .3s ease-out both,m3Wait 1.6s ease-in-out infinite;animation-delay:calc(var(--i,0) * .55s + .9s),calc(var(--i,0) * .55s + 1.3s)}
 @keyframes m3Wait{0%,100%{opacity:1}50%{opacity:.45}}
 .m3-mini{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 0 26px;border:1.5px solid var(--ink3);border-radius:10px;padding:8px 10px;background:var(--bg);animation:m3In .3s ease-out both;animation-delay:calc(var(--i,0) * .55s + .6s)}
-.m3-mini .m3-bar{flex:1 1 6em}
 .m3-end{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:.88rem;font-weight:600;animation:m3In .35s ease-out both;animation-delay:calc(var(--i,0) * .55s + .2s)}
 .m3-end .ic{width:20px;height:20px}
 .m3-end.bad{color:var(--bad)}
@@ -470,19 +485,22 @@ html[data-mode="present"] .m3-acts .a,html[data-mode="present"] .m3-log>li,html[
       <p class="kw"><span class="hot">승인 창</span>이 뜨면 무엇을 읽을까요?</p>
       <p class="brief">무엇을 하려는지, 어디에서 하는지, 내 컴퓨터 밖으로 나가는 일인지 세 가지를 읽습니다.</p>
       <div class="dg m3-ap" data-steps data-auto="5200" role="group" aria-label="승인 창 모형에서 무엇을 하려는지, 어디에서 하는지, 밖으로 나가는 일인지를 하나씩 짚는 그림">
-        <span class="dg-t">승인 창에서 읽는 세 자리 · 화면을 단순하게 그린 그림</span>
+        <span class="dg-t">승인 창에서 읽는 세 자리</span>
         <div class="m3-ap-grid">
           <div>
             <p class="m3-ap-ctx" data-s="2"><svg class="ic"><use href="#i-folder"/></svg>연 폴더 <code>~/Desktop/photobooth</code></p>
             <div class="m3-ap-win">
-              <span class="m3-bar" style="--lw:46%"></span>
               <div class="m3-ap-cmd">
                 <code data-show="0 1"><mark>rm -r</mark> photos</code>
                 <code data-show="2">cp <mark>~/Documents/</mark>학생명단.xlsx .</code>
                 <code data-show="3">git <mark>push</mark> origin main</code>
               </div>
-              <div class="m3-ap-lines"><span class="m3-bar" style="--lw:88%"></span><span class="m3-bar" style="--lw:58%"></span></div>
-              <div class="m3-ap-btns"><span>허용</span><span>항상 허용</span><span class="gap"><span class="m3-bar" style="--lw:100%"></span></span></div>
+              <p class="m3-ap-q">Do you want to proceed?</p>
+              <ol class="m3-opt">
+                <li class="on"><span class="n">1.</span><span class="t">Yes</span><span class="ko">이번만 허용</span></li>
+                <li><span class="n">2.</span><span class="t">Yes, and don't ask again for: <code data-show="0 1">rm -r *</code><code data-show="2">cp *</code><code data-show="3">git push *</code></span><span class="ko">항상 허용</span></li>
+                <li><span class="n">3.</span><span class="t">No</span><span class="ko">거부</span></li>
+              </ol>
             </div>
             <div class="m3-ap-verdict">
               <span class="dg-chip" data-show="0">한 창에서 세 자리를 봅니다</span>
@@ -503,7 +521,7 @@ html[data-mode="present"] .m3-acts .a,html[data-mode="present"] .m3-log>li,html[
           <p data-say="2"><b>어디에서 하는지</b><span>연 폴더는 바탕 화면의 photobooth 인데, 문서 폴더에 있는 학생 명단을 가져오려 합니다. 허용하기 전에 왜 필요한지 물어봅니다.</span></p>
           <p data-say="3"><b>밖으로 나가는 일인지</b><span>git push 는 내 컴퓨터의 파일을 저장소로 올리는 명령입니다. 설치, 배포, 올리기, 보내기는 되돌리기로 돌아오지 않습니다.</span></p>
         </div>
-        <p class="dg-cap">창 제목과 설명 글, 세 번째 단추 자리는 회색 막대로 비워 두었습니다. 실제 승인 창의 글자와 배치는 다를 수 있습니다.</p>
+        <p class="dg-cap">Claude Code 권한 안내 문서에 실린 승인 창 예시대로 그렸습니다. 줄 오른쪽의 작은 글씨는 뜻을 풀어 적은 것입니다. 자동 모드를 쓸 수 있으면 「Yes, and switch to auto mode」 줄이 하나 더 나옵니다.</p>
       </div>
       <div class="grid2">
         <div class="box"><b>무엇을 하려는지</b><p>파일을 고치는 것인지, 명령을 실행하는 것인지 봅니다. 지우는 명령이면 한 번 더 읽습니다.</p></div>
@@ -532,7 +550,7 @@ html[data-mode="present"] .m3-acts .a,html[data-mode="present"] .m3-log>li,html[
       </div>
       <div class="detail">
         <p>승인 창에는 Claude가 실행하려는 명령이나 고치려는 파일이 그대로 적혀 있습니다. 명령이 낯설면 허용하기 전에 「이 명령이 무슨 일을 하는지 한 줄로 설명해 줘」라고 물어볼 수 있습니다. 묻는 동안 작업은 멈춰 있습니다.</p>
-        <p>승인 창에 「항상 허용」을 고르는 단추가 같이 나올 때가 있습니다. 파일 읽기처럼 여러 번 나오고 위험이 없는 것에만 쓰고, 지우기와 내보내기에는 쓰지 않기를 권합니다.</p>
+        <p>승인 창에 「항상 허용」(Yes, and don't ask again)을 고르는 줄이 같이 나올 때가 있습니다. 파일 읽기처럼 여러 번 나오고 위험이 없는 것에만 쓰고, 지우기와 내보내기에는 쓰지 않기를 권합니다.</p>
       </div>
     </div>
   </div>
@@ -661,7 +679,7 @@ html[data-mode="present"] .m3-acts .a,html[data-mode="present"] .m3-log>li,html[
             <li style="--i:0"><svg class="ic"><use href="#i-pencil"/></svg><span class="c"><code>index.html</code> 고치기</span><span class="dg-chip">바로</span></li>
             <li style="--i:1"><svg class="ic"><use href="#i-folder"/></svg><span class="c"><code>photos</code> 폴더 만들기</span><span class="dg-chip">바로</span></li>
             <li style="--i:2"><svg class="ic"><use href="#i-terminal"/></svg><span class="c"><code>rm -r photos</code> 실행</span><span class="dg-chip ok">승인 창에서 멈춤</span>
-              <div class="m3-mini"><span class="m3-bar" style="--lw:40%"></span><span class="m3-ap-btns"><span>허용</span><span>항상 허용</span><span class="gap"><span class="m3-bar" style="--lw:100%"></span></span></span></div></li>
+              <div class="m3-mini"><span class="q">Do you want to proceed?</span><span class="m3-mo"><span class="on">1. Yes</span><span>2. Yes, and don't ask again for: rm -r *</span><span>3. No</span></span></div></li>
             <li class="wait" style="--i:3"><span class="c">선생님이 읽고 고를 때까지 다음 일은 기다립니다</span></li>
           </ol>
           <p class="m3-end ok" style="--i:4"><svg class="ic"><use href="#i-person"/></svg>사람이 끼어들 자리가 남아 있습니다</p>
