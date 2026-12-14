@@ -129,6 +129,41 @@ html:not(.js) .beat{height:auto} html:not(.js) .stick{position:static;height:aut
 .letter-full .lt{max-width:40em;display:grid;gap:14px;margin-top:22px;font-size:18px;line-height:1.75;color:var(--ink2)}
 .letter-full .lt b{color:var(--ink);font-weight:600}
 
+/* 아카이브와 연수 */
+.arc{padding:clamp(80px,12vh,150px) clamp(16px,4vw,48px)}
+.arc-in{max-width:1180px;margin:0 auto}
+.arc .sm{font-size:15px;font-weight:600;color:var(--ink3);margin-bottom:14px}
+.arc-h{font-size:clamp(24px,3.5vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.25;max-width:20em}
+.arc-p{font-size:16px;color:var(--ink2);max-width:44em;margin-top:14px}
+.arc .chips{justify-content:flex-start;max-width:none;margin:30px 0 0}
+.arc .sl{color:var(--ink2);font-size:16px;max-width:46em;margin:26px 0 0}
+.grp{margin-top:44px}
+.gh{display:flex;align-items:baseline;gap:10px;font-size:clamp(19px,2vw,24px);font-weight:700;letter-spacing:-.03em;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.gh span{font-size:14px;font-weight:600;color:var(--ink3);letter-spacing:-.01em}
+.gn{font-size:15px;color:var(--ink2);margin-top:12px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px 18px;margin-top:20px}
+.card{display:block}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
+.card b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.02em;line-height:1.4;margin-top:10px}
+.card span{display:block;font-size:13.5px;color:var(--ink2);line-height:1.45;margin-top:2px}
+.card time{display:block;font-size:12.5px;font-weight:600;color:var(--ink3);margin-top:5px}
+.card:hover b{color:var(--blue)}
+.arc .rows{margin-bottom:0}
+.arc .row:first-child{border-top:0}
+.arc .row{grid-template-columns:minmax(0,1fr) auto}
+.more{margin-top:20px;border:0;cursor:pointer;font-family:inherit}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:34px 22px;margin-top:22px}
+.sh img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:var(--bg2)}
+.sh figcaption{margin-top:12px}
+.sh b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.sh span{display:block;font-size:15px;line-height:1.55;color:var(--ink2);margin-top:3px;max-width:34em}
+.tr{margin-top:26px;border-bottom:1px solid var(--line)}
+.trow{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1.2fr) minmax(0,1fr);gap:6px 22px;padding:15px 0;border-top:1px solid var(--line);align-items:baseline}
+.trow time{font-size:14px;font-weight:600;color:var(--ink3)}
+.trow b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.trow span{font-size:15px;color:var(--ink2)}
+@media(max-width:720px){ .trow{grid-template-columns:1fr;gap:2px} .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 12px} }
+
 /* 닫는 말 */
 .bye{min-height:86vh;display:grid;align-content:center;justify-items:center;gap:22px;padding:110px 20px;text-align:center}
 .bye h2{font-size:clamp(30px,4.8vw,62px);font-weight:700;letter-spacing:-.045em;line-height:1.15}
@@ -149,8 +184,10 @@ html:not(.js) .beat{height:auto} html:not(.js) .stick{position:static;height:aut
 <header class="nav">
   <a class="brand" href="#top">조승재</a>
   <nav class="nav-r" aria-label="바로 가기">
-    <a class="t" href="#works">자료</a>
     <a class="t" href="#bio">약력</a>
+    <a class="t" href="#works">자료</a>
+    <a class="t" href="#archive">아카이브</a>
+    <a class="t" href="#training">연수</a>
     <a class="pill dark sm" href="#hello">인사하기</a>
   </nav>
 </header>
@@ -172,6 +209,7 @@ html:not(.js) .beat{height:auto} html:not(.js) .stick{position:static;height:aut
     <p class="who">해누리중학교 과학교사 조승재</p>
     <div class="cta">
       <a class="pill dark" href="#works">자료 둘러보기</a>
+      <a class="pill light" href="#archive">아카이브 보기</a>
       <a class="pill light" href="#bio">약력 보기</a>
     </div>
   </div>
@@ -238,12 +276,32 @@ html:not(.js) .beat{height:auto} html:not(.js) .stick{position:static;height:aut
     </ul>
     <a class="pill light" href="https://scienceisjo.github.io/teacher-toolkit/worksheet-studio/" target="_blank" rel="noopener">열어보기 <span aria-hidden="true">↗</span></a>
   </article>
-  <article class="item">
-    <p class="meta">연수 자료</p>
-    <a class="shot" href="vibecoding/"><img src="portfolio/vibecoding.webp" alt="바이브코딩 연수 첫 화면" width="1280" height="800" loading="lazy"></a>
-    <h3 class="cap">말로 만드는 나만의 수업 도구. <span>바이브코딩이 무엇이고 어디까지 되는지 짚고, 모듈별 매뉴얼로 직접 만들어 봅니다.</span></h3>
-    <a class="pill light" href="vibecoding/">열어보기 <span aria-hidden="true">↗</span></a>
-  </article>
+</section>
+
+<!-- 아카이브: 목록은 archive/data.js 에 있다 -->
+<section class="arc" id="archive" aria-label="아카이브">
+  <div class="arc-in">
+    <p class="sm">아카이브</p>
+    <h2 class="arc-h">2026년 3월부터 만든 것을 모았습니다.</h2>
+    <p class="arc-p">묶음마다 최근에 만든 것이 위에 옵니다. 날짜는 만든 날이고, 고친 날이 따로 있으면 함께 적었습니다.</p>
+    <div class="chips" id="arcTabs" role="tablist" aria-label="아카이브 갈래"></div>
+    <div id="arcBody"></div>
+    <noscript><p class="arc-p">목록은 자바스크립트를 켜야 보입니다.</p></noscript>
+  </div>
+</section>
+
+<!-- 연수 이력과 공개 매뉴얼 -->
+<section class="arc" id="training" aria-label="연수">
+  <div class="arc-in">
+    <p class="sm">연수</p>
+    <h2 class="arc-h">2026년에 강사로 나간 연수입니다.</h2>
+    <div class="tr" id="trList"></div>
+    <div class="grp">
+      <h3 class="gh">공개 매뉴얼 <span id="mnCount"></span></h3>
+      <p class="gn">연수에서 쓰려고 만든 따라하기 매뉴얼입니다. 혼자 보고 따라 하실 수 있습니다.</p>
+      <div class="rows" id="mnList"></div>
+    </div>
+  </div>
 </section>
 
 <!-- 한 문단 -->
@@ -282,8 +340,76 @@ html:not(.js) .beat{height:auto} html:not(.js) .stick{position:static;height:aut
 
 </main>
 
-<footer class="foot" id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85">최종 업데이트: 2026-11-29</span></footer>
+<footer class="foot" id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85">최종 업데이트: 2026-12-14</span></footer>
 
+<script src="archive/data.js"></script>
+<script>
+/* 아카이브와 연수 목록 그리기 */
+(function(){
+  var A = window.ARCHIVE || [], tabs = document.getElementById('arcTabs'), body = document.getElementById('arcBody');
+  if(!tabs || !body) return;
+  var FIRST = 8;
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function day(d){ var p = d.split('-'); return p[0] + '. ' + (+p[1]) + '. ' + (+p[2]) + '.'; }
+  function when(i){
+    if(!i.upd) return day(i.date);
+    var u = i.upd.split('-'), same = u[0] === i.date.slice(0, 4);
+    return day(i.date) + ' 만듦, ' + (same ? (+u[1]) + '. ' + (+u[2]) + '.' : day(i.upd)) + ' 고침';
+  }
+  function link(i){ return 'href="' + esc(i.url) + '" target="_blank" rel="noopener"'; }
+  function card(i){
+    return '<a class="card" ' + link(i) + '><img src="' + esc(i.thumb) + '" alt="" width="640" height="360" loading="lazy">'
+      + '<b>' + esc(i.t) + '</b>' + (i.d ? '<span>' + esc(i.d) + '</span>' : '') + '<time>' + when(i) + '</time></a>';
+  }
+  function row(i){
+    return '<a class="row" ' + link(i) + '><div class="rb"><span class="re">' + when(i) + '</span><span class="rt">' + esc(i.t) + '</span>'
+      + (i.d ? '<span class="rd">' + esc(i.d) + '</span>' : '') + '</div><span class="go" aria-hidden="true">↗</span></a>';
+  }
+  function shot(i){
+    return '<figure class="sh"><a ' + link(i) + '><img src="' + esc(i.img) + '" alt="' + esc(i.t) + ' 화면" width="1600" height="900" loading="lazy"></a>'
+      + '<figcaption><b>' + esc(i.t) + '</b><span>' + esc(i.d) + '</span></figcaption></figure>';
+  }
+  function group(g){
+    var make = g.view === 'thumb' ? card : g.view === 'shots' ? shot : row;
+    var cls = g.view === 'thumb' ? 'grid' : g.view === 'shots' ? 'shots' : 'rows';
+    var cut = g.view !== 'shots' && g.items.length > FIRST + 2;
+    var shown = cut ? g.items.slice(0, FIRST) : g.items;
+    var h = '<div class="grp"><h3 class="gh">' + esc(g.name) + ' <span>' + g.items.length + g.unit + '</span></h3>'
+      + (g.note ? '<p class="gn">' + esc(g.note) + '</p>' : '')
+      + '<div class="' + cls + '">' + shown.map(make).join('') + '</div>';
+    if(cut) h += '<button type="button" class="pill light sm more">' + g.items.length + g.unit + ' 모두 보기</button>';
+    return h + '</div>';
+  }
+  function show(n){
+    var s = A[n];
+    Array.prototype.forEach.call(tabs.children, function(el, j){ el.setAttribute('aria-selected', j === n ? 'true' : 'false'); });
+    body.innerHTML = '<p class="sl">' + esc(s.lead) + '</p>' + s.groups.map(group).join('');
+    Array.prototype.forEach.call(body.querySelectorAll('.more'), function(btn){
+      btn.addEventListener('click', function(){
+        var box = btn.parentNode, name = box.querySelector('.gh').firstChild.textContent.trim();
+        var g = s.groups.filter(function(x){ return x.name === name; })[0];
+        var make = g.view === 'thumb' ? card : row;
+        box.querySelector('.grid,.rows').insertAdjacentHTML('beforeend', g.items.slice(FIRST).map(make).join(''));
+        btn.parentNode.removeChild(btn);
+      });
+    });
+  }
+  A.forEach(function(s, n){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'tab');
+    var count = s.groups.reduce(function(a, g){ return a + g.items.length; }, 0);
+    b.textContent = s.name + ' ' + count;
+    b.addEventListener('click', function(){ show(n); }); tabs.appendChild(b);
+  });
+  if(A.length) show(0);
+
+  var tr = document.getElementById('trList');
+  if(tr) tr.innerHTML = (window.TRAININGS || []).map(function(t){
+    return '<div class="trow"><time>' + esc(t[0]) + '</time><b>' + esc(t[1]) + '</b><span>' + esc(t[2]) + '</span></div>';
+  }).join('');
+  var mn = document.getElementById('mnList'), M = window.MANUALS || [];
+  if(mn){ mn.innerHTML = M.map(row).join(''); document.getElementById('mnCount').textContent = M.length + '개'; }
+})();
+</script>
 <script>
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
