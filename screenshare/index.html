@@ -74,6 +74,7 @@
   .counts span{margin-right:14px}
   .hmain{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
   .hside .card{padding:16px}
+  .roombox{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
   .qrbox{display:flex;gap:20px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
   .qrbox .url{font-size:1.1rem;word-break:break-all}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
@@ -199,7 +200,19 @@
     <div class="counts"><span><span class="dot" id="hDot"></span><span id="hConn">준비 중</span></span><span>접속 <b id="cOn">0</b></span><span>공유 <b id="cShare">0</b></span><span>손 <b id="cHand">0</b></span></div>
     <div class="spacer"></div>
     <button class="btn" id="btnQr">들어오는 주소</button>
-    <button class="btn" id="btnNewRoom">새 번호</button>
+    <button class="btn" id="btnRoomEdit">방 번호 바꾸기</button>
+  </div>
+
+  <div class="roombox hidden" id="roomBox">
+    <label for="inRoomNew" style="margin:0">새 방 번호 (숫자 4~6자리)</label>
+    <div class="row" style="margin-top:6px">
+      <input type="text" id="inRoomNew" inputmode="numeric" maxlength="6" style="max-width:180px">
+      <button class="btn primary" id="btnRoomSet">이 번호로</button>
+      <button class="btn" id="btnRoomRand">아무 번호나</button>
+      <button class="btn" id="btnRoomCancel">닫기</button>
+    </div>
+    <p class="small" style="margin:8px 0 0">강사 주소 끝에 <b>&amp;room=번호</b>를 붙여 즐겨찾기해 두면 어느 브라우저에서 열어도 그 방이 열립니다. 지금 방 주소: <span id="hostUrl"></span></p>
+    <div class="err" id="roomErr"></div>
   </div>
 
   <div class="hmain">
@@ -354,7 +367,7 @@
 
     peer = new Peer();
     peer.on('open', connectHost);
-    peer.on('disconnected', () => { setConn('wait','다시 연결하는 중'); setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 2000); });
+    peer.on('disconnected', () => { setConn('wait','다시 연결하는 중'); setTimeout(() => { if (!peer.destroyed && peer.disconnected) peer.reconnect(); }, 2000); });
     peer.on('error', e => {
       if (e.type === 'peer-unavailable') setConn('wait','강사 화면을 기다리는 중 (방 번호 ' + room + ')');
       else if (e.type === 'network' || e.type === 'server-error' || e.type === 'socket-error') setConn('wait','인터넷 연결을 확인하는 중');
@@ -461,7 +474,8 @@
   // ---------- 강사 ----------
   function startHost(){
     show('host');
-    let room = cleanCode(ls.get('gt-share-room')) || randCode();
+    const fromUrl = cleanCode(qs.get('room'));
+    let room = (fromUrl.length >= 4 ? fromUrl : '') || cleanCode(ls.get('gt-share-room')) || randCode();
     const people = new Map();  // cid -> {name, conn, call, stream, sharing, hand, last, el}
     let questions = new Map(), links = [];
     let peer, focusCid = null;
@@ -493,14 +507,18 @@
 
     function open(){
       ls.set('gt-share-room', room); loadData(); paintRoom();
+      const hu = new URL(location.href); hu.search = '?host=1&room=' + room; history.replaceState(null, '', hu);
+      $('hostUrl').textContent = hu.toString();
       setConn('wait','방을 여는 중');
       peer = new Peer(PREFIX + room);
-      peer.on('open', () => { setConn('ok','열림'); $('hostErr').textContent=''; });
-      peer.on('disconnected', () => { setConn('wait','다시 연결하는 중'); setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 2000); });
-      peer.on('error', e => {
+      const pr = peer;   // 방을 바꾼 뒤 옛 peer 에서 오는 신호는 무시
+      pr.on('open', () => { if (pr !== peer) return; setConn('ok','열림'); $('hostErr').textContent=''; });
+      pr.on('disconnected', () => { if (pr !== peer) return; setConn('wait','다시 연결하는 중'); setTimeout(() => { if (pr === peer && !pr.destroyed && pr.disconnected) pr.reconnect(); }, 2000); });
+      pr.on('error', e => {
+        if (pr !== peer) return;
         if (e.type === 'unavailable-id') {
           setConn('', '이 번호를 쓸 수 없음');
-          $('hostErr').textContent = '방 ' + room + ' 이(가) 다른 창에 열려 있습니다. 그 창을 닫고 새로고침하시거나 「새 번호」를 누르세요.';
+          $('hostErr').textContent = '방 ' + room + ' 이(가) 다른 창에 열려 있습니다. 그 창을 닫고 새로고침하시거나 「방 번호 바꾸기」로 다른 번호를 고르세요.'; $('roomBox').classList.remove('hidden');
         } else if (e.type !== 'peer-unavailable') { setConn('wait','연결 문제: ' + e.type); }
       });
       peer.on('connection', c => {
@@ -645,12 +663,25 @@
 
     $('btnQr').onclick = () => $('qrBox').classList.toggle('hidden');
     $('btnCopy').onclick = () => navigator.clipboard.writeText(joinUrl()).then(() => { $('btnCopy').textContent = '복사됨'; setTimeout(()=>$('btnCopy').textContent='주소 복사',1500); });
-    $('btnNewRoom').onclick = () => {
+    function switchRoom(code, fresh){
+      if (code === room && peer && !peer.destroyed && peer.open) { $('roomBox').classList.add('hidden'); return; }
       if ([...people.values()].some(online) && !confirm('지금 들어와 계신 선생님들은 새 번호로 다시 들어오셔야 합니다. 바꿀까요?')) return;
       try { peer.destroy(); } catch(e){}
       people.forEach(p => { try { p.call && p.call.close(); } catch(e){} });
-      people.clear(); $('grid').innerHTML=''; ls.del(dataKey()); room = randCode(); open(); render(); $('qrBox').classList.remove('hidden');
+      people.clear(); $('grid').innerHTML = ''; closeFocus();
+      room = code; if (fresh) ls.del(dataKey());
+      $('roomErr').textContent = ''; $('roomBox').classList.add('hidden');
+      open(); render(); $('qrBox').classList.remove('hidden');
+    }
+    $('btnRoomEdit').onclick = () => { $('roomBox').classList.toggle('hidden'); $('inRoomNew').value = room; $('inRoomNew').select(); };
+    $('btnRoomCancel').onclick = () => $('roomBox').classList.add('hidden');
+    const setRoom = () => {
+      const c = cleanCode($('inRoomNew').value);
+      if (c.length < 4) { $('roomErr').textContent = '숫자 4~6자리로 넣어 주세요.'; return; }
+      switchRoom(c, false);
     };
+    $('btnRoomSet').onclick = setRoom; enter($('inRoomNew'), setRoom);
+    $('btnRoomRand').onclick = () => { let c; do { c = randCode(); } while (c === room); switchRoom(c, true); };
 
     open(); render(); $('qrBox').classList.remove('hidden');
   }
