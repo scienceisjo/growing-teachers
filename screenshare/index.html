@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연수 화면 모아 보기</title>
+<meta name="description" content="실습하다 막힌 화면을 강사 화면으로 바로 보내는 페이지. 공유는 선생님이 켜고 끕니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+  :root{--blue:#2563eb;--blue-soft:#eff4ff;--ink:#111827;--sub:#6b7280;--line:#e5e7eb;--bg:#fff;--warn:#d97706;--warn-soft:#fff7e6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Pretendard,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  button,input{font:inherit}
+  .hidden{display:none!important}
+  .wrap{max-width:720px;margin:0 auto;padding:40px 20px}
+  h1{font-size:1.7rem;margin:0 0 6px}
+  .lead{color:var(--sub);margin:0 0 28px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+  .card h2{font-size:1.1rem;margin:0 0 12px}
+  label{display:block;font-size:.9rem;color:var(--sub);margin:10px 0 4px}
+  input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:1.05rem}
+  input[type=text]:focus{outline:2px solid var(--blue);border-color:transparent}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600}
+  .btn:hover{border-color:var(--blue)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.big{font-size:1.15rem;padding:16px 22px;width:100%}
+  .btn.on{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .btn.hand-on{background:var(--warn-soft);border:2px solid var(--warn);color:#92400e}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .err{color:#b91c1c;font-size:.92rem;margin-top:8px}
+  .small{font-size:.88rem;color:var(--sub)}
+  .linkish{background:none;border:none;color:var(--sub);text-decoration:underline;cursor:pointer;padding:0}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9ca3af;margin-right:6px;vertical-align:middle}
+  .dot.ok{background:#16a34a}.dot.wait{background:var(--warn)}
+
+  /* 선생님 화면 */
+  .status{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px;gap:10px;flex-wrap:wrap}
+  .status b{font-size:1.05rem}
+  .preview{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#111;aspect-ratio:16/10}
+  .preview video{width:100%;height:100%;object-fit:contain;display:block}
+  .note-row{display:flex;gap:8px;margin-top:10px}
+  .note-row input{flex:1}
+  ul.plain{margin:6px 0 0;padding-left:1.2em}
+  ul.plain li{margin:3px 0}
+
+  /* 강사 화면 */
+  #host{padding:16px 20px}
+  .hbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+  .room{font-size:1rem;color:var(--sub)}
+  .room b{font-size:2rem;color:var(--blue);letter-spacing:.08em;margin-left:6px;vertical-align:middle}
+  .counts{font-size:1rem}
+  .counts span{margin-right:14px}
+  .hbar .spacer{flex:1}
+  .qrbox{display:flex;gap:20px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .qrbox .url{font-size:1.1rem;word-break:break-all}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+  .tile{border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:#fff}
+  .tile.hand{border:3px solid var(--warn)}
+  .tile .vid{background:#111;aspect-ratio:16/10;position:relative}
+  .tile video{width:100%;height:100%;object-fit:contain;display:block}
+  .tile .cap{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;gap:8px}
+  .tile .cap b{font-size:1.05rem}
+  .tile .memo{padding:0 10px 8px;color:#92400e;font-size:.95rem}
+  .tag{font-size:.8rem;padding:2px 8px;border-radius:999px;background:var(--warn-soft);color:#92400e;border:1px solid #fcd9a5;white-space:nowrap}
+  .tag.btnlike{cursor:pointer}
+  .empty{border:1px dashed var(--line);border-radius:12px;padding:40px;text-align:center;color:var(--sub)}
+  .idle{margin-top:16px}
+  .idle h3{font-size:.95rem;color:var(--sub);margin:0 0 8px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.95rem}
+  .chip.hand{border-color:var(--warn);background:var(--warn-soft)}
+  .chip.off{color:#9ca3af;text-decoration:line-through}
+
+  .focus{position:fixed;inset:0;background:#0b0b0c;z-index:10;display:flex;flex-direction:column}
+  .focus .fbar{display:flex;align-items:center;gap:12px;padding:10px 16px;color:#fff}
+  .focus .fbar b{font-size:1.2rem}
+  .focus .fbar .spacer{flex:1}
+  .focus .fbar .btn{background:#1f2937;color:#fff;border-color:#374151}
+  .focus video{flex:1;width:100%;min-height:0;object-fit:contain}
+  .focus .fmemo{color:#fcd34d;padding:0 16px 10px}
+
+  #app-credit{border-top:1px solid var(--line);margin-top:40px;padding:16px 20px;font-size:.85rem;color:var(--sub);text-align:center}
+  @media (max-width:520px){.grid{grid-template-columns:1fr}.room b{font-size:1.6rem}}
+</style>
+</head>
+<body>
+
+<!-- 첫 화면 -->
+<section id="home" class="wrap hidden">
+  <h1>연수 화면 모아 보기</h1>
+  <p class="lead">실습하다 막히면 지금 화면을 강사 쪽으로 바로 보내 주세요. 공유는 선생님이 켜고 끄십니다.</p>
+
+  <div class="card">
+    <h2>들어가기</h2>
+    <label for="inRoom">방 번호</label>
+    <input type="text" id="inRoom" inputmode="numeric" maxlength="6" placeholder="앞 화면에 보이는 숫자 4자리">
+    <label for="inName">이름</label>
+    <input type="text" id="inName" maxlength="20" placeholder="예: 김민지 (과학)">
+    <div style="margin-top:16px"><button class="btn primary big" id="btnJoin">들어가기</button></div>
+    <div class="err" id="joinErr"></div>
+  </div>
+
+  <p class="small">강사이신가요? <button class="linkish" id="btnHostOpen">방 만들기</button></p>
+</section>
+
+<!-- 선생님 화면 -->
+<section id="guest" class="wrap hidden">
+  <div class="status">
+    <div><b id="gName"></b> <span class="small">· 방 <span id="gRoom"></span></span></div>
+    <div class="small"><span class="dot" id="gDot"></span><span id="gConn">연결하는 중</span></div>
+  </div>
+
+  <button class="btn primary big" id="btnShare">내 화면 보여 드리기</button>
+  <div class="err" id="shareErr"></div>
+
+  <div class="row" style="margin-top:12px">
+    <button class="btn" id="btnHand" style="flex:1">손 들기 (막혔어요)</button>
+  </div>
+  <div class="note-row">
+    <input type="text" id="inNote" maxlength="60" placeholder="어디서 막혔는지 한 줄 (안 쓰셔도 됩니다)">
+    <button class="btn" id="btnNote">보내기</button>
+  </div>
+
+  <div class="preview hidden" id="gPreviewBox"><video id="gPreview" muted playsinline autoplay></video></div>
+  <p class="small hidden" id="gPreviewCap">지금 강사 화면에 이 모습이 보이고 있습니다.</p>
+
+  <div class="card" style="margin-top:24px">
+    <h2>공유하면 어떻게 되나요</h2>
+    <ul class="plain small">
+      <li>버튼을 누르면 브라우저가 어느 화면을 보낼지 묻습니다. 실습 중인 <b>창 하나</b>를 고르시면 다른 창은 보이지 않습니다.</li>
+      <li>화면은 강사 컴퓨터에만 갑니다. 다 같이 보면 좋은 화면이면 앞 화면에 크게 띄울 수 있어, 그때는 말씀드리고 띄우겠습니다.</li>
+      <li>끄실 때는 위 버튼을 다시 누르시거나, 브라우저 아래에 뜨는 「공유 중지」를 누르셔도 됩니다.</li>
+      <li>소리는 보내지 않습니다. 녹화도 하지 않습니다.</li>
+      <li>컴퓨터의 크롬이나 엣지에서 됩니다. 휴대폰·태블릿 브라우저는 화면 보내기를 지원하지 않습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 강사 화면 -->
+<section id="host" class="hidden">
+  <div class="hbar">
+    <div class="room">방 번호<b id="hRoom">----</b></div>
+    <div class="counts"><span><span class="dot" id="hDot"></span><span id="hConn">준비 중</span></span><span>접속 <b id="cOn">0</b></span><span>공유 <b id="cShare">0</b></span><span>손 <b id="cHand">0</b></span></div>
+    <div class="spacer"></div>
+    <button class="btn" id="btnQr">들어오는 주소</button>
+    <button class="btn" id="btnNewRoom">새 번호</button>
+  </div>
+
+  <div class="qrbox hidden" id="qrBox">
+    <div id="qr"></div>
+    <div>
+      <div class="small">휴대폰으로 찍거나 주소를 입력하시면 됩니다. 컴퓨터에서 여셔야 공유가 됩니다.</div>
+      <div class="url" id="joinUrl"></div>
+      <div style="margin-top:8px"><button class="btn" id="btnCopy">주소 복사</button></div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="emptyMsg">아직 공유 중인 화면이 없습니다. 선생님이 공유를 켜시면 여기에 뜹니다.</div>
+
+  <div class="idle" id="idleBox">
+    <h3>접속만 하신 분</h3>
+    <div class="chips" id="idleChips"></div>
+  </div>
+  <div class="err" id="hostErr"></div>
+</section>
+
+<div class="focus hidden" id="focus">
+  <div class="fbar"><b id="fName"></b><span class="tag hidden" id="fHand">손 들었음</span><div class="spacer"></div><button class="btn" id="btnFull">전체 화면</button><button class="btn" id="btnClose">닫기 (Esc)</button></div>
+  <div class="fmemo" id="fMemo"></div>
+  <video id="fVideo" muted playsinline autoplay></video>
+</div>
+
+<footer id="app-credit">조승재 · 해누리중 과학 · 2026-12-14</footer>
+
+<script>
+(() => {
+  const PREFIX = 'gt-yeonsu-share-';
+  const qs = new URLSearchParams(location.search);
+  const FAKE = qs.get('fake') === '1';   // 시험용: 화면 대신 그림 스트림
+  const $ = id => document.getElementById(id);
+  const show = id => { ['home','guest','host'].forEach(v => $(v).classList.toggle('hidden', v !== id)); };
+  const ls = { get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}} };
+
+  function randCode(){ return String(Math.floor(1000 + Math.random()*9000)); }
+  function cleanCode(s){ return (s||'').replace(/\D/g,'').slice(0,6); }
+
+  // ---------- 첫 화면 ----------
+  function initHome(){
+    show('home');
+    const r = cleanCode(qs.get('room'));
+    $('inRoom').value = r;
+    $('inName').value = ls.get('gt-share-name') || '';
+    (r ? $('inName') : $('inRoom')).focus();
+    const go = () => {
+      const room = cleanCode($('inRoom').value), name = $('inName').value.trim();
+      if (room.length < 4) { $('joinErr').textContent = '방 번호 4자리를 넣어 주세요.'; return; }
+      if (!name) { $('joinErr').textContent = '이름을 넣어 주세요. 강사 화면에 이 이름으로 뜹니다.'; return; }
+      ls.set('gt-share-name', name);
+      const u = new URL(location.href); u.searchParams.set('room', room); history.replaceState(null,'',u);
+      startGuest(room, name);
+    };
+    $('btnJoin').onclick = go;
+    [$('inRoom'),$('inName')].forEach(el => el.addEventListener('keydown', e => { if (e.key==='Enter' && !e.isComposing) go(); }));
+    $('btnHostOpen').onclick = () => { const u = new URL(location.href); u.search='?host=1'; location.href = u; };
+  }
+
+  // ---------- 선생님(참여자) ----------
+  function startGuest(room, name){
+    show('guest');
+    $('gName').textContent = name; $('gRoom').textContent = room;
+    const hostId = PREFIX + room;
+    // 탭마다 따로(새로고침해도 같은 칸으로 돌아오게 sessionStorage)
+    let cid = null; try { cid = sessionStorage.getItem('gt-share-cid'); } catch(e){}
+    if (!cid) { cid = Math.random().toString(36).slice(2,10); try { sessionStorage.setItem('gt-share-cid', cid); } catch(e){} }
+    let peer, conn, call, stream = null, hand = false, note = '', retryT = null, beatT = null;
+
+    const setConn = (cls, txt) => { $('gDot').className = 'dot ' + cls; $('gConn').textContent = txt; };
+    const state = () => ({ t:'state', name, sharing: !!stream, hand, note });
+    const send = () => { if (conn && conn.open) conn.send(state()); };
+
+    function retry(){ clearTimeout(retryT); retryT = setTimeout(connectHost, 3000); }
+    function connectHost(){
+      if (!peer || peer.destroyed) return;
+      if (peer.disconnected) { peer.reconnect(); return; }
+      try { if (conn) conn.close(); } catch(e){}
+      conn = peer.connect(hostId, { metadata:{ cid, name }, reliable:true });
+      conn.on('open', () => { setConn('ok','강사 화면과 연결됨'); send(); if (stream) callHost(); });
+      conn.on('data', d => { if (d && d.t === 'handDown') { hand = false; paint(); send(); } });
+      conn.on('close', () => { setConn('wait','다시 연결하는 중'); retry(); });
+      conn.on('error', () => retry());
+    }
+    function callHost(){
+      try { if (call) call.close(); } catch(e){}
+      call = peer.call(hostId, stream, { metadata:{ cid } });
+    }
+
+    peer = new Peer();
+    peer.on('open', connectHost);
+    peer.on('disconnected', () => { setConn('wait','다시 연결하는 중'); setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 2000); });
+    peer.on('error', e => {
+      if (e.type === 'peer-unavailable') { setConn('wait','강사 화면을 기다리는 중 (방 번호 ' + room + ')'); retry(); }
+      else if (e.type === 'network' || e.type === 'server-error' || e.type === 'socket-error') { setConn('wait','인터넷 연결을 확인하는 중'); retry(); }
+      else { setConn('wait', '연결 문제: ' + e.type); retry(); }
+    });
+    beatT = setInterval(send, 5000);
+
+    function paint(){
+      const b = $('btnShare');
+      b.textContent = stream ? '공유 끄기' : '내 화면 보여 드리기';
+      b.classList.toggle('primary', !stream); b.classList.toggle('on', !!stream);
+      $('btnHand').textContent = hand ? '손 내리기' : '손 들기 (막혔어요)';
+      $('btnHand').classList.toggle('hand-on', hand);
+      $('gPreviewBox').classList.toggle('hidden', !stream);
+      $('gPreviewCap').classList.toggle('hidden', !stream);
+    }
+
+    async function getStream(){
+      if (FAKE) return fakeStream(name);
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) throw new Error('unsupported');
+      return navigator.mediaDevices.getDisplayMedia({ video:{ frameRate:{ ideal:8, max:12 }, width:{ max:1920 }, height:{ max:1200 } }, audio:false });
+    }
+    async function startShare(){
+      $('shareErr').textContent = '';
+      try { stream = await getStream(); }
+      catch(e){
+        stream = null;
+        $('shareErr').textContent = e.message === 'unsupported'
+          ? '이 브라우저는 화면 보내기를 지원하지 않습니다. 컴퓨터의 크롬이나 엣지에서 열어 주세요.'
+          : (e.name === 'NotAllowedError' ? '공유를 취소하셨습니다. 다시 누르시면 됩니다.' : '화면을 가져오지 못했습니다: ' + e.message);
+        paint(); return;
+      }
+      const tr = stream.getVideoTracks()[0];
+      try { tr.contentHint = 'detail'; } catch(e){}
+      tr.addEventListener('ended', stopShare);   // 브라우저의 「공유 중지」
+      $('gPreview').srcObject = stream;
+      paint(); send();
+      if (conn && conn.open) callHost();
+    }
+    function stopShare(){
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      stream = null; $('gPreview').srcObject = null;
+      try { if (call) call.close(); } catch(e){}
+      call = null; paint(); send();
+    }
+    $('btnShare').onclick = () => stream ? stopShare() : startShare();
+    $('btnHand').onclick = () => { hand = !hand; if (!hand) { note=''; $('inNote').value=''; } paint(); send(); };
+    const sendNote = () => { note = $('inNote').value.trim(); if (note) hand = true; paint(); send(); };
+    $('btnNote').onclick = sendNote;
+    $('inNote').addEventListener('keydown', e => { if (e.key==='Enter' && !e.isComposing) sendNote(); });
+    window.addEventListener('beforeunload', () => { try { if (conn && conn.open) conn.send({ t:'bye' }); peer.destroy(); } catch(e){} });
+    paint();
+  }
+
+  // 시험용 가짜 화면
+  function fakeStream(name){
+    const c = document.createElement('canvas'); c.width = 1280; c.height = 800;
+    const g = c.getContext('2d'); let n = 0;
+    setInterval(() => {
+      n++; g.fillStyle = '#f8fafc'; g.fillRect(0,0,1280,800);
+      g.fillStyle = '#2563eb'; g.fillRect(40 + (n*7)%1100, 300, 120, 120);
+      g.fillStyle = '#111827'; g.font = 'bold 64px sans-serif'; g.fillText(name + ' 의 화면', 40, 120);
+      g.font = '40px sans-serif'; g.fillText(new Date().toLocaleTimeString(), 40, 200);
+    }, 100);
+    return c.captureStream(10);
+  }
+
+  // ---------- 강사 ----------
+  function startHost(){
+    show('host');
+    let room = cleanCode(ls.get('gt-share-room')) || randCode();
+    const people = new Map();  // cid -> {name, conn, call, stream, sharing, hand, note, last, el}
+    let peer, focusCid = null;
+
+    const setConn = (cls, txt) => { $('hDot').className = 'dot ' + cls; $('hConn').textContent = txt; };
+    const joinUrl = () => { const u = new URL(location.href); u.search = '?room=' + room; u.hash=''; return u.toString(); };
+
+    function paintRoom(){
+      $('hRoom').textContent = room;
+      $('joinUrl').textContent = joinUrl();
+      const q = qrcode(0, 'M'); q.addData(joinUrl()); q.make();
+      $('qr').innerHTML = q.createSvgTag({ cellSize:5, margin:2, scalable:false });
+      document.title = '방 ' + room + ' · 연수 화면 모아 보기';
+    }
+
+    function open(){
+      ls.set('gt-share-room', room); paintRoom();
+      setConn('wait','방을 여는 중');
+      peer = new Peer(PREFIX + room);
+      peer.on('open', () => { setConn('ok','열림'); $('hostErr').textContent=''; });
+      peer.on('disconnected', () => { setConn('wait','다시 연결하는 중'); setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 2000); });
+      peer.on('error', e => {
+        if (e.type === 'unavailable-id') {
+          setConn('', '이 번호를 쓸 수 없음');
+          $('hostErr').textContent = '방 ' + room + ' 이(가) 다른 창에 열려 있습니다. 그 창을 닫고 새로고침하시거나 「새 번호」를 누르세요.';
+        } else if (e.type !== 'peer-unavailable') { setConn('wait','연결 문제: ' + e.type); }
+      });
+      peer.on('connection', c => {
+        const md = c.metadata || {}; if (!md.cid) return;
+        const p = person(md.cid); p.name = md.name || p.name; p.conn = c; p.last = Date.now();
+        c.on('data', d => {
+          p.last = Date.now();
+          if (!d) return;
+          if (d.t === 'bye') { p.last = 0; p.sharing = false; p.stream = null; render(); return; }
+          if (d.t === 'state') {
+            p.name = d.name || p.name; p.hand = !!d.hand; p.note = d.note || '';
+            if (!d.sharing && p.sharing) { p.stream = null; try { p.call && p.call.close(); } catch(e){} }
+            p.sharing = !!d.sharing; render();
+          }
+        });
+        c.on('close', () => { if (p.conn === c) { p.last = 0; render(); } });
+        render();
+      });
+      peer.on('call', call => {
+        const cid = (call.metadata || {}).cid; if (!cid) return;
+        const p = person(cid);
+        try { if (p.call && p.call !== call) p.call.close(); } catch(e){}
+        p.call = call; call.answer();
+        call.on('stream', s => { p.stream = s; p.sharing = true; p.last = Date.now(); render(); });
+        call.on('close', () => { if (p.call === call) { p.stream = null; render(); } });
+      });
+    }
+
+    function person(cid){
+      if (!people.has(cid)) people.set(cid, { cid, name:'이름 없음', sharing:false, hand:false, note:'', last:Date.now() });
+      return people.get(cid);
+    }
+    const online = p => Date.now() - p.last < 16000;
+
+    function tile(p){
+      if (!p.el) {
+        const el = document.createElement('div'); el.className = 'tile';
+        el.innerHTML = '<div class="vid"><video muted playsinline autoplay></video></div><div class="cap"><b></b><span class="tag btnlike hidden" title="눌러서 손 내리기">손 들었음 · 내리기</span></div><div class="memo"></div>';
+        el.onclick = ev => { if (ev.target.classList.contains('tag')) { ev.stopPropagation(); lowerHand(p); return; } openFocus(p.cid); };
+        p.el = el; p.video = el.querySelector('video');
+      }
+      if (p.video.srcObject !== p.stream) p.video.srcObject = p.stream;
+      p.el.classList.toggle('hand', p.hand);
+      p.el.querySelector('b').textContent = p.name;
+      p.el.querySelector('.tag').classList.toggle('hidden', !p.hand);
+      p.el.querySelector('.memo').textContent = p.note ? '“' + p.note + '”' : '';
+      return p.el;
+    }
+    function lowerHand(p){ p.hand = false; p.note=''; if (p.conn && p.conn.open) p.conn.send({ t:'handDown' }); render(); }
+
+    function render(){
+      const all = [...people.values()];
+      const on = all.filter(online);
+      const sharing = on.filter(p => p.stream).sort((a,b) => (b.hand - a.hand) || a.name.localeCompare(b.name,'ko'));
+      const idle = on.filter(p => !p.stream).sort((a,b) => (b.hand - a.hand) || a.name.localeCompare(b.name,'ko'));
+      $('cOn').textContent = on.length; $('cShare').textContent = sharing.length; $('cHand').textContent = on.filter(p=>p.hand).length;
+
+      const grid = $('grid');
+      const want = sharing.map(tile);
+      [...grid.children].forEach(ch => { if (!want.includes(ch)) ch.remove(); });
+      want.forEach((el, i) => { if (grid.children[i] !== el) grid.insertBefore(el, grid.children[i] || null); });
+      $('emptyMsg').classList.toggle('hidden', sharing.length > 0);
+
+      $('idleBox').classList.toggle('hidden', idle.length === 0);
+      $('idleChips').innerHTML = '';
+      idle.forEach(p => {
+        const s = document.createElement('span'); s.className = 'chip' + (p.hand ? ' hand' : '');
+        s.textContent = p.name + (p.hand ? ' · 손' : '') + (p.note ? ' “' + p.note + '”' : '');
+        if (p.hand) { s.title = '눌러서 손 내리기'; s.style.cursor = 'pointer'; s.onclick = () => lowerHand(p); }
+        $('idleChips').appendChild(s);
+      });
+
+      if (focusCid) {
+        const p = people.get(focusCid);
+        if (!p || !p.stream || !online(p)) closeFocus();
+        else { $('fName').textContent = p.name; $('fHand').classList.toggle('hidden', !p.hand); $('fMemo').textContent = p.note ? '“' + p.note + '”' : ''; if ($('fVideo').srcObject !== p.stream) $('fVideo').srcObject = p.stream; }
+      }
+    }
+    setInterval(render, 4000);
+
+    function openFocus(cid){ focusCid = cid; $('focus').classList.remove('hidden'); render(); }
+    function closeFocus(){ focusCid = null; $('focus').classList.add('hidden'); $('fVideo').srcObject = null; if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }
+    $('btnClose').onclick = closeFocus;
+    $('btnFull').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : $('focus').requestFullscreen().catch(()=>{}); };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && focusCid && !document.fullscreenElement) closeFocus(); });
+
+    $('btnQr').onclick = () => $('qrBox').classList.toggle('hidden');
+    $('btnCopy').onclick = () => navigator.clipboard.writeText(joinUrl()).then(() => { $('btnCopy').textContent = '복사됨'; setTimeout(()=>$('btnCopy').textContent='주소 복사',1500); });
+    $('btnNewRoom').onclick = () => {
+      if (on() && !confirm('지금 들어와 계신 선생님들은 새 번호로 다시 들어오셔야 합니다. 바꿀까요?')) return;
+      try { peer.destroy(); } catch(e){}
+      people.forEach(p => { try { p.call && p.call.close(); } catch(e){} });
+      people.clear(); $('grid').innerHTML=''; room = randCode(); open(); render(); $('qrBox').classList.remove('hidden');
+    };
+    function on(){ return [...people.values()].some(online); }
+
+    open(); render(); $('qrBox').classList.remove('hidden');
+  }
+
+  if (qs.get('host') === '1') startHost();
+  else initHome();
+})();
+</script>
+</body>
+</html>
