@@ -236,8 +236,66 @@ html[data-mode="present"] .keys{display:block}
 ul.plain{margin:.2em 0 .8em;padding-left:1.2em}
 ul.plain li{margin:.25em 0}
 html[data-mode="present"] .only-detail-inline{display:none}
+
+/* ── 모듈 궤도 (Lucian #306 을 옮김: 모듈 목록 카드 대신) ── */
+.morb{display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:start;margin:0 0 26px}
+.morb-slot{width:340px;height:340px}
+html[data-mode="present"] .morb{grid-template-columns:442px 1fr}
+html[data-mode="present"] .morb-slot{width:442px;height:442px}
+html[data-mode="present"] .morb-slot .u306{transform:scale(1.3);transform-origin:0 0}
+.mpanel{border:1px solid var(--line);border-radius:var(--r3);padding:18px 20px;background:#fff;margin-bottom:12px}
+.mpanel .n{font-size:.82em;color:var(--ink2);margin-bottom:4px}
+.mpanel .n b{color:var(--blue);font-weight:600}
+.mpanel h3{font-size:1.15em;margin-bottom:6px}
+.mpanel p{color:var(--ink2);font-size:.93em;margin:0 0 14px;min-height:3em}
+.mlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.mlist a{display:flex;align-items:baseline;gap:10px;padding:8px 6px;border-bottom:1px solid var(--line2);color:var(--ink);border-radius:6px}
+.mlist a:hover,.mlist a.on{background:var(--bg2);text-decoration:none}
+.mlist .no{flex:none;width:1.6em;font-weight:600;color:var(--c,var(--blue))}
+.mlist .tt{flex:1;font-weight:600}
+.mlist .mm{flex:none;font-size:.82em;color:var(--ink2)}
+@media (max-width:720px){ .morb,html[data-mode="present"] .morb{grid-template-columns:1fr} .morb-slot,html[data-mode="present"] .morb-slot{width:100%;max-width:340px;margin:0 auto} html[data-mode="present"] .morb-slot .u306{transform:none} }
+@media print{ .morb-slot{display:none} .morb{grid-template-columns:1fr} }
+
+/* Lucian 토큰: 이 페이지 색에 맞춤(라이트만. 페이지에 다크 테마가 없음) */
+.ux{--ux-surface:#fff;--ux-surface-2:var(--bg2);--ux-ink:var(--ink);--ux-ink-2:var(--ink2);--ux-ink-3:var(--ink3);--ux-line:rgba(29,29,31,.09);--ux-line-2:rgba(29,29,31,.17);--ux-accent:var(--blue);--ux-accent-2:#2F8FE0;--ux-accent-soft:rgba(0,102,204,.10);--ux-accent-ink:#fff;--ux-mint:var(--ok);--ux-warn:#D6731E;--ux-danger:var(--bad);--ux-shadow:rgba(20,30,60,.14);--ux-shadow-strong:rgba(20,30,60,.3);--ux-grad:linear-gradient(120deg,#0066cc,#2F8FE0 55%,#1d8a4e);--ux-ease:cubic-bezier(.2,.8,.2,1);--ux-spring:cubic-bezier(.34,1.45,.64,1)}
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{font-family:var(--sans);color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:break-word}
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){ .ux,.ux *,.ux *::before,.ux *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important} }
+
+/* Lucian UX/UI Prompt #306 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#306 */
+.u306{position:relative;width:340px;height:340px;max-width:100%;border-radius:30px;overflow:hidden;background:radial-gradient(60% 50% at 50% 62%,var(--ux-accent-soft),transparent 75%),var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);color:var(--ux-ink)}
+.u306-hd{position:absolute;left:0;right:0;top:22px;z-index:3;text-align:center}
+.u306-hd small{font-size:10px;font-weight:850;letter-spacing:.08em;color:var(--ux-accent)}
+.u306-hd h3{margin:4px 0 0;font-size:19px;font-weight:900;letter-spacing:-.035em}
+.u306-cp{display:block;height:16px;margin-top:6px;font-size:11px;font-weight:700;color:var(--ux-ink-2);transition:opacity .2s}
+.u306-cp b{color:var(--ux-ink);font-weight:850}
+.u306-st{position:absolute;left:50%;top:212px;width:0;height:0}
+.u306-rg{position:absolute;left:0;top:0;width:0;height:0;animation:u306-r var(--t) linear infinite;animation-direction:var(--dir)}
+.u306-rg::before{content:"";position:absolute;left:calc(var(--r) * -1);top:calc(var(--r) * -1);width:calc(var(--r) * 2);height:calc(var(--r) * 2);border-radius:50%;border:1px dashed color-mix(in srgb,var(--ux-ink) 16%,transparent)}
+.u306.is-hold .u306-rg,.u306.is-hold .u306-up{animation-play-state:paused}
+@keyframes u306-r{to{transform:rotate(360deg)}}
+.u306-sl{position:absolute;left:0;top:0}
+.u306-up{position:absolute;left:-19px;top:-19px;animation:u306-r var(--t) linear infinite;animation-direction:var(--rdir)}
+.u306-ic{display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:12px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 8px 16px -8px var(--ux-shadow-strong);color:var(--c);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.u306-ic svg{width:18px;height:18px}
+.u306-ic.is-on{transform:scale(1.22);box-shadow:0 0 0 2px var(--c),0 10px 22px -8px var(--c)}
+.u306-ic:focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.u306-hb{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:19px;background:var(--ux-grad);display:grid;place-items:center;box-shadow:0 14px 30px -10px color-mix(in srgb,var(--ux-accent) 70%,transparent);z-index:2}
+.u306-hb::before{content:"";position:absolute;inset:-10px;border-radius:26px;border:2px solid color-mix(in srgb,var(--ux-accent) 40%,transparent);animation:u306-p 2.6s ease-out infinite}
+@keyframes u306-p{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.u306-hb svg{width:28px;height:28px}
+.u306-ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.u306-ln path{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 7;opacity:0;transition:opacity .25s}
+.u306-ln path.is-on{opacity:1;animation:u306-fl .6s linear infinite}
+@keyframes u306-fl{to{stroke-dashoffset:-10}}
+@media (prefers-reduced-motion: reduce){.u306-rg,.u306-up,.u306-hb::before,.u306-ln path.is-on{animation:none}}
 @media (max-width:720px){ .say{flex-direction:column} .say .copy{align-self:flex-end} }
 </style>
+<link rel="stylesheet" href="claude-theme.css">
 <script>/* 진행 화면 비밀번호(2026-12-12): 따라가기 신호는 서버의 yeonsu_follow 함수가 관리 비밀번호를 확인한 뒤에만 쓴다.
    서버에 그 함수를 아직 만들지 않았으면 예전처럼 표에 바로 쓴다(SETUP_진행화면비밀번호.sql 을 돌리기 전까지). */
 (function(){
@@ -340,54 +398,32 @@ html[data-mode="present"] .only-detail-inline{display:none}
   <div class="wrap">
     <h2>모듈 여덟 개</h2>
     <p class="goal">연수는 번호 순서대로 진행합니다. 필요한 모듈만 골라 다시 보실 수 있게 모듈마다 페이지를 따로 두었습니다. 모듈을 모두 더하면 110분이고, 오프닝 10분을 더해 2시간입니다.</p>
-    <div class="mods">
-      <div class="mod">
-        <div class="n"><b>모듈 1</b> · 설명 · 10분</div>
-        <h3>웹 채팅과 코드 탭</h3>
-        <p>아티팩트로 만들던 것과 코드 탭으로 만드는 것이 어디서 갈리는지 여섯 줄로 비교합니다.</p>
-        <a class="btn primary" href="m1.html" data-nav>들어가기</a>
+    <div class="morb">
+      <div class="morb-slot">
+<!-- Lucian UX/UI Prompt #306 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#306 -->
+<div class="ux u306">
+  <div class="u306-hd"><small>모듈 여덟 개</small><h3>안쪽은 만들기, 바깥은 넓히기</h3><span class="u306-cp" aria-live="polite"></span></div>
+  <svg class="u306-ln" viewBox="0 0 340 340" aria-hidden="true"><path d=""/></svg>
+  <div class="u306-st"><div class="u306-hb" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M8 18.5c0-5 2.8-9 6-9s6 4 6 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="9.5" r="3" fill="#fff"/></svg></div></div>
+</div>
       </div>
-      <div class="mod">
-        <div class="n"><b>모듈 2</b> · 실습 · 30분</div>
-        <h3>첫 앱 만들기</h3>
-        <p>빈 폴더를 열고, 계획 모드로 계획부터 받아 작은 앱 하나를 만들고 말로 고칩니다. 그림 한 장을 붙여 크리스마스 4컷 포토부스도 만듭니다.</p>
-        <a class="btn primary" href="m2.html" data-nav>들어가기</a>
-      </div>
-      <div class="mod">
-        <div class="n"><b>모듈 3</b> · 설명 · 10분</div>
-        <h3>권한</h3>
-        <p>승인 창에서 읽을 세 가지와 권한 모드 다섯 가지, 권한을 전부 건너뛰면 생기는 일을 봅니다.</p>
-        <a class="btn primary" href="m3.html" data-nav>들어가기</a>
-      </div>
-      <div class="mod">
-        <div class="n"><b>모듈 4</b> · 실습 · 25분</div>
-        <h3>스킬</h3>
-        <p>interview-me 스킬을 내 계정에 올리고, lucian-uxui 스킬로 실습 페이지에 스위치와 토스트를 넣습니다.</p>
-        <a class="btn primary" href="m4.html" data-nav>들어가기</a>
-      </div>
-      <div class="mod">
-        <div class="n"><b>모듈 5</b> · 시연 · 10분</div>
-        <h3>플러그인과 크롬 연결</h3>
-        <p>스킬과 커넥터와 플러그인이 어떻게 다른지 보고, 한글 문서 플러그인과 크롬 확장을 앞 화면으로 봅니다.</p>
-        <a class="btn primary" href="m5.html" data-nav>들어가기</a>
-      </div>
-      <div class="mod">
-        <div class="n"><b>모듈 6</b> · 실습 · 15분</div>
-        <h3>배포</h3>
-        <p>Claude에 Vercel을 연결하고, 만든 페이지를 공개 주소로 내보내는 일을 Claude에게 맡깁니다.</p>
-        <a class="btn primary" href="m6.html" data-nav>들어가기</a>
-      </div>
-      <div class="mod">
-        <div class="n"><b>모듈 7</b> · 설명 · 10분</div>
-        <h3>보안</h3>
-        <p>내가 만든 앱을 학교에서 쓰기 전에 묻는 일곱 가지와, 남이 만든 앱을 쓸 때 보는 다섯 단계입니다.</p>
-        <a class="btn primary" href="m7.html" data-nav>들어가기</a>
-      </div>
-      <div class="mod">
-        <div class="n"><b>모듈 8</b> · 나눔 · 10분</div>
-        <h3>질문과 마무리</h3>
-        <p>연수 전에 주신 질문에 답하고, 학교에서 써 보고 싶은 것을 한 줄씩 나눕니다.</p>
-        <a class="btn primary" href="m8.html" data-nav>들어가기</a>
+      <div class="morb-side">
+        <div class="mpanel" id="mpanel" aria-live="polite">
+          <div class="n"><b>모듈 1</b> · 설명 · 10분</div>
+          <h3>웹 채팅과 코드 탭</h3>
+          <p>아티팩트로 만들던 것과 코드 탭으로 만드는 것이 어디서 갈리는지 여섯 줄로 비교합니다.</p>
+          <a class="btn primary" href="m1.html" data-nav>들어가기</a>
+        </div>
+        <ol class="mlist" id="mlist" aria-label="모듈 목록">
+        <li><a href="m1.html" data-nav data-k="설명" data-m="10" data-d="아티팩트로 만들던 것과 코드 탭으로 만드는 것이 어디서 갈리는지 여섯 줄로 비교합니다."><span class="no">1</span><span class="tt">웹 채팅과 코드 탭</span><span class="mm">설명 · 10분</span></a></li>
+        <li><a href="m2.html" data-nav data-k="실습" data-m="30" data-d="빈 폴더를 열고, 계획 모드로 계획부터 받아 작은 앱 하나를 만들고 말로 고칩니다. 그림 한 장을 붙여 크리스마스 4컷 포토부스도 만듭니다."><span class="no">2</span><span class="tt">첫 앱 만들기</span><span class="mm">실습 · 30분</span></a></li>
+        <li><a href="m3.html" data-nav data-k="설명" data-m="10" data-d="승인 창에서 읽을 세 가지와 권한 모드 다섯 가지, 권한을 전부 건너뛰면 생기는 일을 봅니다."><span class="no">3</span><span class="tt">권한</span><span class="mm">설명 · 10분</span></a></li>
+        <li><a href="m4.html" data-nav data-k="실습" data-m="25" data-d="interview-me 스킬을 내 계정에 올리고, lucian-uxui 스킬로 실습 페이지에 스위치와 토스트를 넣습니다."><span class="no">4</span><span class="tt">스킬</span><span class="mm">실습 · 25분</span></a></li>
+        <li><a href="m5.html" data-nav data-k="시연" data-m="10" data-d="스킬과 커넥터와 플러그인이 어떻게 다른지 보고, 한글 문서 플러그인과 크롬 확장을 앞 화면으로 봅니다."><span class="no">5</span><span class="tt">플러그인과 크롬 연결</span><span class="mm">시연 · 10분</span></a></li>
+        <li><a href="m6.html" data-nav data-k="실습" data-m="15" data-d="Claude에 Vercel을 연결하고, 만든 페이지를 공개 주소로 내보내는 일을 Claude에게 맡깁니다."><span class="no">6</span><span class="tt">배포</span><span class="mm">실습 · 15분</span></a></li>
+        <li><a href="m7.html" data-nav data-k="설명" data-m="10" data-d="내가 만든 앱을 학교에서 쓰기 전에 묻는 일곱 가지와, 남이 만든 앱을 쓸 때 보는 다섯 단계입니다."><span class="no">7</span><span class="tt">보안</span><span class="mm">설명 · 10분</span></a></li>
+        <li><a href="m8.html" data-nav data-k="나눔" data-m="10" data-d="연수 전에 주신 질문에 답하고, 학교에서 써 보고 싶은 것을 한 줄씩 나눕니다."><span class="no">8</span><span class="tt">질문과 마무리</span><span class="mm">나눔 · 10분</span></a></li>
+        </ol>
       </div>
     </div>
   </div>
@@ -478,6 +514,81 @@ document.addEventListener('click', e=>{
   e.preventDefault();
   location.href = navUrl(a.getAttribute('href'));
 });
+
+/* ── 모듈 궤도 (Lucian #306) — 아이콘에 올리면 궤도가 멈추고 오른쪽 설명이 그 모듈로 바뀝니다. 목록에 올려도 같습니다 ── */
+/* Lucian UX/UI Prompt #306 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#306 */
+(function () {
+  var root = document.querySelector('.u306'); if (!root) return;
+  var st = root.querySelector('.u306-st'), cp = root.querySelector('.u306-cp'), ln = root.querySelector('.u306-ln path');
+  var panel = document.getElementById('mpanel'), rows = Array.prototype.slice.call(document.querySelectorAll('#mlist a'));
+  var DEF = '모두 110분 · 오프닝까지 2시간';
+  var COL = ['#0066cc', '#1d8a4e', '#b3261e', '#8B5CF6', '#D6731E', '#0EA5E9', '#334155', '#EC4899'];
+  var I = rows.map(function (a, i) { return [a.querySelector('.tt').textContent, a.dataset.k, a.dataset.m, a.dataset.d, a.getAttribute('href'), COL[i]]; });
+  var ICO = [
+    '<path d="M3 4.5h12v8H8l-3.5 2.5V12.5H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 8.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    '<path d="M6.5 5.5L3 9l3.5 3.5M11.5 5.5L15 9l-3.5 3.5M10 4l-2 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<rect x="3.5" y="8" width="11" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="11.7" r="1.2" fill="currentColor"/>',
+    '<rect x="3.5" y="2.5" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 6.5h6M6 9.5h6M6 12.5h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+    '<path d="M6.5 2.5v3.5M11.5 2.5v3.5M4.5 6h9v3a4.5 4.5 0 0 1-9 0zM9 13.5V16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<path d="M9 15V5M5 8.5L9 4.5l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    '<path d="M9 2.5l5.5 2v4.2c0 3.3-2.3 5.8-5.5 6.8-3.2-1-5.5-3.5-5.5-6.8V4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 9l1.8 1.8 3.3-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<circle cx="9" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4.5" cy="13" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="13.5" cy="13" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7l-2.5 4M10 7l2.5 4M6.7 13h4.6" stroke="currentColor" stroke-width="1.5"/>'
+  ];
+  // 안쪽 궤도 = 모듈 1~4, 바깥 궤도 = 모듈 5~8. 궤도는 돌고 아이콘은 반대로 같은 속도로 돌아 늘 똑바로 섭니다
+  var RINGS = [{ r: 62, t: 36, dir: 'normal', n: [0, 1, 2, 3], a0: 20 }, { r: 112, t: 56, dir: 'reverse', n: [4, 5, 6, 7], a0: 0 }];
+  var B = [];
+  RINGS.forEach(function (R) {
+    var rg = document.createElement('div'); rg.className = 'u306-rg';
+    rg.style.cssText = '--r:' + R.r + 'px;--t:' + R.t + 's;--dir:' + R.dir + ';--rdir:' + (R.dir === 'normal' ? 'reverse' : 'normal');
+    R.n.forEach(function (n, k) {
+      var a = R.a0 + k * 360 / R.n.length, sl = document.createElement('div'); sl.className = 'u306-sl';
+      sl.style.transform = 'rotate(' + a + 'deg) translateX(' + R.r + 'px) rotate(' + -a + 'deg)';
+      sl.innerHTML = '<div class="u306-up"><button type="button" class="u306-ic" style="--c:' + I[n][5] + '"><svg viewBox="0 0 18 18" aria-hidden="true">' + ICO[n] + '</svg></button></div>';
+      var b = sl.querySelector('button'); b.setAttribute('aria-label', '모듈 ' + (n + 1) + ' ' + I[n][0]); b._n = n; B[n] = b;
+      rg.appendChild(sl);
+    });
+    st.insertBefore(rg, st.firstChild);
+  });
+  rows.forEach(function (a, i) { a.style.setProperty('--c', COL[i]); });
+  cp.textContent = DEF;
+  function fill(n) {
+    panel.querySelector('.n').innerHTML = '<b>모듈 ' + (n + 1) + '</b> · ' + I[n][1] + ' · ' + I[n][2] + '분';
+    panel.querySelector('h3').textContent = I[n][0];
+    panel.querySelector('p').textContent = I[n][3];
+    panel.querySelector('a').setAttribute('href', I[n][4]);
+    rows.forEach(function (a, i) { a.classList.toggle('on', i === n); });
+  }
+  var on = null;
+  function show(b) {
+    if (on === b) return;
+    if (on) on.classList.remove('is-on');
+    on = b; root.classList.toggle('is-hold', !!b);
+    if (!b) { ln.classList.remove('is-on'); cp.textContent = DEF; return; }
+    b.classList.add('is-on'); fill(b._n);
+    cp.innerHTML = '<b></b> · <span></span>'; cp.firstChild.textContent = '모듈 ' + (b._n + 1); cp.lastChild.textContent = I[b._n][0];
+    // 멈춘 자리에서 아이콘과 가운데 로고를 곡선으로 잇습니다
+    var rr = root.getBoundingClientRect(), k = 340 / (rr.width || 340), br = b.getBoundingClientRect();
+    var x = (br.left + br.width / 2 - rr.left) * k, y = (br.top + br.height / 2 - rr.top) * k, cx = 170, cy = 212, mx = (x + cx) / 2 + (y - cy) * .18, my = (y + cy) / 2 - (x - cx) * .18;
+    ln.setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + cx + ' ' + cy);
+    ln.style.stroke = I[b._n][5]; ln.classList.add('is-on');
+  }
+  B.forEach(function (b) {
+    b.addEventListener('pointerenter', function () { show(b); });
+    b.addEventListener('pointerleave', function () { if (on === b) show(null); });
+    b.addEventListener('focus', function () { show(b); });
+    b.addEventListener('blur', function () { if (on === b) show(null); });
+    b.addEventListener('click', function () { show(on === b ? null : b); });
+  });
+  // 오른쪽 목록에 올려도 궤도의 그 아이콘이 켜집니다
+  rows.forEach(function (a, i) {
+    a.addEventListener('pointerenter', function () { show(B[i]); });
+    a.addEventListener('pointerleave', function () { if (on === B[i]) show(null); });
+    a.addEventListener('focus', function () { show(B[i]); });
+    a.addEventListener('blur', function () { if (on === B[i]) show(null); });
+  });
+  // 화면 밖에서는 궤도를 멈춥니다
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { Array.prototype.forEach.call(root.querySelectorAll('.u306-rg,.u306-up'), function (el) { el.style.animationPlayState = es[0].isIntersecting ? '' : 'paused'; }); }).observe(root);
+})();
 
 /* ── 오프닝 페이지 링크 (허브와 마지막 모듈에만 있음) ── */
 (function(){
