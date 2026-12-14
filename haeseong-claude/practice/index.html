@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12월 특강 신청</title>
+<style>
+  body { font-family: sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<h1>12월 특강 신청</h1>
+<p><a href="#list">특강 목록</a> | <a href="#mine">내 신청</a></p>
+
+<h2 id="list">특강 목록</h2>
+<ul>
+  <li>면접 말하기: 12월 17일(목) 7교시, 시청각실 <button class="apply" data-name="면접 말하기">신청</button></li>
+  <li>자소서 첫 문단: 12월 18일(금) 6교시, 도서관 <button class="apply" data-name="자소서 첫 문단">신청</button></li>
+  <li>호텔 실무 이야기: 12월 22일(화) 7교시, 놀라운지 <button class="apply" data-name="호텔 실무 이야기">신청</button></li>
+</ul>
+
+<h2>신청자</h2>
+<p><label>별명 <input id="nick" type="text"></label></p>
+<p><label><input id="remind" type="checkbox"> 전날 알림 받기</label></p>
+
+<h2 id="mine">내 신청</h2>
+<p id="empty">아직 신청한 특강이 없습니다.</p>
+<ul id="mine-list"></ul>
+
+<script>
+  var nick = document.getElementById('nick');
+  var remind = document.getElementById('remind');
+  var empty = document.getElementById('empty');
+  var mineList = document.getElementById('mine-list');
+
+  function showEmpty() {
+    empty.hidden = mineList.children.length > 0;
+  }
+
+  document.querySelectorAll('.apply').forEach(function (button) {
+    button.addEventListener('click', function () {
+      if (nick.value.trim() === '') {
+        alert('별명을 먼저 적어 주세요.');
+        nick.focus();
+        return;
+      }
+
+      var name = button.dataset.name;
+      var item = document.createElement('li');
+      item.textContent = name + ' (' + nick.value.trim() + (remind.checked ? ', 전날 알림' : '') + ') ';
+
+      var cancel = document.createElement('button');
+      cancel.textContent = '취소';
+      cancel.addEventListener('click', function () {
+        item.remove();
+        button.disabled = false;
+        button.textContent = '신청';
+        showEmpty();
+        alert(name + ' 신청을 취소했습니다.');
+      });
+      item.appendChild(cancel);
+      mineList.appendChild(item);
+
+      button.disabled = true;
+      button.textContent = '신청함';
+      showEmpty();
+      alert(name + ' 신청했습니다.');
+    });
+  });
+</script>
+
+</body>
+</html>
