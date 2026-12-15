@@ -84,6 +84,18 @@
   .tile video{width:100%;height:100%;object-fit:contain;display:block}
   .tile .cap{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;gap:8px}
   .tile .cap b{font-size:1.05rem}
+  .tile .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .tile.pinned{grid-column:1/-1;border:3px solid var(--blue)}
+  .tile.pinned .vid{aspect-ratio:auto;height:min(62vh,720px)}
+  .tile.together .vid::after{content:"모두가 같이 보는 중";position:absolute;left:10px;top:10px;background:var(--blue);color:#fff;font-size:.85rem;padding:2px 10px;border-radius:999px}
+  .btn.sm.act-on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid var(--blue);background:var(--blue-soft);border-radius:12px;padding:8px 14px;margin-bottom:14px}
+  .gt-card{border:2px solid var(--blue);border-radius:14px;padding:14px;margin-bottom:16px}
+  .gt-card h2{font-size:1.05rem;margin:0 0 8px}
+  .gt-vid{background:#111;border-radius:10px;overflow:hidden;aspect-ratio:16/10}
+  .gt-vid video{width:100%;height:100%;object-fit:contain;display:block}
+  .gt-vid:fullscreen{border-radius:0}
+  .me-shown{border:2px solid var(--blue);background:var(--blue-soft);color:#1e3a8a;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-weight:600}
   .tile .memo{padding:0 10px 8px;color:#92400e;font-size:.95rem}
   .tag{font-size:.8rem;padding:2px 8px;border-radius:999px;background:var(--warn-soft);color:#92400e;border:1px solid #fcd9a5;white-space:nowrap}
   .tag.btnlike{cursor:pointer}
@@ -156,6 +168,14 @@
     <div class="small"><span class="dot" id="gDot"></span><span id="gConn">연결하는 중</span></div>
   </div>
 
+  <div class="me-shown hidden" id="gMeShown">지금 강사가 내 화면을 모든 선생님 화면에 같이 띄우고 있습니다.</div>
+
+  <div class="gt-card hidden" id="gTogether">
+    <div class="row"><h2 id="gTName" style="margin:0">같이 보는 화면</h2><span class="spacer"></span><button class="btn sm" id="btnTFull">크게 보기</button></div>
+    <div class="gt-vid" id="gTBox" style="margin-top:8px"><video id="gTVideo" muted playsinline autoplay></video></div>
+    <p class="small" id="gTWait" style="margin:6px 0 0">화면을 받아 오는 중입니다.</p>
+  </div>
+
   <div class="card links-card hidden" id="gLinks">
     <h2>강사가 보낸 링크</h2>
     <div id="gLinkList"></div>
@@ -185,7 +205,7 @@
     <h2>화면을 보내면 어떻게 되나요</h2>
     <ul class="plain small">
       <li>버튼을 누르면 브라우저가 어느 화면을 보낼지 묻습니다. 실습 중인 <b>창 하나</b>를 고르시면 다른 창은 보이지 않습니다.</li>
-      <li>화면은 강사 컴퓨터에만 갑니다. 다 같이 보면 좋은 화면이면 앞 화면에 크게 띄울 수 있어, 그때는 말씀드리고 띄우겠습니다.</li>
+      <li>화면은 강사 컴퓨터에만 갑니다. 다 같이 보면 좋은 화면이면 앞 화면이나 다른 선생님들 화면에 같이 띄울 수 있습니다. 그때는 말씀드리고 띄우고, 이 페이지 위쪽에 「모든 선생님 화면에 같이 띄우고 있습니다」가 뜹니다.</li>
       <li>끄실 때는 위 버튼을 다시 누르시거나, 브라우저 아래에 뜨는 「공유 중지」를 누르셔도 됩니다.</li>
       <li>소리는 보내지 않습니다. 녹화도 하지 않습니다.</li>
       <li>컴퓨터의 크롬이나 엣지에서 됩니다. 휴대폰에서는 화면 보내기만 안 되고, 손 들기·질문·링크는 됩니다.</li>
@@ -217,6 +237,7 @@
 
   <div class="hmain">
     <div>
+      <div class="tbar hidden" id="tBar"><b id="tBarName"></b><span>화면을 모든 선생님이 같이 보고 있습니다.</span><span class="spacer"></span><button class="btn sm" id="btnTStop">같이 보기 끄기</button></div>
       <div class="qrbox hidden" id="qrBox">
         <div id="qr"></div>
         <div>
@@ -256,7 +277,7 @@
 </section>
 
 <div class="focus hidden" id="focus">
-  <div class="fbar"><b id="fName"></b><span class="tag hidden" id="fHand">손 들었음</span><div class="spacer"></div><button class="btn" id="btnFull">전체 화면</button><button class="btn" id="btnClose">닫기 (Esc)</button></div>
+  <div class="fbar"><b id="fName"></b><span class="tag hidden" id="fHand">손 들었음</span><div class="spacer"></div><button class="btn" id="btnFPin">고정</button><button class="btn" id="btnFTogether">같이 보기</button><button class="btn" id="btnFull">전체 화면</button><button class="btn" id="btnClose">닫기 (Esc)</button></div>
   <div class="fmemo" id="fMemo"></div>
   <video id="fVideo" muted playsinline autoplay></video>
 </div>
@@ -330,7 +351,7 @@
     const qKey = 'gt-share-myq-' + room;
     let myQs = []; try { myQs = JSON.parse(ss.get(qKey) || '[]'); } catch(e){}
     let links = [], seenLinks = new Set(JSON.parse(ss.get('gt-share-seen-' + room) || '[]'));
-    let peer, conn, call, stream = null, hand = false, retryT = null;
+    let peer, conn, call, stream = null, hand = false, retryT = null, tCall = null;
     const baseTitle = document.title;
 
     const setConn = (cls, txt) => { $('gDot').className = 'dot ' + cls; $('gConn').textContent = txt; };
@@ -359,6 +380,14 @@
       if (d.t === 'handDown') { hand = false; paint(); send(); }
       else if (d.t === 'qDone') { const q = myQs.find(x => x.id === d.id); if (q) { q.done = true; saveQs(); paintQs(); } }
       else if (d.t === 'links') { links = (d.list || []).filter(l => safeUrl(l.url)); paintLinks(); }
+      else if (d.t === 'together') {
+        $('gMeShown').classList.toggle('hidden', !(d.on && d.me));
+        const showCard = !!(d.on && !d.me);
+        $('gTogether').classList.toggle('hidden', !showCard);
+        if (showCard) $('gTName').textContent = (d.name || '') + ' 선생님 화면을 같이 보고 있습니다';
+        else { try { tCall && tCall.close(); } catch(e){} tCall = null; $('gTVideo').srcObject = null; if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }
+        $('gTWait').classList.toggle('hidden', !!$('gTVideo').srcObject);
+      }
     }
     function callHost(){
       try { if (call) call.close(); } catch(e){}
@@ -367,6 +396,14 @@
 
     peer = new Peer();
     peer.on('open', connectHost);
+    peer.on('call', c => {   // 강사가 보내는 「같이 보기」 화면
+      if ((c.metadata || {}).kind !== 'together') { try { c.close(); } catch(e){} return; }
+      try { if (tCall && tCall !== c) tCall.close(); } catch(e){}
+      tCall = c; c.answer();
+      c.on('stream', st => { $('gTVideo').srcObject = st; $('gTWait').classList.add('hidden'); });
+      c.on('close', () => { if (tCall === c) { tCall = null; $('gTVideo').srcObject = null; } });
+    });
+    $('btnTFull').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : $('gTBox').requestFullscreen().catch(()=>{}); };
     peer.on('disconnected', () => { setConn('wait','다시 연결하는 중'); setTimeout(() => { if (!peer.destroyed && peer.disconnected) peer.reconnect(); }, 2000); });
     peer.on('error', e => {
       if (e.type === 'peer-unavailable') setConn('wait','강사 화면을 기다리는 중 (방 번호 ' + room + ')');
@@ -478,7 +515,8 @@
     let room = (fromUrl.length >= 4 ? fromUrl : '') || cleanCode(ls.get('gt-share-room')) || randCode();
     const people = new Map();  // cid -> {name, conn, call, stream, sharing, hand, last, el}
     let questions = new Map(), links = [];
-    let peer, focusCid = null;
+    let peer, focusCid = null, togetherCid = null;
+    const pinned = new Set(), togetherCalls = new Map();
 
     const dataKey = () => 'gt-share-data-' + room;
     function loadData(){
@@ -523,8 +561,8 @@
       });
       peer.on('connection', c => {
         const md = c.metadata || {}; if (!md.cid) return;
-        const p = person(md.cid); p.name = md.name || p.name; p.conn = c; p.last = Date.now();
-        c.on('open', () => { c.send({ t:'links', list: links }); });
+        const p = person(md.cid); p.name = md.name || p.name; p.conn = c; p.peerId = c.peer; p.last = Date.now();
+        c.on('open', () => { c.send({ t:'links', list: links }); if (togetherCid) setTimeout(() => sendTogether(p), 400); });
         c.on('data', d => {
           p.last = Date.now();
           if (!d) return;
@@ -546,7 +584,7 @@
         const p = person(cid);
         try { if (p.call && p.call !== call) p.call.close(); } catch(e){}
         p.call = call; call.answer();
-        call.on('stream', s => { p.stream = s; p.sharing = true; p.last = Date.now(); render(); });
+        call.on('stream', s => { p.stream = s; p.sharing = true; p.last = Date.now(); if (p.cid === togetherCid) startTogether(p.cid); else render(); });
         call.on('close', () => { if (p.call === call) { p.stream = null; render(); } });
       });
       paintQs(); paintSent();
@@ -607,13 +645,41 @@
       $('qDoneBox').classList.toggle('hidden', done.length === 0); $('qDoneN').textContent = done.length;
     }
 
+    // --- 같이 보기: 고른 화면을 접속한 모든 선생님에게 다시 보냄 ---
+    function sendTogether(g){
+      const src = people.get(togetherCid);
+      if (!src || !src.stream || !peer || peer.destroyed || !g.conn || !g.conn.open) return;
+      if (g.cid === togetherCid) { g.conn.send({ t:'together', on:true, me:true, name:src.name }); return; }
+      g.conn.send({ t:'together', on:true, name:src.name });
+      if (!g.peerId) return;
+      try { const old = togetherCalls.get(g.cid); if (old) old.close(); } catch(e){}
+      togetherCalls.set(g.cid, peer.call(g.peerId, src.stream, { metadata:{ kind:'together', name:src.name } }));
+    }
+    function stopTogether(silent){
+      togetherCalls.forEach(c => { try { c.close(); } catch(e){} }); togetherCalls.clear();
+      if (togetherCid) people.forEach(g => { if (g.conn && g.conn.open) g.conn.send({ t:'together', on:false }); });
+      togetherCid = null;
+      if (!silent) render();
+    }
+    function startTogether(cid){ stopTogether(true); togetherCid = cid; people.forEach(g => { if (online(g)) sendTogether(g); }); render(); }
+    const toggleTogether = cid => togetherCid === cid ? stopTogether() : startTogether(cid);
+    const togglePin = cid => { pinned.has(cid) ? pinned.delete(cid) : pinned.add(cid); render(); };
+    $('btnTStop').onclick = () => stopTogether();
+    $('btnFPin').onclick = () => focusCid && togglePin(focusCid);
+    $('btnFTogether').onclick = () => focusCid && toggleTogether(focusCid);
+
     // --- 화면 칸 ---
     function memoOf(p){ const q = openQsOf(p.cid)[0]; return q && !q.anon ? '“' + q.text + '”' : ''; }
     function tile(p){
       if (!p.el) {
         const el = document.createElement('div'); el.className = 'tile';
-        el.innerHTML = '<div class="vid"><video muted playsinline autoplay></video></div><div class="cap"><b></b><span class="tag btnlike hidden" title="눌러서 손 내리기">손 들었음 · 내리기</span></div><div class="memo"></div>';
-        el.onclick = ev => { if (ev.target.classList.contains('tag')) { ev.stopPropagation(); lowerHand(p); return; } openFocus(p.cid); };
+        el.innerHTML = '<div class="vid"><video muted playsinline autoplay></video></div><div class="cap"><b></b><span class="acts"><span class="tag btnlike hidden" title="눌러서 손 내리기">손 들었음 · 내리기</span><button class="btn sm" data-act="pin" title="이 화면을 맨 위에 크게 고정">고정</button><button class="btn sm" data-act="together" title="이 화면을 모든 선생님 화면에 같이 띄우기">같이 보기</button></span></div><div class="memo"></div>';
+        el.onclick = ev => {
+          if (ev.target.classList.contains('tag')) { ev.stopPropagation(); lowerHand(p); return; }
+          const a = ev.target.closest('[data-act]');
+          if (a) { ev.stopPropagation(); a.dataset.act === 'pin' ? togglePin(p.cid) : toggleTogether(p.cid); return; }
+          openFocus(p.cid);
+        };
         p.el = el; p.video = el.querySelector('video');
       }
       if (p.video.srcObject !== p.stream) p.video.srcObject = p.stream;
@@ -621,14 +687,22 @@
       p.el.querySelector('b').textContent = p.name;
       p.el.querySelector('.tag').classList.toggle('hidden', !p.hand);
       p.el.querySelector('.memo').textContent = memoOf(p);
+      const isPin = pinned.has(p.cid), isTog = togetherCid === p.cid;
+      p.el.classList.toggle('pinned', isPin); p.el.classList.toggle('together', isTog);
+      const bp = p.el.querySelector('[data-act=pin]'), bt = p.el.querySelector('[data-act=together]');
+      bp.textContent = isPin ? '고정 풀기' : '고정'; bp.classList.toggle('act-on', isPin);
+      bt.textContent = isTog ? '같이 보기 끄기' : '같이 보기'; bt.classList.toggle('act-on', isTog);
       return p.el;
     }
     function lowerHand(p){ p.hand = false; if (p.conn && p.conn.open) p.conn.send({ t:'handDown' }); render(); }
 
     function render(){
       const on = [...people.values()].filter(online);
-      const order = (a,b) => (b.hand - a.hand) || a.name.localeCompare(b.name,'ko');
+      if (togetherCid) { const src = people.get(togetherCid); if (!src || !src.stream || !online(src)) stopTogether(true); }
+      const order = (a,b) => (pinned.has(b.cid) - pinned.has(a.cid)) || (b.hand - a.hand) || a.name.localeCompare(b.name,'ko');
       const sharing = on.filter(p => p.stream).sort(order);
+      const tsrc = togetherCid && people.get(togetherCid);
+      $('tBar').classList.toggle('hidden', !tsrc); if (tsrc) $('tBarName').textContent = tsrc.name;
       const idle = on.filter(p => !p.stream).sort(order);
       $('cOn').textContent = on.length; $('cShare').textContent = sharing.length; $('cHand').textContent = on.filter(p=>p.hand).length;
 
@@ -650,7 +724,7 @@
       if (focusCid) {
         const p = people.get(focusCid);
         if (!p || !p.stream || !online(p)) closeFocus();
-        else { $('fName').textContent = p.name; $('fHand').classList.toggle('hidden', !p.hand); $('fMemo').textContent = memoOf(p); if ($('fVideo').srcObject !== p.stream) $('fVideo').srcObject = p.stream; }
+        else { $('fName').textContent = p.name; $('fHand').classList.toggle('hidden', !p.hand); $('btnFPin').textContent = pinned.has(p.cid) ? '고정 풀기' : '고정'; $('btnFTogether').textContent = togetherCid === p.cid ? '같이 보기 끄기' : '같이 보기'; $('fMemo').textContent = memoOf(p); if ($('fVideo').srcObject !== p.stream) $('fVideo').srcObject = p.stream; }
       }
     }
     setInterval(render, 4000);
@@ -666,6 +740,7 @@
     function switchRoom(code, fresh){
       if (code === room && peer && !peer.destroyed && peer.open) { $('roomBox').classList.add('hidden'); return; }
       if ([...people.values()].some(online) && !confirm('지금 들어와 계신 선생님들은 새 번호로 다시 들어오셔야 합니다. 바꿀까요?')) return;
+      stopTogether(true); pinned.clear();
       try { peer.destroy(); } catch(e){}
       people.forEach(p => { try { p.call && p.call.close(); } catch(e){} });
       people.clear(); $('grid').innerHTML = ''; closeFocus();
