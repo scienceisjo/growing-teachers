@@ -12,7 +12,7 @@
    두 겹 구조: .kw(키워드 줄, 항상) + .detail(상세, 📖 상세 모드에서만)
    ───────────────────────────────────────────────────────────── */
 :root{
-  --bg:#ffffff; --bg2:#f5f5f7; --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b;
+  --bg:#ffffff; --bg2:#f5f5f7; --ink:#1d1d1f; --ink2:#1d1d1f; --ink3:#1d1d1f;   /* 회색 글자를 쓰지 않음(2026-12-15) */
   --line:#e0e0e0; --line2:#f0f0f0;
   --blue:#0066cc; --blue-h:#0055b3; --blue-t:#eaf2fb;
   --ok:#1d8a4e; --ok-t:#e8f4ec; --warn:#9a6b00; --warn-t:#f7f1e2; --bad:#b3261e; --bad-t:#f9eae9;
@@ -181,7 +181,7 @@ th{background:var(--ink);color:#fff;text-align:left;padding:9px 12px;font-weight
 td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 
 /* 푸터 */
-footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;border-top:1px solid rgba(128,128,128,.25)}
+footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:var(--ink);border-top:1px solid rgba(128,128,128,.25)}
 
 /* 따라오기: 입력 중일 때만 뜨는 아래 막대 */
 .follow-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;border-radius:var(--r3);padding:8px 8px 8px 16px;font-size:.9rem;display:flex;gap:10px;align-items:center;z-index:40;word-break:keep-all}
@@ -254,7 +254,7 @@ html[data-mode="present"] .only-detail-inline{display:none}
       d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font:16px/1.5 "Pretendard Variable",Pretendard,system-ui,"Malgun Gothic",sans-serif';
       d.innerHTML='<form style="background:#fff;color:#1d1d1f;border-radius:14px;padding:22px 24px;width:min(380px,90vw);box-shadow:0 10px 40px rgba(0,0,0,.3)">'
         +'<b style="display:block;font-size:18px;margin-bottom:6px">진행 화면</b>'
-        +'<p style="margin:0 0 12px;color:#555">'+(msg||'관리 비밀번호를 넣으면 참여자 화면이 이 화면을 따라옵니다.')+'</p>'
+        +'<p style="margin:0 0 12px;color:#1d1d1f">'+(msg||'관리 비밀번호를 넣으면 참여자 화면이 이 화면을 따라옵니다.')+'</p>'
         +'<input type="password" autocomplete="current-password" aria-label="관리 비밀번호" style="width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #c7c7cc;border-radius:9px">'
         +'<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">'
         +'<button type="button" data-x style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid #c7c7cc;background:#fff;color:#1d1d1f;cursor:pointer">따라가기 없이 보기</button>'
@@ -437,7 +437,7 @@ html[data-mode="present"] .m6-rows .f,html[data-mode="present"] .m6-rows .u{font
   <div class="wrap">
     <div class="eyebrow"><a href="index.html" data-nav>Claude 코드 탭 연수</a> · 모듈 6 / 8 · 실습 · 15분</div>
     <h1>배포</h1>
-    <p class="lead">모듈 4에서 고친 페이지를 다른 사람도 열 수 있는 공개 주소로 내보내보겠습니다! Vercel이나 GitHub Pages를 한 번 연결해 두면 배포는 말로 맡길 수 있습니다.</p>
+    <p class="lead">모듈 4에서 고친 페이지를 다른 사람도 열 수 있는 공개 주소로 내보내보겠습니다! Vercel이나 GitHub Pages를 한 번 연결해 두면 배포는 프롬프트로 맡길 수 있습니다.</p>
     <div class="actions">
       <a class="btn big primary" href="#s1">시작하기 ↓</a>
       <a class="btn big" href="index.html" data-nav>모듈 목록</a>
@@ -547,7 +547,7 @@ html[data-mode="present"] .m6-rows .f,html[data-mode="present"] .m6-rows .u{font
 
 <section class="step" id="s2" data-title="배포 맡기기" data-min="5">
   <div class="wrap">
-    <div class="step-h"><span class="num">2</span><h2>말로 배포 맡기기</h2><span class="min"><b>5</b>분</span></div>
+    <div class="step-h"><span class="num">2</span><h2>프롬프트로 배포 맡기기</h2><span class="min"><b>5</b>분</span></div>
     <p class="goal">모듈 4의 실습 폴더를 열어 Claude에게 배포를 부탁하고, 받은 주소를 폰으로 열어보겠습니다!</p>
 
     <div class="blk">
@@ -589,7 +589,7 @@ html[data-mode="present"] .m6-rows .f,html[data-mode="present"] .m6-rows .u{font
       <ol class="steps" data-key="deploy">
         <li><input type="checkbox"><div><span class="what">배포할 폴더 열기</span><span class="how">코드 탭의 폴더 단추에서 모듈 4의 skill-practice 폴더를 고릅니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">배포 부탁하기</span>
-          <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>이 폴더를 Vercel에 배포해 줘. 배포가 끝나면 공개 주소를 알려 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>이 폴더를 Vercel에 배포해 줘. 배포가 끝나면 공개 주소를 알려 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
         <li><input type="checkbox"><div><span class="what">승인 창 읽고 허용하기</span><span class="how">배포는 내 컴퓨터 밖으로 나가는 일입니다. 어느 폴더를 어느 계정으로 올리는지 읽습니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">받은 주소를 폰으로 열어 보기</span><span class="how">Claude 계정이 없는 폰에서도 열리는지 확인합니다.</span></div></li>
       </ol>
@@ -616,7 +616,7 @@ html[data-mode="present"] .m6-rows .f,html[data-mode="present"] .m6-rows .u{font
         </div>
         <div data-view="loop">
           <div class="dg-loop dg-seq m6-loop" style="--n:4;--cyc:8s">
-            <div class="dg-node" style="--i:0;grid-area:1/1"><svg class="ic"><use href="#i-pencil"/></svg><b>말로 고치기</b><small>코드 탭에서</small></div>
+            <div class="dg-node" style="--i:0;grid-area:1/1"><svg class="ic"><use href="#i-pencil"/></svg><b>프롬프트로 고치기</b><small>코드 탭에서</small></div>
             <div class="dg-wire" style="grid-area:1/2"><i style="--dl:1s"></i></div>
             <div class="dg-node" style="--i:1;grid-area:1/3"><svg class="ic"><use href="#i-chat"/></svg><b>「배포해 줘」</b><small>고친 파일만 올림</small></div>
             <div class="lv up" style="grid-area:2/1"><i style="--dl:7s"></i></div>
@@ -632,12 +632,12 @@ html[data-mode="present"] .m6-rows .f,html[data-mode="present"] .m6-rows .u{font
       </div>
       <ol class="steps" data-key="deploy-gh">
         <li><input type="checkbox"><div><span class="what">처음 한 번, 저장소와 이어 달라고 하기</span>
-          <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>이 폴더를 내 GitHub 저장소 https://github.com/아이디/저장소이름 에 연결하고 main 에 올려 줘. 다 올리면 GitHub Pages 주소를 알려 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>이 폴더를 내 GitHub 저장소 https://github.com/아이디/저장소이름 에 연결하고 main 에 올려 줘. 다 올리면 GitHub Pages 주소를 알려 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
         <li><input type="checkbox"><div><span class="what">GitHub 로그인 창 허용하기</span><span class="how">처음 올릴 때 GitHub 로그인 창이 한 번 뜹니다. [Sign in with your browser]를 누르고 브라우저에서 허용하면 그다음부터는 묻지 않습니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">배포 방법을 적어 두게 하기</span>
-          <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>이 저장소에 배포하는 방법을 CLAUDE.md 에 적어 둬. 다음에 「배포해 줘」라고 하면 내가 고친 파일만 올리고 공개 주소를 알려 주게.</div><button class="btn copy" type="button">복사</button></div></div></li>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>이 저장소에 배포하는 방법을 CLAUDE.md 에 적어 둬. 다음에 「배포해 줘」라고 하면 내가 고친 파일만 올리고 공개 주소를 알려 주게.</div><button class="btn copy" type="button">복사</button></div></div></li>
         <li><input type="checkbox"><div><span class="what">고친 뒤에는 한마디로 올리기</span>
-          <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>배포해 줘.</div><button class="btn copy" type="button">복사</button></div>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>배포해 줘.</div><button class="btn copy" type="button">복사</button></div>
           <span class="how">1~2분 뒤 같은 주소에 고친 모습이 뜹니다. 그대로면 새로 고침을 한 번 더 누릅니다.</span></div></li>
       </ol>
       <div class="dg" data-steps data-auto="5200" role="group" aria-label="배포해 줘 한마디를 들은 Claude가 CLAUDE.md 를 읽고, 고친 파일만 고르고, 승인 창을 띄우고, git 으로 저장소에 올리면 1~2분 뒤 같은 주소에 새 모습이 뜨는 다섯 단계. 단계를 누르면 그 부분이 켜집니다">
@@ -757,7 +757,7 @@ html[data-mode="present"] .m6-rows .f,html[data-mode="present"] .m6-rows .u{font
       </div>
       <div class="detail">
         <p>아티팩트 안의 AI 기능은 그 아티팩트를 여는 사람의 Claude 계정으로 동작합니다. 그래서 Claude 계정이 없는 선생님이 열면 AI 기능이 동작하지 않습니다. 배포한 앱에서는 앱 주인이 서버에 넣어 둔 열쇠 하나로 모두가 같이 씁니다.</p>
-        <p>두 가지 모두 Claude에게 말로 맡길 수 있습니다. 다만 데이터베이스와 열쇠가 들어가는 순간부터는 학생 정보와 요금이 걸립니다. 그래서 오늘은 앞 화면으로 구조만 보여드리고, 실습은 하지 않습니다.</p>
+        <p>두 가지 모두 Claude에게 프롬프트로 맡길 수 있습니다. 다만 데이터베이스와 열쇠가 들어가는 순간부터는 학생 정보와 요금이 걸립니다. 그래서 오늘은 앞 화면으로 구조만 보여드리고, 실습은 하지 않습니다.</p>
       </div>
       <div class="cue">Supabase 표 하나 붙인 화면만 · 열쇠는 서버 설정 화면에서 가린 채로</div>
     </div>
@@ -768,7 +768,7 @@ html[data-mode="present"] .m6-rows .f,html[data-mode="present"] .m6-rows .u{font
 
 <nav class="modnav wrap" aria-label="모듈 이동"><a class="btn" href="m5.html" data-nav>← 모듈 5 플러그인과 크롬 연결</a><a class="mid" href="index.html" data-nav>모듈 목록</a><a class="btn primary" href="m7.html" data-nav>모듈 7 보안 →</a></nav>
 
-<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-14</span></footer>
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;">최종 업데이트: 2026-12-14</span></footer>
 
 <div class="follow-bar" id="followBar" hidden><span id="followMsg"></span><button id="followGo">그리로 가기</button></div>
 

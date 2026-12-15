@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모듈 2 첫 앱 만들기 · Claude 코드 탭 연수 · 해누리중 조승재</title>
-<meta name="description" content="빈 폴더를 열고, 계획 모드로 계획부터 받아 작은 앱 하나를 만들고 말로 고칩니다.">
+<meta name="description" content="빈 폴더를 열고, 계획 모드로 계획부터 받아 작은 앱 하나를 만들고 프롬프트로 고칩니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ─────────────────────────────────────────────────────────────
@@ -12,7 +12,7 @@
    두 겹 구조: .kw(키워드 줄, 항상) + .detail(상세, 📖 상세 모드에서만)
    ───────────────────────────────────────────────────────────── */
 :root{
-  --bg:#ffffff; --bg2:#f5f5f7; --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b;
+  --bg:#ffffff; --bg2:#f5f5f7; --ink:#1d1d1f; --ink2:#1d1d1f; --ink3:#1d1d1f;   /* 회색 글자를 쓰지 않음(2026-12-15) */
   --line:#e0e0e0; --line2:#f0f0f0;
   --blue:#0066cc; --blue-h:#0055b3; --blue-t:#eaf2fb;
   --ok:#1d8a4e; --ok-t:#e8f4ec; --warn:#9a6b00; --warn-t:#f7f1e2; --bad:#b3261e; --bad-t:#f9eae9;
@@ -181,7 +181,7 @@ th{background:var(--ink);color:#fff;text-align:left;padding:9px 12px;font-weight
 td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 
 /* 푸터 */
-footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;border-top:1px solid rgba(128,128,128,.25)}
+footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:var(--ink);border-top:1px solid rgba(128,128,128,.25)}
 
 /* 따라오기: 입력 중일 때만 뜨는 아래 막대 */
 .follow-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;border-radius:var(--r3);padding:8px 8px 8px 16px;font-size:.9rem;display:flex;gap:10px;align-items:center;z-index:40;word-break:keep-all}
@@ -254,7 +254,7 @@ html[data-mode="present"] .only-detail-inline{display:none}
       d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font:16px/1.5 "Pretendard Variable",Pretendard,system-ui,"Malgun Gothic",sans-serif';
       d.innerHTML='<form style="background:#fff;color:#1d1d1f;border-radius:14px;padding:22px 24px;width:min(380px,90vw);box-shadow:0 10px 40px rgba(0,0,0,.3)">'
         +'<b style="display:block;font-size:18px;margin-bottom:6px">진행 화면</b>'
-        +'<p style="margin:0 0 12px;color:#555">'+(msg||'관리 비밀번호를 넣으면 참여자 화면이 이 화면을 따라옵니다.')+'</p>'
+        +'<p style="margin:0 0 12px;color:#1d1d1f">'+(msg||'관리 비밀번호를 넣으면 참여자 화면이 이 화면을 따라옵니다.')+'</p>'
         +'<input type="password" autocomplete="current-password" aria-label="관리 비밀번호" style="width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #c7c7cc;border-radius:9px">'
         +'<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">'
         +'<button type="button" data-x style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid #c7c7cc;background:#fff;color:#1d1d1f;cursor:pointer">따라가기 없이 보기</button>'
@@ -432,7 +432,7 @@ html[data-mode="present"] .only-detail-inline{display:none}
 /* 4단계: 포토부스가 하는 일 (12초에 네 장) */
 .m2-booth{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:12px;max-width:480px;margin:0 auto}
 .m2-cam{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--ink)}
-.dg .m2-cam>.ic{width:96px;height:96px;stroke-width:1.2;color:var(--ink3);transform:scaleX(-1)}
+.dg .m2-cam>.ic{width:96px;height:96px;stroke-width:1.2;color:var(--bg2);transform:scaleX(-1)}
 .m2-cam>.lb{position:absolute;left:8px;bottom:8px;border-radius:9999px;background:var(--bg);padding:1px 9px;font-size:.68rem;color:var(--ink2)}
 .m2-cd b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.4rem;font-weight:700;color:var(--bg);opacity:0}
 .m2-cd .d3{animation:m2D3 12s infinite}
@@ -462,6 +462,46 @@ html[data-mode="present"] .only-detail-inline{display:none}
 @keyframes m2Go{0%,1%,9%,100%{border-color:var(--line);background:var(--bg);color:var(--ink)}2%,7%{border-color:var(--dgc);background:var(--dgc);color:var(--bg)}}
 @keyframes m2End{0%,80%,99%,100%{border-color:var(--line);background:var(--bg);color:var(--ink)}82%,97%{border-color:var(--dgc);background:var(--blue-t);color:var(--dgc)}}
 
+/* 5단계: 역설계 */
+.m2-rev>.dg-node{min-height:100px}
+.m2-src .dg-node{min-height:118px}
+.m2-shot{display:flex;flex-direction:column;gap:4px;width:86px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:6px}
+.m2-shot i{display:block;height:5px;border-radius:3px;background:var(--line);width:var(--lw,80%)}
+.m2-shot i.h{height:9px;width:60%;background:var(--blue)}
+.m2-shot i.b{height:13px;width:46%;margin-top:3px;border-radius:9999px;background:var(--blue)}
+.m2-spec{max-width:640px;margin:16px auto 0}
+.m2-spec .dg-tbl td{white-space:normal}
+.m2-spec .dg-tbl td:first-child{font-weight:600;white-space:nowrap}
+.m2-cr td:nth-child(2){white-space:nowrap;font-weight:600}
+/* 5단계: 앱 안 브라우저 창 준비 */
+.m2-bset{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:12px;align-items:start}
+.m2-set{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px}
+.m2-set>.t,.m2-pane .t{font-size:.72rem;font-weight:600}
+.m2-set .row{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1.5px solid transparent;border-radius:8px;padding:5px 6px;font-size:.78rem;transition:border-color .35s,background-color .35s}
+.m2-set .row i{display:block;height:6px;border-radius:3px;background:var(--line);width:var(--lw,60%)}
+.m2-tg{flex:none;position:relative;width:30px;height:17px;border-radius:9999px;background:var(--line)}
+.m2-tg::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--bg)}
+.m2-tg.on{background:var(--ok)}
+.m2-tg.on::after{left:15px}
+.dg[data-steps].stepping .m2-set .row.hit{border-color:var(--dgc);background:var(--blue-t)}
+.m2-pane{display:flex;flex-direction:column;min-height:180px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.m2-pane>.bar{display:flex;align-items:center;gap:6px;padding:5px 8px;border-bottom:1px solid var(--line2);background:var(--bg2);font-size:.72rem;white-space:nowrap}
+.dg .m2-pane>.bar .ic{width:16px;height:16px}
+.m2-pane>.bar span{flex:1;min-width:0;border:1px solid var(--line);border-radius:9999px;background:var(--bg);padding:0 8px;font-family:var(--mono);overflow:hidden;text-overflow:ellipsis}
+.m2-pane>.emp{margin:auto;padding:18px 8px;font-size:.76rem;text-align:center;line-height:1.5}
+.m2-pg{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 10px}
+.m2-pg i{display:block;height:6px;border-radius:3px;background:var(--line);width:var(--lw,80%)}
+.m2-pg i.h{height:10px;width:55%;background:var(--blue)}
+.m2-pg i.c{height:22px;width:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg2)}
+.m2-pg .cur{position:absolute;width:18px;height:18px;fill:#fff;stroke:var(--ink);stroke-width:1.6;animation:m2Cur 6s infinite}
+@keyframes m2Cur{0%,10%{left:25%;top:12%}40%,55%{left:70%;top:48%}85%,100%{left:35%;top:78%}}
+.dg.still .m2-pg .cur{left:70%;top:48%}
+.m2-bset .pre{display:none}
+.dg.stepping .m2-bset [data-show]:not(.vis){display:none}
+.dg.stepping .m2-bset .pre.vis{display:block}
+.dg.stepping .m2-bset [data-show].vis{animation:m2In .35s both}
+.m2-cmp .dg-mock,.m2-cmp .dg-code{width:100%;min-height:96px;margin-bottom:4px}
+
 @media (max-width:640px){
   .m2-app{grid-template-columns:1fr}
   .m2-desk{flex-direction:row;flex-wrap:wrap;align-items:center}
@@ -469,6 +509,7 @@ html[data-mode="present"] .only-detail-inline{display:none}
   .m2-body{grid-template-columns:1fr}
   .m2-sb{display:none}
   .m2-plan{grid-template-columns:1fr}
+  .m2-bset{grid-template-columns:1fr}
   .m2-rew{grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr)}
   .m2-rew .dg-wire{margin:0 4px}
   .dg-flow>.m2-pick{flex:none}
@@ -500,7 +541,7 @@ html[data-mode="present"] .only-detail-inline{display:none}
   <div class="wrap">
     <div class="eyebrow"><a href="index.html" data-nav>Claude 코드 탭 연수</a> · 모듈 2 / 8 · 실습 · 30분</div>
     <h1>첫 앱 만들기</h1>
-    <p class="lead">빈 폴더 하나를 코드 탭에서 열고, 계획부터 받아 본 다음 작은 앱 하나를 만들어 말로 고쳐보겠습니다! 마지막에는 그림 한 장을 붙여 크리스마스 4컷 포토부스도 만들어보겠습니다!</p>
+    <p class="lead">빈 폴더 하나를 코드 탭에서 열고, 계획부터 받아 본 다음 작은 앱 하나를 만들어 프롬프트로 고쳐보겠습니다! 마지막에는 그림 한 장을 붙여 크리스마스 4컷 포토부스도 만들어보겠습니다! 시간이 되면 마음에 드는 앱을 역설계해 내 앱으로 만드는 방법도 해보겠습니다!</p>
     <div class="actions">
       <a class="btn big primary" href="#s1">시작하기 ↓</a>
       <a class="btn big" href="index.html" data-nav>모듈 목록</a>
@@ -597,10 +638,10 @@ html[data-mode="present"] .only-detail-inline{display:none}
     <div class="blk">
       <p class="kw"><span class="hot">계획 모드</span>로 시작하기</p>
       <p class="brief">계획 모드에서는 Claude가 계획만 내놓고, 내가 승인한 뒤에 파일을 만들기 시작합니다.</p>
-      <div class="dg" data-steps data-auto="5200" role="group" aria-label="코드 탭에서 계획 모드로 첫 앱을 만드는 과정을 단순하게 그린 그림. 계획 모드로 바꾸고 부탁을 보내면 계획이 나오고, 말로 고친 뒤 승인하면 그때부터 폴더에 파일이 생기고 브라우저 창에 띄웁니다. 단계를 누르면 하나씩 켜집니다">
+      <div class="dg" data-steps data-auto="5200" role="group" aria-label="코드 탭에서 계획 모드로 첫 앱을 만드는 과정을 단순하게 그린 그림. 계획 모드로 바꾸고 부탁을 보내면 계획이 나오고, 프롬프트로 고친 뒤 승인하면 그때부터 폴더에 파일이 생기고 브라우저 창에 띄웁니다. 단계를 누르면 하나씩 켜집니다">
         <span class="dg-t">계획, 승인, 만들기 · 화면을 단순하게 그린 그림</span>
         <div class="dg-flow m2-phase">
-          <div class="dg-node" data-s="1 2 3 4"><svg class="ic"><use href="#i-list"/></svg><b>계획</b><small>읽고 말로 고칩니다</small></div>
+          <div class="dg-node" data-s="1 2 3 4"><svg class="ic"><use href="#i-list"/></svg><b>계획</b><small>읽고 프롬프트로 고칩니다</small></div>
           <div class="dg-wire" data-s="5"><i></i></div>
           <div class="dg-node" data-s="5"><svg class="ic"><use href="#i-check"/></svg><b>승인</b><small>내가 합니다</small></div>
           <div class="dg-wire" data-s="5 6"><i style="--dl:.8s"></i></div>
@@ -643,18 +684,18 @@ html[data-mode="present"] .only-detail-inline{display:none}
         <div class="dg-say">
           <p data-say="0"><b>계획부터 받고 만들기</b><span>아래 단계를 누르면 대화와 폴더가 단계마다 어떻게 달라지는지 보입니다. 승인하기 전까지 폴더는 비어 있습니다.</span></p>
           <p data-say="1"><b>계획 모드로</b><span>입력칸 아래 모드 단추를 눌러 [계획]을 고릅니다.</span></p>
-          <p data-say="2"><b>부탁 보내기</b><span>만들고 싶은 것을 말로 적어 보냅니다. 학생 이름 없이 번호만 씁니다.</span></p>
+          <p data-say="2"><b>부탁 보내기</b><span>만들고 싶은 것을 프롬프트로 적어 보냅니다. 학생 이름 없이 번호만 씁니다.</span></p>
           <p data-say="3"><b>계획 읽기</b><span>어떤 파일을 만들지, 화면에 무엇이 들어갈지가 적혀 나옵니다. 폴더에는 아직 아무 파일도 생기지 않았습니다.</span></p>
-          <p data-say="4"><b>말로 고치기</b><span>바꾸고 싶은 것을 말하면 고친 계획이 다시 나옵니다. 다 만든 뒤에 고치는 것보다 빠릅니다.</span></p>
+          <p data-say="4"><b>프롬프트로 고치기</b><span>바꾸고 싶은 것을 프롬프트로 보내면 고친 계획이 다시 나옵니다. 다 만든 뒤에 고치는 것보다 빠릅니다.</span></p>
           <p data-say="5"><b>승인하고 만들기</b><span>계획을 승인하면 파일을 만들기 시작합니다. 승인 창이 뜨면 무엇을 하려는지 읽고 허용합니다.</span></p>
           <p data-say="6"><b>브라우저 창에 띄우기</b><span>대화에 나온 index.html 경로를 누르거나 Ctrl+Shift+B 를 눌러 앱 안의 브라우저 창을 엽니다.</span></p>
         </div>
       </div>
       <ol class="steps" data-key="first">
         <li><input type="checkbox"><div><span class="what">모드를 계획으로 바꾸기</span><span class="how">입력칸 아래 모드 단추를 눌러 [계획](Plan)을 고릅니다.</span></div></li>
-        <li><input type="checkbox"><div><span class="what">만들고 싶은 것을 말로 적어 보내기</span><span class="how">아래 글을 복사해 보내도 되고, 학생 정보가 들어가지 않는 다른 도구를 적어도 됩니다.</span>
-          <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>우리 반 자리 뽑기 페이지를 만들고 싶어. 학생 번호 1번부터 28번까지를 무작위로 섞어서 6모둠으로 나눠 보여 주는 한 장짜리 HTML이면 돼. 학생 이름은 쓰지 않고 번호만 써. 만들기 전에 계획부터 보여 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
-        <li><input type="checkbox"><div><span class="what">계획을 읽고 고칠 곳 말하기</span><span class="how">그대로 좋으면 승인합니다. 바꾸고 싶으면 「모둠 수를 내가 바꿀 수 있게 해 줘」처럼 말로 고칩니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">만들고 싶은 것을 프롬프트로 적어 보내기</span><span class="how">아래 프롬프트를 복사해 보내도 되고, 학생 정보가 들어가지 않는 다른 도구를 적어도 됩니다.</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>우리 반 자리 뽑기 페이지를 만들고 싶어. 학생 번호 1번부터 28번까지를 무작위로 섞어서 6모둠으로 나눠 보여 주는 한 장짜리 HTML이면 돼. 학생 이름은 쓰지 않고 번호만 써. 만들기 전에 계획부터 보여 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">계획을 읽고 고칠 곳 프롬프트로 보내기</span><span class="how">그대로 좋으면 승인합니다. 바꾸고 싶으면 「모둠 수를 내가 바꿀 수 있게 해 줘」처럼 프롬프트로 고칩니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">파일이 만들어지는 것 지켜보기</span><span class="how">승인 창이 뜨면 무엇을 하려는지 읽고 허용합니다. 읽는 법은 모듈 3에서 다룹니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">만든 페이지를 브라우저 창에 띄우기</span><span class="how">대화에 나온 index.html 경로를 누르거나 Ctrl+Shift+B 를 눌러 앱 안의 브라우저 창을 엽니다.</span></div></li>
       </ol>
@@ -667,20 +708,20 @@ html[data-mode="present"] .only-detail-inline{display:none}
   </div>
 </section>
 
-<section class="step" id="s3" data-title="말로 고치기" data-min="5">
+<section class="step" id="s3" data-title="프롬프트로 고치기" data-min="5">
   <div class="wrap">
-    <div class="step-h"><span class="num">3</span><h2>말로 고치고, 되돌리기</h2><span class="min"><b>5</b>분</span></div>
-    <p class="goal">화면을 보면서 고칠 것 하나를 말로 부탁하고, 마음에 안 들면 되돌려보겠습니다!</p>
+    <div class="step-h"><span class="num">3</span><h2>프롬프트로 고치고, 되돌리기</h2><span class="min"><b>5</b>분</span></div>
+    <p class="goal">화면을 보면서 고칠 것 하나를 프롬프트로 부탁하고, 마음에 안 들면 되돌려보겠습니다!</p>
 
     <div class="blk">
-      <p class="kw">화면을 보고 <span class="hot">말로</span> 고치기</p>
-      <p class="brief">브라우저 창에 뜬 화면을 보면서 바꾸고 싶은 것을 한 번에 하나씩 말해보겠습니다!</p>
-      <div class="dg" role="img" aria-label="브라우저 창에서 화면 확인하기, 고칠 것 하나 말하기, Claude가 파일 고치기, 새로 고침하기가 한 번에 하나씩 돌고 도는 그림">
-        <span class="dg-t">화면 보고 말로 고치는 고리</span>
+      <p class="kw">화면을 보고 <span class="hot">프롬프트</span>로 고치기</p>
+      <p class="brief">브라우저 창에 뜬 화면을 보면서 바꾸고 싶은 것을 한 번에 하나씩 프롬프트로 보내보겠습니다!</p>
+      <div class="dg" role="img" aria-label="브라우저 창에서 화면 확인하기, 고칠 것 하나 프롬프트로 보내기, Claude가 파일 고치기, 새로 고침하기가 한 번에 하나씩 돌고 도는 그림">
+        <span class="dg-t">화면 보고 프롬프트로 고치는 고리</span>
         <div class="dg-loop dg-seq m2-loop" style="--n:4;--cyc:8s">
           <div class="dg-node" style="--i:0"><svg class="ic"><use href="#i-eye"/></svg><b>화면 확인</b><small>브라우저 창</small></div>
           <div class="dg-wire"><i style="--dl:1s"></i></div>
-          <div class="dg-node" style="--i:1"><svg class="ic"><use href="#i-chat"/></svg><b>고칠 것 하나 말하기</b><small>"모둠 이름을 내가 적게 해 줘"</small></div>
+          <div class="dg-node" style="--i:1"><svg class="ic"><use href="#i-chat"/></svg><b>고칠 것 하나 프롬프트로 보내기</b><small>"모둠 이름을 내가 적게 해 줘"</small></div>
           <div class="lv up"><i style="--dl:7s"></i></div>
           <div class="mid">한 번에<br>하나씩</div>
           <div class="lv"><i style="--dl:3s"></i></div>
@@ -690,8 +731,8 @@ html[data-mode="present"] .only-detail-inline{display:none}
         </div>
       </div>
       <ol class="steps" data-key="fix">
-        <li><input type="checkbox"><div><span class="what">고칠 것 하나 말하기</span>
-          <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>모둠 이름을 1모둠, 2모둠 대신 내가 직접 적을 수 있게 해 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">고칠 것 하나 프롬프트로 보내기</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>모둠 이름을 1모둠, 2모둠 대신 내가 직접 적을 수 있게 해 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
         <li><input type="checkbox"><div><span class="what">브라우저 창에서 달라졌는지 확인하기</span><span class="how">화면이 그대로면 브라우저 창의 새로 고침을 누릅니다.</span></div></li>
         <li><input type="checkbox"><div><span class="what">방금 바꾼 것 되돌리기</span><span class="how">「방금 바꾼 것 되돌려 줘」라고 말하거나 입력칸에 /rewind 를 적어 보냅니다.</span></div></li>
       </ol>
@@ -724,13 +765,13 @@ html[data-mode="present"] .only-detail-inline{display:none}
 
     <div class="blk">
       <p class="kw">방법 1 · 참고 <span class="hot">그림</span>을 같이 보내기</p>
-      <p class="brief">색과 배치를 말로 길게 적는 대신 참고 그림을 보내고, 그림에서 무엇을 가져올지만 적습니다.</p>
-      <div class="dg" role="img" aria-label="참고 그림과 보낼 말을 입력칸에 같이 넣어 보내면, 색 조합과 사진 칸 네 개 배치와 위아래 장식 위치는 가져오고 사진 칸 글자와 학교 이름 자리와 장식 그리는 법은 말한 대로 바꿔 포토부스 파일 하나를 만드는 흐름">
+      <p class="brief">색과 배치를 프롬프트에 길게 적는 대신 참고 그림을 보내고, 그림에서 무엇을 가져올지만 적습니다.</p>
+      <div class="dg" role="img" aria-label="참고 그림과 프롬프트를 입력칸에 같이 넣어 보내면, 색 조합과 사진 칸 네 개 배치와 위아래 장식 위치는 가져오고 사진 칸 글자와 학교 이름 자리와 장식 그리는 법은 말한 대로 바꿔 포토부스 파일 하나를 만드는 흐름">
         <span class="dg-t">참고 그림을 붙여 보내는 흐름</span>
         <div class="dg-flow">
           <div class="dg-node m2-att">
             <div class="m2-attbox"><img src="files/christmas-frame.png" alt="" width="600" height="1800" loading="lazy"><span aria-hidden="true"><i style="--lw:92%"></i><i style="--lw:74%"></i><i style="--lw:84%"></i><i style="--lw:58%"></i></span></div>
-            <b>그림 + 보낼 말</b><small>입력칸에 끌어다 놓고 보냄</small>
+            <b>그림 + 프롬프트</b><small>입력칸에 끌어다 놓고 보냄</small>
           </div>
           <div class="dg-wire"><i></i></div>
           <div class="dg-node m2-pick">
@@ -751,8 +792,8 @@ html[data-mode="present"] .only-detail-inline{display:none}
           <ol class="steps" data-key="booth">
             <li><input type="checkbox"><div><span class="what">프레임 예시 그림 내려받기</span><span class="how">위 단추를 누르면 내려받기 폴더에 저장됩니다.</span></div></li>
             <li><input type="checkbox"><div><span class="what">빈 폴더를 하나 더 만들어 새 세션으로 열기</span><span class="how">바탕 화면에 photobooth 폴더를 만들고, 왼쪽 사이드바의 [새 세션]에서 그 폴더를 고릅니다. 자리 뽑기와 파일이 섞이지 않습니다.</span></div></li>
-            <li><input type="checkbox"><div><span class="what">그림을 입력칸에 끌어다 놓고 아래 글 보내기</span><span class="how">이번에는 기본 모드 그대로 보내도 됩니다.</span>
-              <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>크리스마스 기념사진을 찍는 4컷 포토부스를 HTML 파일 하나로 만들어 줘.
+            <li><input type="checkbox"><div><span class="what">그림을 입력칸에 끌어다 놓고 아래 프롬프트 보내기</span><span class="how">이번에는 기본 모드 그대로 보내도 됩니다.</span>
+              <div class="say"><div class="txt"><span class="lbl">프롬프트</span>크리스마스 기념사진을 찍는 4컷 포토부스를 HTML 파일 하나로 만들어 줘.
 첨부한 그림은 프레임 디자인 참고용이야. 색 조합, 사진 칸 4개 배치, 위아래 장식 위치만 참고하고, 장식은 이미지 파일 없이 캔버스에 직접 그려 줘. 사진 칸 안의 「사진 1~4」 글자는 넣지 마.
 
 1. 웹캠 화면을 거울처럼 좌우 뒤집어서 크게 보여 줘.
@@ -762,7 +803,7 @@ html[data-mode="present"] .only-detail-inline{display:none}
 사진은 어디에도 올리지 말고 내 컴퓨터에만 저장되게 해 줘. 외부 라이브러리 없이, 카메라 권한이 없으면 한국어로 안내해 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
             <li><input type="checkbox"><div><span class="what">크롬이나 엣지에서 열어 4컷 찍어 보기</span><span class="how">파일 탐색기에서 photobooth 폴더의 index.html 을 두 번 누릅니다. 카메라 허용 창이 뜨면 [허용]을 누릅니다.</span></div></li>
             <li><input type="checkbox"><div><span class="what">하나만 더 고쳐 보기</span>
-              <div class="say"><div class="txt"><span class="lbl">Claude에게 보낼 말</span>화면에 눈이 계속 내리는 효과를 넣어 줘. 저장되는 사진에도 눈송이가 찍히게 해 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+              <div class="say"><div class="txt"><span class="lbl">프롬프트</span>화면에 눈이 계속 내리는 효과를 넣어 줘. 저장되는 사진에도 눈송이가 찍히게 해 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
           </ol>
         </div>
       </div>
@@ -803,9 +844,9 @@ html[data-mode="present"] .only-detail-inline{display:none}
           <ol class="steps" data-key="booth2">
             <li><input type="checkbox"><div><span class="what">칸이 뚫린 프레임 파일 내려받기</span><span class="how">파일 이름은 christmas-frame-cutout.png 입니다. 회색 바둑판으로 보이는 곳이 투명한 칸입니다.</span></div></li>
             <li><input type="checkbox"><div><span class="what">작업 폴더 열기</span><span class="how">파일은 옮기지 않아도 됩니다. 방법 1을 이미 한 폴더라면 photobooth2 폴더를 새로 만들어 새 세션으로 엽니다.</span></div></li>
-            <li><input type="checkbox"><div><span class="what">둘 중 하나로 보내기</span><span class="how">그림을 입력칸에 올리지 않습니다. 짧게 보내도 Claude가 내려받기 폴더에서 파일을 직접 찾습니다. 기능을 정확히 정하고 싶으면 자세히 보냅니다.</span>
-              <div class="say"><div class="txt"><span class="lbl">짧게 보내기</span>방금 내려받은 크리스마스 프레임 사진을 프레임으로 써서 4컷 포토부스 만들어 줘. 파일은 네가 알아서 찾아.</div><button class="btn copy" type="button">복사</button></div>
-              <div class="say"><div class="txt"><span class="lbl">자세히 보내기</span>내려받기 폴더에 있는 christmas-frame-cutout.png 를 이 폴더로 복사해서 프레임으로 그대로 쓰고, 크리스마스 4컷 포토부스를 HTML 파일 하나로 만들어 줘.
+            <li><input type="checkbox"><div><span class="what">둘 중 하나로 보내기</span><span class="how">그림을 입력칸에 올리지 않습니다. 짧은 프롬프트로도 Claude가 내려받기 폴더에서 파일을 직접 찾습니다. 기능을 정확히 정하고 싶으면 자세한 프롬프트를 보냅니다.</span>
+              <div class="say"><div class="txt"><span class="lbl">짧은 프롬프트</span>방금 내려받은 크리스마스 프레임 사진을 프레임으로 써서 4컷 포토부스 만들어 줘. 파일은 네가 알아서 찾아.</div><button class="btn copy" type="button">복사</button></div>
+              <div class="say"><div class="txt"><span class="lbl">자세한 프롬프트</span>내려받기 폴더에 있는 christmas-frame-cutout.png 를 이 폴더로 복사해서 프레임으로 그대로 쓰고, 크리스마스 4컷 포토부스를 HTML 파일 하나로 만들어 줘.
 프레임의 사진 칸 4개는 투명하게 뚫려 있어. 그림 파일을 열어 투명한 칸의 위치를 찾고, 사진을 칸보다 조금 크게 그려 프레임 아래에 깔아 줘.
 
 1. 웹캠 화면을 거울처럼 좌우 뒤집어서 크게 보여 줘.
@@ -818,8 +859,8 @@ HTML 파일을 두 번 눌러 열어도 저장이 되도록 프레임 그림은 
         </div>
       </div>
       <div class="detail">
-        <p>웹 채팅에서는 파일을 대화창에 올려야 Claude가 봅니다. 코드 탭의 Claude는 내 컴퓨터에 있는 파일을 직접 찾아 읽습니다. 「방금 받은 사진」 정도로만 말해도 내려받기 폴더를 뒤져 찾아냅니다. 다만 작업 폴더 밖의 파일은 열기 전에 승인 창으로 한 번 묻습니다. 학교 로고, 반 사진 틀, 학습지 양식 파일도 같은 방식으로 쓸 수 있습니다.</p>
-        <p>짧게 보내면 빠르지만, 카운트다운 시간이나 버튼 같은 것은 Claude가 알아서 정합니다. 나온 화면을 보고 마음에 안 드는 것만 말로 고치면 됩니다.</p>
+        <p>웹 채팅에서는 파일을 대화창에 올려야 Claude가 봅니다. 코드 탭의 Claude는 내 컴퓨터에 있는 파일을 직접 찾아 읽습니다. 「방금 받은 사진」 정도로만 적어도 내려받기 폴더를 뒤져 찾아냅니다. 다만 작업 폴더 밖의 파일은 열기 전에 승인 창으로 한 번 묻습니다. 학교 로고, 반 사진 틀, 학습지 양식 파일도 같은 방식으로 쓸 수 있습니다.</p>
+        <p>짧은 프롬프트는 빠르지만, 카운트다운 시간이나 버튼 같은 것은 Claude가 알아서 정합니다. 나온 화면을 보고 마음에 안 드는 것만 프롬프트로 고치면 됩니다.</p>
         <p>「프레임 그림은 HTML 안에 넣어 줘」를 적는 이유가 있습니다. 그림 파일을 따로 둔 채 HTML 을 두 번 눌러 열면, 화면에는 잘 나오는데 브라우저 보안 규칙 때문에 저장하기만 실패합니다. 그림을 HTML 안에 글자로 바꿔 넣으면 파일 하나로 저장까지 됩니다.</p>
         <p>방법 1은 Claude가 디자인을 새로 그려서 만들 때마다 조금씩 달라집니다. 방법 2는 내가 준 그림이 그대로 들어갑니다. 행사 디자인을 미리 정해 두었다면 방법 2가 맞습니다.</p>
       </div>
@@ -837,10 +878,243 @@ HTML 파일을 두 번 눌러 열어도 저장이 되도록 프레임 그림은 
         <div class="body">
           <p><b>저장하기를 눌러도 아무 일이 없으면</b> 「프레임 그림을 HTML 안에 넣어서 다시 만들어 줘」라고 보냅니다.</p>
           <p><b>사진이 칸에서 위아래로 밀려 있으면</b> 「사진이 칸에서 어긋나 있어. 그림 파일에서 투명한 칸 위치를 다시 재서 맞춰 줘」라고 보냅니다.</p>
-          <p><b>Claude가 파일을 못 찾는다고 하면</b> 「자세히 보내기」처럼 파일 이름을 적어 줍니다. 여러 번 내려받았다면 이름이 christmas-frame-cutout (1).png 처럼 바뀌어 있을 수 있습니다.</p>
+          <p><b>Claude가 파일을 못 찾는다고 하면</b> 「자세한 프롬프트」처럼 파일 이름을 적어 줍니다. 여러 번 내려받았다면 이름이 christmas-frame-cutout (1).png 처럼 바뀌어 있을 수 있습니다.</p>
         </div>
       </details>
-      <div class="cue">방법 하나만 골라 하기 · 빨리 끝낸 분은 다른 방법도 · 시간이 모자라면 방법 1의 「하나만 더 고쳐 보기」는 건너뜀 ·저장한 사진 한두 장을 앞 화면에 띄워 같이 보기</div>
+      <div class="cue">방법 하나만 골라 하기 · 빨리 끝낸 분은 다른 방법도 · 시간이 모자라면 방법 1의 「하나만 더 고쳐 보기」는 건너뜀 · 저장한 사진 한두 장을 앞 화면에 띄워 같이 보기</div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="s5" data-title="역설계" data-min="15">
+  <div class="wrap">
+    <div class="step-h"><span class="num">5</span><h2>마음에 드는 앱을 역설계해서 내 앱으로 만들기</h2><span class="min">더 해 보기</span></div>
+    <p class="goal">마음에 드는 디자인이나 화면 구조, 웹앱 기능을 Claude와 같이 뜯어보고, 설계서로 정리한 다음 내 앱으로 새로 만들어보겠습니다!</p>
+
+    <div class="blk">
+      <p class="kw"><span class="hot">역설계</span>의 네 걸음</p>
+      <p class="brief">남의 코드를 가져오는 일이 아닙니다. 화면과 동작을 보고 「무엇을 하는 앱인지」를 설계서로 적은 다음, 그 설계서로 내 앱을 새로 만듭니다.</p>
+      <div class="dg" role="img" aria-label="역설계의 네 걸음이 차례로 켜지는 그림. 화면 캡처나 주소로 관찰하고, 화면 영역과 기능과 누르는 순서를 설계서로 적고, 이름과 색과 그림을 내 것으로 바꾼 뒤, 설계서로 새로 만듭니다">
+        <span class="dg-t">관찰, 설계서, 바꾸기, 만들기</span>
+        <div class="dg-flow dg-seq m2-rev" style="--n:4;--cyc:10s">
+          <div class="dg-node" style="--i:0"><svg class="ic"><use href="#i-eye"/></svg><b>관찰</b><small>화면 캡처 · 주소 · 써 보기</small></div>
+          <div class="dg-wire"><i></i></div>
+          <div class="dg-node" style="--i:1"><svg class="ic"><use href="#i-list"/></svg><b>설계서</b><small>화면 영역 · 기능 · 누르는 순서</small></div>
+          <div class="dg-wire"><i style="--dl:.7s"></i></div>
+          <div class="dg-node" style="--i:2"><svg class="ic"><use href="#i-pencil"/></svg><b>내 것으로 바꾸기</b><small>이름 · 색 · 그림 · 글은 새로</small></div>
+          <div class="dg-wire"><i style="--dl:1.4s"></i></div>
+          <div class="dg-node" style="--i:3"><svg class="ic"><use href="#i-app"/></svg><b>만들기</b><small>설계서로 새로 짓기</small></div>
+        </div>
+        <p class="dg-cap">Claude는 원래 앱의 코드를 보지 않고도 화면과 동작만으로 설계서를 씁니다. 설계서를 한 번 거치면 원본을 그대로 베끼지 않게 됩니다.</p>
+      </div>
+      <div class="detail">
+        <p>역설계는 완성된 물건을 거꾸로 뜯어 보며 어떻게 만들었는지 알아내는 일입니다. 웹앱에서는 「이 화면은 어떤 칸으로 나뉘고, 무엇을 누르면 무엇이 되는가」를 적는 것부터 시작합니다.</p>
+        <p>처음부터 「이거랑 똑같이 만들어 줘」라고 하면 Claude가 원본의 글자와 디자인까지 따라 하려고 합니다. 설계서를 먼저 받고, 설계서에서 바꿀 것을 정한 뒤에 만들게 하면 결과가 내 앱이 됩니다.</p>
+        <p>설계서는 파일로 남겨 둡니다. 나중에 「설계서 3번 기능만 고쳐 줘」처럼 번호로 부탁할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <p class="kw">앱 안 <span class="hot">브라우저 창</span> 준비하기</p>
+      <p class="brief">웹 주소로 역설계하려면 Claude가 앱 안의 브라우저 창을 쓸 수 있어야 합니다. 설정 하나를 확인하고, 창을 띄우고, 주소 하나로 시험해보겠습니다!</p>
+      <div class="dg" data-steps data-auto="4600" role="group" aria-label="Claude 앱에서 앱 안 브라우저 창을 준비하는 과정을 단순하게 그린 그림. 설정에서 Browser tools 를 켜고, Ctrl+Shift+B 로 브라우저 창을 열고, 주소를 넣은 프롬프트를 보내고, 사이트를 열어도 되는지 묻는 창에서 허용하면, 브라우저 창에 페이지가 열리고 Claude가 둘러봅니다. 단계를 누르면 하나씩 켜집니다">
+        <span class="dg-t">설정, 창 열기, 시험, 허용 · 화면을 단순하게 그린 그림</span>
+        <div class="m2-bset">
+          <div class="m2-set">
+            <span class="t">설정</span>
+            <span class="row" data-s="1"><b>Browser tools</b><span class="m2-tg on" aria-hidden="true"></span></span>
+            <span class="row"><i style="--lw:70%"></i><span class="m2-tg" aria-hidden="true"></span></span>
+            <span class="row"><i style="--lw:52%"></i><span class="m2-tg on" aria-hidden="true"></span></span>
+            <span class="row"><i style="--lw:64%"></i><span class="m2-tg" aria-hidden="true"></span></span>
+          </div>
+          <div class="m2-chat">
+            <span class="t">대화</span>
+            <div class="m2-msg" data-show="3 4 5" data-s="3">연수 페이지 주소를 브라우저 창으로 열고, 모듈 제목만 읽어 줘.</div>
+            <div class="m2-ask" data-show="4 5" data-s="4"><b>사이트를 열어도 될까요?</b><span class="f">scienceisjo.github.io</span><span class="m2-opt"><span class="on">허용</span><span>거절</span></span></div>
+            <div class="m2-pl" data-show="5" data-s="5"><b>Claude</b><span>모듈 여덟 개의 제목을 읽었습니다.</span></div>
+            <div class="m2-in"><em>입력칸</em><i style="--lw:46%"></i></div>
+          </div>
+          <div class="m2-pane" data-s="2 5">
+            <div class="bar"><svg class="ic"><use href="#i-globe"/></svg>브라우저 창<span>scienceisjo.github.io/…</span></div>
+            <span class="emp pre" data-show="1">아직 닫혀 있습니다</span>
+            <span class="emp pre" data-show="2 3 4">Ctrl+Shift+B 로 열린 빈 창</span>
+            <div class="m2-pg" data-show="5"><i class="h"></i><i style="--lw:86%"></i><i class="c"></i><i class="c"></i><i class="c"></i><svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7-6 1.8L10.5 18z"/></svg></div>
+          </div>
+        </div>
+        <div class="dg-say">
+          <p data-say="0"><b>앱 안의 브라우저 창 준비</b><span>아래 단계를 누르면 무엇을 어디서 켜는지 하나씩 보입니다.</span></p>
+          <p data-say="1"><b>Browser tools 확인</b><span>왼쪽 아래 이름을 눌러 [설정]을 열고, Browser tools 가 켜져 있는지 봅니다. 꺼져 있으면 켭니다.</span></p>
+          <p data-say="2"><b>브라우저 창 열기</b><span>Ctrl+Shift+B(맥은 Cmd+Shift+B)를 누르거나, 오른쪽 패널의 지구본 단추를 누릅니다.</span></p>
+          <p data-say="3"><b>주소로 시험하기</b><span>연수 페이지 주소를 넣은 짧은 프롬프트를 보냅니다.</span></p>
+          <p data-say="4"><b>허용하기</b><span>Claude가 사이트를 열어도 되는지 물으면, 내가 보낸 주소가 맞는지 보고 허용합니다.</span></p>
+          <p data-say="5"><b>페이지 열림</b><span>브라우저 창에 페이지가 뜨고, Claude가 화면을 읽고 눌러 봅니다.</span></p>
+        </div>
+      </div>
+      <ol class="steps" data-key="rev-br">
+        <li><input type="checkbox"><div><span class="what">설정에서 Browser tools 가 켜져 있는지 보기</span><span class="how">왼쪽 아래 이름을 눌러 [설정]을 엽니다. 앱 버전에 따라 [Code]나 [Claude Code] 화면에 있습니다. 꺼져 있었다면 켠 뒤 새 세션을 열어 시작합니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">브라우저 창 띄워 두기</span><span class="how">Ctrl+Shift+B(맥은 Cmd+Shift+B)를 누릅니다. 오른쪽 패널에 다른 것이 떠 있으면 그것을 닫고 지구본 단추를 누릅니다. 창을 띄워 두면 Claude가 페이지를 여는 모습을 같이 볼 수 있습니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">주소 하나로 시험하기</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>https://scienceisjo.github.io/growing-teachers/haeseong-claude/ 을 브라우저 창으로 열고, 화면에 보이는 모듈 제목만 읽어 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">허용 창 읽고 허용하기</span><span class="how">사이트를 열어도 되는지 묻는 창이 뜨면, 주소가 내가 보낸 것과 같은지 보고 허용합니다. 한 번만 허용할지 고를 수 있으면 연습에서는 한 번만 허용합니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">브라우저 창에 페이지가 뜨는지 보기</span><span class="how">Claude가 모듈 제목을 읽어 오면 준비가 끝났습니다.</span></div></li>
+      </ol>
+      <div class="detail">
+        <p>앱 안의 브라우저 창은 내 크롬과 따로 움직입니다. 크롬에 로그인해 둔 사이트도 이 창에서는 로그인되어 있지 않습니다(모듈 5에서 다룹니다). 그래서 누구나 볼 수 있는 공개 페이지를 역설계하기에 알맞습니다.</p>
+        <p>이 창에서 한 로그인은 Claude 앱 안에 저장됩니다. 여럿이 같이 쓰는 연수장 컴퓨터에서 이 창으로 어딘가에 로그인했다면, 끝날 때 로그아웃합니다.</p>
+        <p>Browser tools 가 켜져 있으면 Claude가 만든 페이지를 이 창에 직접 띄워 확인하는 것도 됩니다. 2단계에서 Ctrl+Shift+B 로 띄운 창이 이 창입니다.</p>
+      </div>
+      <details class="stuck">
+        <summary>브라우저 창으로 열지 못할 때</summary>
+        <div class="body">
+          <p><b>Claude가 브라우저를 쓸 수 없다고 하면</b> 설정에서 Browser tools 가 켜져 있는지 보고, 켰다면 새 세션을 열어 다시 보냅니다.</p>
+          <p><b>설정에 Browser tools 가 보이지 않으면</b> Claude 앱이 옛 버전일 수 있습니다. 앱을 새로 고쳐 깔거나, 이번에는 화면 캡처로 역설계합니다.</p>
+          <p><b>사이트가 열리지 않으면</b> 학교 망에서 막힌 사이트이거나 로그인이 필요한 페이지일 수 있습니다. 연수 페이지 주소로 먼저 시험해 보고, 그래도 안 되면 화면 캡처로 바꿉니다.</p>
+          <p><b>창이 안 보이는데 Claude는 열었다고 하면</b> 오른쪽 패널에 다른 것이 떠 있는 것입니다. Ctrl+Shift+B 를 누르면 브라우저 창이 다시 보입니다.</p>
+        </div>
+      </details>
+      <div class="cue">앞 화면에서 Ctrl+Shift+B 로 창을 먼저 띄워 보여 주기 · 모두 4번 허용까지 마쳤는지 손 들어 확인</div>
+    </div>
+
+    <div class="blk">
+      <p class="kw">역설계 재료 <span class="hot">세 가지</span></p>
+      <p class="brief">화면 캡처, 웹 주소, 기능 설명 가운데 가진 것 하나로 시작합니다.</p>
+      <div class="dg m2-src" role="group" aria-label="역설계 재료 세 가지를 바꿔 보는 그림. 화면 캡처를 붙여 보내거나, 웹 주소를 주면 Claude가 브라우저 창으로 열어 눌러 보거나, 본 기능을 글로 적어 보내면 Claude가 설계서 파일로 정리합니다">
+        <div class="dg-tabs"><button type="button" data-v="shot" aria-pressed="true">화면 캡처</button><button type="button" data-v="url" aria-pressed="false">웹 주소</button><button type="button" data-v="feat" aria-pressed="false">기능 하나 설명</button></div>
+        <div data-view="shot">
+          <div class="dg-flow">
+            <div class="dg-node"><div class="m2-shot" aria-hidden="true"><i class="h"></i><i></i><i style="--lw:64%"></i><i class="b"></i></div><b>캡처 + 프롬프트</b><small>입력칸에 끌어다 놓기</small></div>
+            <div class="dg-wire"><i></i></div>
+            <div class="dg-node on"><svg class="ic"><use href="#i-ai"/></svg><b>Claude가 뜯어보기</b><small>칸 나누기 · 단추 · 글자 크기</small></div>
+            <div class="dg-wire"><i style="--dl:.9s"></i></div>
+            <div class="dg-node"><svg class="ic"><use href="#i-file"/></svg><b>설계서.md</b><small>이 폴더에 저장</small></div>
+          </div>
+        </div>
+        <div data-view="url">
+          <div class="dg-win">
+            <div class="bar"><span class="url">https://… 마음에 드는 페이지</span></div>
+            <div class="body">
+              <span class="act"><svg class="ic"><use href="#i-eye"/></svg>화면 둘러보기</span>
+              <span class="act"><svg class="ic"><use href="#i-cursor"/></svg>단추 눌러 보기</span>
+              <span class="act"><svg class="ic"><use href="#i-list"/></svg>기능 적기</span>
+              <svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7-6 1.8L10.5 18z"/></svg>
+            </div>
+          </div>
+          <p class="dg-cap">코드 탭의 Claude는 앱 안의 브라우저 창으로 페이지를 직접 열고, 눌러 보면서 설계서를 씁니다.</p>
+        </div>
+        <div data-view="feat">
+          <div class="dg-flow">
+            <div class="dg-node"><svg class="ic"><use href="#i-chat"/></svg><b>본 기능을 글로 적기</b><small>"남은 시간이 원 모양으로 줄어드는 타이머"</small></div>
+            <div class="dg-wire"><i></i></div>
+            <div class="dg-node on"><svg class="ic"><use href="#i-ai"/></svg><b>기능만 떼어 정리</b><small>동작 · 조건 · 화면</small></div>
+            <div class="dg-wire"><i style="--dl:.9s"></i></div>
+            <div class="dg-node"><svg class="ic"><use href="#i-file"/></svg><b>설계서.md</b><small>기능 하나짜리</small></div>
+          </div>
+        </div>
+        <div class="m2-spec">
+          <span class="dg-t">설계서에 들어가는 것 · 예시</span>
+          <table class="dg-tbl" style="--cyc:10s">
+            <tr><th>항목</th><th>적는 내용</th></tr>
+            <tr class="new" style="--dl:0s"><td>화면 영역</td><td>위 제목 줄, 왼쪽 목록, 가운데 작업 칸</td></tr>
+            <tr class="new" style="--dl:.6s"><td>기능</td><td>카드 붙이기, 색 바꾸기, 지우기</td></tr>
+            <tr class="new" style="--dl:1.2s"><td>누르는 순서</td><td>「+」 → 글 쓰기 → 붙이기</td></tr>
+            <tr class="new" style="--dl:1.8s"><td>저장 위치</td><td>내 컴퓨터(브라우저)인지, 서버인지</td></tr>
+            <tr class="new" style="--dl:2.4s"><td>가져오지 않을 것</td><td>앱 이름, 로고, 그림, 화면 문구</td></tr>
+          </table>
+        </div>
+      </div>
+      <ol class="steps" data-key="rev1">
+        <li><input type="checkbox"><div><span class="what">마음에 드는 앱 하나 고르기</span><span class="how">자주 쓰는 웹앱, 다른 선생님이 만든 페이지, 오늘 본 연수 페이지 무엇이든 됩니다. 학생 정보가 보이는 화면은 고르지 않습니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">빈 폴더를 만들어 새 세션으로 열기</span><span class="how">바탕 화면에 reverse 폴더를 만들고 [새 세션]에서 고릅니다. 설계서와 새 앱이 이 폴더에 생깁니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">가진 재료에 맞는 프롬프트 보내기</span><span class="how">화면 캡처는 입력칸에 끌어다 놓고 보냅니다. 처음 화면과 단추를 누른 뒤 화면을 두세 장 같이 보내면 누르는 순서까지 잘 잡힙니다.</span>
+          <div class="say"><div class="txt"><span class="lbl">화면 캡처로 · 프롬프트</span>첨부한 화면은 내가 자주 쓰는 웹앱이야. 이 화면을 역설계해서 설계서.md 로 이 폴더에 저장해 줘.
+① 화면이 어떤 영역으로 나뉘는지
+② 영역마다 어떤 기능이 있는지
+③ 사용자가 무엇을 어떤 순서로 누르는지
+④ 데이터가 어디에 저장될 것 같은지
+아직 코드는 만들지 마. 원래 앱의 이름, 로고, 그림, 화면 문구는 설계서에 옮기지 마.</div><button class="btn copy" type="button">복사</button></div>
+          <div class="say"><div class="txt"><span class="lbl">웹 주소로 · 프롬프트</span>아래 주소의 페이지를 브라우저 창으로 열어서 둘러보고, 단추도 눌러 보면서 역설계해 줘. 화면 영역, 기능, 누르는 순서, 데이터 저장 위치를 설계서.md 로 이 폴더에 저장해 줘. 원래 페이지의 코드와 글은 옮기지 말고, 로그인이 필요한 화면은 열지 마.
+주소: (여기에 붙여 넣기)</div><button class="btn copy" type="button">복사</button></div>
+          <div class="say"><div class="txt"><span class="lbl">기능 하나로 · 프롬프트</span>다른 앱에서 본 기능이 있어. 남은 시간이 원 모양으로 줄어들고, 1분 남으면 색이 바뀌고, 끝나면 소리가 나는 수업 타이머야. 이 기능만 떼어서 어떻게 움직이는지 설계서.md 로 정리해 줘. 아직 만들지는 마.</div><button class="btn copy" type="button">복사</button></div>
+          <div class="say"><div class="txt"><span class="lbl">디자인만 가져올 때 · 프롬프트</span>첨부한 화면에서 기능은 빼고 디자인 규칙만 뽑아 줘. 색 조합, 여백, 글자 크기 비율, 단추 모양, 모서리 둥글기를 디자인규칙.md 로 정리해 줘. 로고와 그림은 넣지 마.</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">설계서 읽고 바꿀 것 프롬프트로 보내기</span><span class="how">「색은 학교 색인 남색으로」, 「4번 기능은 빼 줘」, 「학생은 번호만 쓰게 해 줘」처럼 고칩니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">설계서로 새로 만들기</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>설계서.md 를 바탕으로 우리 학교에서 쓸 새 앱을 HTML 파일 하나로 만들어 줘. 이름, 색, 그림, 화면 문구는 새로 정하고, 원래 앱과 헷갈리지 않게 만들어 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+      </ol>
+      <div class="detail">
+        <p>웹 주소를 주면 Claude가 앱 안의 브라우저 창으로 페이지를 열어 둘러보고 단추도 눌러 봅니다. 사이트를 여는 일이라 허용할지 묻는 창이 뜰 수 있습니다. 로그인해야 보이는 화면은 학생 정보가 섞이기 쉬워서 재료로 쓰지 않습니다.</p>
+        <p>디자인만 마음에 들 때는 기능은 빼고 디자인 규칙만 뽑습니다. 그 규칙 파일을 폴더에 두고 「디자인규칙.md 대로 만들어 줘」라고 하면, 다른 앱을 만들 때도 같은 분위기를 이어 쓸 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <p class="kw">이 <span class="hot">연수 페이지</span>로 해 보기</p>
+      <p class="brief">제가 만든 이 페이지는 오늘 역설계 연습 재료로 쓰셔도 됩니다. 단계, 체크칸, 복사 단추가 있는 이 페이지를 우리 학교 행사 안내 페이지로 바꿔보겠습니다!</p>
+      <div class="dg" role="img" aria-label="이 연수 페이지를 역설계해 설계서를 받고, 그 설계서로 색과 글과 쓰임이 다른 학교 행사 안내 페이지를 만드는 흐름">
+        <span class="dg-t">같은 구조, 다른 페이지</span>
+        <div class="dg-flow m2-cmp">
+          <div class="dg-node"><div class="dg-mock" aria-hidden="true"><i class="t"></i><i class="l"></i><i class="s"></i><i class="sl"></i><i class="bt"></i></div><b>이 연수 페이지</b><small>단계 · 체크칸 · 복사 단추</small></div>
+          <div class="dg-wire"><i></i></div>
+          <div class="dg-node on"><div class="dg-code tick" style="--cyc:8s" aria-hidden="true"><span class="hd">설계서.md</span><span class="ln" style="--lw:70%"></span><span class="ln hl" style="--lw:86%"></span><span class="ln" style="--lw:58%"></span><span class="ln" style="--lw:78%"></span><span class="ln" style="--lw:50%"></span></div><b>설계서</b><small>구조와 기능만</small></div>
+          <div class="dg-wire"><i style="--dl:.9s"></i></div>
+          <div class="dg-node ok"><div class="dg-mock" aria-hidden="true" style="--mb:#23395d;--mc:#23395d;--mr:6px"><i class="t"></i><i class="s"></i><i class="l"></i><i class="l"></i><i class="bt"></i></div><b>우리 학교 행사 안내</b><small>새 이름 · 새 색 · 새 글</small></div>
+        </div>
+        <p class="dg-cap">구조가 같아도 글과 색과 쓰임이 다르면 새 페이지입니다.</p>
+      </div>
+      <ol class="steps" data-key="rev2">
+        <li><input type="checkbox"><div><span class="what">빈 폴더를 만들어 새 세션으로 열기</span><span class="how">바탕 화면에 reverse-practice 폴더를 만들어 엽니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">이 페이지를 역설계해 달라고 보내기</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>https://scienceisjo.github.io/growing-teachers/haeseong-claude/m2.html 을 브라우저 창으로 열어서 역설계해 줘. 단계가 나뉘는 방식, 체크칸, 복사 단추, 접었다 펴는 칸이 어떻게 움직이는지 설계서.md 로 정리해 줘. 아직 만들지는 마.</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">설계서를 읽어 보기</span><span class="how">내가 몰랐던 기능이 적혀 있는지 봅니다. 체크칸 상태가 어디에 저장되는지도 적혀 있을 것입니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">설계서로 다른 페이지 만들기</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>설계서.md 의 구조를 바탕으로 우리 학교 크리스마스 행사 안내 페이지를 HTML 파일 하나로 만들어 줘. 단계 대신 시간 순서로 나누고, 체크칸은 준비물 확인용으로 써 줘. 색과 글은 새로 정해 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">원본과 나란히 놓고 비교하기</span><span class="how">무엇이 같고 무엇이 달라졌는지 봅니다.</span></div></li>
+      </ol>
+      <div class="cue">설계서가 나오면 한 분 것을 앞 화면에 띄워 같이 읽기 · 「내가 몰랐던 기능」 하나씩 말해 보기</div>
+    </div>
+
+    <div class="blk">
+      <p class="kw">역설계와 <span class="hot">저작권</span></p>
+      <p class="brief">저작권은 표현을 지키고, 아이디어는 지키지 않습니다. 기능과 구조는 참고해도 되지만, 코드와 그림과 글은 새로 만들어야 합니다.</p>
+      <div class="dg" role="img" aria-label="마음에 드는 앱에서 기능 아이디어와 화면 나누는 방식과 누르는 순서와 흔한 배치는 가져오고, 소스 코드와 그림과 아이콘과 로고와 앱 이름과 화면 문구와 한눈에 그 앱으로 보이는 디자인은 걸러 낸 뒤 내 앱을 만드는 그림">
+        <span class="dg-t">가져올 것과 거를 것</span>
+        <div class="dg-flow">
+          <div class="dg-node"><svg class="ic"><use href="#i-app"/></svg><b>마음에 드는 앱</b><small>남이 만든 것</small></div>
+          <div class="dg-wire"><i></i></div>
+          <div class="dg-node m2-pick">
+            <div><b>가져와도 되는 것</b><span class="dg-chip ok" style="--i:0">기능 아이디어</span><span class="dg-chip ok" style="--i:1">화면 나누는 방식</span><span class="dg-chip ok" style="--i:2">누르는 순서</span><span class="dg-chip ok" style="--i:3">흔한 배치 (위 제목, 아래 단추)</span></div>
+            <div><b>그대로 가져오면 안 되는 것</b><span class="dg-chip bad" style="--i:4">소스 코드</span><span class="dg-chip bad" style="--i:5">그림 · 아이콘 · 사진</span><span class="dg-chip bad" style="--i:6">로고 · 앱 이름</span><span class="dg-chip bad" style="--i:7">화면 문구 · 안내 글</span><span class="dg-chip bad" style="--i:8">한눈에 그 앱으로 보이는 디자인</span></div>
+          </div>
+          <div class="dg-wire"><i style="--dl:.9s"></i></div>
+          <div class="dg-node ok"><svg class="ic"><use href="#i-check"/></svg><b>내 앱</b><small>새 이름 · 새 그림 · 새 글</small></div>
+        </div>
+        <p class="dg-cap">「카드를 벽에 붙이는 앱」이라는 아이디어는 누구나 만들 수 있습니다. 그 앱의 코드, 그림, 글은 만든 사람의 것입니다.</p>
+      </div>
+      <div class="tw"><table class="m2-cr">
+        <tr><th>무엇</th><th>역설계할 때</th><th>대신 이렇게</th></tr>
+        <tr><td>기능 아이디어<br>(타이머, 카드 벽, 4컷 사진)</td><td>가져와도 됩니다</td><td>아이디어는 저작권으로 보호하지 않습니다.</td></tr>
+        <tr><td>화면 나누는 방식, 흔한 배치</td><td>참고해도 됩니다</td><td>색, 그림, 글까지 같아서 한눈에 그 앱으로 보이면 안 됩니다.</td></tr>
+        <tr><td>소스 코드</td><td>안 됩니다</td><td>개발자 도구로 코드를 복사해 오지 않습니다. 오픈 소스는 라이선스 조건(출처와 라이선스 문구 남기기 등)을 지킵니다.</td></tr>
+        <tr><td>그림, 아이콘, 사진, 캐릭터</td><td>안 됩니다</td><td>Claude에게 새로 그리게 하거나, 이용 조건이 분명한 무료 자료를 씁니다.</td></tr>
+        <tr><td>로고, 앱 이름</td><td>안 됩니다</td><td>상표 문제도 걸립니다. 헷갈리는 비슷한 이름도 피합니다.</td></tr>
+        <tr><td>화면 문구, 안내 글</td><td>그대로는 안 됩니다</td><td>내 말로 새로 씁니다.</td></tr>
+        <tr><td>글꼴</td><td>확인이 필요합니다</td><td>무료 글꼴도 쓸 수 있는 범위가 정해져 있습니다. 웹 페이지에 넣어도 되는지 봅니다.</td></tr>
+      </table></div>
+      <p class="note warn">Claude가 만들어 준 것이라도 원본과 거의 같다면, 책임은 그것을 공개한 사람에게 돌아옵니다. 「○○랑 똑같이 만들어 줘」 대신 「○○의 이 기능을 참고해서 우리 반에 맞게 만들어 줘」라고 부탁합니다.</p>
+      <div class="say"><div class="txt"><span class="lbl">다 만든 뒤 점검 · 프롬프트</span>이 폴더의 앱에서 원래 앱의 코드, 그림, 로고, 이름, 화면 문구를 그대로 가져온 곳이 있는지 점검해 줘. 있으면 목록으로 보여 주고 새로 만든 것으로 바꿔 줘. 오픈 소스나 무료 자료를 쓴 곳이 있으면 출처와 라이선스를 페이지 아래에 적어 줘.</div><button class="btn copy" type="button">복사</button></div>
+      <div class="detail">
+        <p>수업 시간에 화면을 잠깐 보여 주는 것과, 만든 앱을 공개 주소로 올려 여러 사람이 쓰게 하는 것은 다릅니다. 모듈 6에서 공개 주소로 내보내기 전에 위 표를 한 번 더 봅니다.</p>
+        <p>서비스마다 이용약관이 다릅니다. 화면을 자동으로 긁어 가는 것을 막아 둔 서비스가 많아서, 주소로 역설계할 때는 공개된 페이지 한두 장만 열게 합니다.</p>
+        <p>이 안내는 법률 자문이 아닙니다. 학교 이름으로 널리 배포할 앱이라면 교육청이나 학교의 저작권 안내를 같이 확인합니다.</p>
+      </div>
+      <details class="stuck">
+        <summary>역설계하다 막힐 때</summary>
+        <div class="body">
+          <p><b>Claude가 원본을 그대로 옮길 수 없다고 하면</b> 정상입니다. 설계서로 돌아가 「기능만 정리해 줘」라고 다시 부탁합니다.</p>
+          <p><b>설계서가 너무 길게 나오면</b> 「설계서를 한 화면에 들어오게 열 줄로 줄여 줘」라고 보냅니다.</p>
+          <p><b>주소를 열지 못하면</b> 먼저 위 「앱 안 브라우저 창 준비하기」를 따라 Browser tools 와 허용 창을 확인합니다. 그래도 안 되면 로그인이 필요하거나 자동 접속을 막은 사이트일 수 있으니 화면 캡처로 바꿔 보냅니다.</p>
+          <p><b>만든 앱이 원본과 너무 닮았으면</b> 위 「다 만든 뒤 점검」 프롬프트를 보내고, 색과 이름부터 바꿉니다.</p>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -849,7 +1123,7 @@ HTML 파일을 두 번 눌러 열어도 저장이 되도록 프레임 그림은 
 
 <nav class="modnav wrap" aria-label="모듈 이동"><a class="btn" href="m1.html" data-nav>← 모듈 1 웹 채팅과 코드 탭</a><a class="mid" href="index.html" data-nav>모듈 목록</a><a class="btn primary" href="m3.html" data-nav>모듈 3 권한 →</a></nav>
 
-<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-14</span></footer>
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;">최종 업데이트: 2026-12-14</span></footer>
 
 <div class="follow-bar" id="followBar" hidden><span id="followMsg"></span><button id="followGo">그리로 가기</button></div>
 
