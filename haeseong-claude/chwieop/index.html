@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>취업역량 관리 · 특강 참여 기록에서 생기부 문구까지 (가상 페이지)</title>
+<meta name="description" content="연수용 가상 페이지입니다. 특강 참여 기록을 적어 두면 생기부 진로활동 문구 초안과 메신저 안내 글을 만들어 줍니다. 적은 내용은 이 브라우저에만 저장됩니다.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --ink:#16191d; --sub:#5b6570; --faint:#8a939d; --line:#e4e7eb; --soft:#f5f7f9; --bg:#fff;
+  --blue:#0b63ce; --blue-ink:#0a4ea3; --blue-soft:#e8f1fd; --blue-t:#0a3f86;
+  --red:#c4302b; --red-soft:#fdecea; --warn:#8a5a00; --warn-soft:#fff5dc; --green:#0f8a66; --green-soft:#e3f5ef; --green-t:#075a43;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:18px 0 12px}
+.brand h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.brand h1 small{font-size:13px;font-weight:600;color:var(--sub);margin-left:8px;letter-spacing:0}
+.brand p{font-size:13px;color:var(--sub)}
+.acts{display:flex;gap:8px;align-items:center;position:relative;margin-left:auto}
+.btn{height:36px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:var(--blue-ink)}
+.btn.danger{color:var(--red)}
+.btn.sm{height:30px;padding:0 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.pop{position:absolute;right:0;top:42px;z-index:30;width:300px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 28px rgba(16,24,40,.12)}
+.pop .mi{display:block;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:8px}
+.pop .mi:hover{background:var(--soft)}
+.pop .mi b{display:block;font-size:14px;font-weight:600}
+.pop .mi span{display:block;font-size:12px;color:var(--sub)}
+.pop .mi.danger b{color:var(--red)}
+.pop hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+
+.banner{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;background:var(--blue-soft);color:var(--blue-t);border-radius:var(--r);padding:10px 14px;font-size:14px;margin-bottom:12px}
+.banner p{flex:1 1 320px}
+.banner .btn{height:32px;font-size:13px;border-color:transparent}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto;overflow-y:hidden;padding-bottom:1px}
+.tabs button{border:0;background:transparent;padding:10px 14px;font-size:15px;font-weight:600;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.stat span{display:block;font-size:13px;color:var(--sub)}
+.stat b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat b small{font-size:14px;font-weight:600;color:var(--sub);margin-left:4px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.bar .sp{flex:1}
+.seg{display:inline-flex;background:var(--soft);padding:3px;border-radius:8px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:6px;height:30px;padding:0 12px;font-size:13px;font-weight:600;color:var(--sub)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.hint{font-size:13px;color:var(--sub)}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table.mx{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:0;text-align:center;vertical-align:middle}
+.mx tbody tr:last-child th,.mx tbody tr:last-child td{border-bottom:0}
+.mx thead th{background:var(--soft);font-weight:600;font-size:13px;vertical-align:bottom}
+.mx th.st{position:sticky;left:0;z-index:2;background:#fff;text-align:left;padding:8px 12px;min-width:168px;border-right:1px solid var(--line);font-weight:400}
+.mx thead th.st{background:var(--soft);font-weight:600}
+.mx th.st b{display:block;font-weight:600}
+.mx th.st span{display:block;font-size:12px;color:var(--sub)}
+.mx .lh{display:block;width:100%;min-width:104px;border:0;background:transparent;padding:8px 6px;text-align:center}
+.mx .lh:hover{background:#eceff2}
+.mx .lh .d{display:block;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.mx .lh b{display:block;font-size:13px;font-weight:600;line-height:1.3;margin:2px 0}
+.mx .lh .n{display:block;font-size:12px;color:var(--sub)}
+.mx .lh .soon{display:inline-block;font-size:11px;font-weight:700;color:var(--blue-t);background:var(--blue-soft);border-radius:4px;padding:0 5px}
+.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:46px;border:0;background:transparent}
+.cell:hover{background:var(--soft)}
+.cell i{width:12px;height:12px;border-radius:50%;border:1.5px solid #cfd5db}
+.cell.on i{background:var(--blue);border-color:var(--blue)}
+.cell em{font-style:normal;font-size:11px;line-height:1;color:var(--blue-t);font-weight:600}
+.mx td.num{font-variant-numeric:tabular-nums;font-weight:600;padding:0 10px}
+.mx td.stc{padding:0 10px}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:var(--sub);white-space:nowrap}
+button.chip:hover{background:var(--soft)}
+.chip.s1{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.chip.s2{background:var(--green-soft);border-color:transparent;color:var(--green-t)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:8px;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid #cfd5db;margin-right:4px;vertical-align:-1px}
+.legend i.on{background:var(--blue);border-color:var(--blue)}
+
+.two{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+.list{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;max-height:calc(100vh - 150px);overflow-y:auto}
+.li{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);background:#fff;padding:9px 12px;text-align:left}
+.li:last-child{border-bottom:0}
+.li:hover{background:var(--soft)}
+.li[aria-current="true"]{background:var(--blue-soft)}
+.li .nm{flex:1;min-width:0}
+.li .nm b{display:block;font-weight:600}
+.li .nm span{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pane{border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.pane h2{font-size:18px;font-weight:700}
+.pane h2 small{font-size:13px;font-weight:400;color:var(--sub);margin-left:8px}
+.pane h3{font-size:14px;font-weight:700;margin:16px 0 6px}
+.pick{display:grid;gap:6px}
+.pick label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+.pick label:has(input:checked){border-color:var(--blue);background:#f7faff}
+.pick input{margin-top:3px;width:16px;height:16px;accent-color:var(--blue)}
+.pick b{font-weight:600}
+.pick small{display:block;font-size:13px;color:var(--sub)}
+.pick .tg{font-size:12px;color:var(--blue-t);font-weight:600}
+textarea,input[type=text],input[type=date],input[type=time],input[type=password],input[type=url],input[type=number],select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+textarea{resize:vertical;line-height:1.6;display:block}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--blue);outline-offset:-1px}
+.meter{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--blue);border-radius:3px}
+.meter.over i{background:var(--red)}
+.count{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.count.over{color:var(--red);font-weight:600}
+.issues{display:grid;gap:4px;margin-top:8px}
+.issue{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:0;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:6px 10px;font-size:13px}
+.issue:hover{filter:brightness(.97)}
+.issue b{font-weight:700;white-space:nowrap}
+.okline{font-size:13px;color:var(--green-t);background:var(--green-soft);border-radius:6px;padding:6px 10px;margin-top:8px}
+.pv{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.75;white-space:pre-wrap;margin-top:8px}
+.pv mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
+.pv mark.e{background:transparent;box-shadow:inset 0 -2px 0 var(--red)}
+.empty{color:var(--sub);font-size:14px;padding:28px 12px;text-align:center}
+.form{display:grid;gap:12px}
+.form label,.form .lb{display:grid;gap:4px;font-size:13px;font-weight:600}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .row3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+.form .note{font-size:12px;font-weight:400;color:var(--sub)}
+.check{display:flex!important;grid-template-columns:none;align-items:center;gap:8px;font-weight:400!important;font-size:14px!important}
+.check input{width:16px;height:16px;accent-color:var(--blue)}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap}
+.tagrow button{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:15px;background:#fff;font-size:13px;font-weight:600;color:var(--sub)}
+.tagrow button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:0 20px 60px rgba(16,24,40,.25);color:var(--ink)}
+dialog::backdrop{background:rgba(16,24,40,.38)}
+dialog form,dialog .dbody{display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:17px;font-weight:700;flex:1}
+.dh h2 small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+.x{width:32px;height:32px;border:0;background:transparent;border-radius:8px;font-size:20px;line-height:1}
+.x:hover{background:var(--soft)}
+.dc{padding:16px 18px;overflow-y:auto}
+.df{display:flex;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+.df .sp{flex:1}
+pre.raw{margin:0;white-space:pre-wrap;word-break:break-all;font-family:inherit;font-size:13px;line-height:1.65;background:var(--soft);border-radius:8px;padding:10px 12px}
+.raw h4{margin:0 0 4px;font-size:12px;color:var(--sub)}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:#1d2227;color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);box-shadow:0 8px 28px rgba(16,24,40,.3)}
+#toast button{border:0;background:transparent;color:#9cc7ff;font-weight:700;font-size:14px;white-space:nowrap}
+.foot{font-size:13px;color:var(--sub);margin-top:18px;line-height:1.7}
+footer.demo-foot{text-align:center;font-size:12px;color:var(--sub);padding:24px 0 36px;line-height:1.7}
+
+@media (max-width:900px){
+  .two{grid-template-columns:1fr}
+  .list{max-height:260px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:520px){
+  .wrap{padding:0 12px}
+  .form .row,.form .row3{grid-template-columns:1fr}
+  .mx th.st{min-width:120px;padding:8px}
+  .pop{width:min(300px,calc(100vw - 24px))}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>취업역량 관리<small>가상 페이지</small></h1>
+      <p>특강 참여 기록에서 생기부 문구와 메신저 문구까지</p>
+    </div>
+    <div class="acts">
+      <button class="btn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">자료</button>
+      <div class="pop" id="menu" hidden>
+        <button class="mi" type="button" data-act="roster"><b>학생 명단 붙여 넣기</b><span>엑셀에서 복사한 반, 번호, 이름을 한꺼번에 넣습니다</span></button>
+        <button class="mi" type="button" data-act="rules"><b>살펴볼 낱말과 글자 수</b><span>학교에서 정한 낱말과 글자 수 한도를 바꿉니다</span></button>
+        <hr>
+        <button class="mi" type="button" data-act="csv"><b>엑셀용 파일 받기</b><span>학생마다 참여 특강과 생기부 문구를 한 줄씩</span></button>
+        <button class="mi" type="button" data-act="backup"><b>백업 파일 받기</b><span>다른 선생님이나 다른 컴퓨터로 넘길 때</span></button>
+        <button class="mi" type="button" data-act="restore"><b>백업 파일 불러오기</b><span>지금 자료를 받은 파일로 바꿉니다</span></button>
+        <hr>
+        <button class="mi danger" type="button" data-act="clear"><b>모두 지우기</b><span>학생, 특강, 기록, 문구를 모두 비웁니다</span></button>
+      </div>
+      <input type="file" id="fileIn" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <div class="banner" id="sampleBanner" hidden>
+    <p>가상 학생 16명과 가상 특강 6개가 들어 있습니다. 학생, 강사, 기관 이름은 모두 지어낸 것입니다.</p>
+    <button class="btn" type="button" id="startEmpty">비우고 시작하기</button>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="화면 고르기">
+    <button type="button" role="tab" id="tab-home" data-tab="home" aria-controls="v-home">참여 현황</button>
+    <button type="button" role="tab" id="tab-rec" data-tab="rec" aria-controls="v-rec">생기부 문구</button>
+    <button type="button" role="tab" id="tab-msg" data-tab="msg" aria-controls="v-msg">메신저 문구</button>
+  </div>
+
+  <main>
+    <section id="v-home" role="tabpanel" aria-labelledby="tab-home"></section>
+    <section id="v-rec" role="tabpanel" aria-labelledby="tab-rec" hidden></section>
+    <section id="v-msg" role="tabpanel" aria-labelledby="tab-msg" hidden></section>
+  </main>
+
+  <p class="foot">적은 내용은 이 브라우저에만 저장됩니다. AI에 맡길 프롬프트에도 학생 이름과 학번은 넣지 않고, 특강 내용과 선생님이 적은 메모만 넣습니다. 글자 수는 나이스 입력 칸처럼 한글 3바이트, 영문과 숫자와 공백 1바이트, 줄바꿈 2바이트로 셉니다. 글자 수 한도와 쓰지 않는 낱말은 그해 학교생활기록부 기재요령으로 한 번 더 확인해 주세요.</p>
+  <footer class="demo-foot">연수에서 보여 드리려고 만든 가상 페이지입니다. 실제 학교의 자료가 아니고, 처음 들어 있는 학생, 특강, 강사, 기관 이름은 모두 지어낸 것입니다.</footer>
+</div>
+
+<dialog id="recDlg" aria-labelledby="recTitle">
+  <form method="dialog" id="recForm">
+    <div class="dh"><h2 id="recTitle"></h2><button class="x" type="button" data-close aria-label="닫기">×</button></div>
+    <div class="dc form">
+      <label class="check"><input type="checkbox" id="recAtt"> 이 특강에 참여했습니다</label>
+      <div class="lb">참여 모습<div class="tagrow" id="recTags"></div></div>
+      <label>선생님 메모<textarea id="recMemo" rows="4" placeholder="본 그대로 짧게 적습니다. 예: 부스 배치도를 직접 그려 보고 동선이 겹치는 곳을 고쳤다."></textarea><span class="note">문장을 「~했다」로 적어도 초안을 만들 때 「~함」으로 바꿉니다.</span></label>
+    </div>
+    <div class="df"><button class="btn danger" type="button" id="recDel">기록 지우기</button><span class="sp"></span><button class="btn" type="button" data-close>닫기</button><button class="btn pri" type="submit">저장</button></div>
+  </form>
+</dialog>
+
+<dialog id="lecDlg" aria-labelledby="lecTitle">
+  <form method="dialog" id="lecForm">
+    <div class="dh"><h2 id="lecTitle">특강</h2><button class="x" type="button" data-close aria-label="닫기">×</button></div>
+    <div class="dc form">
+      <label>특강 이름<input type="text" id="lfTitle" required maxlength="60"></label>
+      <div class="row3">
+        <label>날짜<input type="date" id="lfDate" required></label>
+        <label>시작<input type="time" id="lfStart"></label>
+        <label>끝<input type="time" id="lfEnd"></label>
+      </div>
+      <div class="row">
+        <label>장소<input type="text" id="lfPlace" maxlength="30"></label>
+        <label>대상<input type="text" id="lfTarget" maxlength="30" placeholder="예: 3학년"></label>
+      </div>
+      <div class="row">
+        <label>분야<input type="text" id="lfField" maxlength="30"></label>
+        <label>준비물<input type="text" id="lfPrep" maxlength="60"></label>
+      </div>
+      <label>다룬 내용 (한 줄에 하나)<textarea id="lfTopics" rows="3" placeholder="전시 기획의 단계&#10;부스 배치와 관람 동선"></textarea><span class="note">앞의 두 줄이 생기부 초안의 첫 문장에 들어갑니다.</span></label>
+      <div class="row">
+        <label>강사 이름<input type="text" id="lfSpeaker" maxlength="20"></label>
+        <label>기관 이름<input type="text" id="lfOrg" maxlength="30"></label>
+      </div>
+      <p class="note">강사와 기관 이름은 생기부 문구에 섞여 들어갔을 때 알려 드리는 데에만 씁니다.</p>
+    </div>
+    <div class="df"><button class="btn danger" type="button" id="lecDel">지우기</button><button class="btn" type="button" id="lecAll">보이는 학생 모두 참여</button><span class="sp"></span><button class="btn pri" type="submit">저장</button></div>
+  </form>
+</dialog>
+
+<dialog id="rosterDlg" aria-labelledby="rosterTitle">
+  <form method="dialog" id="rosterForm">
+    <div class="dh"><h2 id="rosterTitle">학생 명단 붙여 넣기</h2><button class="x" type="button" data-close aria-label="닫기">×</button></div>
+    <div class="dc form">
+      <label>한 줄에 한 명씩 「반 번호 이름 희망 분야」 순서로 붙여 넣습니다<textarea id="rosterText" rows="8" placeholder="3-1&#9;1&#9;강다온&#9;전시 기획&#10;3-1&#9;2&#9;고은별&#9;호텔 프런트"></textarea><span class="note">엑셀에서 네 칸을 골라 복사하면 됩니다. 희망 분야는 비워도 됩니다.</span></label>
+      <p class="hint" id="rosterInfo" aria-live="polite"></p>
+    </div>
+    <div class="df"><span class="sp"></span><button class="btn" type="button" data-close>닫기</button><button class="btn pri" type="submit" id="rosterAdd" disabled>넣기</button></div>
+  </form>
+</dialog>
+
+<dialog id="rulesDlg" aria-labelledby="rulesTitle">
+  <form method="dialog" id="rulesForm">
+    <div class="dh"><h2 id="rulesTitle">살펴볼 낱말과 글자 수</h2><button class="x" type="button" data-close aria-label="닫기">×</button></div>
+    <div class="dc form">
+      <label>글자 수 한도 (한글 기준)<input type="number" id="rfLimit" min="100" max="1500" step="50"><span class="note">처음 값 700자는 진로활동 특기사항에 맞춘 것입니다.</span></label>
+      <label>학교에서 정한 낱말 (한 줄에 하나)<textarea id="rfBan" rows="5" placeholder="문구에 들어가면 알려 줄 낱말을 적습니다"></textarea><span class="note">회사 이름 표시, 대학 이름, 어학 시험 이름, 논문과 특허, 학교 밖 대회, 부모의 직업, 그리고 특강에 적어 둔 강사와 기관 이름은 따로 적지 않아도 살펴봅니다.</span></label>
+    </div>
+    <div class="df"><span class="sp"></span><button class="btn" type="button" data-close>닫기</button><button class="btn pri" type="submit">저장</button></div>
+  </form>
+</dialog>
+
+<dialog id="payDlg" aria-labelledby="payTitle">
+  <div class="dbody">
+    <div class="dh"><h2 id="payTitle">AI에 맡길 프롬프트</h2><button class="x" type="button" data-close aria-label="닫기">×</button></div>
+    <div class="dc form">
+      <p class="hint" id="payNote"></p>
+      <div class="raw"><h4>지시</h4><pre class="raw" id="paySys"></pre></div>
+      <div class="raw"><h4>내용</h4><pre class="raw" id="payUser"></pre></div>
+    </div>
+    <div class="df"><span class="sp"></span><button class="btn" type="button" data-close>닫기</button><button class="btn pri" type="button" id="payCopy">프롬프트 복사</button></div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct" hidden></button></div>
+
+<script>
+var CY = (function () {
+  'use strict';
+
+  /* ---------- 한글 도우미 ---------- */
+  function jong(ch) { var c = (ch || '').charCodeAt(0) - 0xAC00; return (isNaN(c) || c < 0 || c > 11171) ? -1 : c % 28; }
+  function withJong(ch, j) { var c = ch.charCodeAt(0) - 0xAC00; return String.fromCharCode(0xAC00 + c - (c % 28) + j); }
+  function lastHangul(s) { for (var i = s.length - 1; i >= 0; i--) { if (jong(s[i]) >= 0) return s[i]; } return ''; }
+  function josa(word, pair) {
+    var p = pair.split('/'), ch = lastHangul(String(word)), j = ch ? jong(ch) : 0;
+    if (pair === '으로/로') return word + ((j > 0 && j !== 8) ? p[0] : p[1]);
+    return word + (j > 0 ? p[0] : p[1]);
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function parseYmd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function dateLabel(ymd) { var d = parseYmd(ymd); return d ? (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + WD[d.getDay()] + ')' : ''; }
+  function monthLabel(ymd) { var d = parseYmd(ymd); return d ? d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월' : ''; }
+
+  /* ---------- 글자 수 ---------- */
+  // 나이스 입력 칸 기준: 한글 3바이트, 영문·숫자·공백·문장부호 1바이트, 줄바꿈 2바이트
+  function neisBytes(t) {
+    var n = 0; t = String(t || '').replace(/\r\n/g, '\n');
+    for (var i = 0; i < t.length; i++) {
+      var c = t.codePointAt(i);
+      if (c > 0xFFFF) i++;
+      n += (c === 10) ? 2 : (c < 128 ? 1 : 3);
+    }
+    return n;
+  }
+  function charCount(t) { return Array.from(String(t || '').replace(/\r\n/g, '\n')).length; }
+
+  /* ---------- 문장 ---------- */
+  function splitSentences(text) {
+    var out = [], t = String(text || ''), s = 0, i;
+    function push(a, b) {
+      var raw = t.slice(a, b), lead = raw.length - raw.replace(/^\s+/, '').length, body = raw.trim();
+      if (body) out.push({ text: body, start: a + lead, end: a + lead + body.length });
+    }
+    for (i = 0; i < t.length; i++) {
+      var ch = t[i];
+      if (ch === '\n') { push(s, i); s = i + 1; }
+      else if ((ch === '.' || ch === '!' || ch === '?') && (i + 1 >= t.length || /\s/.test(t[i + 1]))) { push(s, i + 1); s = i + 1; }
+    }
+    push(s, t.length);
+    return out;
+  }
+  function bare(s) { return String(s || '').trim().replace(/[.!?。…]+$/, '').replace(/[)\]'"”’」』]+$/, '').trim(); }
+  function endsNominal(s) {
+    var b = bare(s); if (!b) return true;
+    var j = jong(b[b.length - 1]);
+    return j === 16 || j === 10;
+  }
+  // 평서문 끝을 명사형으로: 했다 → 함, 보였다 → 보였음, 배운다 → 배움, 있습니다 → 있음
+  function toNominal(s) {
+    s = bare(s); if (!s) return '';
+    var L = s.length, a = s[L - 1], b = s[L - 2] || '', c = s[L - 3] || '', out = s;
+    function cut(n, tail) { return s.slice(0, L - n) + tail; }
+    if (/(했어요|하였어요|해요)$/.test(s)) out = s.replace(/(했어요|하였어요|해요)$/, '함');
+    else if (/습니다$/.test(s)) out = cut(3, '음');
+    else if (/니다$/.test(s) && jong(c) === 17) out = cut(3, withJong(c, 16));
+    else if (/는다$/.test(s)) out = cut(2, '음');
+    else if (a === '다' && b) {
+      var j = jong(b);
+      if (j === 4 || j === 0) out = cut(2, withJong(b, 16));
+      else if (j > 0) out = cut(1, '음');
+    }
+    return out.replace(/(하였|했)음$/, '함');
+  }
+
+  /* ---------- 살펴볼 낱말 ---------- */
+  var BAN = [
+    { re: /㈜|\(주\)|주식회사|유한회사/g, why: '회사 이름' },
+    { re: /[가-힣A-Za-z]{2,}(?:대학교|대학원)/g, why: '대학 이름' },
+    { re: /TOEIC|TOEFL|TEPS|HSK|JLPT|JPT|OPIc|토익|토플|텝스/gi, why: '어학 시험 이름' },
+    { re: /논문|특허|도서 ?출간/g, why: '논문, 특허, 출간' },
+    { re: /교외 ?(?:대회|수상)|전국 ?대회|경시대회/g, why: '학교 밖 대회와 수상' },
+    { re: /(?:아버지|어머니|부모님?)[가-힣 ]{0,8}(?:직업|직장|회사)/g, why: '부모의 직업' }
+  ];
+  function findAll(text, word) { var r = [], i = -1; if (!word) return r; while ((i = text.indexOf(word, i + 1)) >= 0) r.push(i); return r; }
+  // opt: { limit, names:[], speakers:[], orgs:[], extra:[낱말] }
+  function checkText(text, opt) {
+    text = String(text || ''); opt = opt || {};
+    var issues = [], limit = opt.limit || 700;
+    BAN.forEach(function (b) {
+      var m; b.re.lastIndex = 0;
+      while ((m = b.re.exec(text))) { issues.push({ kind: 'ban', start: m.index, end: m.index + m[0].length, word: m[0], why: b.why }); if (!m[0]) b.re.lastIndex++; }
+    });
+    function words(list, why, kind) {
+      (list || []).forEach(function (w) {
+        w = String(w || '').trim(); if (w.length < 2) return;
+        findAll(text, w).forEach(function (i) { issues.push({ kind: kind || 'ban', start: i, end: i + w.length, word: w, why: why }); });
+      });
+    }
+    words(opt.names, '학생 이름', 'name');
+    words(opt.speakers, '강사 이름');
+    words(opt.orgs, '기관 이름');
+    words(opt.extra, '학교에서 정한 낱말');
+    splitSentences(text).forEach(function (s) {
+      if (!endsNominal(s.text)) issues.push({ kind: 'end', start: s.start, end: s.end, word: s.text.length > 18 ? '…' + bare(s.text).slice(-14) : s.text, why: '문장 끝이 명사형이 아님' });
+    });
+    issues.sort(function (x, y) { return x.start - y.start || y.end - x.end; });
+    var bytes = neisBytes(text), max = limit * 3;
+    return { chars: charCount(text), bytes: bytes, maxBytes: max, limit: limit, over: bytes > max, issues: issues };
+  }
+
+  /* ---------- 생기부 초안 (규칙으로 만들기) ---------- */
+  var TAGS = ['질문함', '발표함', '실습 완성', '소감문 제출', '필기 정리', '친구를 도움'];
+  var TAG_SENT = {
+    '질문함': '궁금한 점을 질문하며 특강에 참여함',
+    '발표함': '활동한 내용을 친구들 앞에서 발표함',
+    '실습 완성': '실습 과제를 끝까지 완성함',
+    '소감문 제출': '특강을 마친 뒤 소감문을 써서 제출함',
+    '필기 정리': '들은 내용을 스스로 정리하여 기록함',
+    '친구를 도움': '실습에서 어려워하는 친구를 도움'
+  };
+  var TAG_KEY = { '질문함': '질문', '발표함': '발표', '실습 완성': '완성', '소감문 제출': '소감문', '필기 정리': '정리', '친구를 도움': '친구' };
+  function topicPhrase(topics) {
+    var t = (topics || []).filter(Boolean);
+    if (!t.length) return '';
+    if (t.length === 1) return josa(t[0], '을/를');
+    if (/[와과] |, /.test(t[0] + ' ' + t[1] + ' ')) return t[0] + ', ' + josa(t[1], '을/를');
+    return josa(t[0], '과/와') + ' ' + josa(t[1], '을/를');
+  }
+  var OPEN = [
+    function (t, tp) { return tp ? "'" + t + "' 진로 특강에 참여하여 " + tp + ' 이해함' : "'" + t + "' 진로 특강에 참여함"; },
+    function (t, tp) { return tp ? "'" + t + "' 특강에서 " + tp + ' 배움' : "'" + t + "' 특강에 참여함"; },
+    function (t, tp) { return tp ? "'" + t + "' 특강을 듣고 " + tp + ' 알게 됨' : "'" + t + "' 특강을 들음"; }
+  ];
+  // items: [{ title, topics, tags, memo }]  →  { text, dropped, over }
+  function buildDraft(items, opt) {
+    opt = opt || {}; var max = (opt.limit || 700) * 3, parts = [];
+    (items || []).forEach(function (it, i) {
+      parts.push({ t: OPEN[i % OPEN.length](it.title, topicPhrase(it.topics)), keep: true });
+      var memo = '';
+      splitSentences(it.memo).forEach(function (s) { var n = toNominal(s.text); if (n) { parts.push({ t: n, keep: true }); memo += n + ' '; } });
+      // 메모가 이미 말한 참여 모습은 한 번 더 쓰지 않는다
+      (it.tags || []).forEach(function (g) { if (TAG_SENT[g] && memo.indexOf(TAG_KEY[g]) < 0) parts.push({ t: TAG_SENT[g], keep: false }); });
+    });
+    function join() { return parts.map(function (p) { return p.t + '.'; }).join(' '); }
+    var dropped = 0, i;
+    while (neisBytes(join()) > max) {
+      for (i = parts.length - 1; i >= 0; i--) if (!parts[i].keep) break;
+      if (i < 0) break;
+      parts.splice(i, 1); dropped++;
+    }
+    var text = join();
+    return { text: text, dropped: dropped, over: neisBytes(text) > max };
+  }
+
+  /* ---------- AI에 보낼 내용 ---------- */
+  function clip(v, n) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n); }
+  function clipList(v, n, each) { return (Array.isArray(v) ? v : []).slice(0, n).map(function (x) { return clip(x, each); }).filter(Boolean); }
+  // 받은 것에서 아는 칸만, 길이를 잘라서 다시 만든다. 이름과 학번 칸은 아예 없다.
+  function cleanPayload(p) {
+    p = p || {};
+    if (p.kind === 'record') {
+      var items = (Array.isArray(p.items) ? p.items : []).slice(0, 8).map(function (it) {
+        it = it || {};
+        return { title: clip(it.title, 60), field: clip(it.field, 30), month: clip(it.month, 20), topics: clipList(it.topics, 5, 60), tags: clipList(it.tags, 6, 20), memo: clip(it.memo, 600) };
+      }).filter(function (it) { return it.title; });
+      if (!items.length) throw new Error('특강이 하나도 없습니다');
+      var lim = Math.round(+p.limit) || 700;
+      return { kind: 'record', limit: Math.min(1500, Math.max(100, lim)), hope: clip(p.hope, 40), items: items };
+    }
+    if (p.kind === 'message') {
+      var d = clip2(p.draft, 1500);
+      if (!d) throw new Error('다듬을 글이 없습니다');
+      return { kind: 'message', audience: clip(p.audience, 20), tone: clip(p.tone, 20), draft: d };
+    }
+    throw new Error('알 수 없는 요청입니다');
+  }
+  function clip2(v, n) { return String(v == null ? '' : v).replace(/\r\n/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, n); }
+
+  function buildPrompt(p) {
+    p = cleanPayload(p);
+    if (p.kind === 'record') {
+      var sys = [
+        '너는 한국 고등학교 교사가 학교생활기록부 진로활동 특기사항 초안을 쓰는 일을 돕는다. 아래 규칙을 지킨다.',
+        '1. 교사가 준 「특강」과 「교사 메모」에 있는 사실만 쓴다. 메모에 없는 행동, 성과, 느낌을 지어내지 않는다. 메모가 짧으면 글도 짧게 쓴다.',
+        '2. 모든 문장을 명사형으로 끝낸다(~함, ~임, ~보임). 주어(학생 이름, 「학생은」, 「본인은」)는 쓰지 않는다.',
+        '3. 강사 이름, 회사나 기관 이름, 대학 이름, 어학 시험 이름, 학교 밖 대회와 수상은 쓰지 않는다. 메모에 들어 있어도 뺀다.',
+        '4. 「매우 뛰어난」, 「탁월한」 같은 꾸밈말을 쓰지 않고, 무엇을 했는지가 보이게 쓴다.',
+        '5. 공백을 포함해 한글 ' + p.limit + '자를 넘지 않는다.',
+        '6. 문단 하나로 쓴다. 머리말, 설명, 따옴표, 글자 수 표시 없이 본문만 낸다.'
+      ].join('\n');
+      var u = [];
+      if (p.hope) u.push('[희망 분야] ' + p.hope);
+      p.items.forEach(function (it, i) {
+        u.push('[특강 ' + (i + 1) + '] ' + it.title + (it.month ? ' (' + it.month + ')' : '') + (it.field ? ' / 분야: ' + it.field : ''));
+        if (it.topics.length) u.push('다룬 내용: ' + it.topics.join(', '));
+        u.push('교사 메모: ' + (it.memo || '없음'));
+        if (it.tags.length) u.push('참여 모습: ' + it.tags.join(', '));
+      });
+      u.push('');
+      u.push('위 내용으로 진로활동 특기사항 초안을 써 줘.');
+      return { system: sys, user: u.join('\n') };
+    }
+    var sysM = [
+      '너는 한국 고등학교 교사가 학교 메신저에 올릴 안내 글을 다듬는 일을 돕는다. 아래 규칙을 지킨다.',
+      '1. 초안에 있는 날짜, 시간, 장소, 대상, 준비물을 바꾸거나 새로 만들지 않는다. 초안에 없는 정보는 넣지 않는다.',
+      '2. 받는 사람과 말투에 맞춰 문장을 읽기 쉽게 고친다. 길이는 초안과 비슷하게 둔다.',
+      '3. 이모지, 굵은 글씨 표시, 머리말, 설명 없이 메신저에 그대로 붙일 본문만 낸다.'
+    ].join('\n');
+    return { system: sysM, user: '[받는 사람] ' + (p.audience || '학생') + '\n[말투] ' + (p.tone || '정중하게') + '\n[초안]\n' + p.draft };
+  }
+
+  /* ---------- 메신저 문구 (규칙으로 만들기) ---------- */
+  var MSG_TYPES = [
+    { id: 'notice', name: '특강 안내' },
+    { id: 'remind', name: '하루 전 알림' },
+    { id: 'essay', name: '소감문 제출 안내' },
+    { id: 'homeroom', name: '담임 선생님께 협조 요청' }
+  ];
+  function timeLabel(l) { return l.start ? (l.end ? l.start + '~' + l.end : l.start) : ''; }
+  function whenWhere(l) { return [dateLabel(l.date), timeLabel(l), l.place].filter(Boolean).join(' '); }
+  // o: { type, audience:'학생'|'선생님', tone:'정중하게'|'짧게', due:'소감문 마감(글)' }
+  function buildMessage(l, o) {
+    o = o || {}; var L = [], short = o.tone === '짧게', t = "'" + l.title + "'", tg = l.target || '', topics = (l.topics || []).filter(Boolean);
+    var toStu = o.audience !== '선생님' && o.type !== 'homeroom';
+    if (o.type === 'remind') {
+      L.push('[진로 특강 내일입니다]');
+      if (short) { L.push(t); L.push(whenWhere(l)); if (l.prep) L.push('준비물: ' + l.prep); }
+      else {
+        L.push(toStu ? (tg ? tg + ' 학생 여러분, ' : '') + '내일 진로 특강 ' + t + '에 참여하는 학생은 아래 내용을 다시 확인해 주세요.' : '내일 진로 특강 ' + josa(t, '이/가') + ' 있어 다시 알려 드립니다.');
+        L.push('때와 곳: ' + whenWhere(l));
+        if (l.prep) L.push('준비물: ' + l.prep);
+        if (!toStu) L.push('해당 학급 학생들에게 한 번 더 전해 주시면 감사하겠습니다.');
+      }
+    } else if (o.type === 'essay') {
+      L.push('[특강 소감문 제출 안내]');
+      if (short) { L.push(t + ' 소감문'); if (o.due) L.push('마감: ' + o.due); L.push('분량: 다섯 줄 이상'); }
+      else {
+        L.push(toStu ? t + ' 특강에 참여한 학생은 소감문을 써서 내 주세요.' : t + ' 특강에 참여한 학생들의 소감문을 받고 있습니다.');
+        if (o.due) L.push('마감: ' + o.due);
+        L.push('쓸 내용: 새로 알게 된 것 하나, 내 진로와 이어지는 점 하나를 다섯 줄 이상으로 씁니다.');
+        L.push(toStu ? '소감문은 생활기록부를 쓸 때 참고합니다.' : '학급 학생들에게 안내해 주시면 감사하겠습니다.');
+      }
+    } else if (o.type === 'homeroom') {
+      L.push('[진로 특강 참여 확인 부탁드립니다]');
+      L.push('선생님, ' + whenWhere(l) + '에 진로 특강 ' + josa(t, '이/가') + ' 있습니다.');
+      if (tg) L.push('대상: ' + tg);
+      if (!short) L.push('학급에서 참여하는 학생을 확인해 주시고, 참여하지 못하는 학생이 있으면 알려 주시기 바랍니다.');
+      else L.push('참여 학생 확인을 부탁드립니다.');
+    } else {
+      L.push('[진로 특강 안내]');
+      if (short) { L.push(t); L.push(whenWhere(l)); if (tg) L.push('대상: ' + tg); if (l.prep) L.push('준비물: ' + l.prep); }
+      else {
+        L.push(toStu ? (tg ? tg + ' 학생 여러분, ' : '') + '진로 특강 ' + josa(t, '이/가') + ' 열립니다.' : '진로 특강 ' + josa(t, '을/를') + ' 아래와 같이 엽니다.');
+        L.push('때와 곳: ' + whenWhere(l));
+        if (tg && !toStu) L.push('대상: ' + tg);
+        if (topics.length) L.push('다루는 내용: ' + topics.join(', '));
+        if (l.prep) L.push('준비물: ' + l.prep);
+        L.push(toStu ? '참여하는 학생은 시작 시각에 맞춰 와 주세요.' : '학급 학생들에게 안내해 주시면 감사하겠습니다.');
+      }
+    }
+    return L.join('\n');
+  }
+
+  return {
+    jong: jong, josa: josa, pad: pad, WD: WD, parseYmd: parseYmd, dateLabel: dateLabel, monthLabel: monthLabel,
+    neisBytes: neisBytes, charCount: charCount, splitSentences: splitSentences, endsNominal: endsNominal, toNominal: toNominal,
+    checkText: checkText, TAGS: TAGS, buildDraft: buildDraft, cleanPayload: cleanPayload, buildPrompt: buildPrompt,
+    MSG_TYPES: MSG_TYPES, buildMessage: buildMessage, timeLabel: timeLabel
+  };
+})();
+</script>
+<script>
+(function () {
+'use strict';
+var KEY = 'chwieop-yeokryang:v1';
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function todayYmd() { var d = new Date(); return d.getFullYear() + '-' + CY.pad(d.getMonth() + 1) + '-' + CY.pad(d.getDate()); }
+function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+/* ---------- 자료 ---------- */
+function blank() { return { v: 1, sample: false, students: [], lectures: [], recs: {}, drafts: {}, cfg: { limit: 700, ban: [] } }; }
+function seed() {
+  var s = blank(); s.sample = true;
+  var names = ['강다온', '고은별', '김도윤', '남하린', '문지후', '박서윤', '백시우', '서예린', '송민재', '신유나', '안태오', '오채은', '윤건우', '임소율', '정하람', '최이든'];
+  var hopes = ['전시 기획', '호텔 프런트', '사무 행정', '항공 지상직', '행사 운영', '전시 기획', '호텔 조리', '', '여행 상품 기획', '행사 운영', '호텔 프런트', '카페 창업', '전시 디자인', '공무원', '웨딩 플래너', '호텔 프런트'];
+  names.forEach(function (n, i) { s.students.push({ id: 's' + i, cls: i < 8 ? '3-1' : '3-2', no: (i % 8) + 1, name: n, hope: hopes[i] }); });
+  var L = [
+    ['전시 기획자의 하루', '2026-09-16', '14:40', '16:30', '시청각실', '전시와 컨벤션', '한가람', '가온전시기획', ['전시 기획의 단계', '부스 배치와 관람 동선', '기획서 한 장 쓰는 법'], '필기도구'],
+    ['호텔 프런트 실무와 고객 응대', '2026-10-07', '14:40', '16:30', '실습실 2', '호텔과 관광', '모서진', '라온호텔', ['체크인 절차', '불만 고객 응대 순서', '전화 응대 말투'], ''],
+    ['근로계약서 읽는 법', '2026-10-28', '15:40', '16:30', '시청각실', '노동인권', '우다해', '', ['근로계약서의 필수 항목', '주휴수당 계산', '부당한 대우를 받았을 때 도움받는 곳'], ''],
+    ['면접 답변 구성하기', '2026-11-11', '14:40', '16:30', '도서실', '취업 준비', '차온유', '', ['답변을 결론부터 말하는 순서', '경험을 상황과 행동과 결과로 나누는 방법', '1분 자기소개'], '자기소개서 초안 1부'],
+    ['행사 현장 운영 사례', '2026-11-25', '14:40', '16:30', '시청각실', '전시와 컨벤션', '한가람', '가온전시기획', ['행사 당일 진행표', '돌발 상황 대처', '참가자 등록 데스크 운영'], ''],
+    ['자기소개서 첨삭 클리닉', '2026-12-17', '15:40', '16:30', '도서실', '취업 준비', '차온유', '', ['지원 동기 쓰기', '직무 경험 정리', '문장 줄이기'], '자기소개서 초안 1부']
+  ];
+  L.forEach(function (a, i) { s.lectures.push({ id: 'l' + i, title: a[0], date: a[1], start: a[2], end: a[3], place: a[4], field: a[5], speaker: a[6], org: a[7], topics: a[8], prep: a[9], target: '3학년' }); });
+  var R = [
+    [[0, '질문함,실습 완성', '부스 배치도를 직접 그려 보고 관람 동선이 겹치는 곳을 찾아 고쳤다.'], [1, '필기 정리', '전시 기획의 단계를 표로 정리했다.'], [2, '', ''], [4, '소감문 제출', '기획서 한 장 쓰기 실습에서 학교 축제 부스를 주제로 골랐다.'], [5, '질문함', '가온전시기획 한가람 대표에게 기획서에 예산을 어떻게 적는지 질문했다.'], [8, '실습 완성', ''], [9, '발표함', '모둠에서 만든 부스 배치도를 발표했다.'], [11, '', ''], [12, '소감문 제출', '전시 기획자가 하는 일을 처음 알게 되었다고 소감문에 썼다.'], [14, '필기 정리', '']],
+    [[1, '발표함', '체크인 역할극에서 프런트 직원 역할을 맡았다. 불만 고객 응대 순서를 메모해 두고 그대로 말했다.'], [3, '질문함', '외국인 손님을 응대할 때 자주 쓰는 표현을 질문했다.'], [4, '실습 완성', ''], [6, '친구를 도움', '역할극 대본을 어려워하는 친구와 같이 연습했다.'], [7, '', ''], [9, '소감문 제출', ''], [10, '발표함,실습 완성', '전화 응대 실습에서 예약 변경 상황을 맡아 끝까지 응대했다.'], [13, '필기 정리', ''], [15, '질문함', '체크인할 때 신분증을 확인하는 까닭을 질문했다.']],
+    [[0, '실습 완성', '예시 근로계약서에서 빠진 항목 두 가지를 찾았다.'], [2, '질문함', '수습 기간에도 최저임금을 받는지 질문했다.'], [3, '필기 정리', ''], [5, '실습 완성', '주휴수당을 직접 계산해 보았다.'], [6, '', ''], [8, '소감문 제출', '아르바이트를 할 때 계약서를 꼭 받겠다고 소감문에 썼다.'], [10, '', ''], [11, '질문함', ''], [12, '실습 완성', ''], [13, '발표함', '부당한 대우를 받았을 때 도움받는 곳을 조사한 내용을 발표했다.'], [14, '', ''], [15, '필기 정리', '']],
+    [[0, '발표함', '1분 자기소개를 써서 모둠에서 발표했다. 친구의 답변을 듣고 고칠 점을 말해 주었다.'], [1, '실습 완성', ''], [2, '발표함', '지원 동기를 결론부터 말하는 순서로 고쳐서 다시 발표했다.'], [3, '', ''], [4, '친구를 도움', '면접관 역할을 맡아 친구들에게 질문을 했다.'], [7, '소감문 제출', ''], [8, '질문함', '경험이 적을 때는 어떤 이야기를 하면 좋은지 질문했다.'], [9, '실습 완성', '동아리 경험을 상황과 행동과 결과로 나누어 적었다.'], [10, '발표함', ''], [12, '', ''], [15, '실습 완성', '1분 자기소개를 세 번 고쳐 썼다.']],
+    [[0, '실습 완성', '학교 설명회를 예로 들어 행사 당일 진행표를 만들었다.'], [4, '질문함', '참가자가 예상보다 많이 올 때 어떻게 하는지 질문했다.'], [5, '발표함', '등록 데스크 운영 순서를 정리하여 발표했다.'], [9, '', ''], [11, '실습 완성', ''], [12, '필기 정리', ''], [14, '소감문 제출', '행사 운영 일을 해 보고 싶다고 소감문에 썼다.']]
+  ];
+  R.forEach(function (rows, li) { rows.forEach(function (r) { s.recs['l' + li + '|s' + r[0]] = { att: true, tags: r[1] ? r[1].split(',') : [], memo: r[2] }; }); });
+  return s;
+}
+var S;
+function load() {
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.v === 1 && Array.isArray(o.students)) S = o; } } catch (e) {}
+  if (!S) {
+    S = seed();
+    ['s0', 's9', 's5'].forEach(function (sid, i) { var ids = attended(sid).map(function (l) { return l.id; }); S.drafts[sid] = { text: CY.buildDraft(draftItems(sid, ids), { limit: 700 }).text, lecIds: ids, done: i === 0, by: 'rule' }; });
+    save();
+  }
+  S.cfg = S.cfg || { limit: 700, ban: [] };
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.'); } }
+function stu(id) { return S.students.filter(function (x) { return x.id === id; })[0]; }
+function lec(id) { return S.lectures.filter(function (x) { return x.id === id; })[0]; }
+function rec(lid, sid) { return S.recs[lid + '|' + sid]; }
+function lectures() { return S.lectures.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }); }
+function classes() { var m = {}; S.students.forEach(function (s) { m[s.cls] = 1; }); return Object.keys(m).sort(); }
+function students(cls) { return S.students.filter(function (s) { return !cls || cls === 'all' || s.cls === cls; }).sort(function (a, b) { return a.cls < b.cls ? -1 : a.cls > b.cls ? 1 : a.no - b.no; }); }
+function attended(sid) { return lectures().filter(function (l) { var r = rec(l.id, sid); return r && r.att; }); }
+function lecCount(lid) { return S.students.filter(function (s) { var r = rec(lid, s.id); return r && r.att; }).length; }
+function draftItems(sid, ids) {
+  return attended(sid).filter(function (l) { return !ids || ids.indexOf(l.id) >= 0; }).map(function (l) { var r = rec(l.id, sid); return { title: l.title, topics: l.topics, tags: r.tags, memo: r.memo, field: l.field, month: CY.monthLabel(l.date) }; });
+}
+function checkOpt(sid) {
+  var sp = [], og = [];
+  S.lectures.forEach(function (l) { if (l.speaker && sp.indexOf(l.speaker) < 0) sp.push(l.speaker); if (l.org && og.indexOf(l.org) < 0) og.push(l.org); });
+  return { limit: S.cfg.limit, names: S.students.map(function (s) { return s.name; }), speakers: sp, orgs: og, extra: S.cfg.ban };
+}
+function draftState(sid) { var d = S.drafts[sid]; return !d || !d.text.trim() ? 0 : d.done ? 2 : 1; }
+var ST = ['초안 없음', '쓰는 중', '확정'];
+
+var V = { tab: 'home', cls: 'all', sid: null, pick: null, msg: { lid: null, type: 'notice', aud: '학생', tone: '정중하게', due: '', names: false, text: null } };
+
+/* ---------- 토스트 ---------- */
+var toastT;
+function toast(msg, label, act) {
+  $('toastMsg').textContent = msg; var b = $('toastAct');
+  b.hidden = !label; b.textContent = label || ''; b.onclick = act ? function () { $('toast').hidden = true; act(); } : null;
+  $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { $('toast').hidden = true; }, label ? 7000 : 3200);
+}
+function snapshot() { return JSON.stringify(S); }
+function undoable(msg, before) { toast(msg, '되돌리기', function () { S = JSON.parse(before); save(); render(); }); }
+function copyText(t, done) {
+  function ok() { toast(done || '복사했습니다.'); }
+  function old() { var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) { toast('복사하지 못했습니다. 글을 직접 골라 복사해 주세요.'); } ta.remove(); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, old); else old();
+}
+function download(name, text, type) {
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+}
+
+/* ---------- 그리기 ---------- */
+function render() {
+  $('sampleBanner').hidden = !S.sample;
+  ['home', 'rec', 'msg'].forEach(function (t) { $('tab-' + t).setAttribute('aria-selected', String(V.tab === t)); $('tab-' + t).tabIndex = V.tab === t ? 0 : -1; $('v-' + t).hidden = V.tab !== t; });
+  if (V.cls !== 'all' && classes().indexOf(V.cls) < 0) V.cls = 'all';
+  if (V.tab === 'home') renderHome(); else if (V.tab === 'rec') renderRec(); else renderMsg();
+}
+function clsSeg() {
+  var c = classes(); if (c.length < 2) return '';
+  return '<div class="seg" role="group" aria-label="반 고르기">' + ['all'].concat(c).map(function (k) { return '<button type="button" data-cls="' + esc(k) + '" aria-pressed="' + (V.cls === k) + '">' + (k === 'all' ? '전체' : esc(k)) + '</button>'; }).join('') + '</div>';
+}
+function renderHome() {
+  var ls = lectures(), ss = students(V.cls), all = S.students, today = todayYmd();
+  var total = Object.keys(S.recs).filter(function (k) { return S.recs[k].att; }).length;
+  var done = all.filter(function (s) { return draftState(s.id) === 2; }).length, wip = all.filter(function (s) { return draftState(s.id) === 1; }).length;
+  var h = '<div class="stats">' +
+    '<div class="stat"><span>학생</span><b>' + all.length + '<small>명</small></b></div>' +
+    '<div class="stat"><span>특강</span><b>' + ls.length + '<small>개</small></b></div>' +
+    '<div class="stat"><span>참여 기록</span><b>' + total + '<small>건</small></b></div>' +
+    '<div class="stat"><span>생기부 문구 확정</span><b>' + done + '<small>/ ' + all.length + '명, 쓰는 중 ' + wip + '명</small></b></div></div>';
+  h += '<div class="bar">' + clsSeg() + '<span class="sp"></span><button class="btn" type="button" data-act="roster">학생 명단 넣기</button><button class="btn pri" type="button" data-act="newlec">특강 넣기</button></div>';
+  if (!all.length && !ls.length) { h += '<div class="pane empty">아직 아무것도 없습니다. 학생 명단을 붙여 넣고 특강을 하나 넣으면 표가 생깁니다.</div>'; $('v-home').innerHTML = h; return; }
+  h += '<div class="tw"><table class="mx"><thead><tr><th class="st" scope="col">학생</th>';
+  ls.forEach(function (l) {
+    var d = CY.parseYmd(l.date);
+    h += '<th scope="col"><button class="lh" type="button" data-lec="' + l.id + '" aria-label="' + esc(l.title) + ' 특강 고치기"><span class="d">' + (d ? (d.getMonth() + 1) + '/' + d.getDate() : '') + (l.date > today ? ' <span class="soon">예정</span>' : '') + '</span><b>' + esc(l.title) + '</b><span class="n">' + lecCount(l.id) + '명</span></button></th>';
+  });
+  h += '<th scope="col" style="padding:8px 10px">참여</th><th scope="col" style="padding:8px 10px">생기부</th></tr></thead><tbody>';
+  ss.forEach(function (s) {
+    h += '<tr><th class="st" scope="row"><b>' + esc(s.name) + '</b><span>' + esc(s.cls) + ' ' + s.no + '번' + (s.hope ? ', ' + esc(s.hope) : '') + '</span></th>';
+    ls.forEach(function (l) {
+      var r = rec(l.id, s.id), on = r && r.att, memo = on && r.memo;
+      h += '<td><button class="cell' + (on ? ' on' : '') + '" type="button" data-cell="' + l.id + '|' + s.id + '" aria-label="' + esc(s.name + ', ' + l.title + ', ' + (on ? '참여' : '기록 없음') + (memo ? ', 메모 있음' : '')) + '"><i></i>' + (memo ? '<em>메모</em>' : '') + '</button></td>';
+    });
+    var st = draftState(s.id);
+    h += '<td class="num">' + attended(s.id).length + '</td><td class="stc"><button class="chip s' + st + '" type="button" data-go="' + s.id + '" aria-label="' + esc(s.name) + ' 생기부 문구 열기, ' + ST[st] + '">' + ST[st] + '</button></td></tr>';
+  });
+  if (!ss.length) h += '<tr><td colspan="' + (ls.length + 3) + '" class="empty">학생이 없습니다. 「학생 명단 넣기」로 넣어 주세요.</td></tr>';
+  h += '</tbody></table></div><div class="legend"><span><i class="on"></i>참여</span><span><i></i>기록 없음</span><span>칸을 누르면 참여와 메모를 적습니다. 특강 이름을 누르면 특강을 고칩니다.</span></div>';
+  $('v-home').innerHTML = h;
+}
+
+function curDraft(sid) { return S.drafts[sid] || { text: '', lecIds: null, done: false }; }
+function renderRec() {
+  var ss = students(V.cls);
+  if (!V.sid || !stu(V.sid) || ss.indexOf(stu(V.sid)) < 0) { V.sid = ss.length ? ss[0].id : null; V.pick = null; }
+  var none = S.students.filter(function (s) { return draftState(s.id) === 0 && attended(s.id).length; }).length;
+  var h = '<div class="bar">' + clsSeg() + '<span class="sp"></span><button class="btn" type="button" data-act="bulk"' + (none ? '' : ' disabled') + '>초안 없는 학생 ' + none + '명 한꺼번에 만들기</button><button class="btn" type="button" data-act="csv">엑셀용 파일 받기</button></div>';
+  if (!ss.length) { $('v-rec').innerHTML = h + '<div class="pane empty">학생이 없습니다. 「자료」에서 학생 명단을 붙여 넣어 주세요.</div>'; return; }
+  h += '<div class="two"><div class="list" id="stuList">';
+  ss.forEach(function (s) {
+    var st = draftState(s.id), d = curDraft(s.id);
+    h += '<button class="li" type="button" data-sid="' + s.id + '"' + (s.id === V.sid ? ' aria-current="true"' : '') + '><span class="nm"><b>' + esc(s.name) + '</b><span>' + esc(s.cls) + ' ' + s.no + '번, 특강 ' + attended(s.id).length + '개' + (st ? ', ' + num(CY.neisBytes(d.text)) + '바이트' : '') + '</span></span><span class="chip s' + st + '">' + ST[st] + '</span></button>';
+  });
+  h += '</div><div class="pane" id="editor">' + editorHtml(V.sid) + '</div></div>';
+  $('v-rec').innerHTML = h;
+  refreshCheck();
+}
+function editorHtml(sid) {
+  var s = stu(sid), at = attended(sid), d = curDraft(sid);
+  if (!V.pick) V.pick = (d.lecIds || at.map(function (l) { return l.id; })).slice();
+  var h = '<h2>' + esc(s.name) + '<small>' + esc(s.cls) + ' ' + s.no + '번' + (s.hope ? ', 희망 분야 ' + esc(s.hope) : '') + '</small></h2>';
+  h += '<h3>문구에 넣을 특강</h3>';
+  if (!at.length) h += '<p class="hint">참여한 특강이 아직 없습니다. 「참여 현황」 표에서 칸을 눌러 참여를 적어 주세요.</p>';
+  else {
+    h += '<div class="pick">';
+    at.forEach(function (l) {
+      var r = rec(l.id, sid);
+      h += '<label><input type="checkbox" data-pick="' + l.id + '"' + (V.pick.indexOf(l.id) >= 0 ? ' checked' : '') + '><span><b>' + esc(l.title) + '</b> <span class="hint">' + esc(CY.dateLabel(l.date)) + '</span>' + (r.tags.length ? ' <span class="tg">' + esc(r.tags.join(', ')) + '</span>' : '') + '<small>' + (r.memo ? esc(r.memo) : '메모 없음') + '</small></span></label>';
+    });
+    h += '</div>';
+  }
+  h += '<div class="bar" style="margin-top:12px"><button class="btn pri" type="button" data-act="rule"' + (at.length ? '' : ' disabled') + '>초안 만들기</button><button class="btn" type="button" data-act="pay"' + (at.length ? '' : ' disabled') + '>AI에 맡길 프롬프트</button></div>';
+  h += '<h3><label for="draftText">생기부 문구</label></h3><textarea id="draftText" rows="8" placeholder="「초안 만들기」를 누르거나 직접 적습니다.">' + esc(d.text) + '</textarea>';
+  h += '<div class="meter" id="meter"><i></i></div><p class="count" id="count"></p><div id="checks"></div>';
+  h += '<div class="bar" style="margin-top:12px"><button class="btn" type="button" data-act="fixend" id="fixEnd" hidden>문장 끝을 명사형으로 고치기</button><span class="sp"></span><button class="btn" type="button" data-act="copy">문구 복사</button><label class="check"><input type="checkbox" id="doneBox"' + (d.done ? ' checked' : '') + '> 확정</label></div>';
+  return h;
+}
+function endSpan(text, it) { var seg = text.slice(it.start, it.end), body = seg.replace(/[.!?]+$/, ''), sp = body.lastIndexOf(' '); return { start: it.start + (sp < 0 ? 0 : sp + 1), end: it.start + body.length }; }
+function refreshCheck() {
+  var ta = $('draftText'); if (!ta) return;
+  var text = ta.value, ck = CY.checkText(text, checkOpt(V.sid)), pct = Math.min(100, Math.round(ck.bytes / ck.maxBytes * 100));
+  $('meter').className = 'meter' + (ck.over ? ' over' : ''); $('meter').firstChild.style.width = pct + '%';
+  $('count').className = 'count' + (ck.over ? ' over' : '');
+  $('count').textContent = '공백 포함 ' + num(ck.chars) + '자, 나이스 ' + num(ck.bytes) + ' / ' + num(ck.maxBytes) + '바이트' + (ck.over ? ' (한도를 ' + num(ck.bytes - ck.maxBytes) + '바이트 넘었습니다)' : '');
+  var h = '', ends = 0;
+  if (text.trim()) {
+    if (!ck.issues.length) h = '<p class="okline">살펴볼 낱말이 없고, 문장이 모두 명사형으로 끝납니다.</p>';
+    else {
+      h = '<div class="issues">';
+      ck.issues.forEach(function (it, i) { if (it.kind === 'end') ends++; h += '<button class="issue" type="button" data-issue="' + i + '"><b>' + esc(it.why) + '</b><span>' + esc(it.word) + '</span></button>'; });
+      h += '</div>';
+      var pos = 0, pv = '';
+      ck.issues.map(function (it) { var s = it.kind === 'end' ? endSpan(text, it) : it; return { start: s.start, end: s.end, e: it.kind === 'end' }; }).sort(function (a, b) { return a.start - b.start; }).forEach(function (m) {
+        if (m.start < pos || m.end <= m.start) return;
+        pv += esc(text.slice(pos, m.start)) + '<mark' + (m.e ? ' class="e"' : '') + '>' + esc(text.slice(m.start, m.end)) + '</mark>'; pos = m.end;
+      });
+      h += '<div class="pv" aria-label="살펴볼 곳을 표시한 문구">' + pv + esc(text.slice(pos)) + '</div>';
+    }
+  }
+  $('checks').innerHTML = h; $('checks')._issues = ck.issues;
+  $('fixEnd').hidden = !ends;
+}
+function syncChip() { var li = document.querySelector('.li[aria-current="true"] .chip'); if (li) { var st = draftState(V.sid); li.className = 'chip s' + st; li.textContent = ST[st]; } }
+function setDraft(sid, text, by, keepDone) {
+  var d = S.drafts[sid] || { done: false };
+  S.drafts[sid] = { text: text, lecIds: (V.pick || []).slice(), done: keepDone ? d.done : false, by: by };
+  save();
+}
+function recordPayload(sid) {
+  var s = stu(sid), others = S.students.filter(function (x) { return x.id !== sid; }).map(function (x) { return x.name; });
+  var items = draftItems(sid, V.pick).map(function (it) {
+    var m = it.memo.split(s.name).join('학생');
+    others.forEach(function (n) { m = m.split(n).join('친구'); });
+    return { title: it.title, field: it.field, month: it.month, topics: it.topics, tags: it.tags, memo: m };
+  });
+  return { kind: 'record', limit: S.cfg.limit, hope: s.hope, items: items };
+}
+
+/* ---------- AI에 맡길 프롬프트 ---------- */
+function openPay(payload) {
+  var p = CY.buildPrompt(payload);
+  $('payNote').textContent = '아래 글을 복사해 Claude 대화에 붙여 넣으면 이 지시대로 글을 받습니다. ' + (payload.kind === 'record' ? '받은 글을 「생기부 문구」 칸에 붙여 넣으면 글자 수와 낱말을 살펴봅니다. 학생 이름과 학번은 들어 있지 않고, 메모에 적힌 학생 이름은 「학생」과 「친구」로 바꿨습니다.' : '참여 기록이 없는 학생 이름은 들어 있지 않습니다.');
+  $('paySys').textContent = p.system; $('payUser').textContent = p.user;
+  $('payDlg')._text = p.system + '\n\n' + p.user;
+  $('payDlg').showModal();
+}
+
+/* ---------- 메신저 ---------- */
+function msgLec() { var ls = lectures(); if (!V.msg.lid || !lec(V.msg.lid)) { var up = ls.filter(function (l) { return l.date >= todayYmd(); })[0]; V.msg.lid = (up || ls[ls.length - 1] || {}).id || null; } return lec(V.msg.lid); }
+function msgNames(l) {
+  var miss = S.students.filter(function (s) { var r = rec(l.id, s.id); return !(r && r.att); }).sort(function (a, b) { return a.cls < b.cls ? -1 : a.cls > b.cls ? 1 : a.no - b.no; });
+  if (!miss.length) return '';
+  return '\n\n참여 기록이 없는 학생 (' + miss.length + '명)\n' + classes().map(function (c) { var n = miss.filter(function (s) { return s.cls === c; }).map(function (s) { return s.name; }); return n.length ? c + ': ' + n.join(', ') : ''; }).filter(Boolean).join('\n');
+}
+function msgBase() { var l = msgLec(), m = V.msg; return l ? CY.buildMessage(l, { type: m.type, audience: m.aud, tone: m.tone, due: m.due }) : ''; }
+function msgCanName() { return V.msg.type === 'homeroom' || V.msg.aud === '선생님'; }
+function msgFull(base) { var l = msgLec(); return base + (l && V.msg.names && msgCanName() ? msgNames(l) : ''); }
+function renderMsg() {
+  var ls = lectures(), l = msgLec(), m = V.msg;
+  if (!l) { $('v-msg').innerHTML = '<div class="pane empty">특강이 없습니다. 「참여 현황」에서 특강을 먼저 넣어 주세요.</div>'; return; }
+  if (m.type === 'homeroom') m.aud = '선생님';
+  if (m.text == null) m.text = msgFull(msgBase());
+  function seg(key, opts, lab) { return '<div class="lb">' + lab + '<div class="seg" role="group" aria-label="' + lab + '" style="justify-self:start;flex-wrap:wrap">' + opts.map(function (o) { return '<button type="button" data-m="' + key + '" data-v="' + esc(o[0]) + '" aria-pressed="' + (m[key] === o[0]) + '"' + (o[2] ? ' disabled' : '') + '>' + esc(o[1]) + '</button>'; }).join('') + '</div></div>'; }
+  var h = '<div class="two"><div class="pane form"><label>특강<select id="msgLec">' + ls.map(function (x) { return '<option value="' + x.id + '"' + (x.id === l.id ? ' selected' : '') + '>' + esc(CY.dateLabel(x.date) + ' ' + x.title) + '</option>'; }).join('') + '</select></label>';
+  h += seg('type', CY.MSG_TYPES.map(function (t) { return [t.id, t.name]; }), '글의 종류');
+  h += seg('aud', [['학생', '학생', m.type === 'homeroom'], ['선생님', '선생님']], '받는 사람');
+  h += seg('tone', [['정중하게', '정중하게'], ['짧게', '짧게']], '말투');
+  if (m.type === 'essay') h += '<label>소감문 마감<input type="text" id="msgDue" value="' + esc(m.due) + '" placeholder="예: 12월 21일(월) 종례 전까지"></label>';
+  if (msgCanName()) h += '<label class="check"><input type="checkbox" id="msgNames"' + (m.names ? ' checked' : '') + '> 참여 기록이 없는 학생 이름 붙이기</label>';
+  h += '<p class="note">날짜, 시간, 장소는 특강에 적어 둔 그대로 들어갑니다. 고를 때마다 오른쪽 글을 새로 만듭니다.</p></div>';
+  h += '<div class="pane"><h2><label for="msgText">메신저에 올릴 글</label></h2><textarea id="msgText" rows="12" style="margin-top:10px">' + esc(m.text) + '</textarea><p class="count" id="msgCount" style="margin-top:6px"></p>';
+  h += '<div class="bar" style="margin-top:10px"><button class="btn" type="button" data-act="msgpay">AI에 맡길 프롬프트</button><span class="sp"></span><button class="btn" type="button" data-act="msgreset">처음 글로</button><button class="btn pri" type="button" data-act="msgcopy">복사</button></div></div></div>';
+  $('v-msg').innerHTML = h; msgCount();
+}
+function msgCount() { var t = $('msgText'); if (t) $('msgCount').textContent = '공백 포함 ' + num(CY.charCount(t.value)) + '자, ' + t.value.split('\n').length + '줄'; }
+
+/* ---------- 창 ---------- */
+var cur = {};
+function openRec(key) {
+  var p = key.split('|'), l = lec(p[0]), s = stu(p[1]), r = S.recs[key]; if (!l || !s) return;
+  cur.rec = key; cur.tags = r ? r.tags.slice() : [];
+  $('recTitle').innerHTML = esc(s.name) + '<small>' + esc(CY.dateLabel(l.date) + ' ' + l.title) + '</small>';
+  $('recAtt').checked = r ? !!r.att : true; $('recMemo').value = r ? r.memo : '';
+  $('recDel').hidden = !r; drawTags(); $('recDlg').showModal();
+}
+function drawTags() { $('recTags').innerHTML = CY.TAGS.map(function (t) { return '<button type="button" data-tag="' + esc(t) + '" aria-pressed="' + (cur.tags.indexOf(t) >= 0) + '">' + esc(t) + '</button>'; }).join(''); }
+function openLec(id) {
+  var l = id ? lec(id) : null; cur.lec = id || null;
+  $('lecTitle').textContent = l ? '특강 고치기' : '특강 넣기';
+  $('lfTitle').value = l ? l.title : ''; $('lfDate').value = l ? l.date : todayYmd(); $('lfStart').value = l ? l.start || '' : ''; $('lfEnd').value = l ? l.end || '' : '';
+  $('lfPlace').value = l ? l.place || '' : ''; $('lfTarget').value = l ? l.target || '' : ''; $('lfField').value = l ? l.field || '' : ''; $('lfPrep').value = l ? l.prep || '' : '';
+  $('lfTopics').value = l ? (l.topics || []).join('\n') : ''; $('lfSpeaker').value = l ? l.speaker || '' : ''; $('lfOrg').value = l ? l.org || '' : '';
+  $('lecDel').hidden = !l; $('lecAll').hidden = !l; $('lecDlg').showModal();
+}
+function parseRoster(text) {
+  var out = [];
+  String(text || '').split(/\r?\n/).forEach(function (line) {
+    var c = line.trim().split(/\t|,| {2,}/).map(function (x) { return x.trim(); }).filter(function (x, i, a) { return x || i < a.length; });
+    if (c.length < 3) c = line.trim().split(/\s+/);
+    if (c.length < 3) return;
+    var no = parseInt(c[1], 10), name = c[2];
+    if (!c[0] || !no || !/^[가-힣A-Za-z]{2,10}$/.test(name)) return;
+    out.push({ cls: c[0].replace(/반$/, ''), no: no, name: name, hope: c.slice(3).join(' ').trim() });
+  });
+  return out;
+}
+function rosterNew() { var has = {}; S.students.forEach(function (s) { has[s.cls + '|' + s.no + '|' + s.name] = 1; }); return parseRoster($('rosterText').value).filter(function (r) { var k = r.cls + '|' + r.no + '|' + r.name; if (has[k]) return false; has[k] = 1; return true; }); }
+function csvCell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function exportCsv() {
+  var rows = [['반', '번호', '이름', '희망 분야', '참여 특강 수', '참여 특강', '생기부 문구', '글자 수', '바이트', '상태']];
+  students('all').forEach(function (s) { var d = curDraft(s.id), at = attended(s.id); rows.push([s.cls, s.no, s.name, s.hope, at.length, at.map(function (l) { return l.title; }).join(' / '), d.text, CY.charCount(d.text), CY.neisBytes(d.text), ST[draftState(s.id)]]); });
+  download('취업역량_생기부문구_' + todayYmd() + '.csv', '﻿' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n', 'text/csv;charset=utf-8');
+  toast('엑셀용 파일을 받았습니다. 학생 ' + (rows.length - 1) + '명이 들어 있습니다.');
+}
+
+/* ---------- 누르기 ---------- */
+function act(a, el) {
+  var before, sid = V.sid, ta = $('draftText');
+  if (a === 'roster') { $('rosterText').value = ''; $('rosterInfo').textContent = ''; $('rosterAdd').disabled = true; $('rosterDlg').showModal(); }
+  else if (a === 'rules') { $('rfLimit').value = S.cfg.limit; $('rfBan').value = (S.cfg.ban || []).join('\n'); $('rulesDlg').showModal(); }
+  else if (a === 'newlec') openLec(null);
+  else if (a === 'csv') exportCsv();
+  else if (a === 'backup') { download('취업역량_백업_' + todayYmd() + '.json', JSON.stringify({ app: 'chwieop-yeokryang', v: 1, exported: new Date().toISOString(), data: S }, null, 1), 'application/json'); toast('백업 파일을 받았습니다. 학생 이름이 들어 있으니 보관할 곳을 정해 두세요.'); }
+  else if (a === 'restore') $('fileIn').click();
+  else if (a === 'clear') { before = snapshot(); S = blank(); save(); V.sid = null; V.pick = null; V.msg.text = null; V.msg.lid = null; render(); undoable('모두 지웠습니다.', before); }
+  else if (a === 'bulk') {
+    before = snapshot(); var n = 0;
+    S.students.forEach(function (s) { if (draftState(s.id) === 0 && attended(s.id).length) { var ids = attended(s.id).map(function (l) { return l.id; }); S.drafts[s.id] = { text: CY.buildDraft(draftItems(s.id, ids), { limit: S.cfg.limit }).text, lecIds: ids, done: false, by: 'rule' }; n++; } });
+    save(); V.pick = null; render(); undoable(n + '명의 초안을 만들었습니다. 한 명씩 읽어 보고 확정해 주세요.', before);
+  }
+  else if (a === 'rule') {
+    before = snapshot(); var d = CY.buildDraft(draftItems(sid, V.pick), { limit: S.cfg.limit });
+    setDraft(sid, d.text, 'rule'); renderRec();
+    var msg = d.over ? '초안을 만들었습니다. 한도를 넘어서 줄일 곳을 골라 주세요.' : d.dropped ? '초안을 만들었습니다. 한도에 맞추려고 참여 모습 문장 ' + d.dropped + '개를 뺐습니다.' : '초안을 만들었습니다.';
+    if (JSON.parse(before).drafts[sid] && JSON.parse(before).drafts[sid].text.trim()) undoable(msg + ' 앞의 글은 바뀌었습니다.', before); else toast(msg);
+  }
+  else if (a === 'pay') openPay(recordPayload(sid));
+  else if (a === 'fixend') {
+    var text = ta.value, parts = CY.splitSentences(text), out = '', pos = 0, n2 = 0;
+    parts.forEach(function (s) { if (CY.endsNominal(s.text)) return; var f = CY.toNominal(s.text); if (!CY.endsNominal(f)) return; out += text.slice(pos, s.start) + f + (/[.!?]$/.test(s.text) ? '.' : ''); pos = s.end; n2++; });
+    ta.value = out + text.slice(pos); setDraft(sid, ta.value, 'hand'); refreshCheck(); $('doneBox').checked = false; syncChip();
+    toast(n2 ? '문장 ' + n2 + '개의 끝을 고쳤습니다.' : '자동으로 고칠 수 있는 문장이 없습니다. 직접 고쳐 주세요.');
+  }
+  else if (a === 'copy') { if (!ta.value.trim()) toast('복사할 문구가 없습니다.'); else copyText(ta.value, '문구를 복사했습니다. 나이스에 붙여 넣기 전에 한 번 더 읽어 주세요.'); }
+  else if (a === 'msgcopy') copyText($('msgText').value, '글을 복사했습니다.');
+  else if (a === 'msgreset') { V.msg.text = null; renderMsg(); }
+  else if (a === 'msgpay') openPay({ kind: 'message', audience: V.msg.aud, tone: V.msg.tone, draft: msgBody() });
+}
+function msgBody() { var t = $('msgText').value, i = t.indexOf('\n\n참여 기록이 없는 학생'); return i < 0 ? t : t.slice(0, i); }
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('button,[data-close]');
+  if (!e.target.closest('#menu') && !e.target.closest('#menuBtn') && !$('menu').hidden) { $('menu').hidden = true; $('menuBtn').setAttribute('aria-expanded', 'false'); }
+  if (!t) return;
+  if (t.hasAttribute('data-close')) { t.closest('dialog').close(); return; }
+  if (t.id === 'menuBtn') { var open = $('menu').hidden; $('menu').hidden = !open; t.setAttribute('aria-expanded', String(open)); return; }
+  if (t.id === 'startEmpty') { act('clear'); return; }
+  var d = t.dataset;
+  if (d.tab) { V.tab = d.tab; V.pick = null; render(); return; }
+  if (d.cls) { V.cls = d.cls; V.pick = null; render(); return; }
+  if (d.act) { if (t.closest('#menu')) { $('menu').hidden = true; $('menuBtn').setAttribute('aria-expanded', 'false'); } act(d.act, t); return; }
+  if (d.cell) { openRec(d.cell); return; }
+  if (d.lec) { openLec(d.lec); return; }
+  if (d.go) { V.tab = 'rec'; V.sid = d.go; V.pick = null; if (V.cls !== 'all' && stu(d.go).cls !== V.cls) V.cls = 'all'; render(); window.scrollTo(0, 0); return; }
+  if (d.sid) { V.sid = d.sid; V.pick = null; renderRec(); return; }
+  if (d.tag) { var i = cur.tags.indexOf(d.tag); if (i < 0) cur.tags.push(d.tag); else cur.tags.splice(i, 1); drawTags(); return; }
+  if (d.issue != null) { var it = $('checks')._issues[+d.issue], ta = $('draftText'); if (it) { ta.focus(); ta.setSelectionRange(it.start, it.end); } return; }
+  if (d.m) { V.msg[d.m] = d.v; V.msg.text = null; renderMsg(); return; }
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && !$('menu').hidden) { $('menu').hidden = true; $('menuBtn').setAttribute('aria-expanded', 'false'); $('menuBtn').focus(); }
+  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.getAttribute && e.target.getAttribute('role') === 'tab') {
+    var tabs = ['home', 'rec', 'msg'], i = (tabs.indexOf(V.tab) + (e.key === 'ArrowRight' ? 1 : 2)) % 3; V.tab = tabs[i]; V.pick = null; render(); $('tab-' + tabs[i]).focus();
+  }
+});
+document.addEventListener('input', function (e) {
+  var t = e.target;
+  if (t.id === 'draftText') { setDraft(V.sid, t.value, 'hand'); $('doneBox').checked = false; refreshCheck(); syncChip(); }
+  else if (t.id === 'msgText') { V.msg.text = t.value; msgCount(); }
+  else if (t.id === 'msgDue') { V.msg.due = t.value; var p = t.selectionStart; V.msg.text = null; renderMsg(); var n = $('msgDue'); n.focus(); n.setSelectionRange(p, p); }
+  else if (t.id === 'rosterText') { var r = rosterNew(), all = parseRoster(t.value).length; $('rosterAdd').disabled = !r.length; $('rosterInfo').textContent = t.value.trim() ? '읽은 학생 ' + all + '명, 새로 넣을 학생 ' + r.length + '명' + (all - r.length ? ', 이미 있는 학생 ' + (all - r.length) + '명' : '') : ''; }
+});
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (t.dataset && t.dataset.pick) { var i = V.pick.indexOf(t.dataset.pick); if (t.checked && i < 0) V.pick.push(t.dataset.pick); if (!t.checked && i >= 0) V.pick.splice(i, 1); }
+  else if (t.id === 'doneBox') {
+    var d = curDraft(V.sid);
+    if (t.checked && !d.text.trim()) { t.checked = false; toast('문구가 비어 있어 확정할 수 없습니다.'); return; }
+    if (t.checked) { var ck = CY.checkText(d.text, checkOpt(V.sid)); if (ck.over) toast('한도를 넘은 채로 확정했습니다. 나이스에는 다 들어가지 않습니다.'); else if (ck.issues.length) toast('살펴볼 곳 ' + ck.issues.length + '개가 남은 채로 확정했습니다.'); }
+    S.drafts[V.sid] = { text: d.text, lecIds: (V.pick || []).slice(), done: t.checked, by: d.by || 'hand' }; save();
+    syncChip();
+  }
+  else if (t.id === 'msgLec') { V.msg.lid = t.value; V.msg.text = null; renderMsg(); }
+  else if (t.id === 'msgNames') { V.msg.names = t.checked; V.msg.text = null; renderMsg(); }
+  else if (t.id === 'fileIn' && t.files[0]) {
+    var f = t.files[0], rd = new FileReader();
+    rd.onload = function () {
+      try { var o = JSON.parse(rd.result), dta = o && o.app === 'chwieop-yeokryang' ? o.data : null; if (!dta || !Array.isArray(dta.students) || !Array.isArray(dta.lectures) || typeof dta.recs !== 'object') throw 0;
+        var before = snapshot(); dta.v = 1; dta.drafts = dta.drafts || {}; dta.cfg = dta.cfg || { limit: 700, ban: [] }; S = dta; save(); V.sid = null; V.pick = null; V.msg.text = null; V.msg.lid = null; render();
+        undoable('백업 파일을 불러왔습니다. 학생 ' + S.students.length + '명, 특강 ' + S.lectures.length + '개입니다.', before);
+      } catch (err) { toast('이 페이지에서 받은 백업 파일이 아닙니다.'); }
+    };
+    rd.readAsText(f); t.value = '';
+  }
+});
+
+$('recForm').addEventListener('submit', function () {
+  var key = cur.rec, att = $('recAtt').checked, memo = $('recMemo').value.trim();
+  if (!att && !memo && !cur.tags.length) delete S.recs[key]; else S.recs[key] = { att: att, tags: cur.tags.slice(), memo: memo };
+  save(); render();
+});
+$('recDel').addEventListener('click', function () { var before = snapshot(); delete S.recs[cur.rec]; save(); $('recDlg').close(); render(); undoable('참여 기록을 지웠습니다.', before); });
+$('lecForm').addEventListener('submit', function () {
+  var o = { title: $('lfTitle').value.trim(), date: $('lfDate').value, start: $('lfStart').value, end: $('lfEnd').value, place: $('lfPlace').value.trim(), target: $('lfTarget').value.trim(), field: $('lfField').value.trim(), prep: $('lfPrep').value.trim(), topics: $('lfTopics').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), speaker: $('lfSpeaker').value.trim(), org: $('lfOrg').value.trim() };
+  if (cur.lec) Object.assign(lec(cur.lec), o); else { o.id = uid('l'); S.lectures.push(o); }
+  V.msg.text = null; save(); render(); toast(cur.lec ? '특강을 고쳤습니다.' : '특강을 넣었습니다. 표에서 칸을 눌러 참여를 적어 주세요.');
+});
+$('lecDel').addEventListener('click', function () {
+  var before = snapshot(), id = cur.lec, l = lec(id);
+  S.lectures = S.lectures.filter(function (x) { return x.id !== id; }); Object.keys(S.recs).forEach(function (k) { if (k.indexOf(id + '|') === 0) delete S.recs[k]; });
+  V.msg.text = null; V.pick = null; save(); $('lecDlg').close(); render(); undoable(CY.josa('「' + l.title + '」', '과/와') + ' 그 참여 기록을 지웠습니다.', before);
+});
+$('lecAll').addEventListener('click', function () {
+  var before = snapshot(), id = cur.lec, n = 0;
+  students(V.cls).forEach(function (s) { var k = id + '|' + s.id, r = S.recs[k]; if (!r) { S.recs[k] = { att: true, tags: [], memo: '' }; n++; } else if (!r.att) { r.att = true; n++; } });
+  save(); $('lecDlg').close(); render(); undoable(n ? '학생 ' + n + '명을 참여로 표시했습니다.' : '보이는 학생은 이미 모두 참여로 되어 있습니다.', before);
+});
+$('rosterForm').addEventListener('submit', function () {
+  var before = snapshot(), r = rosterNew(); r.forEach(function (x) { x.id = uid('s'); S.students.push(x); });
+  save(); render(); undoable('학생 ' + r.length + '명을 넣었습니다.', before);
+});
+$('rulesForm').addEventListener('submit', function () {
+  var lim = Math.round(+$('rfLimit').value) || 700; S.cfg.limit = Math.min(1500, Math.max(100, lim));
+  S.cfg.ban = $('rfBan').value.split('\n').map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 2; });
+  save(); render(); toast('한도 ' + S.cfg.limit + '자, 학교에서 정한 낱말 ' + S.cfg.ban.length + '개로 저장했습니다.');
+});
+$('payCopy').addEventListener('click', function () { copyText($('payDlg')._text, '프롬프트를 복사했습니다. Claude 대화에 붙여 넣어 주세요.'); });
+
+load(); render();
+})();
+</script>
+</body>
+</html>

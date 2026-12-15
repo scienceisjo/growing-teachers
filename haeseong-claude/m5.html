@@ -399,11 +399,54 @@ html[data-mode="present"] .only-detail-inline{display:none}
 @keyframes m5Reach{0%,100%{background:var(--bg)}25%,55%{background:var(--bad-t)}}
 .m5-rule{margin-top:16px;padding-top:12px;border-top:1px solid var(--line2)}
 
+/* 4. 크롬 확장 설치: 크롬 창 모형. 단계마다 누르는 자리가 켜짐 */
+.m5-set{max-width:620px;margin:0 auto}
+.m5-tb{display:inline-flex;align-items:center;gap:5px;flex:none}
+.m5-tbi{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:7px;padding:2px 6px;background:var(--bg);font-size:.72rem;color:var(--ink)}
+.m5-tbi>.ic{width:15px;height:15px}
+.m5-rows{display:flex;flex-direction:column;gap:8px;padding:12px 14px 14px}
+.m5-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);min-width:0}
+.m5-row>.ic{width:22px;height:22px;flex:none}
+.m5-row>div{flex:1;min-width:0}
+.m5-row b{display:block;font-size:.9rem}
+.m5-row small{display:block;font-size:.76rem;color:var(--ink2)}
+.m5-go{flex:none;border:1px solid var(--dgc);border-radius:9999px;padding:3px 12px;font-size:.78rem;font-weight:600;color:var(--dgc);background:var(--bg);white-space:nowrap}
+.dg[data-steps].stepping .m5-row.hit,.dg[data-steps].stepping .m5-tbi.hit{border-color:var(--dgc);background:var(--blue-t)}
+.dg[data-steps].stepping .m5-row.hit>.ic,.dg[data-steps].stepping .m5-tbi.hit>.ic{color:var(--dgc)}
+.dg[data-steps].stepping .m5-row.hit .m5-go{background:var(--dgc);color:var(--bg)}
+
+/* 5. 브라우저 창에서 짚어서 고치기: 단계마다 보이는 것이 바뀜 */
+.m5-pick{max-width:640px;margin:0 auto}
+.m5-pick .m5-split{min-height:190px}
+.m5-pick .m5-pane{transition:background-color .35s}
+.dg:not(.stepping) .m5-pick [data-show]:not([data-show~="0"]){display:none}
+.dg.stepping .m5-pick [data-show]:not(.vis){display:none}
+.m5-t{font-size:.76rem;line-height:1.45;color:var(--ink)}
+.m5-pick .m5-bub.vis{animation:m5Pop .35s both}
+.m5-b0,.m5-b1{position:relative;align-self:flex-start;display:inline-flex;align-items:center;margin-top:4px;border:1px solid var(--line);border-radius:9999px;padding:2px 12px;font-size:.74rem;color:var(--ink);background:var(--bg)}
+.m5-b1{padding:6px 18px;font-size:.9rem;font-weight:600;border-color:var(--dgc);background:var(--dgc);color:var(--bg)}
+.m5-b1.vis{animation:m5Pop .35s both}
+.m5-b0 .m5-cur{left:auto;right:-8px;top:12px;animation:m5Pt 2.6s infinite}
+.dg:not(.stepping) .m5-b0,.dg[data-at="2"] .m5-b0,.dg[data-at="3"] .m5-b0{outline:2px solid var(--dgc);outline-offset:3px}
+.dg[data-at="1"] .m5-pick .m5-pane{background:var(--blue-t)}
+.dg[data-at="3"] .m5-pick .m5-bub.me.m5-t{border-color:var(--dgc)}
+.m5-keys{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;font-size:.84rem;color:var(--ink)}
+.m5-keys>span{display:inline-flex;align-items:center;gap:4px}
+@keyframes m5Pop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@keyframes m5Pt{0%{opacity:0;transform:translate(22px,16px)}20%{opacity:1}50%{transform:none}58%{transform:scale(.82)}66%,100%{opacity:1;transform:none}}
+.dg.still .m5-b0 .m5-cur{opacity:1}
+html[data-mode="present"] .m5-t{font-size:.84rem}
+html[data-mode="present"] .m5-row b{font-size:1rem}
+html[data-mode="present"] .m5-keys{font-size:.95rem}
+
 html[data-mode="present"] .m5-pack-t,html[data-mode="present"] .m5-pack .dg-chip{font-size:.9rem}
 html[data-mode="present"] .m5-site,html[data-mode="present"] .m5-use .dg-chip{font-size:.84rem}
 @media (max-width:640px){
   .m5-pl{grid-template-columns:84px minmax(0,1fr)}
   .m5-cmp{grid-template-columns:1fr}
+  .m5-pick .m5-split{grid-template-columns:1fr}
+  .m5-pick .m5-chat{border-right:0;border-bottom:1px solid var(--line2)}
+  .m5-row{flex-wrap:wrap}
   .m5-sep{height:44px}
   .m5-sep::before{top:50%;bottom:auto;left:8px;right:8px;border-left:0;border-top:2px dashed var(--line)}
   .m5-sep em{padding:0 8px}
@@ -525,7 +568,7 @@ html[data-mode="present"] .m5-site,html[data-mode="present"] .m5-use .dg-chip{fo
 <section class="step" id="s2" data-title="크롬 연결" data-min="6">
   <div class="wrap">
     <div class="step-h"><span class="num">2</span><h2>크롬 확장으로 브라우저 맡기기</h2><span class="min"><b>6</b>분</span></div>
-    <p class="goal">Claude가 브라우저를 직접 누르고 읽는 모습을 앞 화면으로 보고, 연결하기 전에 정해 둘 것을 같이 확인해보겠습니다!</p>
+    <p class="goal">Claude가 브라우저를 직접 누르고 읽는 모습을 앞 화면으로 보고, 크롬 확장을 설치한 뒤 브라우저 창에서 고칠 곳을 짚어 말로 고쳐보겠습니다!</p>
 
     <div class="blk">
       <p class="kw">앱 안의 브라우저 창과 <span class="hot">크롬 확장</span>은 무엇이 다를까요?</p>
@@ -654,6 +697,99 @@ html[data-mode="present"] .m5-site,html[data-mode="present"] .m5-use .dg-chip{fo
         <p>그래서 저는 학교 업무에 쓰는 크롬과 Claude에게 맡기는 크롬을 프로필로 나눕니다. 프로필을 나누면 Claude가 들어갈 수 있는 사이트가 그 프로필에서 로그인한 곳으로 줄어듭니다. 모듈 7의 다섯 단계 표에서 이 확장은 가장 조심할 단계에 들어갑니다.</p>
       </div>
       <div class="cue">시연은 업무포털 로그인 안 된 프로필에서 · 공개 사이트 하나 읽고 표로 정리시키기</div>
+    </div>
+
+    <div class="blk">
+      <p class="kw">크롬 확장은 어떻게 <span class="hot">설치</span>할까요?</p>
+      <p class="brief">Chrome 웹 스토어에서 Claude 확장을 추가하고, Claude 계정으로 로그인한 뒤 주소 칸 옆에 고정해보겠습니다!</p>
+      <div class="dg" data-steps data-auto="4200" role="group" aria-label="크롬 확장을 설치하는 네 단계. Chrome 웹 스토어에서 추가하고, Claude 계정으로 로그인하고, 퍼즐 조각에서 압정으로 고정하고, 권한을 묻는 창에서 허용합니다">
+        <span class="dg-t">크롬 창을 단순하게 그린 그림 · 확장 설치 순서</span>
+        <div class="dg-win m5-set">
+          <div class="bar"><span class="url">chromewebstore.google.com</span><span class="m5-tb"><span class="m5-tbi" data-s="3"><svg class="ic"><use href="#i-ai"/></svg>Claude <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 3 3H7l3-3z"/><path d="M12 12v8"/></svg></span><span class="m5-tbi" data-s="3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h4V6.5a2 2 0 1 1 4 0V8h4v4h1.5a2 2 0 1 1 0 4H17v4H5z"/></svg></span></span></div>
+          <div class="m5-rows">
+            <div class="m5-row" data-s="1"><svg class="ic"><use href="#i-download"/></svg><div><b>Claude</b><small>Chrome 웹 스토어의 확장 페이지</small></div><span class="m5-go">Chrome에 추가</span></div>
+            <div class="m5-row" data-s="2"><svg class="ic"><use href="#i-person"/></svg><div><b>Claude 계정으로 로그인</b><small>코드 탭에서 쓰는 계정과 같은 계정</small></div></div>
+            <div class="m5-row" data-s="4"><svg class="ic"><use href="#i-shield"/></svg><div><b>권한을 묻는 창</b><small>확장이 브라우저를 다루는 데 필요한 권한</small></div><span class="m5-go">허용</span></div>
+          </div>
+        </div>
+        <div class="dg-say">
+          <p data-say="0"><b>설치 순서</b><span>아래 단계를 누르거나 「차례로 보기」를 누르면 누르는 자리가 켜집니다. 확장은 설치한 크롬 프로필에만 들어가므로, Claude에게 맡길 프로필에서 시작합니다.</span></p>
+          <p data-say="1"><b>스토어에서 추가</b><span>Chrome 웹 스토어의 Claude 확장 페이지에서 [Chrome에 추가]를 누릅니다. 영어 화면에서는 [Add to Chrome]입니다.</span></p>
+          <p data-say="2"><b>로그인</b><span>확장이 열리면 Claude 계정으로 로그인합니다. 코드 탭에서 쓰는 계정과 같은 계정을 씁니다.</span></p>
+          <p data-say="3"><b>고정</b><span>주소 칸 오른쪽의 퍼즐 조각을 누르고, 목록에서 Claude 옆의 압정을 누릅니다. 그러면 주소 칸 옆에 Claude 그림이 늘 보입니다.</span></p>
+          <p data-say="4"><b>권한 허용</b><span>확장이 브라우저를 다루려면 권한이 필요합니다. 묻는 내용을 읽고 허용합니다.</span></p>
+        </div>
+      </div>
+      <div class="dl">
+        <a class="btn big primary" href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener">Chrome 웹 스토어에서 Claude 확장 열기 ↗</a>
+      </div>
+      <ol class="steps" data-key="chrome-ext">
+        <li><input type="checkbox"><div><span class="what">Claude에게 맡길 크롬 프로필로 크롬 열기</span><span class="how">업무포털과 나이스에 로그인하는 프로필이 아닌지 먼저 확인합니다. 크롬 오른쪽 위의 프로필 그림을 누르면 프로필을 새로 추가할 수 있습니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">Chrome 웹 스토어에서 Claude 확장 추가하기</span><span class="how">위 단추로 확장 페이지를 열고 [Chrome에 추가]를 누릅니다. 영어 화면에서는 [Add to Chrome]입니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">Claude 계정으로 로그인하기</span><span class="how">코드 탭에서 쓰는 계정과 같은 계정으로 로그인합니다. 이 확장은 유료 요금제(Pro, Max, Team, Enterprise)에서 쓸 수 있습니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">주소 칸 옆에 Claude 고정하기</span><span class="how">주소 칸 오른쪽의 퍼즐 조각을 누르고, 목록에서 Claude 옆의 압정을 누릅니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">권한을 묻는 창에서 허용하기</span><span class="how">묻는 내용을 읽고 허용합니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">코드 탭에서 크롬으로 부탁해 보기</span><span class="how">크롬을 켜 둔 채로 코드 탭 대화에 아래처럼 적습니다. 학교 이름은 우리 학교로 바꿉니다.</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>크롬에서 해성국제컨벤션고등학교 홈페이지를 열고, 공지사항 첫 쪽의 제목과 날짜를 표로 정리해 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+      </ol>
+      <div class="grid2">
+        <div class="box"><b>로그인 화면과 로봇 확인</b><p>확장은 로그인 화면과 로봇이 아닌지 묻는 확인 앞에서 멈춥니다. 그 자리는 내가 직접 하고, 이어서 해 달라고 말합니다.</p></div>
+        <div class="box"><b>프로필마다 따로 하는 설치</b><p>한 프로필에 설치한 확장은 다른 프로필에 보이지 않습니다. 학교 업무 프로필에는 설치하지 않습니다.</p></div>
+      </div>
+      <div class="detail">
+        <p>저는 확장을 설치하기 전에 프로필부터 나눕니다. 확장은 설치한 프로필에서 로그인해 둔 사이트에 닿기 때문에, 순서가 바뀌면 업무에 쓰는 프로필에 확장이 먼저 들어갑니다.</p>
+        <p>설치를 마쳤으면 처음에는 로그인이 필요 없는 공개 사이트로 부탁해 봅니다. Claude가 페이지를 열고, 읽고, 표로 정리하는 순서가 크롬 창에 그대로 보입니다.</p>
+      </div>
+      <div class="cue">설치는 원하는 선생님만 · 업무 프로필이 아닌지 한 명씩 확인 · 코드 탭에서 크롬이 안 잡히면 크롬이 켜져 있는지, 같은 계정인지부터 보기 (연수 전에 내 PC에서 한 번 해 보기)</div>
+    </div>
+
+    <div class="blk">
+      <p class="kw">브라우저 창에서 고칠 곳을 <span class="hot">짚어서</span> 말로 고치기</p>
+      <p class="brief">만든 페이지에서 고칠 곳을 마우스로 짚고, 어떻게 고칠지는 말로 적어보겠습니다!</p>
+      <div class="dg" data-steps data-auto="4200" role="group" aria-label="Claude 앱 안의 브라우저 창에서 고칠 곳을 고르고 말로 고치는 네 단계. 브라우저 창을 열고, 고칠 단추를 고르고, 대화 칸에 어떻게 고칠지 적고, 고쳐진 화면을 확인합니다">
+        <span class="dg-t">Claude 앱을 단순하게 그린 그림 · 왼쪽은 대화, 오른쪽은 브라우저 창</span>
+        <div class="dg-win m5-pick">
+          <div class="bar"><span>Claude 앱 · 코드 탭</span></div>
+          <div class="m5-split">
+            <div class="m5-chat">
+              <span class="m5-bub me"><span class="m5-ln" style="--lw:80%"></span></span>
+              <span class="m5-bub"><span class="m5-ln"></span><span class="m5-ln" style="--lw:55%"></span></span>
+              <span class="m5-bub me m5-t" data-show="0 3 4">이 단추를 더 크게, 글자는 「신청하기」로 바꿔 줘</span>
+              <span class="m5-bub m5-t" data-show="4">단추를 키우고 글자를 바꿨습니다.</span>
+            </div>
+            <div class="m5-pane">
+              <span class="dg-chip blue">브라우저 창 · 내가 만든 페이지</span>
+              <div class="m5-page">
+                <span class="m5-ln" style="--lw:55%"></span>
+                <span class="m5-ln" style="--lw:88%"></span>
+                <span class="m5-ln" style="--lw:70%"></span>
+                <span class="m5-b0" data-show="0 1 2 3">신청<span data-show="2"><svg class="m5-cur" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cursor"/></svg></span></span>
+                <span class="m5-b1" data-show="4">신청하기</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="m5-keys"><span data-s="1"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> 브라우저 창 열고 닫기</span><span data-s="2"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> 고칠 곳 고르기</span></div>
+        <div class="dg-say">
+          <p data-say="0"><b>고치는 순서</b><span>아래 단계를 누르거나 「차례로 보기」를 누르면 순서대로 보입니다. 앱 안의 브라우저 창에서 쓰는 방법입니다.</span></p>
+          <p data-say="1"><b>브라우저 창 열기</b><span>만든 페이지를 앱 오른쪽의 브라우저 창에 띄웁니다. 창이 보이지 않으면 Ctrl+Shift+B 를 누릅니다.</span></p>
+          <p data-say="2"><b>고칠 곳 고르기</b><span>Ctrl+Shift+S 를 누르고, 페이지에서 고칠 곳에 마우스를 올려 누릅니다.</span></p>
+          <p data-say="3"><b>말로 적기</b><span>고른 곳을 어떻게 고칠지 대화 칸에 적어 보냅니다.</span></p>
+          <p data-say="4"><b>고쳐진 화면 확인</b><span>Claude가 파일을 고친 뒤 브라우저 창에서 바뀐 모습을 확인합니다. 더 고칠 곳이 있으면 같은 순서로 다시 짚습니다.</span></p>
+        </div>
+      </div>
+      <ol class="steps" data-key="pick-fix">
+        <li><input type="checkbox"><div><span class="what">모듈 2에서 만든 앱을 브라우저 창에 띄우기</span><span class="how">코드 탭 대화에 「방금 만든 페이지를 브라우저 창에 띄워 줘」라고 적습니다. 창이 보이지 않으면 Ctrl+Shift+B 를 누릅니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">고칠 곳 고르기</span><span class="how">Ctrl+Shift+S 를 누르고, 페이지에서 고칠 단추나 글에 마우스를 올려 누릅니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">어떻게 고칠지 말로 적어 보내기</span><span class="how">색, 크기, 글자처럼 바꿀 것을 한 문장으로 적습니다.</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>이 단추를 더 크게 하고, 글자는 「신청하기」로 바꿔 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">브라우저 창에서 바뀐 모습 확인하기</span><span class="how">마음에 들지 않으면 같은 곳을 다시 짚고 고칠 내용을 적습니다.</span></div></li>
+      </ol>
+      <div class="detail">
+        <p>고칠 곳을 글로만 설명하려면 「위에서 두 번째 줄 오른쪽 단추」처럼 자리를 길게 적어야 합니다. 짚어서 고르면 자리를 설명하는 말이 빠지고, 어떻게 고칠지만 적으면 됩니다.</p>
+        <p>이 방법은 앱 안의 브라우저 창에서 씁니다. 크롬 확장으로 연 내 크롬에서는 화면을 보면서 고칠 곳을 말로 적어 부탁합니다.</p>
+      </div>
+      <div class="cue">시연: 모듈 2 포토부스 띄우고 단추 하나 짚어서 글자 바꾸기 · Ctrl+Shift+S 는 연수 전에 내 PC에서 눌러 보기 (고른 곳이 대화 칸에 어떻게 붙는지 확인)</div>
     </div>
   </div>
 </section>
