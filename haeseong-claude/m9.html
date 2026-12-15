@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko" data-mode="detail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모듈 9 GitHub와 Supabase 연결 · Claude 코드 탭 연수 · 해누리중 조승재</title>
+<meta name="description" content="GitHub, Vercel, Supabase가 맡는 일을 나눠 보고, GitHub와 Supabase를 Claude에 이어 저장소 만들기와 표 만들기를 프롬프트로 맡깁니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   연수 페이지 템플릿 · 흰 바탕 · 파란 강조 하나 · 그림자 0
+   두 겹 구조: .kw(키워드 줄, 항상) + .detail(상세, 📖 상세 모드에서만)
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --bg:#ffffff; --bg2:#f5f5f7; --ink:#1d1d1f; --ink2:#1d1d1f; --ink3:#1d1d1f;   /* 회색 글자를 쓰지 않음(2026-12-15) */
+  --line:#e0e0e0; --line2:#f0f0f0;
+  --blue:#0066cc; --blue-h:#0055b3; --blue-t:#eaf2fb;
+  --ok:#1d8a4e; --ok-t:#e8f4ec; --warn:#9a6b00; --warn-t:#f7f1e2; --bad:#b3261e; --bad-t:#f9eae9;
+  --r1:8px; --r2:11px; --r3:18px;
+  --sans:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:ui-monospace,'SF Mono',Consolas,monospace;
+  --fs:17px; --lh:1.55; --kw:1.25rem; --h2:1.7rem; --wrap:860px;
+}
+html[data-mode="present"]{ --fs:22px; --lh:1.5; --kw:1.75rem; --h2:2.3rem; --wrap:1180px; }
+*{box-sizing:border-box}
+[hidden]{display:none!important}   /* .btn 같은 flex 요소에도 hidden 이 먹게 */
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--fs);line-height:var(--lh);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.18}
+p{margin:0 0 .8em}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+b,strong{font-weight:600}
+code,kbd,.mono{font-family:var(--mono);font-size:.92em}   /* 한글엔 쓰지 않는다 — 숫자·코드·URL 전용 */
+code{background:var(--bg2);padding:.1em .4em;border-radius:6px}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:.05em .45em;background:#fff}
+hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.small{font-size:.86em;color:var(--ink2)}
+.muted{color:var(--ink2)}
+.only-present{display:none}
+html[data-mode="present"] .only-present{display:block}
+html[data-mode="present"] .only-detail,
+html[data-mode="present"] .detail{display:none}
+
+/* ── 상단 바 ── */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:54px;max-width:none;padding:6px 20px}
+.top .brand{font-weight:600;white-space:nowrap;color:var(--ink)}
+.top .brand small{font-weight:400;color:var(--ink2);margin-left:6px}
+.chips{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);border-radius:9999px;padding:4px 12px;font-size:.8rem;color:var(--ink2);background:#fff;cursor:pointer;white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600;margin-right:4px}
+.chip.on{border-color:var(--blue);color:var(--blue);background:var(--blue-t)}
+.chip.done{color:var(--ink3)}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9999px;padding:7px 14px;font:inherit;font-size:.86rem;cursor:pointer;line-height:1.2;white-space:nowrap}
+.btn:hover{border-color:var(--ink2)}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+.btn.primary:hover{background:var(--blue-h);text-decoration:none}
+.btn.big{font-size:1rem;padding:11px 22px}
+.btn.on{border-color:var(--blue);color:var(--blue);background:var(--blue-t)}
+.host-badge{font-size:.8rem;color:var(--blue);border:1px solid var(--blue);border-radius:9999px;padding:4px 10px;white-space:nowrap}
+.timer{display:none;align-items:center;gap:6px;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:9999px;padding:4px 6px 4px 12px;font-size:.9rem}
+html[data-mode="present"] .timer{display:inline-flex}
+.timer.over{border-color:var(--bad);color:var(--bad)}
+.timer .t{font-family:var(--mono);min-width:5.2ch}
+.timer .plan{color:var(--ink2);font-size:.8em}
+.timer button{border:0;background:var(--bg2);border-radius:9999px;width:28px;height:28px;cursor:pointer;font:inherit;font-size:.8rem}
+
+/* ── 표지 ── */
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.hero .eyebrow{color:var(--blue);font-weight:600;font-size:.9rem;letter-spacing:.01em;margin-bottom:12px}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);margin-bottom:12px}
+.hero .lead{font-size:1.15em;color:var(--ink2);max-width:40em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 26px;color:var(--ink2);font-size:.95em}
+.meta span b{color:var(--ink);font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 26px}
+.flow a{display:block;border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px;color:var(--ink)}
+.flow a:hover{border-color:var(--blue);text-decoration:none}
+.flow .n{font-size:.78em;color:var(--blue);font-weight:600}
+.flow .t{font-weight:600;display:block;margin:2px 0}
+.flow .m{font-size:.8em;color:var(--ink2)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ── 표지 모식도 ── */
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin:18px 0 6px;max-width:48em}
+.pipe .n{border:1px solid var(--line);border-radius:9999px;padding:7px 14px;font-weight:600;font-size:.95em;background:#fff;white-space:nowrap}
+.pipe .n.hi{border-color:var(--blue);color:var(--blue);background:var(--blue-t)}
+.pipe .a{color:var(--ink3);font-size:1.1em}
+.pipe.sub{margin:0 0 18px}
+.pipe.sub .t{color:var(--ink2);font-size:.95em}
+html[data-mode="present"] .pipe .n{font-size:1em;padding:9px 18px}
+
+/* ── 단계 ── */
+.step{padding:56px 0 24px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.step-h{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.step-h .num{flex:none;width:2.1em;height:2.1em;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.95rem;line-height:1;align-self:center}
+.step-h h2{font-size:var(--h2);flex:1}
+.step-h .min{color:var(--ink2);font-size:.9rem;white-space:nowrap}
+.step-h .min b{color:var(--ink)}
+.step > .wrap > .goal{color:var(--ink2);margin:-10px 0 26px;font-size:1.02em}
+
+/* ── 블록: 키워드 줄 + 상세 ── */
+.blk{padding:22px 0;border-top:1px solid var(--line2)}
+.blk:first-of-type{border-top:0;padding-top:0}
+.kw{font-size:var(--kw);font-weight:600;letter-spacing:-.02em;line-height:1.3;margin:0 0 .5em}
+.kw .tag{display:inline-block;font-size:.62em;font-weight:600;color:var(--blue);background:var(--blue-t);border-radius:9999px;padding:.2em .7em;vertical-align:middle;margin-right:.5em;letter-spacing:0}
+.detail{max-width:40em}
+.detail > :last-child{margin-bottom:0}
+.brief{color:var(--ink2);max-width:40em;margin:0 0 .6em}           /* 발표 모드에서도 남는 한 줄 설명 */
+html[data-mode="present"] .brief{color:var(--ink);font-size:1.05em}
+
+/* 참고·주의·강사 큐 */
+.note{border-left:3px solid var(--line);padding:6px 0 6px 16px;margin:14px 0;color:var(--ink2);font-size:.95em}
+.note.warn{border-color:var(--warn);color:var(--ink)}
+.note.warn::before{content:"주의 · ";color:var(--warn);font-weight:600}
+.cue{display:none;background:var(--warn-t);border-radius:var(--r1);padding:10px 14px;margin:12px 0;font-size:.82em;color:var(--warn)}
+.cue::before{content:"🗒 큐 · ";font-weight:600}
+html[data-mode="present"].cue-on .cue{display:block}
+
+/* 보여주기 */
+.frame{border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;background:var(--bg2);margin:14px 0}
+.frame iframe,.frame img,.frame video{display:block;width:100%;border:0}
+.frame iframe{aspect-ratio:16/9;height:auto}
+.frame .cap{padding:10px 14px;font-size:.84em;color:var(--ink2);border-top:1px solid var(--line);background:#fff}
+.frame.empty{padding:46px 20px;text-align:center;color:var(--ink3);font-size:.9em}
+
+/* 실습 */
+.steps{list-style:none;margin:10px 0;padding:0;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line2)}
+.steps li:first-child{border-top:0}
+.steps input[type=checkbox]{width:1.35em;height:1.35em;margin:.15em 0 0;accent-color:var(--blue);flex:none;cursor:pointer}
+.steps .what{font-weight:600;display:block}
+.steps .how{display:block;color:var(--ink2);font-size:.95em;margin-top:2px}
+html[data-mode="present"] .steps .how{display:none}
+.steps li.ok .what{color:var(--ink3);text-decoration:line-through}
+details.stuck{border:1px solid var(--line);border-radius:var(--r2);padding:0 16px;margin:14px 0;background:#fff}
+details.stuck summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+details.stuck summary::before{content:"▸ ";color:var(--blue)}
+details.stuck[open] summary::before{content:"▾ "}
+details.stuck .body{padding:0 0 14px;color:var(--ink2);font-size:.95em}
+details.stuck .body b{color:var(--ink)}
+
+/* 나눔 · 실시간 벽 */
+.live{border:1px solid var(--line);border-radius:var(--r3);padding:18px 20px;margin:14px 0;background:#fff}
+.live .q{font-weight:600;font-size:1.08em;margin-bottom:10px}
+.live form{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:start}
+.live input,.live textarea{font:inherit;font-size:.95em;border:1px solid var(--line);border-radius:var(--r1);padding:9px 12px;background:#fff;color:var(--ink);width:100%}
+.live textarea{min-height:2.7em;resize:vertical}
+.live input:focus,.live textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.live .st{font-size:.8em;color:var(--ink3);margin-top:8px;min-height:1.2em}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:14px}
+html[data-mode="present"] .wall{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px;background:var(--bg2);font-size:.95em;word-break:keep-all;overflow-wrap:anywhere}
+.card .who{display:block;font-size:.78em;color:var(--blue);font-weight:600;margin-bottom:4px}
+.card.mine{border-color:var(--blue)}
+.live .empty{color:var(--ink3);font-size:.9em;padding:8px 0}
+html[data-mode="present"] .live form{display:none}          /* 앞 화면엔 벽만. 입력은 각자 폰(📖)에서 */
+html[data-mode="present"] .live .st{display:none}
+
+/* OneDrive 제출 · 링크 카드 */
+.submit{border:1px solid var(--line);border-radius:var(--r3);padding:20px 22px;margin:14px 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.submit .txt{flex:1;min-width:220px}
+.submit .txt b{display:block;font-size:1.05em;margin-bottom:4px}
+.submit .txt span{color:var(--ink2);font-size:.92em}
+.qr{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:8px;line-height:0;min-width:72px;min-height:72px}
+.qr svg{width:120px;height:120px}
+html[data-mode="present"] .qr svg{width:220px;height:220px}
+.qr .url{font-family:var(--mono);font-size:.72rem;color:var(--ink2);line-height:1.3;word-break:break-all;display:block;max-width:220px}
+
+/* 표·격자 */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.box{border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px;background:#fff}
+.box b{display:block;margin-bottom:4px}
+.box p{color:var(--ink2);font-size:.95em;margin:0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}
+th{background:var(--ink);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+
+/* 푸터 */
+footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:var(--ink);border-top:1px solid rgba(128,128,128,.25)}
+
+/* 따라오기: 입력 중일 때만 뜨는 아래 막대 */
+.follow-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;border-radius:var(--r3);padding:8px 8px 8px 16px;font-size:.9rem;display:flex;gap:10px;align-items:center;z-index:40;word-break:keep-all}
+.follow-bar button{border:0;background:#fff;color:var(--ink);border-radius:9999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap}
+
+/* 키 안내 */
+.keys{position:fixed;right:14px;bottom:14px;background:rgba(29,29,31,.9);color:#fff;border-radius:var(--r2);padding:10px 14px;font-size:.78rem;display:none;z-index:30;line-height:1.7}
+.keys kbd{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+html[data-mode="present"] .keys{display:block}
+
+@media (max-width:720px){
+  .top .brand small{display:none}
+  .top:has(#followBtn:not([hidden])) .brand{display:none}   /* 따라가기 단추가 있으면 칩 자리를 위해 제목을 숨김 */
+  #followBtn .fst{display:none}                               /* 켬/끔은 파란 칠로 구분 */
+  .live form{grid-template-columns:1fr}
+  .hero{padding:40px 0 28px}
+  .step{padding:40px 0 20px}
+}
+@media print{
+  .top,.keys,.cue,.follow-bar{display:none!important}
+  html{--fs:12pt;--wrap:none}
+  .detail,.only-detail{display:block!important}
+  .step{break-inside:avoid;padding:20px 0}
+}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+<style>
+/* ── 허브와 모듈 (이 연수에서 더한 것) ── */
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:0 0 26px}
+.mod{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r3);padding:18px 20px;background:#fff}
+.mod .n{font-size:.82em;color:var(--ink2);margin-bottom:4px}
+.mod .n b{color:var(--blue);font-weight:600}
+.mod h3{font-size:1.15em;margin-bottom:6px}
+.mod p{color:var(--ink2);font-size:.93em;margin:0 0 14px;flex:1}
+.mod .btn{align-self:flex-start}
+.sec{padding:44px 0 28px;border-bottom:1px solid var(--line)}
+.sec h2{font-size:var(--h2);margin-bottom:10px}
+.sec > .wrap > .goal{color:var(--ink2);margin:0 0 22px}
+.hero.sub{padding:44px 0 30px}
+.hero.sub h1{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+.hero .eyebrow a{color:inherit}
+.modnav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:28px 20px 6px}
+.modnav .mid{color:var(--ink2);font-size:.9em}
+.say{border:1px solid var(--line);border-radius:var(--r2);background:var(--bg2);padding:10px 12px 10px 14px;margin:8px 0 2px;display:flex;gap:12px;align-items:flex-start}
+.say .lbl{display:block;font-size:.78em;color:var(--ink2);margin-bottom:2px}
+.say .txt{flex:1;min-width:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.say .copy{flex:none}
+.steps li > div{flex:1;min-width:0}
+.tw{overflow-x:auto;margin:12px 0}
+.tw table{margin:0;min-width:520px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+ul.plain{margin:.2em 0 .8em;padding-left:1.2em}
+ul.plain li{margin:.25em 0}
+html[data-mode="present"] .only-detail-inline{display:none}
+@media (max-width:720px){ .say{flex-direction:column} .say .copy{align-self:flex-end} }
+</style>
+<script>/* 진행 화면 비밀번호(2026-12-12): 따라가기 신호는 서버의 yeonsu_follow 함수가 관리 비밀번호를 확인한 뒤에만 쓴다.
+   서버에 그 함수를 아직 만들지 않았으면 예전처럼 표에 바로 쓴다(SETUP_진행화면비밀번호.sql 을 돌리기 전까지). */
+(function(){
+  if (window.yeonsuHostSend) return;
+  var KEY='yeonsu:hostpass', asking=null, off=false;
+  function badge(t,bad){ var b=document.getElementById('hostBadge'); if(!b) return; b.textContent=t; b.style.color=bad?'#c4391b':''; b.style.borderColor=bad?'#c4391b':''; }
+  function getPass(){ try{ return sessionStorage.getItem(KEY)||''; }catch(e){ return ''; } }
+  function setPass(v){ try{ if(v) sessionStorage.setItem(KEY,v); else sessionStorage.removeItem(KEY); }catch(e){} }
+  function ask(msg){
+    if(asking) return asking;
+    asking=new Promise(function(res){
+      var d=document.createElement('div');
+      d.setAttribute('data-ls-nonav','');
+      d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font:16px/1.5 "Pretendard Variable",Pretendard,system-ui,"Malgun Gothic",sans-serif';
+      d.innerHTML='<form style="background:#fff;color:#1d1d1f;border-radius:14px;padding:22px 24px;width:min(380px,90vw);box-shadow:0 10px 40px rgba(0,0,0,.3)">'
+        +'<b style="display:block;font-size:18px;margin-bottom:6px">진행 화면</b>'
+        +'<p style="margin:0 0 12px;color:#1d1d1f">'+(msg||'관리 비밀번호를 넣으면 참여자 화면이 이 화면을 따라옵니다.')+'</p>'
+        +'<input type="password" autocomplete="current-password" aria-label="관리 비밀번호" style="width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #c7c7cc;border-radius:9px">'
+        +'<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">'
+        +'<button type="button" data-x style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid #c7c7cc;background:#fff;color:#1d1d1f;cursor:pointer">따라가기 없이 보기</button>'
+        +'<button type="submit" style="font:inherit;padding:8px 18px;border-radius:999px;border:0;background:#0066cc;color:#fff;cursor:pointer">확인</button></div></form>';
+      document.body.appendChild(d);
+      var f=d.querySelector('form'), i=d.querySelector('input');
+      setTimeout(function(){ i.focus(); }, 30);
+      ['keydown','keyup','click','pointerdown'].forEach(function(ev){ d.addEventListener(ev,function(e){ e.stopPropagation(); }); });
+      function done(v){ d.remove(); asking=null; res(v); }
+      f.addEventListener('submit',function(e){ e.preventDefault(); var v=i.value.trim(); if(v) done(v); else i.focus(); });
+      d.querySelector('[data-x]').addEventListener('click',function(){ done(''); });
+    });
+    return asking;
+  }
+  window.yeonsuHostSend=async function(url,key,s,body){
+    if(off) return {ok:false};
+    var pass=getPass();
+    if(!pass){ pass=await ask(); if(!pass){ off=true; badge('진행 화면 · 따라가기 꺼짐',true); return {ok:false}; } }
+    var h={'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json'};
+    var r;
+    try{ r=await fetch(url+'/rest/v1/rpc/yeonsu_follow',{method:'POST',headers:h,body:JSON.stringify({p_s:s,p_pass:pass,p_body:body})}); }
+    catch(e){ return {ok:false}; }
+    if(r.ok){ setPass(pass); badge('진행 화면'); return r; }
+    var t=''; try{ t=await r.text(); }catch(e){}
+    if(r.status===404 || /PGRST202|Could not find the function/i.test(t)){
+      setPass(pass);
+      return fetch(url+'/rest/v1/yeonsu_live',{method:'POST',headers:h,body:JSON.stringify({s:s,kind:'follow',name:'host',body:body})});
+    }
+    if(/wrong pass/.test(t)){
+      setPass(''); badge('진행 화면 · 비밀번호가 맞지 않습니다',true);
+      var again=await ask('비밀번호가 맞지 않습니다. 다시 넣어 주세요.');
+      if(!again){ off=true; badge('진행 화면 · 따라가기 꺼짐',true); return {ok:false}; }
+      setPass(again); return window.yeonsuHostSend(url,key,s,body);
+    }
+    return r;
+  };
+})();
+</script>
+<link rel="stylesheet" href="dg.css">
+<link rel="stylesheet" href="claude-theme.css">
+<style>
+/* ── 모듈 9 그림 ── */
+.m9-ics{display:flex;gap:2px}
+.m9-down{display:flex;flex-direction:column;align-items:center;margin:4px 0 0 auto;width:calc((100% - 3 * 56px) / 4 + 2px);min-width:120px}
+.m9-vw{position:relative;display:block;width:2px;height:30px;background:var(--line)}
+.m9-vw::before{content:"";position:absolute;left:-4px;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--line);border-bottom:0}
+.m9-vw>i{position:absolute;left:-4px;top:0;width:10px;height:10px;border-radius:50%;background:var(--dgc);animation:dgV 1.6s linear infinite;animation-delay:2s;animation-play-state:paused}
+.dg.run .m9-vw>i{animation-play-state:running}
+.dg.still .m9-vw>i{top:calc(50% - 5px)}
+.m9-down em{font-style:normal;font-size:.72rem;color:var(--ink2);margin:3px 0 4px}
+.m9-db{margin:0 0 0 auto;width:calc((100% - 3 * 56px) / 4 + 2px);min-width:120px}
+.dg[data-steps].stepping .m9-down:not(.hit){opacity:.28}
+.dg[data-steps].stepping .m9-down.hit .m9-vw{background:var(--dgc)}
+.m9-jobs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.m9-job{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;font-size:.86rem;font-weight:600}
+.m9-job .ic{width:18px;height:18px;flex:none}
+.m9-job small{font-weight:400;font-size:.74rem;color:var(--ink2);margin-left:2px}
+.m9-job.on{border-color:var(--ok);background:var(--ok-t)}
+.m9-job.on .ic{color:var(--ok)}
+.m9-job.off{border-style:dashed;background:var(--bg2)}
+.m9-job.off .ic{color:var(--bad)}
+.dg [data-view="gh"].cur .m9-job.on{animation:m9In .4s both;animation-delay:calc(var(--i,0) * .18s)}
+@keyframes m9In{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dg.still .m9-job{animation:none!important}
+
+/* 커밋, 푸시, 배포 그림 (ms-github 연수에서 가져와 배포 칸을 더함) */
+.gv{border:1px solid var(--line);border-radius:var(--r3);padding:16px 18px;margin:14px 0;background:#fff}
+.gv-stage{display:grid;grid-template-columns:minmax(0,1.25fr) 64px minmax(0,1fr) 64px minmax(0,1fr);gap:6px;align-items:stretch}
+.gv-side{border:1px solid var(--line);border-radius:var(--r2);padding:12px 12px;background:var(--bg2);min-height:178px;min-width:0}
+.gv-side.hub,.gv-side.site{background:#fff}
+.gv-h{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-weight:700;margin-bottom:10px}
+.gv-h small{font-weight:400;color:var(--ink2);font-size:.82em}
+.gv-file{display:flex;gap:8px;align-items:flex-start;margin-bottom:12px}
+.gv-file:empty{display:none}
+.gv-fn{font-family:var(--mono);font-size:.78em;color:var(--ink2);padding-top:6px;white-space:nowrap}
+.gv-scr{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;min-height:74px;align-content:flex-start}
+.gv-scr b{flex:0 0 100%;font-size:.8em;margin:0}
+.gv-scr i{font-style:normal;font-size:.78em;border:1px solid var(--line);border-radius:6px;padding:3px 9px;background:var(--bg2);transition:font-size .3s,padding .3s,background .3s,color .3s}
+.gv-scr i.new{animation:gv-in .5s ease}
+.gv-scr.big i{font-size:.98em;padding:5px 11px}
+.gv-scr.tint i:first-of-type{background:var(--blue-t);border-color:var(--blue);color:var(--blue)}
+.gv-scr.wait{align-content:center;justify-content:center;color:var(--ink2);font-size:.82em}
+.gv-scr.fresh{animation:gv-flash 1s ease}
+.gv-log{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 0;align-items:center}
+.gv-log li{display:flex;align-items:center;font-size:.78em;color:var(--ink2);transition:opacity .3s}
+.gv-log li.new{animation:gv-in .5s ease}
+.gv-log li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink3);margin-right:6px;flex:none}
+.gv-log li + li{margin-left:8px;padding-left:22px;position:relative}
+.gv-log li + li::after{content:"";position:absolute;left:0;top:50%;width:16px;height:2px;background:var(--line)}
+.gv-log li.now{color:var(--ink);font-weight:600}
+.gv-log li.now::before{background:var(--blue);outline:3px solid var(--blue-t)}
+.gv-log li.gone{opacity:.4}
+@keyframes gv-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes gv-flash{0%{border-color:var(--blue);background:var(--blue-t)}100%{border-color:var(--line);background:#fff}}
+.gv-wire{position:relative;display:grid;place-items:center;color:var(--ink2);font-size:.78em}
+.gv-wire::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;background:var(--line)}
+.gv-wire span{position:relative;top:-14px}
+.gv-wire i{position:absolute;left:4px;top:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:var(--blue);opacity:0}
+.gv-wire.go i{animation:gv-fly .8s ease-in-out}
+@keyframes gv-fly{0%{left:4px;opacity:1}85%{left:calc(100% - 16px);opacity:1}100%{left:calc(100% - 16px);opacity:0}}
+.gv-empty{color:var(--ink3);font-size:.85em;margin:0}
+.gv-empty[hidden]{display:none}
+.gv-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.gv-cap{margin:0;color:var(--ink);font-size:.95em;min-height:3.1em}
+html[data-mode="present"] .gv-log li,html[data-mode="present"] .gv-scr i{font-size:.9em}
+@media (max-width:900px){ .gv-stage{grid-template-columns:1fr} .gv-wire{height:40px} .gv-wire::before{left:50%;right:auto;top:4px;bottom:4px;width:2px;height:auto} .gv-wire i{display:none} .gv-wire span{top:0;background:#fff;padding:0 6px} }
+@media (prefers-reduced-motion:reduce){ .gv-scr i.new,.gv-log li.new,.gv-wire.go i,.gv-scr.fresh{animation:none} }
+@media (max-width:640px){
+  .m9-down,.m9-db{width:auto;margin-left:0;min-width:0}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-nav title="모듈 목록으로">Claude 코드 탭 연수<small>해누리중 조승재</small></a>
+    <nav class="chips" id="chips" aria-label="단계"></nav>
+    <div class="tools">
+      <span class="host-badge" id="hostBadge" hidden>진행 화면</span>
+      <button class="btn" id="followBtn" hidden aria-pressed="true" title="강사가 화면을 넘기면 내 화면도 같이 넘어갑니다">따라가기<span class="fst"> 켬</span></button>
+      <div class="timer" id="timer" title="현재 단계 경과 / 계획 (t: 시작·멈춤)">
+        <span class="t" id="tmElapsed">00:00</span><span class="plan" id="tmPlan">/ –분</span>
+        <button id="tmToggle" title="시작·멈춤">▶</button><button id="tmReset" title="이 단계 다시">↺</button>
+      </div>
+      <button class="btn" id="modeBtn" title="p 키로도 바뀝니다">🎤 발표로</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero sub" id="top">
+  <div class="wrap">
+    <div class="eyebrow"><a href="index.html" data-nav>Claude 코드 탭 연수</a> · 모듈 9 / 9 · 실습 · 20분</div>
+    <h1>GitHub와 Supabase 연결</h1>
+    <p class="lead">만든 앱이 학생 손에 닿기까지 GitHub, Vercel, Supabase가 맡는 일을 나눠 보고, GitHub와 Supabase를 내 Claude에 이어보겠습니다! 이어 두면 저장소 만들기와 표 만들기도 프롬프트로 맡길 수 있습니다.</p>
+    <div class="actions">
+      <a class="btn big primary" href="#s1">시작하기 ↓</a>
+      <a class="btn big" href="index.html" data-nav>모듈 목록</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="step" id="s1" data-title="세 서비스가 하는 일" data-min="5">
+  <div class="wrap">
+    <div class="step-h"><span class="num">1</span><h2>GitHub, Vercel, Supabase가 하는 일</h2><span class="min"><b>5</b>분</span></div>
+    <p class="goal">세 서비스가 앱의 어느 자리를 맡는지 나눠 보고, Claude가 「커밋했습니다」「푸시했습니다」「배포했습니다」라고 할 때 무슨 일이 일어나는지 단추로 해보겠습니다!</p>
+
+    <div class="blk">
+      <p class="kw">세 서비스는 앱의 <span class="hot">어느 자리</span>를 맡을까요?</p>
+      <p class="brief">파일은 GitHub에, 공개 주소는 Vercel이나 GitHub Pages에, 여러 사람이 같이 쓰는 자료는 Supabase에 둡니다.</p>
+      <div class="dg" data-steps data-auto="5200" role="group" aria-label="내 컴퓨터 폴더에서 만든 파일을 GitHub 저장소에 올리고, Vercel이나 GitHub Pages가 그 파일로 공개 주소를 만들고, 학생과 선생님이 그 주소를 열며, 앱이 적는 자료는 Supabase 표에 쌓이는 그림. 단계를 누르면 그 부분이 켜집니다">
+        <span class="dg-t">만든 앱이 학생 손에 닿기까지</span>
+        <div class="dg-flow">
+          <div class="dg-node" data-s="1"><i>내 컴퓨터</i><svg class="ic"><use href="#i-folder"/></svg><b>폴더</b><small>Claude가 파일을 만들고 고침</small></div>
+          <div class="dg-wire" data-s="2"><em>커밋과 푸시</em><i></i></div>
+          <div class="dg-node" data-s="2"><i>파일 보관</i><svg class="ic"><use href="#i-repo"/></svg><b>GitHub</b><small>파일과 바꾼 기록</small></div>
+          <div class="dg-wire" data-s="3"><em>배포</em><i style="--dl:.7s"></i></div>
+          <div class="dg-node" data-s="3"><i>공개 주소</i><svg class="ic"><use href="#i-globe"/></svg><b>Vercel, GitHub Pages</b><small>누구나 여는 주소</small></div>
+          <div class="dg-wire" data-s="3 4"><em>열기</em><i style="--dl:1.4s"></i></div>
+          <div class="dg-node" data-s="3 4"><i>쓰는 사람</i><span class="m9-ics"><svg class="ic"><use href="#i-phone"/></svg><svg class="ic"><use href="#i-screen"/></svg></span><b>학생과 선생님</b><small>각자 기기로</small></div>
+        </div>
+        <div class="m9-down" data-s="4"><span class="m9-vw"><i></i></span><em>앱이 적고 읽는 자료</em></div>
+        <div class="dg-node db m9-db" data-s="4"><i>같이 쓰는 자료</i><svg class="ic"><use href="#i-db"/></svg><b>Supabase</b><small>표에 한 줄씩 쌓이는 자료, 로그인</small></div>
+        <div class="dg-say">
+          <p data-say="0"><b>앱의 네 자리</b><span>아래 단계를 누르거나 「차례로 보기」를 누르면 그 자리가 켜집니다. 모듈 6까지는 위 줄만 썼습니다. 여러 선생님이 같은 자료를 보려면 아래의 Supabase가 붙습니다.</span></p>
+          <p data-say="1"><b>내 컴퓨터 폴더</b><span>코드 탭의 Claude가 파일을 만들고 고치는 곳입니다. 여기까지는 나만 봅니다.</span></p>
+          <p data-say="2"><b>GitHub</b><span>폴더의 파일과 바꾼 기록을 올려 두는 곳입니다. 컴퓨터가 바뀌어도 그대로 꺼내고, 고치기 전으로 돌아갈 수 있습니다.</span></p>
+          <p data-say="3"><b>Vercel, GitHub Pages</b><span>파일로 공개 주소를 만들어 줍니다. 학생과 선생님은 링크만 누르면 됩니다.</span></p>
+          <p data-say="4"><b>Supabase</b><span>여러 사람이 적은 자료가 표 하나에 모이는 데이터베이스입니다. 누가 어느 기기에서 열어도 같은 자료가 보입니다.</span></p>
+        </div>
+      </div>
+      <div class="tw"><table>
+        <tr><th></th><th>하는 일</th><th>들어 있는 것</th><th>없으면</th></tr>
+        <tr><td><b>GitHub</b></td><td>파일과 바꾼 기록을 올려 두는 곳</td><td>index.html 같은 파일, 바꿀 때마다 남은 기록</td><td>파일이 내 컴퓨터에만 있고, 잘못 고치면 되돌리기 어렵습니다.</td></tr>
+        <tr><td><b>Vercel, GitHub Pages</b></td><td>파일로 공개 주소를 만드는 곳</td><td>공개 주소, 마지막으로 내보낸 모습</td><td>파일을 보내야 하고, 받는 사람이 내려받아 열어야 합니다.</td></tr>
+        <tr><td><b>Supabase</b></td><td>여러 사람의 자료를 모으는 곳</td><td>표, 표에 쌓인 자료, 로그인한 사람 목록</td><td>자료가 각자 브라우저에만 남아서 서로 보지 못합니다.</td></tr>
+      </table></div>
+      <div class="detail">
+        <p>오늘 본 「취업역량 관리」 앱으로 보면, 화면 파일은 GitHub에 있고 공개 주소는 GitHub Pages가 만듭니다. 지금은 참여 기록이 각자 브라우저에만 저장되어서, 여러 선생님이 같은 기록을 보려면 백업 파일을 주고받아야 합니다. 참여 기록을 Supabase 표에 두면 담당 선생님 두 분이 각자 노트북에서 같은 표를 봅니다.</p>
+        <p>저는 연수 자료와 수업 도구를 growing-teachers 저장소 하나에 모아 GitHub Pages로 내보냅니다. 연수 때 선생님들이 올리시는 글은 Supabase 표 하나에 모입니다. Supabase를 고른 이유는 자료가 표 모양으로 쌓여서 저도 이해할 수 있었기 때문입니다.</p>
+      </div>
+      <div class="cue">위 줄은 모듈 6에서 한 것 · 아래 Supabase 줄만 새로 짚기 · 취업역량 앱 예로 마무리</div>
+    </div>
+
+    <div class="blk">
+      <p class="kw"><span class="hot">커밋</span>, 푸시, 배포는 무엇이 다를까요?</p>
+      <p class="brief">파일을 고쳐 기록하고, GitHub에 올리고, 공개 주소에 뜨기까지를 단추로 한 칸씩 해보겠습니다!</p>
+      <div class="gv" id="gitViz" aria-label="파일을 고칠 때마다 Git이 기록을 쌓고(커밋), 그 기록을 GitHub에 올리고(푸시), GitHub Pages가 올라온 기록으로 공개 주소를 새로 만드는(배포) 과정을 단추로 해 보는 그림">
+        <div class="gv-stage">
+          <div class="gv-side">
+            <span class="gv-h">내 컴퓨터 <small>커밋이 쌓입니다</small></span>
+            <div class="gv-file" id="gvFile" aria-hidden="true"></div>
+            <ol class="gv-log" id="gvLocal"></ol>
+          </div>
+          <div class="gv-wire" id="gvW1" aria-hidden="true"><span>푸시</span><i></i></div>
+          <div class="gv-side hub">
+            <span class="gv-h">GitHub <small>올라온 기록</small></span>
+            <ol class="gv-log" id="gvHub"></ol>
+            <p class="gv-empty" id="gvHubEmpty">아직 올린 기록이 없습니다.</p>
+          </div>
+          <div class="gv-wire" id="gvW2" aria-hidden="true"><span>배포</span><i></i></div>
+          <div class="gv-side site">
+            <span class="gv-h">공개 주소 <small>학생이 보는 모습</small></span>
+            <div class="gv-file" id="gvSite" aria-hidden="true"></div>
+            <p class="gv-empty" id="gvSiteEmpty">아직 공개 주소가 없습니다.</p>
+          </div>
+        </div>
+        <div class="gv-btns">
+          <button class="btn primary" type="button" data-gv="commit">파일 고치고 기록하기 (커밋)</button>
+          <button class="btn" type="button" data-gv="push">GitHub에 올리기 (푸시)</button>
+          <button class="btn" type="button" data-gv="back">한 칸 되돌리기</button>
+          <button class="btn" type="button" data-gv="play">순서대로 보기</button>
+          <button class="btn" type="button" data-gv="reset">처음부터</button>
+        </div>
+        <p class="gv-cap" id="gvCap" aria-live="polite">단추를 눌러 보세요. 파일을 고칠 때마다 기록이 한 칸씩 쌓입니다.</p>
+      </div>
+      <div class="tw"><table>
+        <tr><th>Claude가 하는 말</th><th>일어난 일</th><th>학생이 여는 주소</th></tr>
+        <tr><td><b>「커밋했습니다」</b></td><td>바꾼 내용을 설명 한 줄과 함께 기록 한 칸으로 남겼습니다. 아직 내 컴퓨터 안에만 있습니다.</td><td>그대로입니다.</td></tr>
+        <tr><td><b>「푸시했습니다」</b></td><td>내 컴퓨터의 기록을 GitHub 저장소에 올렸습니다.</td><td>GitHub Pages나 Vercel이 저장소와 이어져 있으면 1~2분 뒤 바뀝니다.</td></tr>
+        <tr><td><b>「배포했습니다」</b></td><td>올라온 파일로 공개 주소를 새로 만들었습니다.</td><td>새로 고침하면 바뀐 모습이 보입니다.</td></tr>
+      </table></div>
+      <div class="grid2">
+        <div class="box"><b>Git</b><p>파일을 바꿀 때마다 누가, 언제, 무엇을 바꿨는지 적어 두는 도구입니다. 내 컴퓨터 안에서 돌아갑니다. 커밋은 Git이 남기는 기록 한 칸입니다.</p></div>
+        <div class="box"><b>GitHub</b><p>Git으로 남긴 기록을 인터넷에 올려 두는 곳입니다. 2018년에 Microsoft가 인수했습니다. 올려 둔 폴더 하나를 저장소라고 부릅니다.</p></div>
+      </div>
+      <div class="detail">
+        <p>저는 처음에 GitHub 화면에 파일을 끌어다 놓았고, 지금은 Claude가 대신 올립니다. Git 명령어를 외우지 않아도, 바꿀 때마다 기록이 남고 예전 상태로 되돌릴 수 있다는 두 가지를 알면 맡길 수 있었습니다.</p>
+        <p>Vercel 플러그인으로 배포하면 GitHub를 거치지 않고 폴더를 바로 내보냅니다. GitHub Pages 갈래는 푸시가 곧 배포의 시작이라서, 푸시하고 1~2분 기다리면 같은 주소에 새 모습이 뜹니다.</p>
+      </div>
+      <div class="cue">「순서대로 보기」 한 번 · 되돌리기 뒤에도 기록은 남는다는 것만 짚기</div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="s2" data-title="GitHub 연결" data-min="7">
+  <div class="wrap">
+    <div class="step-h"><span class="num">2</span><h2>GitHub를 Claude에 연결하기</h2><span class="min"><b>7</b>분</span></div>
+    <p class="goal">GitHub CLI를 설치하고 내 GitHub 계정으로 로그인한 뒤, 저장소 만들기와 Pages 켜기를 프롬프트로 맡겨보겠습니다!</p>
+
+    <div class="blk">
+      <p class="kw">GitHub를 이으면 Claude가 <span class="hot">어디까지</span> 할까요?</p>
+      <p class="brief">git만 있으면 올리기까지, GitHub CLI로 로그인해 두면 저장소 만들기와 Pages 켜기까지 Claude가 합니다.</p>
+      <div class="dg" role="group" aria-label="git만 있을 때와 GitHub CLI로 로그인했을 때 Claude가 대신 하는 일을 바꿔 보는 그림">
+        <span class="dg-t">Claude가 대신 하는 일</span>
+        <div class="dg-tabs"><button type="button" data-v="git" aria-pressed="true">git만 있을 때 (모듈 6)</button><button type="button" data-v="gh" aria-pressed="false" class="ok">GitHub CLI로 로그인했을 때</button></div>
+        <div data-view="git">
+          <div class="m9-jobs">
+            <span class="m9-job off"><svg class="ic"><use href="#i-x"/></svg>저장소 만들기<small>내가 github.com 에서</small></span>
+            <span class="m9-job on"><svg class="ic"><use href="#i-check"/></svg>커밋하고 푸시하기</span>
+            <span class="m9-job off"><svg class="ic"><use href="#i-x"/></svg>Pages 켜기<small>내가 Settings 에서</small></span>
+            <span class="m9-job off"><svg class="ic"><use href="#i-x"/></svg>배포 끝났는지 보기<small>내가 Actions 에서</small></span>
+            <span class="m9-job off"><svg class="ic"><use href="#i-x"/></svg>이슈 읽고 정리하기</span>
+          </div>
+        </div>
+        <div data-view="gh">
+          <div class="m9-jobs">
+            <span class="m9-job on" style="--i:0"><svg class="ic"><use href="#i-check"/></svg>저장소 만들기</span>
+            <span class="m9-job on" style="--i:1"><svg class="ic"><use href="#i-check"/></svg>커밋하고 푸시하기</span>
+            <span class="m9-job on" style="--i:2"><svg class="ic"><use href="#i-check"/></svg>Pages 켜기</span>
+            <span class="m9-job on" style="--i:3"><svg class="ic"><use href="#i-check"/></svg>배포 끝났는지 보기</span>
+            <span class="m9-job on" style="--i:4"><svg class="ic"><use href="#i-check"/></svg>이슈 읽고 정리하기</span>
+          </div>
+        </div>
+        <p class="dg-cap" data-vsay="git">모듈 6에서는 git으로 올리기만 맡겼습니다. 저장소를 만들고 Pages를 켜는 일은 github.com 화면에서 직접 했습니다.</p>
+        <p class="dg-cap" data-vsay="gh" hidden>GitHub CLI(gh)로 로그인해 두면 Claude가 내 계정으로 저장소를 만들고, Pages를 켜고, 배포가 끝났는지까지 확인합니다.</p>
+      </div>
+      <div class="grid2">
+        <div class="box"><b>저장소 만들고 Pages 켜기</b><p>「my-class 저장소를 만들고 Pages를 켜 줘」 한 문장으로 github.com 화면을 열지 않고 끝납니다.</p></div>
+        <div class="box"><b>배포가 끝났는지 확인</b><p>푸시한 뒤 Pages가 다 만들어졌는지 Actions 결과를 읽고, 실패했으면 까닭을 알려 줍니다.</p></div>
+        <div class="box"><b>이슈 정리</b><p>학생이나 동료가 남긴 고칠 점을 읽고, 고친 뒤 닫아 둡니다.</p></div>
+      </div>
+      <div class="detail">
+        <p>GitHub CLI는 GitHub가 만든 명령어 도구이고, 이름을 줄여 gh라고 부릅니다. 로그인은 브라우저에서 내가 직접 하고, 그 뒤로 Claude가 gh를 내 계정으로 씁니다. 코드 탭에서 pull request의 진행 상황을 보여 주는 기능도 gh가 설치되어 로그인되어 있어야 켜집니다.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <p class="kw">GitHub CLI 설치하고 <span class="hot">로그인</span>하기</p>
+      <p class="brief">PowerShell에 명령 두 줄을 넣고, 브라우저에서 내 GitHub 계정으로 허용해보겠습니다!</p>
+      <div class="dg" data-steps data-auto="4200" role="group" aria-label="GitHub CLI 로그인 순서. PowerShell에서 로그인 명령을 넣으면 한 번 쓰는 코드가 나오고, 브라우저의 GitHub 화면에 그 코드를 넣어 허용하면 Claude가 내 계정으로 gh를 씁니다">
+        <span class="dg-t">로그인은 내가 브라우저에서, 그다음은 Claude가</span>
+        <div class="dg-flow">
+          <div class="dg-node" data-s="1"><svg class="ic"><use href="#i-terminal"/></svg><b>PowerShell</b><small>gh auth login --web</small></div>
+          <div class="dg-wire" data-s="2"><em>한 번 쓰는 코드</em><i></i></div>
+          <div class="dg-node" data-s="2 3"><svg class="ic"><use href="#i-browser"/></svg><b>브라우저의 GitHub 화면</b><small>코드를 넣고 허용</small><span class="dg-chip key" data-s="3"><svg class="ic"><use href="#i-key"/></svg>내가 직접</span></div>
+          <div class="dg-wire ok" data-s="4"><em>로그인 끝</em><i style="--dl:.7s"></i></div>
+          <div class="dg-node ok" data-s="4"><svg class="ic"><use href="#i-ai"/></svg><b>코드 탭의 Claude</b><small>내 계정으로 gh 사용</small></div>
+        </div>
+        <div class="dg-say">
+          <p data-say="0"><b>로그인 순서</b><span>아래 단계를 누르거나 「차례로 보기」를 누르면 순서대로 켜집니다. 설치와 로그인은 한 번만 합니다.</span></p>
+          <p data-say="1"><b>명령 넣기</b><span>PowerShell 창에 로그인 명령을 넣습니다. 화면에 한 번 쓰는 코드가 나옵니다.</span></p>
+          <p data-say="2"><b>브라우저 열기</b><span>Enter를 누르면 브라우저에 GitHub 화면이 열립니다. 아직 로그인하지 않았으면 GitHub 로그인부터 합니다.</span></p>
+          <p data-say="3"><b>코드 넣고 허용</b><span>PowerShell에 나온 코드를 GitHub 화면에 넣고 허용합니다. 이 자리는 내가 직접 합니다.</span></p>
+          <p data-say="4"><b>Claude가 씀</b><span>PowerShell에 로그인이 끝났다는 줄이 나오면 됩니다. 그다음부터 코드 탭의 Claude가 내 계정으로 gh를 씁니다.</span></p>
+        </div>
+      </div>
+      <ol class="steps" data-key="gh">
+        <li><input type="checkbox"><div><span class="what">GitHub 계정 준비하기</span><span class="how">모듈 6에서 가입하셨으면 넘어갑니다. 없으면 <a href="https://github.com" target="_blank" rel="noopener">github.com</a> 에서 가입합니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">PowerShell 열고 GitHub CLI 설치하기</span><span class="how">Windows 시작 단추에서 PowerShell을 찾아 열고 아래 명령을 붙여 넣은 뒤 Enter를 누릅니다.</span>
+          <div class="say"><div class="txt"><span class="lbl">PowerShell</span>winget install --id GitHub.cli --source winget</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">PowerShell을 새 창으로 다시 열기</span><span class="how">설치가 끝나면 지금 창을 닫고 새 창을 엽니다. 새 탭이 아니라 새 창이어야 gh를 찾습니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">로그인 명령 넣기</span><span class="how">아래 명령을 넣으면 한 번 쓰는 코드가 나옵니다. 질문이 나오면 기본값 그대로 Enter를 누릅니다.</span>
+          <div class="say"><div class="txt"><span class="lbl">PowerShell</span>gh auth login --web</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">브라우저에서 코드 넣고 허용하기</span><span class="how">열린 GitHub 화면에 PowerShell의 코드를 넣고, 무엇을 허락하는지 읽은 뒤 허용합니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">코드 탭에서 연결 확인하기</span><span class="how">코드 탭의 새 대화에 아래처럼 적습니다. 내 아이디와 저장소 이름이 나오면 연결된 것입니다.</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>gh로 내 GitHub 계정에 로그인되어 있는지 확인하고, 내 저장소 목록을 보여 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">저장소 만들고 Pages 켜기를 맡겨 보기</span><span class="how">모듈 4의 실습 폴더를 열어 둔 채로 적습니다. 승인 창에 무엇을 만드는지 나오니 읽고 허용합니다.</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>내 GitHub에 my-class 저장소를 Public으로 만들고, 이 폴더를 올린 뒤 GitHub Pages를 켜 줘. 배포가 끝나면 공개 주소를 알려 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+      </ol>
+      <div class="grid2">
+        <div class="box"><b>로그인은 내가 직접</b><p>GitHub 비밀번호와 한 번 쓰는 코드는 브라우저에서 내가 넣습니다. 채팅 칸에 비밀번호나 토큰을 붙여 넣지 않습니다.</p></div>
+        <div class="box"><b>Public 저장소에 두지 않을 것</b><p>Public 저장소의 파일은 누구나 봅니다. 학생 이름, 사진, 성적, 비밀번호가 든 파일은 올리지 않습니다.</p></div>
+      </div>
+      <div class="detail">
+        <p>설치 명령은 GitHub CLI 안내 페이지에 있는 Windows 설치 방법 그대로입니다. 설치 프로그램이 컴퓨터 설정을 바꾸기 때문에, 열려 있던 창에서는 gh를 찾지 못하고 새 창에서 찾습니다.</p>
+        <p>git 로그인 창을 한 번 허용해 두었으면 올리기는 이미 됩니다. GitHub CLI는 그 위에 저장소 만들기, Pages 켜기, 배포 결과 확인을 더해 줍니다.</p>
+      </div>
+      <div class="cue">설치는 연수 뒤에 해도 됨 · 앞 화면에서 「내 저장소 목록 보여 줘」만 시연</div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="s3" data-title="Supabase 연결" data-min="8">
+  <div class="wrap">
+    <div class="step-h"><span class="num">3</span><h2>Supabase를 Claude에 연결하기</h2><span class="min"><b>8</b>분</span></div>
+    <p class="goal">연습용 Supabase 프로젝트를 만들고 Supabase 커넥터로 Claude에 이은 뒤, 표 만들기와 보안 점검을 프롬프트로 맡겨보겠습니다!</p>
+
+    <div class="blk">
+      <p class="kw">Supabase를 이으면 Claude가 <span class="hot">무엇을</span> 할 수 있을까요?</p>
+      <p class="brief">표를 만들고, 자료를 넣고 읽고, 보안 설정을 점검하고, 앱에 넣을 주소까지 Claude가 가져옵니다.</p>
+      <div class="dg" data-steps data-auto="4600" role="group" aria-label="특강 신청 표를 만들어 달라고 부탁하면, Claude가 표를 만드는 명령을 쓰고, 승인 창에서 내가 읽고 허용한 뒤, Supabase에 표가 생기고, 보안 점검까지 하는 순서">
+        <span class="dg-t">「특강 신청 표를 만들어 줘」 한마디 뒤에서</span>
+        <div class="dg-flow">
+          <div class="dg-node" data-s="1"><svg class="ic"><use href="#i-person"/></svg><b>내 부탁</b><small>특강 신청 표를 만들어 줘</small></div>
+          <div class="dg-wire" data-s="2"><i></i></div>
+          <div class="dg-node" data-s="2"><svg class="ic"><use href="#i-ai"/></svg><b>Claude</b><small>표 모양과 읽고 쓰는 규칙을 먼저 보여 줌</small></div>
+          <div class="dg-wire" data-s="3"><i style="--dl:.7s"></i></div>
+          <div class="dg-node" data-s="3"><svg class="ic"><use href="#i-eye"/></svg><b>승인 창</b><small>무엇을 실행하는지 읽고 허용</small><span class="dg-chip key" data-s="3"><svg class="ic"><use href="#i-person"/></svg>내가 확인</span></div>
+          <div class="dg-wire ok" data-s="4"><i style="--dl:1.4s"></i></div>
+          <div class="dg-node db" data-s="4 5"><svg class="ic"><use href="#i-db"/></svg><b>Supabase</b><small>표가 생김</small><span class="dg-chip ok" data-s="5"><svg class="ic"><use href="#i-shield"/></svg>보안 점검</span></div>
+        </div>
+        <div class="dg-say">
+          <p data-say="0"><b>한마디 뒤의 순서</b><span>아래 단계를 누르거나 「차례로 보기」를 누르면 순서대로 켜집니다.</span></p>
+          <p data-say="1"><b>내 부탁</b><span>무엇을 저장할 표인지 적습니다. 학생 이름처럼 없어도 되는 칸은 넣지 말라고 같이 적습니다.</span></p>
+          <p data-say="2"><b>먼저 보여 주기</b><span>표의 칸과, 누가 읽고 쓸 수 있는지(RLS)를 만들기 전에 보여 달라고 하면 Claude가 계획부터 보여 줍니다.</span></p>
+          <p data-say="3"><b>승인 창</b><span>Claude가 Supabase에서 무엇을 실행하려는지 승인 창에 나옵니다. 읽고 허용합니다.</span></p>
+          <p data-say="4"><b>표가 생김</b><span>Supabase 화면의 Table Editor에서 새 표를 확인할 수 있습니다.</span></p>
+          <p data-say="5"><b>보안 점검</b><span>Supabase가 주는 보안 점검을 돌려 달라고 하면, 읽기 규칙이 빠진 표 같은 문제를 찾아 알려 줍니다.</span></p>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="box"><b>표 만들고 고치기</b><p>특강 신청, 참여 기록처럼 앱이 저장할 표를 만들고, 칸을 더하거나 바꿉니다.</p></div>
+        <div class="box"><b>자료 넣고 읽기</b><p>시험용 자료를 몇 줄 넣어 보고, 쌓인 자료를 표로 정리해 보여 줍니다.</p></div>
+        <div class="box"><b>보안 점검</b><p>Supabase의 보안 점검과 성능 점검을 돌려 걸린 것을 알려 줍니다.</p></div>
+        <div class="box"><b>앱에 이을 주소 가져오기</b><p>앱 코드에 넣을 프로젝트 주소와 공개 키를 가져와 앱에 넣습니다.</p></div>
+        <div class="box"><b>오류 찾기</b><p>앱에서 저장이 안 될 때 Supabase 기록을 읽고 까닭을 찾습니다.</p></div>
+        <div class="box"><b>Supabase 문서 찾기</b><p>모르는 기능은 Claude가 Supabase 공식 문서를 찾아 읽고 답합니다.</p></div>
+      </div>
+      <div class="detail">
+        <p>저는 학생이 미션을 풀며 배우는 페이지를 만들었다가, 수업 중에 학생 기기가 꺼지면 그때까지 한 것이 모두 사라지는 일을 겪었습니다. 그때 데이터베이스를 알게 됐고 Supabase를 쓰기 시작했습니다.</p>
+        <p>처음에는 Supabase 화면에서 표를 직접 만들었습니다. 지금은 Claude에게 표 모양과 읽고 쓰는 규칙을 먼저 보여 달라고 하고, 읽어 본 뒤에 만들게 합니다.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <p class="kw">연습용 프로젝트 만들고 <span class="hot">커넥터</span>로 잇기</p>
+      <p class="brief">Supabase에 연습용 프로젝트를 하나 만들고, 코드 탭의 커넥터 화면에서 Supabase를 이어보겠습니다!</p>
+      <ol class="steps" data-key="supabase">
+        <li><input type="checkbox"><div><span class="what">Supabase 가입하기</span><span class="how"><a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a> 에서 GitHub 계정으로 가입하면 따로 비밀번호를 만들지 않아도 됩니다. 무료 요금제로 시작합니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">연습용 프로젝트 만들기</span><span class="how">[New project]를 누르고 이름은 practice처럼 짓습니다. 지역(Region)은 서울(Seoul)을 고릅니다. 데이터베이스 비밀번호는 내가 정해 따로 적어 두고, Claude에게 알려 주지 않습니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">코드 탭에서 커넥터 화면 열기</span><span class="how">프롬프트 입력칸 옆 [+]를 누르고 [Add connectors]를 고릅니다. 화면에 따라 [Connectors] → [Browse connectors]로 보이거나, 왼쪽 사이드바의 [플러그인]에 있습니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">Supabase를 찾아 연결하기</span><span class="how">Supabase를 검색해 연결을 누르면 브라우저에 Supabase 화면이 열립니다. 연습용 프로젝트가 든 조직(organization)을 고르고, 무엇을 허락하는지 읽은 뒤 허용합니다.</span></div></li>
+        <li><input type="checkbox"><div><span class="what">연결 확인하기</span><span class="how">코드 탭의 새 대화에 아래처럼 적습니다. practice 프로젝트가 보이면 연결된 것입니다.</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>Supabase에 연결됐는지 확인하고, 내 프로젝트 목록과 practice 프로젝트의 표 목록을 보여 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">표 만들기를 맡겨 보기</span><span class="how">만들기 전에 계획부터 보여 달라고 적습니다. 계획을 읽고 괜찮으면 만들라고 답합니다.</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>practice 프로젝트에 특강 신청을 저장할 표를 만들어 줘. 칸은 특강 이름, 별명, 신청한 때만 두고 학생 이름과 연락처는 넣지 마. 만들기 전에 표 모양과 누가 읽고 쓸 수 있는지(RLS)를 먼저 보여 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+        <li><input type="checkbox"><div><span class="what">보안 점검 맡기기</span><span class="how">표를 만든 뒤 한 번 돌려 봅니다.</span>
+          <div class="say"><div class="txt"><span class="lbl">프롬프트</span>practice 프로젝트에 Supabase 보안 점검을 돌리고, 걸린 것이 있으면 쉬운 말로 설명해 줘.</div><button class="btn copy" type="button">복사</button></div></div></li>
+      </ol>
+      <div class="grid2">
+        <div class="box"><b>연습용 프로젝트에만 잇기</b><p>Claude는 연결한 계정 안의 프로젝트를 고칠 수 있습니다. 실제 학생 자료가 든 프로젝트는 처음부터 다른 계정에 두거나 잇지 않습니다.</p></div>
+        <div class="box"><b>승인 창은 읽고 허용</b><p>Supabase 문서도 도구를 쓸 때마다 사람이 확인하는 설정을 켜 두라고 권합니다. 표를 지우거나 바꾸는 명령이 보이면 멈추고 다시 묻습니다.</p></div>
+        <div class="box"><b>비밀번호와 비밀 키는 채팅에 두지 않기</b><p>데이터베이스 비밀번호와 service_role 키는 앱 코드에도, 채팅 칸에도 넣지 않습니다. 앱에 들어가는 것은 공개 키뿐입니다.</p></div>
+        <div class="box"><b>없어도 되는 정보는 받지 않기</b><p>표를 만들 때 학생 이름, 연락처처럼 없어도 되는 칸은 처음부터 두지 않습니다.</p></div>
+      </div>
+      <div class="detail">
+        <p>커넥터는 Claude가 바깥 서비스에 닿는 통로입니다. Supabase 문서에도 Claude 커넥터로 잇는 방법이 나와 있습니다. 로그인은 브라우저의 Supabase 화면에서 내가 하고, 따로 토큰을 만들어 붙여 넣을 일은 없습니다.</p>
+        <p>저는 연수 실시간 벽처럼 여러 선생님이 동시에 쓰는 표는 연습용과 다른 프로젝트에 둡니다. Claude에게 처음 맡길 때는 연습용 프로젝트에서 표 목록 보기부터 시작합니다.</p>
+      </div>
+      <div class="cue">앞 화면은 연습용 프로젝트로만 · 연수 벽 표가 든 프로젝트는 띄우지 않기 · 커넥터 화면 위치는 연수 전에 내 앱에서 한 번 확인</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav class="modnav wrap" aria-label="모듈 이동"><a class="btn" href="m8.html" data-nav>← 모듈 8 질문과 마무리</a><span></span><a class="btn primary" href="index.html" data-nav>모듈 목록으로 →</a></nav>
+
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;">최종 업데이트: 2026-12-15</span></footer>
+
+<div class="follow-bar" id="followBar" hidden><span id="followMsg"></span><button id="followGo">그리로 가기</button></div>
+
+<div class="keys"><kbd>←</kbd><kbd>→</kbd> 단계와 모듈 이동 · <kbd>t</kbd> 타이머 · <kbd>c</kbd> 강사 큐 · <kbd>p</kbd> 📖/🎤</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   설정 — 허브와 모듈 페이지가 같은 값을 씁니다 (page 만 페이지마다 다름)
+   ═══════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  key:  'haeseong-claude',           // localStorage 접두어. 모드(📖/🎤)는 허브와 모듈이 같이 씀
+  code: '2026-12-15-haeseong',       // Supabase 에서 이 연수의 응답을 구분하는 코드. 오프닝 ?s= 와 같아야 함
+  title: 'Claude 코드 탭 연수',        // 오프닝 페이지 상단에 보일 이름
+  reflect: '',                       // Microsoft Reflect 체크인 링크. 비우면 오프닝의 기분 블록이 대신 보임
+  page: 'm9',                  // 이 페이지: hub · m1 … m8
+  supabase: {
+    url: 'https://vbvtnmnodeoocbbjauap.supabase.co',
+    key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc'
+  },
+  pollMs: 6000,                      // 실시간 벽 새로고침 간격
+  followMs: 2500                     // 따라오기: 참여자 화면이 강사 위치를 확인하는 간격
+};
+/* 페이지 순서 — 🎤 에서 → 로 마지막 단계를 넘기면 다음 모듈로, 따라오기도 이 표로 페이지를 찾습니다 */
+const PAGES = {"hub": {"f": "index.html", "t": "모듈 목록"}, "m1": {"f": "m1.html", "t": "모듈 1 웹 채팅과 코드 탭"}, "m2": {"f": "m2.html", "t": "모듈 2 첫 앱 만들기"}, "m3": {"f": "m3.html", "t": "모듈 3 권한"}, "m4": {"f": "m4.html", "t": "모듈 4 스킬"}, "m5": {"f": "m5.html", "t": "모듈 5 플러그인과 크롬 연결"}, "m6": {"f": "m6.html", "t": "모듈 6 배포"}, "m7": {"f": "m7.html", "t": "모듈 7 보안"}, "m8": {"f": "m8.html", "t": "모듈 8 질문과 마무리"}, "m9": {"f": "m9.html", "t": "모듈 9 GitHub와 Supabase 연결"}};
+const ORDER = Object.keys(PAGES);
+const PREV = ORDER[ORDER.indexOf(CONFIG.page)-1] || null;
+const NEXT = ORDER[ORDER.indexOf(CONFIG.page)+1] || null;
+
+/* ── 주소 값: ?host=1 이면 진행 화면(따라오기 신호를 보냄), ?s=다른코드 면 리허설 ── */
+const params = new URLSearchParams(location.search);
+const IS_HOST = params.has('host');
+let hostSend = null;   // 진행 화면이면 아래 따라오기 구역에서 채움
+if(params.get('s')) CONFIG.code = params.get('s').slice(0,60);
+
+/* ── 모드: 📖 detail / 🎤 present ── */
+const html = document.documentElement;
+const modeBtn = document.getElementById('modeBtn');
+function setMode(m, save=true){
+  html.dataset.mode = m;
+  modeBtn.textContent = m==='present' ? '📖 상세로' : '🎤 발표로';
+  if(save){ try{ localStorage.setItem(CONFIG.key+':mode', m); }catch(e){} }
+}
+(function initMode(){
+  const q = params.get('mode');
+  let m = q;
+  if(!m){ try{ m = localStorage.getItem(CONFIG.key+':mode'); }catch(e){} }
+  setMode(m==='present' ? 'present' : 'detail', !!q);
+})();
+modeBtn.addEventListener('click', ()=> setMode(html.dataset.mode==='present' ? 'detail' : 'present'));
+
+/* ── 허브 ↔ 모듈 이동: 지금 모드와 진행 화면 표시, 리허설 코드를 주소에 실어 보냅니다 ── */
+function navUrl(file, hash){
+  const u = new URL(file, location.href);
+  u.search = '';
+  u.searchParams.set('mode', html.dataset.mode);
+  if(IS_HOST) u.searchParams.set('host','1');
+  if(params.get('s')) u.searchParams.set('s', params.get('s'));
+  u.hash = hash ? '#'+hash : '';
+  return u.href;
+}
+function goPage(pg, hash){ if(pg && PAGES[pg]) location.href = navUrl(PAGES[pg].f, hash); }
+document.addEventListener('click', e=>{
+  const a = e.target.closest && e.target.closest('a[data-nav]');
+  if(!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  location.href = navUrl(a.getAttribute('href'));
+});
+
+/* ── 오프닝 페이지 링크 (허브와 마지막 모듈에만 있음) ── */
+(function(){
+  const q={ s:CONFIG.code, t:CONFIG.title }; if(CONFIG.reflect) q.reflect=CONFIG.reflect;
+  const hub = new URL(PAGES.hub.f, location.href).pathname;
+  const o=document.getElementById('openingLink'); if(o) o.href='../opening/?'+new URLSearchParams({...q, to:hub}).toString();
+  const c=document.getElementById('closingLink'); if(c) c.href='../opening/?'+new URLSearchParams({...q, satis:'1'}).toString()+'#close';
+})();
+
+/* ── 단계 목록 → 상단 칩 ── */
+const steps = [...document.querySelectorAll('.step')];
+const chips = document.getElementById('chips');
+steps.forEach((s,i)=>{
+  const title = s.dataset.title || s.querySelector('h2')?.textContent || ('단계 '+(i+1));
+  const min = s.dataset.min || '';
+  const c = document.createElement('a');
+  c.className='chip'; c.href='#'+s.id; c.innerHTML = `<b>${i+1}</b>${title}${min?` · ${min}분`:''}`;
+  chips.appendChild(c);
+});
+
+/* ── 현재 단계 추적 (칩 하이라이트 · 타이머 대상) ── */
+let current = 0;
+const chipEls = [...chips.children];
+function setCurrent(i){
+  if(!chipEls[i]) return;
+  if(i===current && chipEls[i].classList.contains('on')) return;
+  current = i;
+  chipEls.forEach((c,j)=>{ c.classList.toggle('on', j===i); c.classList.toggle('done', j<i); });
+  updateTimerLabel();
+}
+const io = new IntersectionObserver(es=>{
+  const vis = es.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+  if(vis.length) setCurrent(steps.indexOf(vis[0].target));
+},{rootMargin:'-30% 0px -55% 0px', threshold:[0,.2,.5,1]});
+steps.forEach(s=>io.observe(s));
+
+/* ── 타이머: 단계마다 따로 잽니다 (허브에는 단계가 없어 타이머를 숨김) ── */
+const elapsed = steps.map(()=>0);
+let running=false, tick=null;
+const tmE=document.getElementById('tmElapsed'), tmP=document.getElementById('tmPlan'), tmT=document.getElementById('tmToggle'), timerEl=document.getElementById('timer');
+function fmt(s){ return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function updateTimerLabel(){
+  if(!steps.length) return;
+  const plan = +steps[current]?.dataset.min || 0;
+  tmE.textContent = fmt(elapsed[current]);
+  tmP.textContent = plan ? `/ ${plan}분` : '';
+  timerEl.classList.toggle('over', !!plan && elapsed[current] > plan*60);
+}
+function toggleTimer(){
+  if(!steps.length) return;
+  running=!running; tmT.textContent = running ? '⏸' : '▶';
+  clearInterval(tick);
+  if(running) tick=setInterval(()=>{ elapsed[current]++; updateTimerLabel(); },1000);
+}
+tmT.addEventListener('click', toggleTimer);
+document.getElementById('tmReset').addEventListener('click', ()=>{ if(steps.length){ elapsed[current]=0; updateTimerLabel(); } });
+if(steps.length) setCurrent(0); else timerEl.style.display='none';
+
+/* ── 키보드 (발표 모드) — 단계를 넘기다가 끝에 닿으면 다음 모듈로 ── */
+function go(i){ if(!steps.length) return; i=Math.max(0,Math.min(i,steps.length-1)); steps[i].scrollIntoView({behavior:'instant',block:'start'}); setCurrent(i); if(hostSend) hostSend(); }
+function whereAmI(){ return (!steps.length || steps[0].getBoundingClientRect().top > 140) ? 'top' : steps[current].id; }   // 1단계 제목이 상단 바 아래까지 올라오기 전에는 'top'(모듈 표지가 짧아서 화면 절반 기준을 쓰지 않음)
+document.addEventListener('keydown', e=>{
+  const tg=e.target; if((tg&&tg.matches&&tg.matches('input,textarea,select')) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if(e.key==='p'){ modeBtn.click(); return; }
+  if(html.dataset.mode!=='present') return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){
+    e.preventDefault();
+    const at=whereAmI();
+    if(at==='top' && steps.length) go(0);
+    else if(!steps.length || current>=steps.length-1) goPage(NEXT);
+    else go(current+1);
+  }
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){
+    e.preventDefault();
+    const at=whereAmI();
+    if(at==='top') goPage(PREV);
+    else if(current===0){ window.scrollTo({top:0,behavior:'instant'}); if(hostSend) hostSend(); }
+    else go(current-1);
+  }
+  if(e.key==='t'){ toggleTimer(); }
+  if(e.key==='c'){ html.classList.toggle('cue-on'); }
+});
+
+/* ── 실습 체크칸: 기기마다 저장 ── */
+document.querySelectorAll('.steps').forEach(ol=>{
+  const k = CONFIG.key+':'+CONFIG.page+':chk:'+(ol.dataset.key||ol.closest('.step')?.id||'x');
+  let saved=[]; try{ saved = JSON.parse(localStorage.getItem(k)||'[]'); }catch(e){}
+  const boxes=[...ol.querySelectorAll('input[type=checkbox]')];
+  boxes.forEach((b,i)=>{ b.checked=!!saved[i]; b.closest('li').classList.toggle('ok',b.checked);
+    b.addEventListener('change',()=>{ b.closest('li').classList.toggle('ok',b.checked);
+      try{ localStorage.setItem(k, JSON.stringify(boxes.map(x=>x.checked))); }catch(e){} }); });
+});
+
+/* ── Claude 에게 할 말 상자: 「복사」 단추 ── */
+document.querySelectorAll('.say').forEach(box=>{
+  const btn=box.querySelector('.copy'), txt=box.querySelector('.txt'); if(!btn||!txt) return;
+  btn.addEventListener('click', async ()=>{
+    const t=[...txt.childNodes].filter(n=>!(n.classList && n.classList.contains('lbl'))).map(n=>n.textContent).join('').trim(); let ok=false;   // 「Claude에게 보낼 말」 라벨은 빼고 복사
+    try{ await navigator.clipboard.writeText(t); ok=true; }catch(e){
+      const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+      try{ ok=document.execCommand('copy'); }catch(e2){} ta.remove();
+    }
+    btn.textContent = ok ? '복사했습니다' : '직접 골라 복사해 주세요';
+    setTimeout(()=>{ btn.textContent='복사'; }, 1600);
+  });
+});
+
+/* ── 실시간 벽 (Supabase REST, 폴링) ── */
+const SB = CONFIG.supabase;
+const sbHeaders = ()=>({ 'apikey':SB.key, 'Authorization':'Bearer '+SB.key, 'Content-Type':'application/json' });
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let myName=''; try{ myName = localStorage.getItem('yeonsu:name')||''; }catch(e){}
+document.querySelectorAll('.live[data-kind]').forEach(box=>{
+  const kind=box.dataset.kind, form=box.querySelector('form'), st=box.querySelector('.st'), wall=box.querySelector('.wall');
+  const nameIn=form.querySelector('[name=name]'), bodyIn=form.querySelector('[name=body]');
+  nameIn.value=myName;
+  if(!SB.url||!SB.key){ st.textContent='실시간 벽을 켜려면 CONFIG.supabase 에 주소와 키를 넣습니다.'; return; }
+  let mine=new Set(); try{ mine=new Set(JSON.parse(localStorage.getItem(CONFIG.key+':mine:'+kind)||'[]')); }catch(e){}
+  async function load(){
+    try{
+      const r=await fetch(`${SB.url}/rest/v1/yeonsu_live?s=eq.${encodeURIComponent(CONFIG.code)}&kind=eq.${encodeURIComponent(kind)}&select=id,name,body,created_at&order=created_at.desc&limit=300`,{headers:sbHeaders()});
+      if(!r.ok) throw new Error(r.status);
+      const rows=await r.json();
+      wall.innerHTML = rows.length ? rows.map(x=>`<div class="card${mine.has(x.id)?' mine':''}"><span class="who">${esc(x.name||'익명')}</span>${esc(x.body)}</div>`).join('') : '<div class="empty">아직 올라온 글이 없습니다. 첫 글을 남겨 주세요.</div>';
+      box.querySelector('.q').dataset.count=rows.length;
+    }catch(e){ st.textContent='서버에 닿지 않습니다 ('+e.message+'). 잠시 뒤에 다시 열어 주세요.'; }
+  }
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const name=nameIn.value.trim(), body=bodyIn.value.trim();
+    if(!body){ bodyIn.focus(); return; }
+    myName=name; try{ localStorage.setItem('yeonsu:name',name); }catch(e){}
+    st.textContent='올리는 중…';
+    try{
+      const r=await fetch(`${SB.url}/rest/v1/yeonsu_live`,{method:'POST',headers:{...sbHeaders(),'Prefer':'return=representation'},body:JSON.stringify({s:CONFIG.code,kind,name,body})});
+      if(!r.ok) throw new Error(r.status);
+      const [row]=await r.json(); if(row){ mine.add(row.id); try{ localStorage.setItem(CONFIG.key+':mine:'+kind, JSON.stringify([...mine])); }catch(e){} }
+      bodyIn.value=''; st.textContent='올렸습니다. 고맙습니다 🙂'; load();
+    }catch(e){ st.textContent='올리지 못했습니다 ('+e.message+'). 다시 눌러 주세요.'; }
+  });
+  load();
+  let t=null; const vis=new IntersectionObserver(es=>{ es.forEach(en=>{ clearInterval(t); if(en.isIntersecting){ load(); t=setInterval(load, CONFIG.pollMs); } }); }); vis.observe(box);
+});
+
+/* ── 따라오기: 진행 화면(?host=1)이 단계나 모듈을 옮기면 참여자 화면도 그리로 ──
+   강사: 스크롤이 멈추고 0.7초 뒤 yeonsu_live 에 kind=follow, body='페이지#단계'(표지면 '페이지#top') 를 한 줄 올림
+   참여자: followMs 마다 마지막 follow 한 줄을 읽어 새 줄이면 그 페이지의 그 단계로. 입력칸에 글을 쓰는 중이면 막대만 띄움
+   마지막으로 따라간 줄 번호를 이 탭에 적어 두어, 직접 다른 모듈을 열었을 때 곧바로 끌려가지 않습니다 */
+const sbOn = !!(SB.url && SB.key);
+const followBtn=document.getElementById('followBtn'), followBar=document.getElementById('followBar'), followMsg=document.getElementById('followMsg');
+function followGo(pg, id){
+  followBar.hidden=true;
+  if(pg!==CONFIG.page){ goPage(pg, id==='top' ? '' : id); return; }
+  if(id==='top'){ window.scrollTo({top:0,behavior:'instant'}); return; }
+  const i=steps.findIndex(s=>s.id===id); if(i>=0) go(i);
+}
+if(IS_HOST){
+  const badge=document.getElementById('hostBadge'); badge.hidden=false;
+  if(!sbOn){ badge.textContent='진행 화면 · 서버 없음'; }
+  let hostTimer=null, hostLast='';
+  hostSend=()=>{
+    if(!sbOn) return;
+    clearTimeout(hostTimer);
+    hostTimer=setTimeout(async ()=>{
+      const id=CONFIG.page+'#'+whereAmI(); if(id===hostLast) return;
+      try{
+        const r=await yeonsuHostSend(SB.url,SB.key,CONFIG.code,id);
+        if(r.ok) hostLast=id;
+      }catch(e){}
+    }, 700);
+  };
+  addEventListener('scroll', hostSend, {passive:true});
+  hostSend();
+} else if(sbOn){
+  const LASTKEY=CONFIG.key+':flast:'+CONFIG.code;
+  let followOn=true, followLastId=null, followTarget=null;
+  try{ followOn = localStorage.getItem(CONFIG.key+':follow')!=='0'; }catch(e){}
+  try{ followLastId = sessionStorage.getItem(LASTKEY); }catch(e){}
+  const paint=()=>{ followBtn.querySelector('.fst').textContent = followOn ? ' 켬' : ' 끔'; followBtn.classList.toggle('on', followOn); followBtn.setAttribute('aria-pressed', followOn); };
+  const typing=()=>{ const a=document.activeElement; return !!(a && a.matches && a.matches('input,textarea') && a.value); };
+  const poll=async ()=>{
+    if(document.hidden || !followOn) return;
+    try{
+      const r=await fetch(`${SB.url}/rest/v1/yeonsu_live?s=eq.${encodeURIComponent(CONFIG.code)}&kind=eq.follow&select=id,body&order=id.desc&limit=1`,{headers:sbHeaders()});
+      if(!r.ok) return;
+      const [row]=await r.json(); if(!row || String(row.id)===String(followLastId)) return;
+      followLastId=String(row.id); try{ sessionStorage.setItem(LASTKEY, followLastId); }catch(e){}
+      const body=String(row.body||''), cut=body.indexOf('#');
+      const pg = cut<0 ? CONFIG.page : body.slice(0,cut), id = cut<0 ? body : body.slice(cut+1);
+      if(!PAGES[pg]) return;
+      const here = pg===CONFIG.page, i = here ? steps.findIndex(s=>s.id===id) : -1;
+      if(here && id!=='top' && i<0) return;
+      if(here && id===whereAmI()){ followBar.hidden=true; return; }
+      if(typing()){
+        followTarget={pg,id};
+        const name = here ? (id==='top' ? '표지' : (steps[i].dataset.title||id)) : PAGES[pg].t;
+        followMsg.textContent=`강사 화면이 「${name}」(으)로 넘어갔습니다`; followBar.hidden=false; return;
+      }
+      followGo(pg, id);
+    }catch(e){}
+  };
+  document.getElementById('followGo').addEventListener('click', ()=>{ if(followTarget) followGo(followTarget.pg, followTarget.id); });
+  followBtn.hidden=false; paint();
+  followBtn.addEventListener('click', ()=>{
+    followOn=!followOn; try{ localStorage.setItem(CONFIG.key+':follow', followOn?'1':'0'); }catch(e){}
+    paint(); if(followOn){ followLastId=null; poll(); } else followBar.hidden=true;
+  });
+  poll(); setInterval(poll, CONFIG.followMs);
+}
+
+/* ── QR: data-url 이 비어 있으면 이 페이지(📖 상세) 주소 ── */
+function drawQRs(){
+  document.querySelectorAll('.qr').forEach(el=>{
+    let u=(el.dataset.url||'').trim();
+    if(!u){ u = el.id==='closingQr' ? document.getElementById('closingLink').href : location.origin+location.pathname+'?mode=detail'; }
+    else if(!/^https?:/i.test(u)){ u = new URL(u, location.href).href; }
+    if(window.qrcode){ try{ const q=qrcode(0,'M'); q.addData(u); q.make(); el.innerHTML=q.createSvgTag({cellSize:4,margin:0}); return; }catch(e){} }
+    el.innerHTML=`<span class="url">${esc(u)}</span>`;
+  });
+}
+if(window.qrcode) drawQRs(); else { document.querySelector('script[src*="qrcode"]').addEventListener('load', drawQRs); setTimeout(()=>{ if(!window.qrcode) drawQRs(); },2500); }
+</script>
+<script>
+/* ── 커밋, 푸시, 배포를 단추로 해 보기 (1단계). ms-github 연수의 그림에 「공개 주소」 칸을 더함. 다른 코드와 떨어져 있어 지워도 나머지는 그대로 돕니다 ── */
+(function(){
+  var box = document.getElementById('gitViz'); if(!box) return;
+  var NAMES = ['처음 만듦', '급식 칸 추가', '글자 크기 키움', '전달 사항 칸 추가', '시간표 색 바꿈'];
+  var START = '단추를 눌러 보세요. 파일을 고칠 때마다 기록이 한 칸씩 쌓입니다.';
+  var n = 1, head = 0, pushed = 0, site = -1, deploying = false, timer = null, dTimer = null;
+  var $ = function(id){ return document.getElementById(id); };
+  var file = $('gvFile'), loc = $('gvLocal'), hub = $('gvHub'), hubEmpty = $('gvHubEmpty'),
+      siteBox = $('gvSite'), siteEmpty = $('gvSiteEmpty'), cap = $('gvCap'), w1 = $('gvW1'), w2 = $('gvW2');
+  function screen(v, fresh, cls){
+    var rows = ['시간표']; if(v >= 1) rows.push('급식'); if(v >= 3) rows.push('전달 사항');
+    var newRow = fresh && (v === 1 || v === 3) ? rows.length - 1 : -1;
+    return '<div class="gv-scr' + (v >= 2 ? ' big' : '') + (v >= 4 ? ' tint' : '') + (cls || '') + '"><b>교실 알리미</b>'
+      + rows.map(function(r, i){ return '<i' + (i === newRow ? ' class="new"' : '') + '>' + r + '</i>'; }).join('') + '</div>';
+  }
+  function draw(fresh, siteFresh){
+    file.innerHTML = '<span class="gv-fn">index.html</span>' + screen(head, fresh === 'loc');
+    loc.innerHTML = NAMES.slice(0, n).map(function(t, i){
+      var c = (i === head ? 'now' : (i > head ? 'gone' : '')) + (fresh === 'loc' && i === n - 1 ? ' new' : '');
+      return '<li class="' + c + '">' + t + '</li>'; }).join('');
+    hub.innerHTML = NAMES.slice(0, pushed).map(function(t, i){
+      var c = (i === pushed - 1 ? 'now' : '') + (typeof fresh === 'number' && i >= fresh ? ' new' : '');
+      return '<li class="' + c + '">' + t + '</li>'; }).join('');
+    hubEmpty.hidden = pushed > 0;
+    if(deploying) siteBox.innerHTML = '<div class="gv-scr wait">배포하는 중입니다…</div>';
+    else siteBox.innerHTML = site < 0 ? '' : screen(site, false, siteFresh ? ' fresh' : '');
+    siteEmpty.hidden = site >= 0 || deploying;
+  }
+  function say(t){ cap.textContent = t; }
+  function rago(w){ var c = w.charCodeAt(w.length - 1) - 0xAC00; return w + '」' + (c >= 0 && c < 11172 && c % 28 ? '이라고' : '라고'); }
+  function fly(w){ w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); }
+  function commit(){
+    if(head < n - 1){ head++; draw(); say('기록을 따라 한 칸 앞으로 갔습니다. 파일이 「' + NAMES[head] + '」 때의 모습입니다.'); return; }
+    if(n >= NAMES.length){ say('기록 다섯 칸을 모두 쌓았습니다. 「처음부터」를 누르면 다시 해 볼 수 있습니다.'); return; }
+    n++; head = n - 1; draw('loc');
+    say('파일을 고치고 「' + rago(NAMES[head]) + ' 기록했습니다. 이것이 커밋입니다. 아직 내 컴퓨터 안에만 있어서 학생 화면은 그대로입니다.');
+  }
+  function push(){
+    if(pushed >= n){ say('GitHub에 올릴 새 기록이 없습니다. 파일을 먼저 고쳐 보세요.'); return; }
+    var from = pushed, k = n - pushed;
+    fly(w1);
+    setTimeout(function(){
+      pushed = n; deploying = true; draw(from);
+      say('새 기록 ' + k + '칸을 GitHub에 올렸습니다. 이것이 푸시입니다. GitHub Pages가 올라온 기록으로 공개 주소를 새로 만드는 중입니다.');
+      clearTimeout(dTimer);
+      dTimer = setTimeout(function(){
+        fly(w2);
+        setTimeout(function(){ deploying = false; site = pushed - 1; draw(null, true);
+          say('배포가 끝났습니다. 학생이 새로 고침하면 「' + NAMES[site] + '」까지 바뀐 모습이 보입니다. 실제로는 푸시하고 1~2분쯤 걸립니다.'); }, 650);
+      }, 1100);
+    }, 650);
+  }
+  function back(){
+    if(head <= 0){ say('맨 처음 기록입니다. 더 되돌릴 곳이 없습니다.'); return; }
+    head--; draw();
+    say('한 칸 되돌렸습니다. 내 컴퓨터의 파일이 「' + NAMES[head] + '」 때의 모습으로 돌아갔고, 뒤의 기록은 지워지지 않고 남아 있습니다.');
+  }
+  function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+  function reset(){ stop(); clearTimeout(dTimer); n = 1; head = 0; pushed = 0; site = -1; deploying = false; draw(); say(START); }
+  function play(){
+    reset();
+    var seq = [commit, commit, push, null, commit, back, commit, push], i = 0;
+    timer = setInterval(function(){ if(i >= seq.length){ stop(); return; } var f = seq[i++]; if(f) f(); }, 2200);
+  }
+  var ACT = { commit:commit, push:push, back:back, reset:reset, play:play };
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('[data-gv]'); if(!b) return;
+    if(b.dataset.gv !== 'play' && b.dataset.gv !== 'reset') stop();
+    ACT[b.dataset.gv]();
+  });
+  draw();
+})();
+</script>
+<script src="dg.js"></script>
+<script src="slides.js"></script>
+</body>
+</html>
