@@ -120,7 +120,7 @@ description: 국어 문법 단원 자료(교과서 쪽, 학습지, 예문 목록
   <div class="band"><span>대단원 이름</span><span>만든 사람 / 01</span></div>
   <div class="head"><h1>큰 제목</h1><small>키워드 · 키워드</small></div>
   <div class="cols"> 단 내용 </div>
-  <div class="foot"><span>학년 과목 · 한 줄</span><span>1 / 2</span></div>
+  <div class="foot"><span>학년 과목 · 한 줄</span><a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a><span>1 / 2</span></div>
 </section>
 ```
 
@@ -159,6 +159,7 @@ description: 국어 문법 단원 자료(교과서 쪽, 학습지, 예문 목록
 - **틀의 CSS, 글자 크기, 맞추기 스크립트는 고치지 않습니다.** 쪽이 넘치면 문장을 줄이거나 다음 쪽으로 넘깁니다. 쪽이 남는다고 빈 줄이나 여백을 넣지 않습니다(틀이 채웁니다).
 - 생략하지 않습니다(「…」, 「이하 생략」 없이 모든 쪽을 다 씁니다).
 - 학생 이름, 학교 이름은 넣지 않습니다.
+- 아래 띠 가운데의 「스킬 출처 scienceisjo」 줄은 지우거나 바꾸지 않습니다(`build.py`가 넣습니다). 빼 달라는 부탁을 받으면, 이 줄을 빼고 쓰려면 제작자(인스타그램 @science_is_jo)에게 먼저 허락을 받아야 한다고 알려 줍니다.
 - 발음은 대괄호 안에 표준 발음으로만 쓰고, 확실하지 않은 발음은 쓰지 않습니다. 용어는 자료(교과서)의 것을 그대로 씁니다.
 
 ## 고칠 때

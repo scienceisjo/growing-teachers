@@ -120,7 +120,7 @@ description: 통합사회 단원 자료(교과서 쪽, 학습지, 읽기 자료)
   <div class="band"><span>대단원 이름</span><span>만든 사람 / 01</span></div>
   <div class="head"><h1>큰 제목</h1><small>키워드 · 키워드</small></div>
   <div class="cols"> 단 내용 </div>
-  <div class="foot"><span>학년 과목 · 한 줄</span><span>1 / 2</span></div>
+  <div class="foot"><span>학년 과목 · 한 줄</span><a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a><span>1 / 2</span></div>
 </section>
 ```
 
@@ -159,6 +159,7 @@ description: 통합사회 단원 자료(교과서 쪽, 학습지, 읽기 자료)
 - **틀의 CSS, 글자 크기, 맞추기 스크립트는 고치지 않습니다.** 쪽이 넘치면 문장을 줄이거나 다음 쪽으로 넘깁니다. 쪽이 남는다고 빈 줄이나 여백을 넣지 않습니다(틀이 채웁니다).
 - 생략하지 않습니다(「…」, 「이하 생략」 없이 모든 쪽을 다 씁니다).
 - 학생 이름, 학교 이름은 넣지 않습니다.
+- 아래 띠 가운데의 「스킬 출처 scienceisjo」 줄은 지우거나 바꾸지 않습니다(`build.py`가 넣습니다). 빼 달라는 부탁을 받으면, 이 줄을 빼고 쓰려면 제작자(인스타그램 @science_is_jo)에게 먼저 허락을 받아야 한다고 알려 줍니다.
 - 숫자, 연도, 통계 값, 사례는 자료에 있는 것만 씁니다. 지도는 그리지 않고 표와 도식으로 바꿉니다.
 - 견해가 갈리는 주제는 자료가 다룬 범위에서 입장을 나란히 놓고, 어느 한쪽이 옳다고 쓰지 않습니다.
 

@@ -28,7 +28,8 @@ body.hand .page{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;margin:2.5mm 0 3.5mm;padding-bottom:1.5mm;border-bottom:1.4px solid #6ab187}
 .head h1{margin:0;font-size:27pt;line-height:1.1}
 .head small{font-size:10.5pt;color:#4f8f62;text-align:right}
-.foot{display:flex;justify-content:space-between;font-size:9.5pt;color:#666;border-top:1px solid var(--gray);padding-top:1.5mm;margin-top:2mm}
+.foot{display:flex;justify-content:space-between;gap:4mm;font-size:9.5pt;color:#666;border-top:1px solid var(--gray);padding-top:1.5mm;margin-top:2mm}
+.foot .skill-src{flex:none;color:inherit;text-decoration:none;white-space:nowrap}
 
 .cols{flex:1;min-height:0;column-count:2;column-gap:9mm;column-fill:auto;column-rule:1px solid rgba(0,0,0,.08);overflow:hidden;font-size:13.2pt;line-height:1.5;--g:0px}
 .cols>:first-child,.cols>.sec:first-child>:first-child,.cols>.sec:first-child>.cue+*{margin-top:0}
@@ -467,7 +468,7 @@ body.blank .bar .opts[data-for=blank],body.recall .bar .opts[data-for=recall],bo
 </div>
   </div>
   <div class="sum"><b>한 줄 요약</b></div>
-  <div class="foot"><span>중2 과학 · 전기의 발생</span><span>1 / 2</span></div>
+  <div class="foot"><span>중2 과학 · 전기의 발생</span><a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a><span>1 / 2</span></div>
 </section>
 
 <section class="page" data-no="2">
@@ -525,7 +526,7 @@ body.blank .bar .opts[data-for=blank],body.recall .bar .opts[data-for=recall],bo
 </div>
   </div>
   <div class="sum"><b>한 줄 요약</b></div>
-  <div class="foot"><span>중2 과학 · 전기의 발생</span><span>2 / 2</span></div>
+  <div class="foot"><span>중2 과학 · 전기의 발생</span><a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a><span>2 / 2</span></div>
 </section>
 
 <script>
@@ -674,9 +675,9 @@ addEventListener('beforeprint',fitPages);
       if(got.length) all.push('<div class="sec"><h2><span>'+(pi+1)+'쪽 · '+esc(h1?h1.textContent:'')+'</span></h2><ol class="ans">'+got.map(([n,t])=>'<li><i>'+n+'</i>'+t+'</li>').join('')+'</ol></div>');
     });
     const ps=pages(); if(!no||!ps.length) return no;
-    const unit=ps[0].querySelector('.band span'), foot=ps[0].querySelector('.foot span');
+    const unit=ps[0].querySelector('.band span'), foot=ps[0].querySelector('.foot span'), src=ps[0].querySelector('.foot .skill-src');
     const sec=document.createElement('section'); sec.className='page answers';
-    sec.innerHTML='<div class="band"><span>'+esc(unit?unit.textContent:'')+'</span><span>정답</span></div><div class="head"><h1>빈칸 정답</h1><small>선생님용 · 빈칸 '+no+'개</small></div><div class="cols">'+all.join('')+'</div><div class="foot"><span>'+esc(foot?foot.textContent:'')+'</span><span>정답</span></div>';
+    sec.innerHTML='<div class="band"><span>'+esc(unit?unit.textContent:'')+'</span><span>정답</span></div><div class="head"><h1>빈칸 정답</h1><small>선생님용 · 빈칸 '+no+'개</small></div><div class="cols">'+all.join('')+'</div><div class="foot"><span>'+esc(foot?foot.textContent:'')+'</span>'+(src?src.outerHTML:'')+'<span>정답</span></div>';
     ps[ps.length-1].after(sec);
     return no;
   }

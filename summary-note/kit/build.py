@@ -69,6 +69,9 @@ TREE = {'hand': (32, 4.65, 1.1), 'lined': (32, 4.65, 1.1), 'clean': (38, 4.2, 1.
 MB = re.compile(r'<div class="mb"\s+data-t="([^"]*)"\s*>(.*?)</div>', re.S)
 CIRC = '①②③④⑤⑥⑦⑧⑨⑩'
 
+# 아래 띠 가운데에 넣는 스킬 출처 줄. 빼고 쓰려면 제작자 허락이 필요하다(스킬 모음 페이지에 적은 약속)
+CREDIT = '<a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a>'
+
 SEC = re.compile(r'<section\s+class="page([^"]*)"([^>]*)>(.*?)</section>', re.S)
 ATTR = re.compile(r'data-(\w+)="([^"]*)"')
 TAG = re.compile(r'<[^>]+>')
@@ -468,7 +471,7 @@ def main():
         out_pages.append(
             f'<section class="page{html.escape(cls)}" data-no="{i}">\n' + band(i)
             + f'  <div class="head"><h1>{title}</h1><small>{kw}</small></div>\n' + inner
-            + f'  <div class="foot"><span>{html.escape(a.foot)}</span><span>{i} / {total}</span></div>\n'
+            + f'  <div class="foot"><span>{html.escape(a.foot)}</span>{CREDIT}<span>{i} / {total}</span></div>\n'
             '</section>'
         )
 
