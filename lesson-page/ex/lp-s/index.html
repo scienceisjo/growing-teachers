@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수요·공급과 시장 가격의 결정 · 시장 경제와 가격 · 중3 사회</title>
+<meta name="description" content="붕어빵 가격표와 그래프로 수요와 공급, 초과 수요와 초과 공급, 균형 가격을 배우는 중학교 3학년 사회 수업 페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="lesson.css">
+<link rel="stylesheet" href="design.css">
+<style>
+/* 이 페이지에만 쓰는 모양: 2단계 그래프(직접 조작하는 그림), 3단계 그림, 목록·표 아래 글 */
+ol.plain{margin:6px 0 0 1.4em} .sub{margin:8px 2px 0;font-size:15px} .kw3,.kw4{font-family:var(--font-head)} .kw3{color:var(--c3)} .kw4{color:var(--c4)}
+#t3 .terms{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.fig .gr{display:block;width:100%;max-width:480px;margin:0 auto} .panel>.fig .gr{max-width:520px}
+.gr text{font-family:var(--font-head);font-size:14px;fill:var(--ink)}
+.gr .grid{fill:none;stroke:var(--ink);stroke-opacity:.15} .gr .axis{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.gr .sd{stroke:var(--c1)} .gr .ss{stroke:var(--c2)} .gr .sxd{stroke:var(--c3)} .gr .sxs{stroke:var(--c4)} .gr .seq{stroke:var(--c5)}
+.gr .fd{fill:var(--c1)} .gr .fs{fill:var(--c2)} .gr .fxd{fill:var(--c3)} .gr .fxs{fill:var(--c4)} .gr .feq{fill:var(--c5)}
+.gr .curve{stroke-width:4;stroke-linecap:round} .gr .drop{stroke-width:2;stroke-dasharray:1 6;stroke-linecap:round}
+.gr .pline{stroke:var(--ink);stroke-width:2;stroke-dasharray:7 6} .gr .bar{stroke-width:8;stroke-linecap:round}
+.gr .pt{stroke:var(--ink);stroke-width:2} .gr .ring{fill:none;stroke:var(--c5);stroke-width:3}
+.gr .guide{fill:none;stroke-width:2;stroke-dasharray:5 5} .gr .arw{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.gr .halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.gr .tag{fill:var(--ink)} .gr .tagt{fill:#fff8e7;font-size:13px}
+#mk .ring{display:none} #mk[data-state=eq] .ring{display:inline} #mk[data-state=eq] .bar{display:none} #mk[data-state=eq] .pt{fill:var(--c5)}
+#mk[data-state=xd] .bar{stroke:var(--c3)} #mk[data-state=xs] .bar{stroke:var(--c4)}
+#mk[data-state=xd] .stc{fill:var(--c3);color:var(--c3)} #mk[data-state=xs] .stc{fill:var(--c4);color:var(--c4)} #mk[data-state=eq] .stc{fill:var(--c5);color:var(--c5)}
+.mk-wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:6px}
+.mk-wrap .fig{flex:1 1 300px;max-width:480px;margin:6px auto} .mk-side{flex:1 1 260px;min-width:0}
+.mk-lab{display:block;font-family:var(--font-head);font-size:18px} .mk-lab span{font-family:var(--font);font-size:14px}
+#mkR{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+#mkR::-webkit-slider-runnable-track{height:14px;border:3px solid #2b2b2b;border-radius:100px;background:#fff8e7}
+#mkR::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:#ffc93c;border:3px solid #2b2b2b;box-shadow:2px 2px 0 #2b2b2b}
+#mkR::-moz-range-track{height:8px;border:3px solid #2b2b2b;border-radius:100px;background:#fff8e7}
+#mkR::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffc93c;border:3px solid #2b2b2b;box-shadow:2px 2px 0 #2b2b2b}
+.mk-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.mk-row .btn{padding:6px 13px;font-size:16px;min-height:44px;white-space:nowrap}
+.mk-price{font-family:var(--font-head);font-size:28px;line-height:1.2;white-space:nowrap}
+.mk-read{margin-top:14px;text-align:center} .mk-nums span{display:inline-block;margin:0 8px;white-space:nowrap} .mk-nums b{font-family:var(--font-head);font-weight:400;font-size:19px}
+.mk-state{display:inline-block;margin:6px 0;padding:2px 20px;font-family:var(--font-head);font-size:24px;line-height:1.5;background:#fff0a6;border:3px solid #2b2b2b;border-radius:100px;box-shadow:3px 3px 0 #2b2b2b}
+.mk-say{font-size:16px;min-height:3.4em}
+</style>
+</head>
+<body class="cover-on">
+
+<!-- ══ 표지 ═══════════════════════════════════════════════════════ -->
+<div id="cover">
+  <div class="deco" aria-hidden="true">
+    <svg class="sun" viewBox="0 0 80 80"><g stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"><path d="M40 4v10M40 66v10M4 40h10M66 40h10M14 14l7 7M59 59l7 7M66 14l-7 7M21 59l-7 7"/><circle cx="40" cy="40" r="17" fill="#ffc93c"/></g></svg>
+    <svg class="cloud" viewBox="0 0 150 84"><path d="M38 70C22 70 10 60 10 47s11-22 25-21C38 13 51 5 66 7c12 2 21 10 24 21 15-3 29 7 29 21s-12 21-25 21z" fill="#fff" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/></svg>
+    <svg class="dz1" viewBox="0 0 100 100"><g id="dzg"><g fill="#fff" stroke="#2b2b2b" stroke-width="3"><ellipse cx="50" cy="22" rx="11" ry="19"/><ellipse cx="50" cy="22" rx="11" ry="19" transform="rotate(45 50 50)"/><ellipse cx="50" cy="22" rx="11" ry="19" transform="rotate(90 50 50)"/><ellipse cx="50" cy="22" rx="11" ry="19" transform="rotate(135 50 50)"/><ellipse cx="50" cy="22" rx="11" ry="19" transform="rotate(180 50 50)"/><ellipse cx="50" cy="22" rx="11" ry="19" transform="rotate(225 50 50)"/><ellipse cx="50" cy="22" rx="11" ry="19" transform="rotate(270 50 50)"/><ellipse cx="50" cy="22" rx="11" ry="19" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="13" fill="#ffc93c" stroke="#2b2b2b" stroke-width="3"/></g></svg>
+    <svg class="dz2" viewBox="0 0 100 100"><use href="#dzg"/></svg>
+  </div>
+  <div class="cover-in">
+    <div class="cover-eyebrow">중3 사회 · 시장 경제와 가격</div>
+    <div class="cover-art">
+      <svg viewBox="0 0 264 100" role="img" aria-label="붕어빵과 물음표가 적힌 가격표">
+        <g stroke="#2b2b2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M14 50C30 18 96 12 138 40L170 20C165 38 165 62 170 80L138 60C96 88 30 82 14 50Z" fill="#ffc93c"/>
+          <path d="M18 54q7 4 12-1M60 28q-10 22 0 44M80 33q11 8 0 17M80 51q11 8 0 17M100 30q12 10 0 20M100 50q12 10 0 20M119 37q9 6 0 13M119 50q9 6 0 13M147 45l15-9M147 55l15 9M149 50h15"/>
+          <circle cx="40" cy="43" r="3.5" fill="#2b2b2b"/>
+          <g transform="rotate(7 222 50)">
+            <path d="M186 50L200 28H252a6 6 0 0 1 6 6V66a6 6 0 0 1-6 6H200Z" fill="#fff"/>
+            <circle cx="201" cy="50" r="3.5"/>
+          </g>
+        </g>
+        <text x="232" y="59" text-anchor="middle" transform="rotate(7 222 50)" font-family="Jua,sans-serif" font-size="26" fill="#2b2b2b">?원</text>
+      </svg>
+    </div>
+    <h1 class="cover-title">수요·공급과<br>시장 가격의 결정</h1>
+    <p class="cover-sub">붕어빵 한 개 가격이 어디에서 정해지는지 가격표와 그래프로 알아봐요.</p>
+    <div class="steps-card">
+      <h2>오늘은 이 순서로 해요</h2>
+      <ol>
+        <li><span class="sn">1</span><span><b>생각 열기</b> · 붕어빵 가격을 누가 정하는지 예상해요</span></li>
+        <li><span class="sn">2</span><span><b>자료 읽기</b> · 가격표와 그래프에서 남는 양과 모자란 양을 찾아요</span></li>
+        <li><span class="sn">3</span><span><b>개념 잡기</b> · 수요, 공급, 균형 가격을 빈칸으로 정리해요</span></li>
+        <li><span class="sn">4</span><span><b>주변에서 찾기</b> · 빵집, 공연 표, 과일 값을 배운 말로 설명해요</span></li>
+        <li><span class="sn">5</span><span><b>확인하기</b> · 문제 네 개를 풀고 한 줄로 정리해요</span></li>
+      </ol>
+    </div>
+    <div class="cover-cta">
+      <button class="btn xl" id="enterBtn" type="button">시작하기</button>
+      <button class="btn ghost" id="resumeBtn" type="button" hidden>이어서 하기</button>
+      <p class="cover-hint">하다가 멈춰도 이 기기에 저장돼요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 머리말 + 탭 ═══════════════════════════════════════════════ -->
+<header class="top">
+  <div class="top-bar">
+    <button class="brand" id="brandBtn" type="button" title="표지로">수요·공급과 시장 가격의 결정</button>
+    <div class="head-right">
+      <button class="tmode" id="tmodeBtn" type="button" title="교사 모드(교실 연결 메모 보기)" aria-pressed="false">교사용</button>
+      <div class="progress-mini" title="완료한 활동 비율"><div class="bar"><i id="progBar"></i></div><span id="progPct">0%</span></div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="학습 단계">
+    <button type="button" data-tab="t1"><span class="sn">1</span>생각 열기</button>
+    <button type="button" data-tab="t2"><span class="sn">2</span>자료 읽기</button>
+    <button type="button" data-tab="t3"><span class="sn">3</span>개념 잡기</button>
+    <button type="button" data-tab="t4"><span class="sn">4</span>주변에서 찾기</button>
+    <button type="button" data-tab="t5"><span class="sn">5</span>확인하기</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ══ 1 생각 열기 ═══════════════════════════════════════════════
+     할 일: 붕어빵 가격을 누가 정하는지 묻고 예측하게 한다. 정답을 알려 주지 않는다. -->
+<section class="panel" id="t1" role="tabpanel">
+  <div class="stepline"><span class="sbadge">1단계</span></div>
+  <h2>붕어빵 가격은 누가 정할까?</h2>
+  <div class="card">
+    <p>추운 날 길에서 붕어빵을 사 본 적 있나요? 가게 앞에는 한 개 가격이 적혀 있어요.</p>
+    <p>그 가격은 누가, 어떻게 정했을까요? 가게 주인이 값을 아주 높게 적어 두면 어떤 일이 생길지도 같이 생각해 봐요.</p>
+  </div>
+  <div class="card poe" data-id="p1">
+    <span class="badge">먼저 예상해 보세요</span>
+    <p class="q">붕어빵 한 개의 가격은 누가 정할까요?</p>
+    <button type="button" class="choice" data-v="a">파는 사람이 마음대로 정해요. 가격표를 쓰는 사람이 가게 주인이니까요.</button>
+    <button type="button" class="choice" data-v="b">사는 사람이 내고 싶은 만큼으로 정해져요. 사는 사람이 없으면 팔 수 없으니까요.</button>
+    <button type="button" class="choice" data-v="c">사려는 양과 팔려는 양이 맞는 곳에서 정해져요. 파는 쪽과 사는 쪽이 모두 관계있을 것 같으니까요.</button>
+    <div class="reveal">어느 보기를 골랐어도 그렇게 생각할 만한 까닭이 있어요. 가격표를 쓰는 사람도, 돈을 내는 사람도 가격과 관계가 있으니까요. 어느 생각이 맞는지는 2단계에서 가격표와 그래프로 직접 확인해요.</div>
+  </div>
+  <div class="note myth"><b class="lbl">자주 하는 생각</b>「가격은 파는 사람이 정한다.」 → 실제로는 사려는 양과 팔려는 양이 같아지는 곳에서 시장 가격이 정해져요. 값이 너무 비싸면 팔리지 않아서 파는 사람도 값을 내리게 돼요.</div>
+  <div class="note class"><b class="lbl">교실에서</b>발문: 「가게 주인이 붕어빵 한 개 값을 아주 비싸게 적어 두면 어떻게 될까요?」 예상 답변: 「안 사 먹어요.」, 「다른 가게로 가요.」 되물을 말: 「그러면 주인은 값을 어떻게 할까요?」 세 보기에 손을 든 수를 칠판에 적어 두고, 정답은 말하지 않은 채 2단계로 넘어갑니다.</div>
+  <div class="next"><button type="button" class="btn" data-go="t2">자료 읽기로 →</button></div>
+</section>
+
+<!-- ══ 2 자료 읽기 ═══════════════════════════════════════════════
+     할 일: 가격표를 읽고, 그래프의 가격 막대를 움직여 남는 양·모자란 양을 기록표에 적는다. -->
+<section class="panel" id="t2" role="tabpanel">
+  <div class="stepline"><span class="sbadge">2단계</span></div>
+  <h2>붕어빵 가격표와 그래프 읽기</h2>
+  <div class="card">
+    <span class="badge">할 일</span>
+    <ol class="plain">
+      <li>가격표를 읽어요. 가격이 오를 때 수요량과 공급량이 어떻게 달라지는지 찾아요.</li>
+      <li>그래프의 가격 막대를 움직여요. 가격마다 붕어빵이 남는지 모자란지 봐요.</li>
+      <li>기록표에 가격, 남는지 모자란지, 몇 개인지를 적어요.</li>
+    </ol>
+  </div>
+
+  <h3>붕어빵 한 개 가격표 (예)</h3>
+  <div class="obs-wrap"><table class="cmp" style="min-width:0">
+    <thead><tr><th>가격(원)</th><th>수요량(개)</th><th>공급량(개)</th></tr></thead>
+    <tbody>
+      <tr><td>500</td><td>100</td><td>20</td></tr>
+      <tr><td>1,000</td><td>80</td><td>40</td></tr>
+      <tr><td>1,500</td><td>60</td><td>60</td></tr>
+      <tr><td>2,000</td><td>40</td><td>80</td></tr>
+      <tr><td>2,500</td><td>20</td><td>100</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub"><b class="t1">수요량</b>은 그 가격에 사람들이 사려는 양, <b class="t2">공급량</b>은 파는 사람들이 팔려는 양이에요. 설명하려고 만든 숫자예요.</p>
+
+  <div class="card" id="mk" data-state="xd">
+    <span class="badge">직접 움직여 보세요</span>
+    <p>가격 막대를 움직이면 그래프의 가로선이 따라 움직여요. 가로선이 <b class="t1">수요 곡선</b>, <b class="t2">공급 곡선</b>과 만나는 두 점 사이가 남거나 모자란 양이에요.</p>
+    <div class="mk-wrap">
+      <figure class="fig">
+        <svg class="gr" id="mkSvg" viewBox="0 0 320 340" role="img" aria-labelledby="mkT mkDsc">
+          <title id="mkT">붕어빵의 수요 곡선과 공급 곡선 (예)</title>
+          <desc id="mkDsc">가로축은 수량(개), 세로축은 가격(원)입니다. 수요 곡선은 오른쪽 아래로, 공급 곡선은 오른쪽 위로 향하고, 두 곡선은 60개, 1,500원에서 만납니다.</desc>
+          <path class="grid" d="M93 30V300M136 30V300M179 30V300M222 30V300M265 30V300M308 30V300M50 255H308M50 210H308M50 165H308M50 120H308M50 75H308M50 30H308"/>
+          <path class="axis" d="M50 24V300H314"/>
+          <text x="6" y="18">가격(원)</text>
+          <text x="314" y="336" text-anchor="end">수량(개)</text>
+          <g text-anchor="end">
+            <text x="44" y="80" data-p="2500">2,500</text>
+            <text x="44" y="125" data-p="2000">2,000</text>
+            <text x="44" y="170" data-p="1500">1,500</text>
+            <text x="44" y="215" data-p="1000">1,000</text>
+            <text x="44" y="260" data-p="500">500</text>
+            <text x="44" y="318">0</text>
+          </g>
+          <g text-anchor="middle">
+            <text x="93" y="318">20</text><text x="136" y="318">40</text><text x="179" y="318">60</text><text x="222" y="318">80</text><text x="265" y="318">100</text>
+          </g>
+          <line class="curve sd" x1="93" y1="75" x2="265" y2="255"/>
+          <line class="curve ss" x1="93" y1="255" x2="265" y2="75"/>
+          <text class="fd halo" x="93" y="60" text-anchor="middle">수요 곡선</text>
+          <text class="fs halo" x="265" y="60" text-anchor="middle">공급 곡선</text>
+          <line class="drop sd" id="mkDd" x1="265" y1="255" x2="265" y2="300"/>
+          <line class="drop ss" id="mkSd" x1="93" y1="255" x2="93" y2="300"/>
+          <line class="pline" id="mkLine" x1="50" y1="255" x2="308" y2="255"/>
+          <line class="bar" id="mkGap" x1="265" y1="255" x2="93" y2="255"/>
+          <circle class="ring" cx="179" cy="165" r="12"/>
+          <circle class="pt fd" id="mkD" cx="265" cy="255" r="6.5"/>
+          <circle class="pt fs" id="mkS" cx="93" cy="255" r="6.5"/>
+          <text class="halo stc" id="mkGapT" x="179" y="283" text-anchor="middle">80개</text>
+          <g id="mkTag" transform="translate(0,255)"><rect class="tag" x="2" y="-11" width="45" height="22" rx="11"/><text class="tagt" id="mkTagT" x="24.5" y="5" text-anchor="middle">500</text></g>
+        </svg>
+        <figcaption>(예) 가로축은 수량(개), 세로축은 가격(원)이에요.</figcaption>
+      </figure>
+      <div class="mk-side">
+        <label class="mk-lab" for="mkR">가격 막대 <span>500원부터 2,500원까지 100원씩</span></label>
+        <input type="range" id="mkR" min="500" max="2500" step="100" value="500" autocomplete="off">
+        <div class="mk-row">
+          <button type="button" class="btn ghost" id="mkDn" aria-label="가격 100원 내리기">− 100원</button>
+          <output class="mk-price" id="mkP" for="mkR">500원</output>
+          <button type="button" class="btn ghost" id="mkUp" aria-label="가격 100원 올리기">+ 100원</button>
+        </div>
+        <div class="mk-read" aria-live="polite">
+          <p class="mk-nums"><span>수요량 <b class="t1" id="mkQd">100개</b></span><span>공급량 <b class="t2" id="mkQs">20개</b></span></p>
+          <p class="mk-state stc" id="mkState">초과 수요 80개</p>
+          <p class="mk-say" id="mkSay">사려는 양이 팔려는 양보다 80개 많아요. 붕어빵이 모자라요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>기록표에 적어요</h3>
+  <p class="sub">가격표의 다섯 가격을 차례로 적어요. 적는 법: 2,500원 | 남는다 | 80개</p>
+  <div class="obs-wrap"><table class="obs" data-id="o1" data-rows="5" data-min="3">
+    <thead><tr><th>가격</th><th>남는다 / 모자란다</th><th>몇 개</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="obs-tools"><button type="button" class="btn sm ghost" data-obs-add="o1">줄 추가</button><button type="button" class="btn sm ghost" data-obs-copy="o1">표 복사</button></div>
+  <div class="card">
+    <span class="badge">내 생각</span>
+    <p>남지도 모자라지도 않는 가격은 얼마인가요? 그 가격보다 비쌀 때와 쌀 때 어떻게 달랐는지도 써요.</p>
+    <textarea class="reflect" data-id="r1" data-min="10" placeholder="한두 문장으로 써 보세요"></textarea>
+  </div>
+  <div class="note class"><b class="lbl">교실에서</b>발문: 「가격이 500원에서 2,500원으로 오르는 동안 사려는 양은 어떻게 변하나요?」 예상 답변: 「100개에서 20개로 줄어요.」 이어서 「팔려는 양은요?」 예상 답변: 「20개에서 100개로 늘어요.」 기록표에서 막히면 1,000원 줄만 함께 계산합니다(80 − 40 = 40개 모자람). 끝에 1단계에서 고른 보기를 다시 물어봅니다.</div>
+  <div class="next"><button type="button" class="btn" data-go="t3">개념 잡기로 →</button></div>
+</section>
+
+<!-- ══ 3 개념 잡기 ═══════════════════════════════════════════════
+     할 일: 수요·공급, 수요 법칙·공급 법칙, 초과 수요·초과 공급, 균형 가격·균형 거래량을 빈칸으로 꺼낸다. -->
+<section class="panel" id="t3" role="tabpanel">
+  <div class="stepline"><span class="sbadge">3단계</span></div>
+  <h2>수요·공급과 균형 가격</h2>
+  <div class="card cloze-set" data-id="z1">
+    <span class="badge">빈칸을 눌러 확인해요</span>
+    <p class="cloze-hint">먼저 머릿속으로 답하고 눌러요.</p>
+    <p class="cloze-line">어떤 상품을 사려는 욕구를 <button type="button" class="cloze" data-ans="수요" data-c="c1" data-no="1">　</button>라고 한다.</p>
+    <p class="cloze-line">어떤 상품을 팔려는 욕구를 <button type="button" class="cloze" data-ans="공급" data-c="c2" data-no="2">　</button>이라고 한다.</p>
+    <p class="cloze-line">가격이 오르면 수요량은 <button type="button" class="cloze" data-ans="감소" data-c="c1" data-no="3">　</button>한다. 이를 <b class="t1">수요 법칙</b>이라고 한다.</p>
+    <p class="cloze-line">가격이 오르면 공급량은 <button type="button" class="cloze" data-ans="증가" data-c="c2" data-no="4">　</button>한다. 이를 <b class="t2">공급 법칙</b>이라고 한다.</p>
+    <p class="cloze-line">수요량이 공급량보다 많은 상태를 <button type="button" class="cloze" data-ans="초과 수요" data-c="c3" data-no="5">　</button>라고 한다.</p>
+    <p class="cloze-line">공급량이 수요량보다 많은 상태를 <button type="button" class="cloze" data-ans="초과 공급" data-c="c4" data-no="6">　</button>이라고 한다.</p>
+    <p class="cloze-line">수요량과 공급량이 같아지는 가격을 <button type="button" class="cloze" data-ans="균형 가격" data-c="c5" data-no="7">　</button>이라고 한다.</p>
+    <p class="cloze-line">균형 가격에서 거래되는 양을 <button type="button" class="cloze" data-ans="균형 거래량" data-c="c5" data-no="8">　</button>이라고 한다.</p>
+    <p class="cloze-done">✓ 여덟 칸을 다 채웠어요</p>
+  </div>
+
+  <h3>수요·공급 그래프 (예)</h3>
+  <figure class="fig">
+    <svg class="gr" viewBox="0 0 320 340" role="img" aria-labelledby="sumT sumD">
+      <title id="sumT">수요 곡선과 공급 곡선으로 본 초과 공급, 균형, 초과 수요 (예)</title>
+      <desc id="sumD">가로축은 수량(개), 세로축은 가격(원)입니다. 두 곡선이 만나는 60개, 1,500원이 균형입니다. 2,000원에서는 공급량이 40개 더 많은 초과 공급이고 가격이 내려갑니다. 1,000원에서는 수요량이 40개 더 많은 초과 수요이고 가격이 올라갑니다.</desc>
+      <path class="grid" d="M93 30V300M136 30V300M179 30V300M222 30V300M265 30V300M308 30V300M50 255H308M50 210H308M50 165H308M50 120H308M50 75H308M50 30H308"/>
+      <path class="axis" d="M50 24V300H314"/>
+      <text x="6" y="18">가격(원)</text>
+      <text x="314" y="336" text-anchor="end">수량(개)</text>
+      <g text-anchor="end">
+        <text x="44" y="80">2,500</text><text x="44" y="125">2,000</text><text class="feq" x="44" y="170">1,500</text><text x="44" y="215">1,000</text><text x="44" y="260">500</text><text x="44" y="318">0</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="93" y="318">20</text><text x="136" y="318">40</text><text class="feq" x="179" y="318">60</text><text x="222" y="318">80</text><text x="265" y="318">100</text>
+      </g>
+      <path class="guide seq" d="M50 165H179V300"/>
+      <line class="curve sd" x1="93" y1="75" x2="265" y2="255"/>
+      <line class="curve ss" x1="93" y1="255" x2="265" y2="75"/>
+      <text class="fd halo" x="93" y="60" text-anchor="middle">수요 곡선</text>
+      <text class="fs halo" x="265" y="60" text-anchor="middle">공급 곡선</text>
+      <line class="bar sxs" x1="136" y1="120" x2="222" y2="120"/>
+      <line class="bar sxd" x1="136" y1="210" x2="222" y2="210"/>
+      <circle class="pt fd" cx="136" cy="120" r="5.5"/><circle class="pt fs" cx="222" cy="120" r="5.5"/>
+      <circle class="pt fs" cx="136" cy="210" r="5.5"/><circle class="pt fd" cx="222" cy="210" r="5.5"/>
+      <circle class="ring" cx="179" cy="165" r="12"/><circle class="pt feq" cx="179" cy="165" r="6.5"/>
+      <text class="fxs halo" x="233" y="127">초과 공급</text>
+      <text class="fxd halo" x="233" y="213">초과 수요</text>
+      <text class="feq halo" x="56" y="158">균형 가격</text>
+      <text class="feq halo" x="186" y="292">균형 거래량</text>
+      <path class="arw sxs" d="M60 106V134M54 126l6 8 6-8"/>
+      <text class="fxs halo" x="68" y="118">가격이</text><text class="fxs halo" x="68" y="135">내려간다</text>
+      <path class="arw sxd" d="M60 206V178M54 186l6-8 6 8"/>
+      <text class="fxd halo" x="68" y="187">가격이</text><text class="fxd halo" x="68" y="204">올라간다</text>
+    </svg>
+    <figcaption>(예) 붕어빵 한 개. 2,000원에서는 40개가 남고, 1,000원에서는 40개가 모자란다.</figcaption>
+  </figure>
+  <div class="card">
+    <span class="badge">가격이 정해지는 곳</span>
+    <p>가격이 균형 가격보다 높으면 <b class="t4">초과 공급</b>이 생겨 상품이 남고, 가격이 내려간다. 가격이 균형 가격보다 낮으면 <b class="t3">초과 수요</b>가 생겨 상품이 모자라고, 가격이 올라간다.</p>
+    <p>시장 가격은 이렇게 수요량과 공급량이 같아지는 <b class="t5">균형 가격</b>에서 정해진다.</p>
+  </div>
+
+  <h3>용어 카드</h3>
+  <div class="terms">
+    <div class="term" style="--c:var(--c1)"><b>수요</b>어떤 상품을 사려는 욕구. 가격이 오르면 수요량이 감소한다(수요 법칙).</div>
+    <div class="term" style="--c:var(--c2)"><b>공급</b>어떤 상품을 팔려는 욕구. 가격이 오르면 공급량이 증가한다(공급 법칙).</div>
+    <div class="term" style="--c:var(--c3)"><b>초과 수요</b>수요량이 공급량보다 많은 상태. 상품이 모자란다.</div>
+    <div class="term" style="--c:var(--c4)"><b>초과 공급</b>공급량이 수요량보다 많은 상태. 상품이 남는다.</div>
+    <div class="term" style="--c:var(--c5)"><b>균형 가격</b>수요량과 공급량이 같아지는 가격. (예) 붕어빵 1,500원</div>
+    <div class="term" style="--c:var(--c5)"><b>균형 거래량</b>균형 가격에서 거래되는 양. (예) 붕어빵 60개</div>
+  </div>
+  <div class="note class"><b class="lbl">교실에서</b>빈칸은 1번부터 차례로, 학생이 먼저 말한 뒤에 누르게 합니다. 발문: 「2단계 가격표에서 초과 수요였던 가격은 어디였나요?」 예상 답변: 「500원, 1,000원이요.」 이어서 「초과 공급이었던 가격은요?」 예상 답변: 「2,000원, 2,500원이요.」 칠판에는 그래프를 그리고 균형 가격 위쪽에 초과 공급, 아래쪽에 초과 수요를 적습니다.</div>
+  <div class="next"><button type="button" class="btn" data-go="t4">주변에서 찾기로 →</button></div>
+</section>
+
+<!-- ══ 4 주변에서 찾기 ═══════════════════════════════════════════
+     할 일: 생활 속 세 장면을 초과 수요·초과 공급으로 읽고, 내 주변의 예를 하나 쓴다. -->
+<section class="panel" id="t4" role="tabpanel">
+  <div class="stepline"><span class="sbadge">4단계</span></div>
+  <h2>생활 속 초과 수요와 초과 공급</h2>
+  <div class="card">
+    <p>붕어빵처럼 상품이 남거나 모자라는 일은 주변에서도 볼 수 있어요. 아래 세 장면을 3단계에서 배운 말로 읽어 봐요.</p>
+  </div>
+  <div class="use-grid">
+    <div class="use"><b>문 닫기 전 빵집의 마감 할인</b>문 닫을 시간이 다 되었는데 빵이 남아 있다. 팔려는 양이 사려는 양보다 많은 <span class="kw4">초과 공급</span>이다. 남은 빵을 팔려고 가격을 내린다.</div>
+    <div class="use"><b>금방 매진되는 인기 공연 표</b>표를 사려는 사람이 팔려는 표보다 많다. 사려는 양이 팔려는 양보다 많은 <span class="kw3">초과 수요</span>이다. 그래서 표가 금방 다 팔린다.</div>
+    <div class="use"><b>제철 과일이 많이 나올 때</b>제철 과일이 시장에 많이 나오면 값이 내려간다. 팔려는 양이 사려는 양보다 많으면 가격이 내려가기 때문이다.</div>
+  </div>
+  <div class="card">
+    <span class="badge">내 말로 설명해 봐요</span>
+    <p>물건이 남아서 값을 내려 팔거나, 사려는 사람이 많아서 금방 다 팔린 일을 하나 떠올려요. 초과 수요나 초과 공급이라는 말을 넣어 그 일을 설명해요.</p>
+    <textarea class="reflect" data-id="r2" data-min="10" placeholder="배운 낱말을 넣어서 써 보세요"></textarea>
+  </div>
+  <div class="note class"><b class="lbl">교실에서</b>발문: 「마감 할인을 하는 빵집에서는 사려는 양과 팔려는 양 중 어느 쪽이 더 많을까요?」 예상 답변: 「빵이 남았으니까 팔려는 양이요.」 되물을 말: 「그럼 초과 수요일까요, 초과 공급일까요?」 제철 과일은 「팔려는 양이 사려는 양보다 많으면 가격이 내려간다」까지만 다룹니다. 곡선이 옮겨 가는 내용은 이 차시에서 다루지 않습니다.</div>
+  <div class="next"><button type="button" class="btn" data-go="t5">확인하기로 →</button></div>
+</section>
+
+<!-- ══ 5 확인하기 ════════════════════════════════════════════════
+     할 일: 확인 문제 4개(정답 3·1·4·2)와 한 줄 정리. -->
+<section class="panel" id="t5" role="tabpanel">
+  <div class="stepline"><span class="sbadge">5단계</span></div>
+  <h2>오늘 배운 것을 확인해요</h2>
+  <div class="card quiz" data-id="q1" data-ans="3">
+    <p class="q">1. 가격이 오를 때 수요량과 공급량은 어떻게 변할까요?</p>
+    <button type="button" class="opt">수요량과 공급량이 모두 증가한다.</button>
+    <button type="button" class="opt">수요량은 증가하고 공급량은 감소한다.</button>
+    <button type="button" class="opt">수요량은 감소하고 공급량은 증가한다.</button>
+    <button type="button" class="opt">수요량과 공급량이 모두 감소한다.</button>
+    <div class="fb" aria-live="polite"></div>
+    <div class="explain">가격이 오르면 사려는 양은 줄고(수요 법칙), 팔려는 양은 늘어난다(공급 법칙). ②는 가격이 내릴 때의 변화로, 방향을 거꾸로 본 것이다.</div>
+  </div>
+  <div class="card quiz" data-id="q2" data-ans="1">
+    <p class="q">2. (예) 붕어빵 한 개가 1,000원일 때 수요량은 80개, 공급량은 40개예요. 이때의 상태는 무엇일까요?</p>
+    <button type="button" class="opt">초과 수요 40개</button>
+    <button type="button" class="opt">초과 공급 40개</button>
+    <button type="button" class="opt">초과 수요 80개</button>
+    <button type="button" class="opt">균형</button>
+    <div class="fb" aria-live="polite"></div>
+    <div class="explain">수요량 80개가 공급량 40개보다 40개 많으므로 초과 수요 40개이다. ②는 차이는 맞게 구했지만 많은 쪽을 거꾸로 본 것이다. 초과 공급은 공급량이 더 많을 때이다.</div>
+  </div>
+  <div class="card quiz" data-id="q3" data-ans="4">
+    <p class="q">3. 균형 가격을 바르게 설명한 것은 무엇일까요?</p>
+    <button type="button" class="opt">파는 사람이 받고 싶은 만큼 정한 가격이다.</button>
+    <button type="button" class="opt">사는 사람이 내고 싶은 만큼 정한 가격이다.</button>
+    <button type="button" class="opt">수요량이 공급량보다 많을 때의 가격이다.</button>
+    <button type="button" class="opt">수요량과 공급량이 같아지는 가격이다.</button>
+    <div class="fb" aria-live="polite"></div>
+    <div class="explain">균형 가격은 수요량과 공급량이 같아지는 가격이다. ①처럼 파는 사람이 값을 높게 정해도 팔리지 않으면 값을 내리게 되므로, 파는 사람 혼자 가격을 정하지 못한다.</div>
+  </div>
+  <div class="card quiz" data-id="q4" data-ans="2">
+    <p class="q">4. 문 닫을 시간이 다 된 빵집에 빵이 많이 남아 있어요. 이 상태와 가격의 변화를 바르게 짝 지은 것은 무엇일까요?</p>
+    <button type="button" class="opt">초과 수요, 가격이 내려간다.</button>
+    <button type="button" class="opt">초과 공급, 가격이 내려간다.</button>
+    <button type="button" class="opt">초과 공급, 가격이 올라간다.</button>
+    <button type="button" class="opt">초과 수요, 가격이 올라간다.</button>
+    <div class="fb" aria-live="polite"></div>
+    <div class="explain">빵이 남았다는 것은 팔려는 양이 사려는 양보다 많다는 뜻이므로 초과 공급이다. 남은 빵을 팔려고 가격을 내린다. ①은 가격의 변화는 맞지만 상태가 틀렸다. 초과 수요는 사려는 양이 더 많아 모자란 상태이다.</div>
+  </div>
+  <div class="card">
+    <span class="badge">오늘의 한 줄</span>
+    <p>1단계의 질문 「붕어빵 가격은 누가 정할까?」에 오늘 배운 말을 넣어 한 문장으로 답해요.</p>
+    <textarea class="reflect" data-id="r3" data-min="8" placeholder="나의 한 줄 정리"></textarea>
+  </div>
+  <div class="note class"><b class="lbl">교실에서</b>틀린 학생에게는 2단계 가격표의 어느 줄을 보면 되는지 되묻습니다. 발문: 「1단계에서 고른 보기를 지금 다시 고른다면 어느 것을 고를까요?」 예상 답변: 「사려는 양과 팔려는 양이 맞는 곳이요.」 한 줄 정리는 두세 명이 읽고 마칩니다.</div>
+</section>
+
+</main>
+
+<footer id="app-credit">조승재 · 최종 업데이트 2026-12-22</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.LESSON={save:'lesson_ex_social_market_v1'}; /* 페이지마다 다르게. 같은 사이트의 다른 페이지와 겹치면 기록이 섞인다 */</script>
+<script src="lesson.js"></script>
+<script>
+/* 2단계 그래프: 가격 막대를 움직이면 가로선, 두 점, 글자가 함께 바뀐다. (예) 수요량 = 120 − 0.04 × 가격, 공급량 = 0.04 × 가격 */
+(function(){
+  var $=function(id){return document.getElementById(id);}, r=$('mkR'); if(!r)return;
+  var X=function(q){return Math.round((50+2.15*q)*10)/10;}, Y=function(p){return Math.round((300-0.09*p)*10)/10;};   // 그림 속 자리: 1개 = 2.15, 1원 = 0.09
+  var won=function(n){return String(n).replace(/\B(?=(\d{3})+$)/g,',');};
+  var set=function(el,o){for(var k in o)el.setAttribute(k,o[k]);};
+  function draw(){
+    var p=+r.value, qd=120-p/25, qs=p/25, gap=qd-qs, n=Math.abs(gap), y=Y(p);
+    var st=gap>0?'xd':gap<0?'xs':'eq', word=st==='eq'?'균형':(st==='xd'?'초과 수요 ':'초과 공급 ')+n+'개';
+    $('mk').dataset.state=st;
+    set($('mkLine'),{y1:y,y2:y}); set($('mkGap'),{x1:X(qd),x2:X(qs),y1:y,y2:y});
+    set($('mkD'),{cx:X(qd),cy:y}); set($('mkS'),{cx:X(qs),cy:y});
+    set($('mkDd'),{x1:X(qd),x2:X(qd),y1:y}); set($('mkSd'),{x1:X(qs),x2:X(qs),y1:y});
+    $('mkTag').setAttribute('transform','translate(0,'+y+')'); $('mkTagT').textContent=won(p);
+    document.querySelectorAll('#mkSvg [data-p]').forEach(function(t){t.style.visibility=Math.abs(t.dataset.p-p)<250?'hidden':'visible';});
+    var t=$('mkGapT');                                   // 차이가 크면 두 점 사이에, 작으면 오른쪽 점 옆에 적는다
+    t.textContent=st==='eq'?'균형':n+'개';
+    set(t,st==='eq'?{x:X(60),y:y-22,'text-anchor':'middle'}:n>=32?{x:X(60),y:st==='xs'?y-14:y+28,'text-anchor':'middle'}:{x:X(Math.max(qd,qs))+14,y:st==='xs'?y+20:y-9,'text-anchor':'start'});
+    $('mkP').textContent=won(p)+'원'; $('mkQd').textContent=qd+'개'; $('mkQs').textContent=qs+'개'; $('mkState').textContent=word;
+    $('mkSay').textContent=st==='eq'?'사려는 양과 팔려는 양이 '+qd+'개로 같아요. 남지도 모자라지도 않아요.':st==='xd'?'사려는 양이 팔려는 양보다 '+n+'개 많아요. 붕어빵이 모자라요.':'팔려는 양이 사려는 양보다 '+n+'개 많아요. 붕어빵이 남아요.';
+    r.setAttribute('aria-valuetext',won(p)+'원, '+word);
+  }
+  r.addEventListener('input',draw);
+  $('mkDn').addEventListener('click',function(){r.stepDown();draw();});
+  $('mkUp').addEventListener('click',function(){r.stepUp();draw();});
+  draw();
+})();
+</script>
+</body>
+</html>

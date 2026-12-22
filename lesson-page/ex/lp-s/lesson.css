@@ -1,0 +1,158 @@
+/* ══ 2. 바탕 ═════════════════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent-text)}
+.cover-title,.panel h2,.panel h3,.steps-card h2,.brand{font-family:var(--font-head)}
+b.t1{color:var(--c1)} b.t2{color:var(--c2)} b.t3{color:var(--c3)} b.t4{color:var(--c4)} b.t5{color:var(--c5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:999px;
+  border:var(--bw) solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;box-shadow:var(--shadow-btn)}
+.btn.ghost{background:transparent;color:var(--accent-text)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn.xl{padding:15px 34px;font-size:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ══ 3. 표지 ═════════════════════════════════════════════════════ */
+#cover{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px 16px;overflow-y:auto;background:var(--bg)}
+#cover.hide{display:none}
+body.cover-on header.top,body.cover-on main,body.cover-on #app-credit{display:none}
+.cover-in{width:100%;max-width:640px;text-align:center}
+.cover-eyebrow{font-size:14px;font-weight:700;color:var(--accent-text)}
+.cover-emoji{font-size:36px;letter-spacing:.2em;margin-top:10px}
+.cover-title{font-size:clamp(26px,6vw,42px);font-weight:var(--head-w);line-height:1.25;letter-spacing:-.02em;margin:12px 0 8px}
+.cover-sub{color:var(--ink-dim)}
+.steps-card{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r);padding:20px 22px;
+  margin:26px auto 0;text-align:left;box-shadow:var(--shadow)}
+.steps-card h2{font-size:16px;text-align:center;margin-bottom:14px}
+.steps-card ol{list-style:none;display:grid;gap:10px}
+.steps-card li{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:var(--ink-dim);line-height:1.5}
+.steps-card li .sn{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:800;background:var(--accent);color:var(--accent-ink);margin-top:2px}
+.steps-card li.opt .sn{background:var(--surface2);color:var(--ink-dim)}
+.steps-card li b{color:var(--ink)}
+.cover-cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:24px}
+.cover-hint{font-size:13px;color:var(--ink-mute)}
+
+/* ══ 4. 머리말·탭 ═══════════════════════════════════════════════ */
+header.top{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-bar{max-width:var(--maxw);margin:0 auto;height:54px;display:flex;align-items:center;gap:12px;padding:0 16px}
+.brand{background:none;border:0;font-weight:800;font-size:17px;text-align:left;min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.tmode{width:34px;height:34px;border-radius:10px;border:var(--bw) solid var(--line);background:var(--surface);font-size:16px}
+body.teacher .tmode{background:var(--accent-soft);border-color:var(--accent)}
+.progress-mini{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-dim)}
+.progress-mini .bar{width:84px;height:7px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.progress-mini .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+@media(max-width:480px){.progress-mini .bar{width:44px}}
+nav.tabs{max-width:var(--maxw);margin:0 auto;padding:0 10px 8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--ink-dim);
+  background:transparent;border:1px solid transparent;padding:7px 12px;border-radius:999px;white-space:nowrap}
+nav.tabs button .sn{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;
+  background:var(--surface2);color:var(--ink-mute)}
+nav.tabs button.active{background:var(--accent);color:var(--accent-ink)}
+nav.tabs button.active .sn{background:var(--accent-ink);color:var(--accent-text)}
+nav.tabs button.done .sn{background:var(--ok);color:#fff}
+nav.tabs .tab-sep{flex:none;width:1px;height:20px;background:var(--line);margin:0 4px}
+nav.tabs button.optional{border-color:var(--line)}
+
+/* ══ 5. 본문 틀 ═════════════════════════════════════════════════ */
+main{max-width:var(--maxw);margin:0 auto;padding:22px 16px 80px}
+.panel{display:none}
+.panel.show{display:block;animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stepline{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sbadge{flex:none;font-size:13px;font-weight:800;color:var(--accent-text);background:var(--accent-soft);padding:3px 11px;border-radius:999px}
+.panel h2{font-weight:var(--head-w);font-size:clamp(21px,4.4vw,28px);line-height:1.3;letter-spacing:-.02em;margin:2px 0 14px}
+.panel h3{font-size:18px;margin:22px 0 8px}
+.card{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
+.card>p+p{margin-top:8px}
+.badge{display:inline-block;font-size:13px;font-weight:800;color:var(--accent-text);margin-bottom:6px}
+.next{display:flex;justify-content:flex-end;margin-top:22px}
+ul.plain{margin:6px 0 0 1.2em}
+
+/* 메모 상자: .myth = 흔한 오개념(학생에게 보임), .class = 교사 전용(🧑‍🏫 켰을 때만) */
+.note{border-radius:var(--r-sm);padding:12px 15px;margin:14px 0;font-size:15px;border:var(--bw) solid var(--line);background:var(--surface2)}
+.note.myth{background:var(--bad-soft);border-color:#f2c9b5}
+.note.class{display:none;background:#fff8e1;border-color:#f1d98a}
+body.teacher .note.class{display:block}
+.note b.lbl{display:block;font-size:13px;margin-bottom:3px}
+
+/* 그림 자리: 그림이 들어 있으면 늘 보이고, 비어 있으면 교사 모드에서만 자리 표시로 보인다 */
+.fig{margin:14px 0;text-align:center}
+.fig img,.fig svg{max-width:100%;height:auto;border-radius:var(--r-sm)}
+.fig figcaption{font-size:13px;color:var(--ink-mute);margin-top:6px}
+.fig:not(:has(img)):not(:has(svg)){display:none}
+body.teacher .fig:not(:has(img)):not(:has(svg)){display:block;border:2px dashed var(--line);border-radius:var(--r-sm);padding:26px 14px;color:var(--ink-mute)}
+
+/* ══ 6. 활동 부품 ═══════════════════════════════════════════════ */
+/* 예측(POE) */
+.poe .q,.quiz .q{font-weight:700;margin-bottom:10px}
+.poe .choice,.quiz .opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border-radius:var(--r-sm);
+  border:var(--bw) solid var(--line);background:var(--surface);line-height:1.5}
+.poe .choice:hover,.quiz .opt:hover{border-color:var(--accent)}
+.poe .choice.picked{border-color:var(--accent);background:var(--accent-soft)}
+.poe .choice.hit{border-color:var(--ok);background:var(--ok-soft)}
+.poe .reveal,.quiz .explain{display:none;margin-top:10px;padding:12px 14px;border-radius:var(--r-sm);background:var(--surface2);font-size:15px}
+.poe.done .reveal,.quiz.done .explain{display:block}
+/* 확인 문제 */
+.quiz .opt .k{display:inline-block;width:1.6em;color:var(--ink-mute);font-weight:700}
+.quiz .opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.quiz .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.quiz.done .opt{pointer-events:none}
+.quiz .fb{min-height:1.4em;font-size:14px;font-weight:700;margin-top:4px}
+.quiz .fb.no{color:var(--bad)} .quiz .fb.yes{color:var(--ok)}
+/* 빈칸: 눌러서 답을 확인한다. data-no 가 있으면 학습지 빈칸 번호를 앞에 붙인다 */
+.cloze-line{margin:8px 0;line-height:2.1}
+.cloze{--cc:var(--accent);display:inline-block;vertical-align:baseline;min-width:calc(var(--n,3) * 1em + .8em);
+  padding:0 .35em;margin:0 .15em;border:0;border-bottom:2px solid var(--cc);background:var(--accent-soft);
+  color:transparent;font-weight:700;border-radius:4px 4px 0 0;line-height:1.5;text-align:center}
+.cloze[data-no]::before{content:attr(data-no);position:absolute;font-size:10px;color:var(--ink-mute);transform:translate(-.2em,-.9em);font-weight:700}
+.cloze{position:relative}
+.cloze.on{color:var(--cc);background:transparent}
+.cloze-done{display:none;font-size:14px;font-weight:700;color:var(--ok);margin-top:6px}
+.cloze-set.complete .cloze-done{display:block}
+.cloze-hint{font-size:13px;color:var(--ink-mute);margin-top:4px}
+/* 용어 카드 · 생활 사례 */
+.terms,.use-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.term{border-left:5px solid var(--c,var(--accent));background:var(--surface);border-radius:var(--r-sm);padding:10px 14px;box-shadow:var(--shadow)}
+.term b{display:block;color:var(--c,var(--accent))}
+.use{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r-sm);padding:12px 14px}
+.use b{display:block;margin-bottom:2px}
+/* 같은 단계 안의 갈래 */
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.seg button{padding:7px 14px;border-radius:999px;border:var(--bw) solid var(--line);background:var(--surface);font-weight:700;font-size:14px}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.seg-pane[hidden]{display:none}
+/* 외부 시뮬레이션 */
+.embed-bar{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+.embed iframe{width:100%;height:var(--h,520px);border:1px solid var(--line);border-radius:var(--r-sm);background:#fff}
+.embed-note{font-size:13px;color:var(--ink-mute);margin-top:6px}
+/* 3D 실험판 */
+.sim3d{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#0f172a;touch-action:none}
+.sim3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sim3d .hud{position:absolute;left:10px;top:8px;color:#e2e8f0;font-size:13px;pointer-events:none}
+/* 기록표 */
+.obs-wrap{overflow-x:auto;margin:10px 0}
+table.obs{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface)}
+table.obs th,table.obs td{border:1px solid var(--line);padding:7px 9px;min-width:84px;text-align:left}
+table.obs th{background:var(--surface2);font-size:14px}
+table.obs td:focus{outline:2px solid var(--accent);outline-offset:-2px;background:var(--accent-soft)}
+.obs-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+/* 비교표(정리용, 학생이 적는 표가 아님): 칸 안에 .cloze 를 넣어 빈칸으로 쓸 수 있다 */
+table.cmp{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;background:var(--surface)}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--surface2);font-size:14px}
+table.cmp td:first-child{font-weight:700;white-space:nowrap}
+/* 내 생각 쓰기 */
+textarea.reflect{width:100%;min-height:92px;padding:11px 13px;border:var(--bw) solid var(--line);border-radius:var(--r-sm);
+  font:inherit;line-height:1.6;resize:vertical;background:var(--surface);color:var(--ink)}
+textarea.reflect:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--surface);
+  padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:200}
+.toast.show{opacity:1}
+#app-credit{max-width:var(--maxw);margin:0 auto;padding:18px 16px 28px;text-align:center;font-size:13px;color:var(--ink-mute)}
+@media print{#cover,header.top,.next,.tmode,.toast{display:none!important}.panel{display:block!important;break-inside:avoid}.note.class{display:none!important}}

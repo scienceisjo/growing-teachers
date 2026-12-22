@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문장 성분 가운데 주성분 · 문법 · 문장의 짜임 · 중학교 2학년 국어</title>
+<meta name="description" content="문장을 어절로 나누어 보며 주어, 서술어, 목적어, 보어를 찾아보는 중학교 2학년 국어 수업 페이지">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="lesson.css">
+<link rel="stylesheet" href="design.css">
+<style>
+/* 이 차시에서만 쓰는 모양: 큰 예문, 예측 보기의 덧말, 어절 카드 그림(2단계), 주성분 자리 그림(3단계) */
+.say{font-family:var(--font-head);font-size:clamp(24px,4.4vw,34px);line-height:1.7;text-align:center;margin:4px 0 16px}
+.choice small{display:block;font-size:14px;font-weight:500;color:var(--ink-dim)}
+.sents{margin:8px 0 4px 1.3em;font-family:var(--font-head);font-size:18px}
+.opt u{text-underline-offset:4px}
+#labSvg{display:block;width:100%;height:auto;margin:18px 0 6px;-webkit-user-select:none;user-select:none}
+#labSvg .w{cursor:pointer;outline:none;transition:opacity .25s}
+#labSvg .w rect{fill:var(--bg);stroke:var(--line)}
+#labSvg .wt{fill:var(--ink);font-weight:500;text-anchor:middle}
+#labSvg .tg{fill:var(--k);font-size:15px;font-weight:700;text-anchor:middle}
+#labSvg line{stroke:var(--k)}
+#labSvg .tg,#labSvg line{visibility:hidden}
+#labSvg .on .tg,#labSvg .on line{visibility:visible}
+#labSvg .on rect{stroke:var(--k);stroke-width:1.5}
+#labSvg .dim{opacity:.25}
+#labSvg .w:focus-visible rect{stroke:var(--ink);stroke-width:2}
+.lab-tools{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.lab-count{font-family:var(--font-head);font-size:16px;padding-bottom:6px}
+.lab-msg{min-height:3.8em;margin-top:10px}
+.lab-msg b{font-weight:500;font-size:13px;letter-spacing:.3em;margin-right:4px}
+.fig .map{width:100%;max-width:500px}
+.map text{text-anchor:middle;fill:var(--ink)}
+.map .mt{font-family:var(--font-head);font-size:19px}
+.map .ms,.map .q{font-size:13.5px;font-weight:500;fill:var(--ink-dim)}
+.map .br,.map .no{fill:none;stroke:var(--line)}
+.map .k rect{fill:none;stroke:var(--k)}
+.map .nm{fill:var(--k);font-size:17px;font-weight:700}
+.map .wd{font-size:15.5px;font-weight:500}
+.map .cap{text-anchor:start;font-family:var(--font-head);font-size:15px}
+</style>
+</head>
+<body class="cover-on">
+
+<!-- ══ 표지 ═══════════════════════════════════════════════════════ -->
+<div id="cover">
+  <div class="cover-in">
+    <div class="cover-eyebrow">문법 · 문장의 짜임</div>
+    <h1 class="cover-title">문장 성분 가운데 주성분</h1>
+    <p class="cover-sub">문장에서 빼면 안 되는 말 네 가지를 찾아봐요</p>
+    <div class="steps-card">
+      <h2>오늘은 이 순서로 해요</h2>
+      <ol>
+        <li><span class="sn">1</span><span><b>생각 열기</b> · 어색한 두 문장에서 빠진 것을 예상해요</span></li>
+        <li><span class="sn">2</span><span><b>읽고 살펴보기</b> · 문장을 어절로 나누고 이름표를 붙여 봐요</span></li>
+        <li><span class="sn">3</span><span><b>개념 잡기</b> · 주성분 네 가지를 빈칸으로 정리해요</span></li>
+        <li><span class="sn">4</span><span><b>써 보기</b> · 주성분을 갖춘 문장을 직접 써요</span></li>
+        <li><span class="sn">5</span><span><b>확인하기</b> · 문제 네 개로 확인해요</span></li>
+      </ol>
+    </div>
+    <div class="cover-cta">
+      <button class="btn xl" id="enterBtn" type="button">시작하기</button>
+      <button class="btn ghost" id="resumeBtn" type="button" hidden>이어서 하기</button>
+      <p class="cover-hint">하다가 멈춰도 이 기기에 저장돼요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 머리말 + 탭 ═══════════════════════════════════════════════ -->
+<header class="top">
+  <div class="top-bar">
+    <button class="brand" id="brandBtn" type="button" title="표지로">문장 성분 가운데 주성분</button>
+    <div class="head-right">
+      <button class="tmode" id="tmodeBtn" type="button" title="교사 모드(교실 연결 메모 보기)" aria-pressed="false">교사</button>
+      <div class="progress-mini" title="완료한 활동 비율"><div class="bar"><i id="progBar"></i></div><span id="progPct">0%</span></div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="학습 단계">
+    <button type="button" data-tab="t1"><span class="sn">1</span>생각 열기</button>
+    <button type="button" data-tab="t2"><span class="sn">2</span>읽고 살펴보기</button>
+    <button type="button" data-tab="t3"><span class="sn">3</span>개념 잡기</button>
+    <button type="button" data-tab="t4"><span class="sn">4</span>써 보기</button>
+    <button type="button" data-tab="t5"><span class="sn">5</span>확인하기</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ══ 1 생각 열기 ═══════════════════════════════════════════════
+     어색한 두 문장에서 질문을 꺼낸다. 정답은 알려 주지 않는다. -->
+<section class="panel" id="t1" role="tabpanel">
+  <div class="stepline"><span class="sbadge">1단계</span></div>
+  <h2>무엇이 빠져서 어색할까요?</h2>
+  <div class="card">
+    <p class="say">「나는 좋아한다.」<br>「동생이 되었다.」</p>
+    <p>두 문장을 소리 내어 읽어 보세요. 낱말은 하나도 틀리지 않았는데 말이 덜 끝난 것처럼 들려요.</p>
+  </div>
+  <div class="card poe" data-id="p1">
+    <span class="badge">먼저 예상하기</span>
+    <p class="q">두 문장이 어색한 까닭은 무엇일까요?</p>
+    <button type="button" class="choice" data-v="a">꾸며 주는 말이 없어서<small>꾸미는 말을 더 넣으면 자연스러워질 것 같아요.</small></button>
+    <button type="button" class="choice" data-v="b">'무엇을', '무엇이'에 해당하는 말이 없어서<small>읽고 나면 되묻고 싶은 말이 생겨요.</small></button>
+    <button type="button" class="choice" data-v="c">문장이 너무 짧아서<small>두 마디뿐이라 뜻을 다 담지 못한 것 같아요.</small></button>
+    <div class="reveal">어느 보기를 골랐든 그렇게 생각할 만한 까닭이 있어요. 고른 보기를 기억해 두고, 2단계에서 문장을 나누어 보며 직접 확인해요.</div>
+  </div>
+  <div class="note myth"><b class="lbl">자주 하는 생각</b>「물이 얼음이 되었다.」에서 '얼음이'에는 '이'가 붙었으니 주어다. → 실제로는 '되다', '아니다' 앞에서 뜻을 보충하는 말은 보어이다. 이 문장의 주어는 '물이'이다.</div>
+  <div class="note class"><b class="lbl">교실에서</b>발문: 「두 문장을 듣고 나서 되묻고 싶은 말이 있나요?」<br>예상 답변: 「뭘 좋아하는데요?」, 「동생이 뭐가 됐는데요?」<br>되물을 말: 「그 되묻는 말이 문장의 어느 자리를 채우는지 2단계에서 찾아봅시다.」<br>예측의 정답은 여기서 말해 주지 않는다.</div>
+  <div class="next"><button type="button" class="btn" data-go="t2">읽고 살펴보기로 →</button></div>
+</section>
+
+<!-- ══ 2 읽고 살펴보기 ════════════════════════════════════════════
+     문장을 어절로 나누어 이름표를 붙여 보고, 예문을 기록표에 적는다. -->
+<section class="panel" id="t2" role="tabpanel">
+  <div class="stepline"><span class="sbadge">2단계</span></div>
+  <h2>문장을 어절로 나누어 보기</h2>
+  <div class="card">
+    <span class="badge">할 일</span>
+    <ol class="plain">
+      <li>문장 단추를 하나 골라요. 문장이 어절(띄어 쓴 한 덩어리)마다 카드로 나뉘어요.</li>
+      <li>카드를 누르기 전에 그 어절이 문장에서 맡은 일을 먼저 짐작해요. 그다음 카드를 눌러 이름표를 확인해요.</li>
+      <li>「주성분만 남기기」를 누르고, 남은 말만 읽어도 문장이 되는지 살펴봐요.</li>
+    </ol>
+  </div>
+  <div class="card lab" id="lab">
+    <span class="badge">어절 카드</span>
+    <div class="seg" id="labPick" role="group" aria-label="문장 고르기">
+      <button type="button" class="on" data-s="0" aria-pressed="true">동생이 어제 공원에서 강아지를 만났다.</button>
+      <button type="button" data-s="1" aria-pressed="false">물이 얼음이 되었다.</button>
+      <button type="button" data-s="2" aria-pressed="false">그는 아직 학생이 아니다.</button>
+    </div>
+    <div id="labStage"><svg id="labSvg" viewBox="0 0 340 172" role="group" aria-label="어절 카드. 카드를 누르면 성분 이름표가 붙어요."></svg></div>
+    <div class="lab-tools">
+      <button type="button" class="btn ghost" id="labMain" aria-pressed="false">주성분만 남기기</button>
+      <span class="lab-count" id="labCount"></span>
+    </div>
+    <p class="lab-msg" id="labMsg" aria-live="polite"></p>
+  </div>
+  <h3>기록표에 적어요</h3>
+  <p>예문 네 개를 어절로 나누어 알맞은 칸에 적어요. 문장 칸에는 번호만 적어도 돼요. 어느 칸에도 넣기 어려운 어절은 적지 말고 기억해 두세요.</p>
+  <ol class="sents">
+    <li>하늘이 파랗다.</li>
+    <li>나는 떡볶이를 먹었다.</li>
+    <li>언니가 선생님이 되었다.</li>
+    <li>동생이 어제 공원에서 강아지를 만났다.</li>
+  </ol>
+  <div class="obs-wrap"><table class="obs" data-id="o1" data-rows="4" data-min="3">
+    <thead><tr><th>문장</th><th>누가·<wbr>무엇이</th><th>무엇을</th><th>어찌하다·<wbr>어떠하다·<wbr>무엇이다</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="obs-tools"><button type="button" class="btn sm ghost" data-obs-add="o1">줄 추가</button><button type="button" class="btn sm ghost" data-obs-copy="o1">표 복사</button></div>
+  <div class="card">
+    <span class="badge">내 생각</span>
+    <p>표의 세 칸 어디에도 넣기 어려운 어절이 있었나요? 그 어절을 빼고 읽어도 문장이 되는지 써 보세요.</p>
+    <textarea class="reflect" data-id="r1" data-min="10" placeholder="한두 문장으로 써 보세요"></textarea>
+  </div>
+  <div class="note class"><b class="lbl">교실에서</b>발문: 「표의 세 칸 어디에도 넣기 어려운 말이 있었나요?」<br>예상 답변: 「'어제', '공원에서'요.」, 「'선생님이'요.」<br>되물을 말: 「그 말을 빼고 읽어도 문장이 되나요?」<br>'어제'는 빼도 문장이 되고 '선생님이'는 빼면 안 된다는 차이를 학생이 말하게 한다. '선생님이'를 '누가·무엇이' 칸에 적은 학생은 바로 고쳐 주지 않고 3단계에서 스스로 고치게 둔다.</div>
+  <div class="next"><button type="button" class="btn" data-go="t3">개념 잡기로 →</button></div>
+</section>
+
+<!-- ══ 3 개념 잡기 ═══════════════════════════════════════════════
+     용어와 뜻을 빈칸으로 꺼낸다. 개념색: 주어 c1 · 서술어 c2 · 목적어 c3 · 보어 c4 -->
+<section class="panel" id="t3" role="tabpanel">
+  <div class="stepline"><span class="sbadge">3단계</span></div>
+  <h2>주성분 네 가지</h2>
+  <div class="card cloze-set" data-id="z1">
+    <span class="badge">빈칸 눌러 확인하기</span>
+    <p>위에서부터 한 줄씩, 먼저 머릿속으로 답하고 눌러요.</p>
+    <p class="cloze-line">동작이나 상태의 주체가 되는 말을 <button type="button" class="cloze" data-ans="주어" data-c="c1" data-no="1">　</button>라고 한다.</p>
+    <p class="cloze-line"><b class="t1">주어</b>의 동작, 상태, 성질을 풀이하는 말을 <button type="button" class="cloze" data-ans="서술어" data-c="c2" data-no="2">　</button>라고 한다.</p>
+    <p class="cloze-line"><b class="t2">서술어</b>의 동작 대상이 되는 말을 <button type="button" class="cloze" data-ans="목적어" data-c="c3" data-no="3">　</button>라고 한다.</p>
+    <p class="cloze-line"><b class="t3">목적어</b>에는 주로 조사 '<button type="button" class="cloze" data-ans="을/를" data-c="c3" data-no="4">　</button>'이 붙는다.</p>
+    <p class="cloze-line">'되다', '아니다' 앞에서 뜻을 보충하는 말을 <button type="button" class="cloze" data-ans="보어" data-c="c4" data-no="5">　</button>라고 한다.</p>
+    <p class="cloze-line"><b class="t1">주어</b>, <b class="t2">서술어</b>, <b class="t3">목적어</b>, <b class="t4">보어</b>처럼 문장을 이루는 데 꼭 필요한 성분을 <button type="button" class="cloze" data-ans="주성분" data-no="6">　</button>이라고 한다.</p>
+    <p class="cloze-done">✓ 이 문단은 다 채웠어요</p>
+  </div>
+  <div class="terms">
+    <div class="term" style="--c:var(--c1)"><b>주어</b>'누가', '무엇이'에 해당하는 말. 동생이, 물이, 그는</div>
+    <div class="term" style="--c:var(--c2)"><b>서술어</b>'어찌하다', '어떠하다', '무엇이다'에 해당하는 말. 만났다, 파랗다, 되었다</div>
+    <div class="term" style="--c:var(--c3)"><b>목적어</b>'무엇을'에 해당하는 말. 강아지를, 떡볶이를</div>
+    <div class="term" style="--c:var(--c4)"><b>보어</b>'되다', '아니다' 앞에서 뜻을 보충하는 말. 얼음이, 학생이, 선생님이</div>
+  </div>
+  <h3>예문으로 보는 주성분</h3>
+  <figure class="fig">
+    <svg class="map" viewBox="0 0 360 380" role="img" aria-label="주성분 네 가지의 자리에 예문 세 개의 어절을 놓은 그림. 하늘이 파랗다: 주어 하늘이, 서술어 파랗다. 나는 떡볶이를 먹었다: 주어 나는, 목적어 떡볶이를, 서술어 먹었다. 언니가 선생님이 되었다: 주어 언니가, 보어 선생님이, 서술어 되었다.">
+      <text class="mt" x="180" y="20">주성분</text>
+      <text class="ms" x="180" y="40">문장을 이루는 데 꼭 필요한 성분</text>
+      <path class="br" d="M180 46V53M46.5 60V53H313.5V60M135.5 53V60M224.5 53V60"/>
+      <text class="cap" x="4.5" y="186">하늘이 파랗다.</text>
+      <text class="cap" x="4.5" y="258">나는 떡볶이를 먹었다.</text>
+      <text class="cap" x="4.5" y="330">언니가 선생님이 되었다.</text>
+      <g class="k" style="--k:var(--c1)">
+        <rect x="4.5" y="62.5" width="84" height="94"/>
+        <text class="nm" x="46.5" y="88">주어</text>
+        <text class="q" x="46.5" y="111">누가·무엇이</text>
+        <rect x="4.5" y="194.5" width="84" height="36"/><text class="wd" x="46.5" y="218">하늘이</text>
+        <rect x="4.5" y="266.5" width="84" height="36"/><text class="wd" x="46.5" y="290">나는</text>
+        <rect x="4.5" y="338.5" width="84" height="36"/><text class="wd" x="46.5" y="362">언니가</text>
+      </g>
+      <g class="k" style="--k:var(--c3)">
+        <rect x="93.5" y="62.5" width="84" height="94"/>
+        <text class="nm" x="135.5" y="88">목적어</text>
+        <text class="q" x="135.5" y="111">무엇을</text>
+        <line class="no" x1="128.5" y1="212.5" x2="142.5" y2="212.5"/>
+        <rect x="93.5" y="266.5" width="84" height="36"/><text class="wd" x="135.5" y="290">떡볶이를</text>
+        <line class="no" x1="128.5" y1="356.5" x2="142.5" y2="356.5"/>
+      </g>
+      <g class="k" style="--k:var(--c4)">
+        <rect x="182.5" y="62.5" width="84" height="94"/>
+        <text class="nm" x="224.5" y="88">보어</text>
+        <text class="q" x="224.5" y="111">되다, 아니다</text>
+        <text class="q" x="224.5" y="129">앞에서 보충</text>
+        <line class="no" x1="217.5" y1="212.5" x2="231.5" y2="212.5"/>
+        <line class="no" x1="217.5" y1="284.5" x2="231.5" y2="284.5"/>
+        <rect x="182.5" y="338.5" width="84" height="36"/><text class="wd" x="224.5" y="362">선생님이</text>
+      </g>
+      <g class="k" style="--k:var(--c2)">
+        <rect x="271.5" y="62.5" width="84" height="94"/>
+        <text class="nm" x="313.5" y="88">서술어</text>
+        <text class="q" x="313.5" y="111">어찌하다</text>
+        <text class="q" x="313.5" y="129">어떠하다</text>
+        <text class="q" x="313.5" y="147">무엇이다</text>
+        <rect x="271.5" y="194.5" width="84" height="36"/><text class="wd" x="313.5" y="218">파랗다</text>
+        <rect x="271.5" y="266.5" width="84" height="36"/><text class="wd" x="313.5" y="290">먹었다</text>
+        <rect x="271.5" y="338.5" width="84" height="36"/><text class="wd" x="313.5" y="362">되었다</text>
+      </g>
+    </svg>
+    <figcaption>예문 세 개의 어절을 주성분 자리에 맞춰 놓았어요. 짧은 가로줄은 그 문장에 없는 성분의 자리예요.</figcaption>
+  </figure>
+  <div class="note class"><b class="lbl">교실에서</b>빈칸은 위에서부터 한 줄씩, 학생이 먼저 답을 말한 뒤 누르게 한다.<br>발문: 「'물이 얼음이 되었다.'에서 '얼음이'는 주어일까요?」<br>예상 답변: 「'이'가 붙었으니까 주어예요.」<br>되물을 말: 「그러면 얼음이 된 것은 무엇인가요?」<br>주어는 '물이'이고 '얼음이'는 '되었다' 앞에서 뜻을 보충하는 보어임을 그림의 '언니가 선생님이 되었다.' 줄과 견주어 확인한다.</div>
+  <div class="next"><button type="button" class="btn" data-go="t4">써 보기로 →</button></div>
+</section>
+
+<!-- ══ 4 써 보기 ═════════════════════════════════════════════════
+     빠진 주성분을 채우고, 주어진 낱말로 주성분을 갖춘 문장을 쓴다. -->
+<section class="panel" id="t4" role="tabpanel">
+  <div class="stepline"><span class="sbadge">4단계</span></div>
+  <h2>주성분을 갖춘 문장 쓰기</h2>
+  <div class="card">
+    <span class="badge">빠진 말 채우기</span>
+    <p class="say">「나는 ____ 좋아한다.」<br>「동생이 ____ 되었다.」</p>
+    <p>1단계에서 본 두 문장이에요. 빈 자리에 알맞은 말을 넣어 두 문장을 완성하고, 넣은 말이 주성분 가운데 무엇인지도 함께 써요.</p>
+    <textarea class="reflect" data-id="r2" data-min="10" placeholder="완성한 두 문장과 넣은 말의 성분 이름을 써 보세요"></textarea>
+  </div>
+  <div class="card">
+    <span class="badge">낱말로 문장 쓰기</span>
+    <p class="say">친구, 편지, 쓰다</p>
+    <p>세 낱말을 모두 넣어 주성분을 갖춘 문장을 하나 써요. 쓴 문장에서 <b class="t1">주어</b>, <b class="t3">목적어</b>, <b class="t2">서술어</b>에 해당하는 말도 찾아 적어요.</p>
+    <textarea class="reflect" data-id="r3" data-min="10" placeholder="문장을 쓰고 주어, 목적어, 서술어를 찾아 적어 보세요"></textarea>
+  </div>
+  <div class="note class"><b class="lbl">교실에서</b>발문: 「빈 자리에 넣은 말은 주성분 가운데 무엇인가요?」<br>예상 답변: 「나는 떡볶이를 좋아한다.」의 '떡볶이를'은 목적어, 「동생이 선생님이 되었다.」의 '선생님이'는 보어. 세 낱말로는 「친구가 편지를 쓴다.」처럼 쓰면 주어, 목적어, 서술어가 모두 들어간다.<br>되물을 말: 「친구에게 편지를 썼다.」처럼 주어 없이 쓴 학생에게는 「누가 썼나요?」 하고 묻는다.</div>
+  <div class="next"><button type="button" class="btn" data-go="t5">확인하기로 →</button></div>
+</section>
+
+<!-- ══ 5 확인하기 ════════════════════════════════════════════════
+     확인 문제 네 개(정답 3·1·4·2)와 한 줄 정리. 예문은 모두 앞 단계에서 본 것. -->
+<section class="panel" id="t5" role="tabpanel">
+  <div class="stepline"><span class="sbadge">5단계</span></div>
+  <h2>오늘 배운 것 확인하기</h2>
+  <div class="card quiz" data-id="q1" data-ans="3">
+    <p class="q">1. 「그는 아직 학생이 아니다.」에서 '학생이'의 문장 성분은 무엇일까요?</p>
+    <button type="button" class="opt">주어</button>
+    <button type="button" class="opt">목적어</button>
+    <button type="button" class="opt">보어</button>
+    <button type="button" class="opt">서술어</button>
+    <div class="fb" aria-live="polite"></div>
+    <div class="explain">'학생이'는 '아니다' 앞에서 뜻을 보충하는 말이므로 보어이다. '이'가 붙어서 주어처럼 보이지만, 이 문장에서 상태의 주체가 되는 말은 '그는'이므로 주어는 '그는'이다.</div>
+  </div>
+  <div class="card quiz" data-id="q2" data-ans="1">
+    <p class="q">2. 「동생이 어제 공원에서 강아지를 만났다.」에서 주성분만 남긴 것은 무엇일까요?</p>
+    <button type="button" class="opt">동생이 강아지를 만났다.</button>
+    <button type="button" class="opt">동생이 어제 만났다.</button>
+    <button type="button" class="opt">어제 공원에서 만났다.</button>
+    <button type="button" class="opt">동생이 공원에서 강아지를 만났다.</button>
+    <div class="fb" aria-live="polite"></div>
+    <div class="explain">주어 '동생이', 목적어 '강아지를', 서술어 '만났다'가 주성분이다. ④에는 '공원에서'가 남아 있는데, '공원에서'는 '어제'와 마찬가지로 부사어이고 주성분이 아니다.</div>
+  </div>
+  <div class="card quiz" data-id="q3" data-ans="4">
+    <p class="q">3. 다음 중 목적어가 있는 문장은 무엇일까요?</p>
+    <button type="button" class="opt">하늘이 파랗다.</button>
+    <button type="button" class="opt">언니가 선생님이 되었다.</button>
+    <button type="button" class="opt">그는 아직 학생이 아니다.</button>
+    <button type="button" class="opt">나는 떡볶이를 먹었다.</button>
+    <div class="fb" aria-live="polite"></div>
+    <div class="explain">'떡볶이를'은 서술어 '먹었다'의 동작 대상이 되는 말이고 조사 '를'이 붙었으므로 목적어이다. ②의 '선생님이'는 '되었다' 앞에서 뜻을 보충하는 보어이고 목적어가 아니다.</div>
+  </div>
+  <div class="card quiz" data-id="q4" data-ans="2">
+    <p class="q">4. 주성분에 대한 설명으로 알맞은 것은 무엇일까요?</p>
+    <button type="button" class="opt">문장을 꾸며 주는 성분이어서 빼도 문장이 된다.</button>
+    <button type="button" class="opt">문장을 이루는 데 꼭 필요한 성분이고 주어, 서술어, 목적어, 보어가 있다.</button>
+    <button type="button" class="opt">'이'가 붙은 말은 문장에서 모두 주어이다.</button>
+    <button type="button" class="opt">목적어에는 주로 조사 '이'가 붙는다.</button>
+    <div class="fb" aria-live="polite"></div>
+    <div class="explain">주성분은 문장을 이루는 데 꼭 필요한 성분이고 주어, 서술어, 목적어, 보어 네 가지이다. ③은 「물이 얼음이 되었다.」의 '얼음이'처럼 '이'가 붙어도 '되다' 앞에서 뜻을 보충하는 보어가 있으므로 알맞지 않다.</div>
+  </div>
+  <div class="card">
+    <span class="badge">오늘의 한 줄</span>
+    <p>오늘 배운 것 중 가장 중요하다고 생각하는 것을 한 문장으로 써요.</p>
+    <textarea class="reflect" data-id="r4" data-min="8" placeholder="나의 한 줄 정리"></textarea>
+  </div>
+  <div class="note class"><b class="lbl">교실에서</b>1번을 틀린 학생이 많으면 3단계 그림으로 돌아가 '되다', '아니다' 앞이라는 조건을 다시 읽게 한다.<br>발문: 「1단계에서 고른 보기를 지금도 고르겠어요?」<br>예상 답변: 「'무엇을', '무엇이'에 해당하는 말이 없어서요.」<br>되물을 말: 「그 말의 이름을 오늘 배운 용어로 말해 볼까요?」<br>「나는 좋아한다.」에는 목적어가, 「동생이 되었다.」에는 보어가 빠졌다.</div>
+</section>
+
+</main>
+
+<footer id="app-credit">조승재 · 최종 업데이트 2026-12-22</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.LESSON={save:'lesson_ex_korean_sentence_v1'};</script>
+<script src="lesson.js"></script>
+<script>
+/* 2단계 어절 카드 그림: 문장 단추로 문장을 고르고, 어절 카드를 누르면 성분 이름표가 붙는다. 「주성분만 남기기」는 부사어를 흐리게 한다. */
+(function(){
+  var NAME={S:'주어',P:'서술어',O:'목적어',C:'보어',A:'부사어'};
+  var COLOR={S:'var(--c1)',P:'var(--c2)',O:'var(--c3)',C:'var(--c4)',A:'var(--ink-dim)'};
+  var DATA=[
+    [['동생이','S'],['어제','A'],['공원에서','A'],['강아지를','O'],['만났다.','P']],
+    [['물이','S'],['얼음이','C'],['되었다.','P']],
+    [['그는','S'],['아직','A'],['학생이','C'],['아니다.','P']]
+  ];
+  var stage=document.getElementById('labStage'); if(!stage)return;
+  var svg=document.getElementById('labSvg'), msg=document.getElementById('labMsg'), cnt=document.getElementById('labCount'),
+      mainBtn=document.getElementById('labMain'), picks=[].slice.call(document.querySelectorAll('#labPick button'));
+  var cur=0, open=[{},{},{}], mainOnly=false, lastW=0;
+  function bare(t){return t.replace('.','');}
+  function draw(){                                   // 어절 카드를 놓는다(폭이 모자라면 다음 줄로)
+    var W=Math.max(280,Math.round(stage.clientWidth)||340), big=W>=560;
+    var fs=big?22:18, pad=big?14:10, h=big?52:46, gap=big?10:8, tag=34, rows=[[]], used=0, out='';
+    DATA[cur].forEach(function(w,i){
+      var cw=Math.round(bare(w[0]).length*fs+(w[0]!==bare(w[0])?fs*.3:0)+pad*2), row=rows[rows.length-1];
+      if(row.length&&used+gap+cw>W-2){row=[];rows.push(row);used=0;}
+      used+=(row.length?gap:0)+cw; row.push({i:i,w:cw});
+    });
+    rows.forEach(function(row,r){
+      var x=(W-row.reduce(function(a,c){return a+c.w;},gap*(row.length-1)))/2, y=2+r*(h+tag+6);
+      row.forEach(function(c){
+        var w=DATA[cur][c.i], cx=x+c.w/2;
+        out+='<g class="w" data-i="'+c.i+'" tabindex="0" role="button" style="--k:'+COLOR[w[1]]+'">'+
+          '<rect x="'+x+'" y="'+y+'" width="'+c.w+'" height="'+h+'"/>'+
+          '<text class="wt" x="'+cx+'" y="'+(y+h/2+fs*.36)+'" font-size="'+fs+'">'+w[0]+'</text>'+
+          '<line x1="'+cx+'" y1="'+(y+h)+'" x2="'+cx+'" y2="'+(y+h+8)+'"/>'+
+          '<text class="tg" x="'+cx+'" y="'+(y+h+25)+'">'+NAME[w[1]]+'</text></g>';
+        x+=c.w+gap;
+      });
+    });
+    svg.setAttribute('viewBox','0 0 '+W+' '+rows.length*(h+tag+6));
+    svg.innerHTML=out; paint();
+  }
+  function paint(){                                  // 이름표·흐림·안내 글을 지금 상태에 맞춘다
+    var ws=DATA[cur], n=0;
+    [].forEach.call(svg.querySelectorAll('.w'),function(g){
+      var i=+g.getAttribute('data-i'), on=!!open[cur][i]; if(on)n++;
+      g.classList.toggle('on',on); g.classList.toggle('dim',mainOnly&&ws[i][1]==='A');
+      g.setAttribute('aria-pressed',on);
+      g.setAttribute('aria-label',bare(ws[i][0])+(on?', 이름표 '+NAME[ws[i][1]]:', 누르면 이름표가 붙어요'));
+    });
+    cnt.textContent='이름표 '+n+'/'+ws.length;
+    mainBtn.textContent=mainOnly?'모든 어절 보기':'주성분만 남기기'; mainBtn.setAttribute('aria-pressed',mainOnly);
+    if(mainOnly){
+      var keep=ws.filter(function(w){return w[1]!=='A';}).map(function(w){return w[0];}).join(' ');
+      var drop=ws.filter(function(w){return w[1]==='A';}).map(function(w){return w[0];}).join(', ');
+      msg.innerHTML='<b>남은 말</b> '+keep+'<br><b>흐려진 말</b> '+(drop||'없음');
+    }else msg.textContent='어절 카드를 누르면 이름표가 붙어요. 한 번 더 누르면 떨어져요.';
+  }
+  function toggle(g){ if(!g)return; var i=+g.getAttribute('data-i'); open[cur][i]=!open[cur][i]; paint(); }
+  svg.addEventListener('click',function(e){toggle(e.target.closest('.w'));});
+  svg.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(e.target.closest('.w'));} });
+  picks.forEach(function(b){b.addEventListener('click',function(){
+    cur=+b.getAttribute('data-s'); picks.forEach(function(x){x.setAttribute('aria-pressed',x===b);}); draw();
+  });});
+  mainBtn.addEventListener('click',function(){mainOnly=!mainOnly; paint();});
+  if(window.ResizeObserver)new ResizeObserver(function(){var w=stage.clientWidth; if(w&&w!==lastW){lastW=w;draw();}}).observe(stage);
+  else window.addEventListener('resize',draw);
+  draw();
+})();
+</script>
+</body>
+</html>
