@@ -337,6 +337,8 @@ q{quotes:"「" "」"}
 .u339-cd{flex:none;width:290px;border-radius:20px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 12px 24px -16px var(--ux-shadow-strong);overflow:hidden}
 .u339-th{aspect-ratio:827/880;overflow:hidden;background:var(--ux-surface-2);border-bottom:1px solid var(--ux-line)}
 .u339-th img{display:block;width:100%;height:auto;pointer-events:none}
+/* 핸디북·미니북 예시는 A4 가로 그림이라 칸 가운데에 통째로 놓습니다 */
+.u339-th.wide{display:flex;align-items:center}
 .u339-mt{padding:16px 18px 20px}
 .u339-mt small{display:block;font-size:13px;font-weight:800;color:var(--blue)}
 .u339-mt b{display:block;margin-top:3px;font-size:18px;font-weight:850;letter-spacing:-.03em}
@@ -347,6 +349,12 @@ q{quotes:"「" "」"}
 .u339-pg i{display:block;height:100%;border-radius:2px;background:var(--ux-ink);transition:width .3s,transform .3s}
 .small-note{margin-top:20px;max-width:46em;font-size:15px;color:var(--ux-ink-2)}
 .small-note a{color:var(--ux-ink);font-weight:700;text-underline-offset:3px}
+/* 미니북 접는 법 네 칸 */
+.fold4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px;max-width:880px}
+.fold4 figure{margin:0}
+.fold4 svg{display:block;width:100%;height:auto;border-radius:12px;background:var(--ux-surface-2);box-shadow:0 0 0 1px var(--ux-line)}
+.fold4 figcaption{margin-top:8px;font-size:14px;line-height:1.45;color:var(--ux-ink-2)}
+.fold4 figcaption b{color:var(--ux-ink);margin-right:.35em}
 .src-note{margin:14px 0 26px}
 
 /* ── #416 탭: 손잡이가 젤리처럼 늘었다 줄며 미끄러집니다 ── */
@@ -574,6 +582,7 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
 .lbs.lbn{padding-top:6px;font-size:14px}
 .lbp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:16px 18px 20px;background:var(--paper);margin-top:14px}
 .lbp img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px var(--ux-line);background:#fff}
+.lbp.wide{grid-template-columns:1fr}
 
 #app-credit{width:100%;margin:0;padding:22px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;border-top:1px solid rgba(128,128,128,.25)}
 
@@ -623,6 +632,7 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
   .cols2{grid-template-columns:1fr}
   .stu .u251-gd{grid-template-columns:1fr}
   .gal{grid-template-columns:repeat(2,1fr)}
+  .fold4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .maker{padding:22px 18px}
   .maker legend{float:none;width:100%;margin-bottom:6px}
   .keys div{grid-template-columns:1fr}
@@ -792,7 +802,14 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
     <div class="u339-pg" aria-hidden="true"><i></i></div>
   </div>
   <p class="small-note">촘촘 세 단, 만다라트, 가지 지도는 한 쪽에 몰아 담아서 글자가 작은 짜임(손글씨 노트 10pt, 깔끔한 정리 8pt 안팎). 만다라트와 가지 지도에는 그림이 안 들어가니, 그림이 꼭 필요한 단원은 촘촘 세 단으로!</p>
-  <p class="small-note"><b>핸디북, 미니북 크기로 뽑기</b> 인쇄 창의 [설정 더보기] → [시트당 페이지 수]를 2로 하면 A4 한 장에 두 쪽(A5 핸디북), 4로 하면 네 쪽(A6 미니북). 글자가 작아지니 두 단 짜임 추천!</p>
+  <p class="small-note"><b>핸디북, 미니북</b> 핸디북은 A4 가로 한 장에 A5 두 쪽, 뽑아서 가운데를 잘라 묶는 책자. 미니북은 A4 한 장을 접어 만드는 8쪽 책(쪽 크기 74×105mm, 손글씨 노트 11pt, 깔끔한 정리 9pt 안팎). 둘 다 첫 쪽은 표지, 인쇄 창에서는 여백 「없음」!</p>
+  <p class="small-note"><b>미니북 접는 법</b> 한 면만 인쇄, 가위질은 한 번. <a href="try/soc-hand-mini.html" target="_blank" rel="noopener">미니북 예시 열기</a> · <a href="try/soc-hand-handy.html" target="_blank" rel="noopener">핸디북 예시 열기</a></p>
+  <div class="fold4" data-rv>
+    <figure><svg viewBox="0 0 120 86" role="img" aria-label="인쇄한 A4 가로 한 장. 아랫줄에 6, 7, 8쪽과 표지, 윗줄에 5, 4, 3, 2쪽이 뒤집혀 있음"><rect x="10" y="8" width="100" height="70" rx="1.5" fill="#fff" stroke="#b5b5b5" stroke-width=".8"/><path d="M35 8V78M60 8V78M85 8V78M10 43H110" fill="none" stroke="#d0d0d0" stroke-width=".6"/><g font-size="8" font-weight="700" text-anchor="middle" fill="#444"><text x="22.5" y="64">6</text><text x="47.5" y="64">7</text><text x="72.5" y="64">8</text><text x="97.5" y="63.5" font-size="6.6">표지</text><g transform="rotate(180 60 25.5)"><text x="22.5" y="28.5">2</text><text x="47.5" y="28.5">3</text><text x="72.5" y="28.5">4</text><text x="97.5" y="28.5">5</text></g></g></svg><figcaption><b>1</b>여백 「없음」, 한 면만 인쇄. 윗줄은 뒤집혀 나오는 것이 정상</figcaption></figure>
+    <figure><svg viewBox="0 0 120 86" role="img" aria-label="여덟 칸이 되게 접는 선"><rect x="10" y="8" width="100" height="70" rx="1.5" fill="#fff" stroke="#b5b5b5" stroke-width=".8"/><path d="M35 8V78M60 8V78M85 8V78M10 43H110" fill="none" stroke="#2f6fd0" stroke-width=".9" stroke-dasharray="2 1.8"/></svg><figcaption><b>2</b>여덟 칸이 되게 접었다 펴기</figcaption></figure>
+    <figure><svg viewBox="0 0 120 86" role="img" aria-label="가운데 두 칸 사이의 자르는 선"><rect x="10" y="8" width="100" height="70" rx="1.5" fill="#fff" stroke="#b5b5b5" stroke-width=".8"/><path d="M35 8V78M60 8V78M85 8V78M10 43H35M85 43H110" fill="none" stroke="#b0b0b0" stroke-width=".7" stroke-dasharray="1.2 1.8"/><path d="M35 43H85" fill="none" stroke="#d64541" stroke-width="1.5" stroke-dasharray="3.2 1.8"/><text x="60" y="38.5" font-size="6.2" font-weight="700" text-anchor="middle" fill="#d64541">자르는 선</text></svg><figcaption><b>3</b>가운데 두 칸 사이만 자르기</figcaption></figure>
+    <figure><svg viewBox="0 0 120 86" role="img" aria-label="길게 반 접은 종이의 양 끝을 가운데로 밀어 열십자 모양으로 만드는 모습"><g fill="none" stroke="#555" stroke-width="1.1" stroke-linejoin="round"><path d="M16 42H46L60 26L74 42H104"/><path d="M16 46H46L60 62L74 46H104"/><path d="M60 26V10M60 62V78"/></g><g fill="#2f6fd0" stroke="#2f6fd0" stroke-width="1.2"><path d="M4 30H22" fill="none"/><path d="M26 30l-6 -3.2v6.4z" stroke="none"/><path d="M116 30H98" fill="none"/><path d="M94 30l6 -3.2v6.4z" stroke="none"/></g></svg><figcaption><b>4</b>길게 반 접고 양 끝을 밀어 十 모양, 표지가 앞에 오게 접기</figcaption></figure>
+  </div>
 </div></section>
 
 <!-- 빈칸과 백지 인출 -->
@@ -819,7 +836,7 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
       <div><dt>[고치기]</dt><dd>글자를 눌러 바로 수정. 낱말을 끌어서 고르고 [형광펜(빈칸 낱말)]을 누르면 그 낱말이 빈칸. 그림 속 글자는 누르면 고치는 창.<small>함께 고르는 것: 형광펜(빈칸 낱말), 굵게</small></dd></div>
       <div><dt>[저장]</dt><dd>고친 내용을 HTML 파일로 저장. 빈칸이나 백지 인출 모드에서 저장하면 다음에도 그 모드로 열림.<small>저장 창에서 같은 이름을 고르면 덮어쓰기</small></dd></div>
     </dl>
-    <div class="try"><a class="btn pri" href="try/soc-hand-two.html" target="_blank" rel="noopener">이 예시 열어서 눌러 보기</a><a class="btn" href="try/sci-lined-cornell.html" target="_blank" rel="noopener">코넬 노트 예시</a><a class="btn" href="try/khist-gungseo-tree.html" target="_blank" rel="noopener">가지 지도 예시</a></div>
+    <div class="try"><a class="btn pri" href="try/soc-hand-two.html" target="_blank" rel="noopener">이 예시 열어서 눌러 보기</a><a class="btn" href="try/sci-lined-cornell.html" target="_blank" rel="noopener">코넬 노트 예시</a><a class="btn" href="try/khist-gungseo-tree.html" target="_blank" rel="noopener">가지 지도 예시</a><a class="btn" href="try/soc-hand-handy.html" target="_blank" rel="noopener">핸디북 예시</a><a class="btn" href="try/soc-hand-mini.html" target="_blank" rel="noopener">미니북 예시</a></div>
     <p class="study-note">전에 받은 스킬로 만든 파일에는 이 단추가 없음. <a href="edit/">단권화 편집실</a>에 끌어다 놓으면 단추가 붙고, 스킬을 다시 받아 올리면 새 파일부터 단추 포함. 그림을 새로 넣는 일은 AI에게!</p>
   </div>
   <!-- Lucian UX/UI Prompt #060 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#060 -->
@@ -856,7 +873,7 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
     <ul class="ticks">
       <li>낱말을 끌어서 고르고 [빈칸 뚫기]. 굵은 글자를 한꺼번에 빈칸으로 바꾸는 단추까지!</li>
       <li>글자는 눌러서 바로 수정. 형광펜, 굵게, 빨강, 파랑도 가능</li>
-      <li>모양 일곱 가지, 짜임 네 가지를 눌러서 변경</li>
+      <li>모양 일곱 가지, 짜임 여섯 가지(핸디북, 미니북 포함)를 눌러서 변경</li>
       <li>글씨체 43가지. 본문과 제목 글씨체는 따로 선택</li>
       <li>덩어리 순서 옮기기, 쪽 더하기와 지우기</li>
       <li>여러 파일을 한꺼번에 열어 같은 모양으로. 전에 받은 스킬로 만든 파일도 OK</li>
@@ -997,6 +1014,8 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
       <label class="opt"><input type="radio" name="layout" value="dense"><span>촘촘 세 단</span></label>
       <label class="opt"><input type="radio" name="layout" value="mandal"><span>만다라트</span></label>
       <label class="opt"><input type="radio" name="layout" value="tree"><span>가지 지도</span></label>
+      <label class="opt"><input type="radio" name="layout" value="handy"><span>핸디북</span></label>
+      <label class="opt"><input type="radio" name="layout" value="mini"><span>미니북</span></label>
     </fieldset>
     <fieldset id="padset" hidden><legend>필기 칸</legend>
       <label class="opt"><input type="radio" name="pad" value="blank" checked><span>비워 두기</span></label>
@@ -1099,6 +1118,8 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
       <label class="opt"><input type="radio" name="olayout" value="dense"><span>촘촘 세 단</span></label>
       <label class="opt"><input type="radio" name="olayout" value="mandal"><span>만다라트</span></label>
       <label class="opt"><input type="radio" name="olayout" value="tree"><span>가지 지도</span></label>
+      <label class="opt"><input type="radio" name="olayout" value="handy"><span>핸디북</span></label>
+      <label class="opt"><input type="radio" name="olayout" value="mini"><span>미니북</span></label>
     </fieldset>
     <fieldset id="opadset" hidden><legend>필기 칸</legend>
       <label class="opt"><input type="radio" name="opad" value="blank" checked><span>비워 두기</span></label>
@@ -1168,7 +1189,12 @@ const VAR=[
   {t:'round-two',style:'round',name:'두 단',n:2,o:{layout:'two'}},
   {t:'gungseo-tree',style:'gungseo',name:'가지 지도',n:1,o:{layout:'tree',n:1}},
   {t:'serif-mandal',style:'serif',name:'만다라트',n:1,o:{layout:'mandal',n:1}},
-  {t:'round-dense',style:'round',name:'촘촘 세 단',n:1,o:{layout:'dense',n:1}}
+  {t:'round-dense',style:'round',name:'촘촘 세 단',n:1,o:{layout:'dense',n:1}},
+  /* 작은 책 짜임: 그림이 A4 가로(w), n 은 A4 장 수 */
+  {t:'hand-handy',style:'hand',name:'핸디북',n:4,w:1,o:{layout:'handy',n:8}},
+  {t:'clean-handy',style:'clean',name:'핸디북',n:3,w:1,o:{layout:'handy',n:6}},
+  {t:'hand-mini',style:'hand',name:'미니북',n:1,w:1,o:{layout:'mini'}},
+  {t:'clean-mini',style:'clean',name:'미니북',n:1,w:1,o:{layout:'mini'}}
 ];
 /* 과목 예시에는 없고 다른 교과서 예시에만 쓰는 판 */
 const VMAP=Object.fromEntries(VAR.concat([{t:'round-tree',style:'round',name:'가지 지도',n:1,o:{layout:'tree',n:1}}]).map(v=>[v.t,v]));
@@ -1187,6 +1213,9 @@ function say(o){
   if(o.layout==='cornell') s+=' 코넬 노트 짜임으로 왼쪽에 질문 칸을 넣어 줘.';
   if(ONE[o.layout]) s+=' 짜임은 '+ONE[o.layout]+'로 해 줘.';
   if(o.blank) s+=o.ai==='chat'?' 빈칸 학습지로도 쓸 거라 외워서 쓸 낱말에 형광펜을 빠짐없이 붙여 줘.':' 빈칸 학습지로 쓸 거라 빈칸 모드로 열리게 해 줘.';
+  /* 작은 책 짜임: 핸디북은 A5 쪽 수로, 미니북은 한 권(표지 + 일곱 쪽)으로 */
+  if(o.layout==='handy') return s+' 짜임은 핸디북으로 해 줘. 첨부한 자료로 표지까지 '+(o.n||8)+'쪽 안쪽으로.';
+  if(o.layout==='mini') return s+' 짜임은 미니북으로 해 줘. 첨부한 자료로 한 권(표지와 내용 일곱 쪽)만.';
   return s+' 첨부한 자료로 '+(o.n||2)+'쪽만.';
 }
 /* 복사: #008 상자 안 단추는 체크로 바뀌는 움직임, 나머지는 글자로 알린다 */
@@ -1534,13 +1563,16 @@ function u213(root,T,P,opt){
     ['촘촘 세 단','시험 직전에 훑어보는 한 장','글자를 줄여 세 단으로 놓고 소제목마다 상자로 묶기. 두 단 두 쪽 분량이 한 쪽에, 그림도 그대로.',['촘촘 세 단으로 한 장에 담아 줘'],'ex/soc-hand-dense-1.webp'],
     ['만다라트','칸을 나눠 외우는 한 장','가운데에 단원 이름, 둘레에 소주제 여덟 개, 소주제마다 여덟 칸. 모두 64칸.',['만다라트로 만들어 줘'],'ex/kor-hand-mandal-1.webp'],
     ['가지 지도','단원의 짜임새를 보는 지도','단원 이름에서 큰 가지와 잔가지가 오른쪽으로 뻗고 잔가지마다 한 줄 설명. 줄 맞춰 놓은 마인드맵.',['가지 지도로 만들어 줘','마인드맵으로 만들어 줘'],'ex/soc-hand-tree-1.webp'],
+    ['핸디북','가운데를 잘라 묶는 A5 책자','A4 가로 한 장에 A5 두 쪽씩 차례대로. 첫 쪽은 표지, 글자는 두 단보다 조금 작게.',['핸디북으로 만들어 줘'],'ex/soc-hand-handy-2.webp',1],
+    ['미니북','A4 한 장을 접어 만드는 8쪽 책','표지와 내용 일곱 쪽. 접는 순서대로 놓이고 윗줄은 뒤집혀 인쇄.',['미니북으로 만들어 줘'],'ex/soc-hand-mini-1.webp',1],
     ['파일 맨 위 [빈칸]','외웠는지 확인하는 쪽지 시험','형광펜 낱말이 번호 붙은 빈칸으로. 정답 쪽은 따로.',null,'try/mode-blank.webp'],
     ['파일 맨 위 [백지 인출]','아무것도 보지 않고 써 보는 복습','소제목과 질문만 남고 나머지는 빈 자리.',null,'try/mode-recall.webp']
   ];
   C.forEach(c=>{
     const d=document.createElement('div'); d.className='u339-cd';
     d.innerHTML='<div class="u339-th"><img loading="lazy" width="827" height="1170" draggable="false" alt=""></div><div class="u339-mt"><small></small><b></b><p></p></div>';
-    const im=d.querySelector('img'); im.src=c[4]; im.alt=c[0]+' 짜임 예시 첫 쪽';
+    const im=d.querySelector('img'); im.src=c[4]; im.alt=c[0]+' 짜임 예시 '+(c[5]?'A4 한 장':'첫 쪽');
+    if(c[5]){ im.width=1170; im.height=827; d.querySelector('.u339-th').classList.add('wide'); }
     d.querySelector('small').textContent=c[0]; d.querySelector('b').textContent=c[1]; d.querySelector('p').textContent=c[2];
     const mt=d.querySelector('.u339-mt');
     if(c[3]&&c[3].length) c[3].forEach(s=>{ const q=document.createElement('q'); q.textContent=s; mt.append(q); });
@@ -1716,9 +1748,9 @@ document.querySelectorAll('.gal').forEach(g=>{
   SETS[set.pre]=set;
   set.vars.forEach((v,i)=>{
     const b=document.createElement('button'); b.type='button'; b.className='shot';
-    const img=document.createElement('img'); img.loading='lazy'; img.width=827; img.height=1169;
+    const img=document.createElement('img'); img.loading='lazy'; img.width=v.w?1170:827; img.height=v.w?827:1169;
     img.src='ex/'+set.pre+'-'+v.t+'-1.webp';
-    img.alt=set.name+' 예시 1쪽, '+STYLE[v.style]+' 모양 '+v.name;
+    img.alt=set.name+' 예시 '+(v.w?'첫 장':'1쪽')+', '+STYLE[v.style]+' 모양 '+v.name;
     const sp=document.createElement('span'); const bb=document.createElement('b'); bb.textContent=STYLE[v.style];
     sp.append(bb,v.name); b.append(img,sp);
     b.addEventListener('click',()=>openLb(set.pre,i));
@@ -1732,9 +1764,9 @@ function openLb(pre,i){
   const pdf=$('lbPdf'); pdf.hidden=!hasPdf(v); pdf.href='ex/'+id+'.pdf';
   $('lbSay').textContent=say(Object.assign({subj:set.subj,style:v.style,n:2},v.o));
   $('lbMsg').textContent='';
-  const p=$('lbP'); p.textContent='';
-  for(let k=1;k<=v.n;k++){const im=document.createElement('img');im.src='ex/'+id+'-'+k+'.webp';im.width=827;im.height=1169;
-    im.alt=set.name+' 예시 '+(v.o.blank&&k===v.n?'빈칸 정답 쪽':k+'쪽')+', '+STYLE[v.style]+' 모양 '+v.name;p.append(im)}
+  const p=$('lbP'); p.textContent=''; p.classList.toggle('wide',!!v.w);
+  for(let k=1;k<=v.n;k++){const im=document.createElement('img');im.src='ex/'+id+'-'+k+'.webp';im.width=v.w?1170:827;im.height=v.w?827:1169;
+    im.alt=set.name+' 예시 '+(v.o.blank&&k===v.n?'빈칸 정답 쪽':k+(v.w?'장째':'쪽'))+', '+STYLE[v.style]+' 모양 '+v.name;p.append(im)}
   if(!lb.open) lb.showModal(); lb.scrollTop=0;
 }
 function step(d){ if(cur){ const n=SETS[cur.pre].vars.length; openLb(cur.pre,(cur.i+d+n)%n) } }
@@ -1750,12 +1782,15 @@ const mk=$('mk');
 function paint(){
   const f=new FormData(mk); const layout=f.get('layout');
   $('padset').hidden=layout!=='memo';
-  const n=Math.min(8,Math.max(1,parseInt(f.get('n'),10)||2));
+  const n=Math.min(layout==='handy'?16:8,Math.max(1,parseInt(f.get('n'),10)||2));
   $('sayText').textContent=say({ai:f.get('ai'),subj:f.get('subj'),style:f.get('style'),layout,pad:f.get('pad'),blank:f.get('blank')==='on',n});
 }
-/* 한 장 짜임을 고르면 쪽 수를 1로, 다른 짜임으로 돌아가면 2로 */
+/* 한 장 짜임을 고르면 쪽 수를 1로, 핸디북은 A5 여덟 쪽으로, 다른 짜임으로 돌아가면 2로. 미니북은 늘 한 권이라 쪽 수를 묻지 않음 */
+let lastL='two';
 mk.querySelectorAll('input[name=layout]').forEach(r=>r.addEventListener('change',()=>{
-  const n=mk.elements.n; if(ONE[r.value]) n.value=1; else if(n.value==='1') n.value=2;
+  const n=mk.elements.n, v=r.value; n.max=v==='handy'?16:8; n.disabled=v==='mini';
+  if(v==='handy') n.value=8; else if(ONE[v]) n.value=1; else if(n.value==='1'||lastL==='handy') n.value=2;
+  lastL=v;
   paint();
 }));
 mk.addEventListener('input',paint);
@@ -1778,7 +1813,9 @@ $('sayCopy').addEventListener('click',e=>copy($('sayText').textContent,e.current
     ['빈칸이 적거나 엉뚱한 낱말에 생겨요','빈칸은 형광펜 낱말에서 나오는 것. 단권화 편집실에서 낱말을 끌어서 고르고 [빈칸 뚫기], 필요 없는 빈칸은 눌러서 [빈칸 메우기]. 파일 안에서는 [고치기] → [형광펜(빈칸 낱말)].'],
     ['파일 맨 위에 [빈칸], [백지 인출] 단추가 없어요','전에 받은 스킬로 만든 파일. 단권화 편집실에 끌어다 놓으면 단추가 붙고, 스킬을 다시 받아 올린 뒤 「새 스킬로 다시 묶어 줘」라고 보내도 OK.'],
     ['[저장]을 눌렀는데 원래 파일이 그대로예요','저장 창에서 원래 파일을 고르면 덮어쓰기. 저장 창이 안 뜨는 브라우저에서는 내려받기 폴더에 새 파일로 저장.'],
-    ['핸디북, 미니북 크기로 뽑고 싶어요','인쇄 창의 [설정 더보기] → [시트당 페이지 수]를 2로 하면 A4 한 장에 두 쪽(A5 핸디북), 4로 하면 네 쪽(A6 미니북). 글자가 작아지니 두 단 짜임 추천!'],
+    ['핸디북, 미니북으로 뽑고 싶어요','「핸디북으로 만들어 줘」, 「미니북으로 만들어 줘」라고 보내기. 이미 만든 두 단 정리는 「핸디북으로 바꿔 줘」 한마디면 OK. 인쇄 창에서는 여백 「없음」, 종이 방향은 파일이 정한 그대로.'],
+    ['미니북 윗줄이 뒤집혀서 나와요','정상. 접으면 바로 서는 배치. 화면에서 미리 보려면 파일 맨 위 [접는 배치로 보기].'],
+    ['미니북이 두 장으로 나와요','내용이 일곱 쪽을 넘어 두 권이 된 것. 「미니북 한 권에 들어가게 줄여 줘」라고 보내기.'],
     ['아래 띠의 「스킬 출처 scienceisjo」는 지워도 되나요?','그대로 두고 쓰는 것이 이 스킬을 쓰는 조건. 빼고 써야 하면 인스타그램 @science_is_jo로 먼저 연락!']
   ];
   const uid='u044f';
@@ -1804,7 +1841,7 @@ $('sayCopy').addEventListener('click',e=>copy($('sayText').textContent,e.current
 })();
 
 /* ── 결과물에 맞춘 스킬 받기 · 채팅용 파일 받기 · 붙여 넣어 열기 (2026-12-14) ── */
-const LAYOUT={two:'두 단',memo:'필기 칸',cornell:'코넬 노트',dense:'촘촘 세 단',mandal:'만다라트',tree:'가지 지도'};
+const LAYOUT={two:'두 단',memo:'필기 칸',cornell:'코넬 노트',dense:'촘촘 세 단',mandal:'만다라트',tree:'가지 지도',handy:'핸디북',mini:'미니북'};
 const PADN={lines:'줄',dots:'점 모눈'};
 const BASE={sci:'summary-note-science',soc:'summary-note-social',kor:'summary-note-korean',gen:'summary-note'};
 const KO={sci:'통합과학',soc:'통합사회',kor:'국어문법',gen:'기본'};
@@ -1885,7 +1922,7 @@ const ZIPKIT=(()=>{
   }
   /* 채팅에 올리는 한 파일: 기본값 글을 넣고, 이 짜임에 쓰지 않는 예시는 뺀다 */
   const KEEP={two:['example-pages.html'],dense:['example-pages.html'],memo:['example-pages.html','example-memo-pages.html'],cornell:['example-pages.html','example-memo-pages.html'],
-              mandal:['example-mandal-pages.html'],tree:['example-tree-pages.html']};
+              mandal:['example-mandal-pages.html'],tree:['example-tree-pages.html'],handy:['example-pages.html'],mini:['example-mini-pages.html']};
   async function chatFile(subj,o){
     const base=BASE[subj], p=presetOf(o);
     let t=await get('files/chat/'+base+'.txt');
@@ -1952,6 +1989,7 @@ const OPEN=(()=>{
     if(opt.blank) args.push('--blank');
     for(const k of ['unit','foot','by']) if(opt[k]) args.push('--'+k,opt[k]);
     if(opt.title&&opt.layout==='dense') args.push('--merge-title',opt.title);
+    if(opt.title&&(opt.layout==='handy'||opt.layout==='mini')) args.push('--cover-title',opt.title);
     p.FS.writeFile('/work/pages.html',src); try{ p.FS.unlink('/work/out.html'); }catch(e){}
     p.globals.set('KIT_ARGS',p.toPy(args));
     const log=await p.runPythonAsync(`

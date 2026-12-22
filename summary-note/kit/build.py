@@ -8,6 +8,7 @@
            gungseo(궁서체) · serif(명조) · round(둥근 글씨)
 - --layout 짜임: two(두 단, 기본) · memo(필기 칸: 왼쪽 단에만 정리, 오른쪽은 학생이 쓰는 칸) · cornell(코넬 노트: 왼쪽 질문 칸 + 정리 + 아래 한 줄 요약)
            한 장 짜임: dense(촘촘 세 단) · mandal(만다라트) · tree(가지 지도)
+           작은 책 짜임: handy(핸디북: A4 가로 한 장에 A5 두 쪽) · mini(미니북: A4 한 장을 접어 만드는 8쪽 책, 쪽 크기 74×105mm)
 - --pad    필기 칸 채움(memo 일 때): blank(빈칸, 기본) · lines(줄) · dots(점 모눈)
            옵션을 빼면 hand · two 입니다(assets/preset.json 이 있으면 거기 적힌 모양과 짜임, 빈칸 모드로 열기).
 - --blank  빈칸 모드로 열리는 파일: 결과 화면이 형광펜 낱말(class="hl")을 번호 붙은 빈칸으로 바꾸고 마지막에 정답 쪽을 붙입니다.
@@ -15,8 +16,12 @@
 - --unit: 위 띠 왼쪽(대단원 이름), --by: 위 띠 오른쪽(만든 사람 표시, 없으면 비움)
 - --foot: 아래 띠 왼쪽(학년·과목과 짧은 한 줄)
 - --merge-title: 촘촘 세 단으로 여러 쪽을 한 쪽에 합칠 때 쓸 큰 제목(단원 이름). 없으면 쪽 제목을 쉼표로 잇습니다.
+- --cover-title: 핸디북·미니북 표지에 쓸 제목(단원 이름). 없으면 --merge-title, 그것도 없으면 쪽 제목을 쉼표로 잇습니다.
+- --no-cover: 핸디북·미니북에 표지를 넣지 않습니다(말이 없으면 첫 쪽이 표지입니다).
 필기 칸과 코넬 노트는 한 쪽에 절반쯤 들어갑니다. 다 들어가지 않는 쪽은 덩어리(sec) 사이에서 나눠 쪽 수를 늘리고 [알림]으로 알려 줍니다.
 촘촘 세 단은 두 단의 두 배쯤 들어갑니다. 두 단용으로 쓴 쪽은 이웃끼리 한 쪽으로 합치고 [알림]으로 알려 줍니다.
+핸디북은 한 쪽에 두 단의 절반쯤 들어갑니다. 두 단용으로 쓴 쪽은 덩어리(sec) 사이에서 나눠 A5 쪽으로 놓습니다.
+미니북은 표지 + 내용 7쪽이 한 권(A4 한 장)입니다. 쪽마다 덩어리 하나(글 8~10줄)로 따로 씁니다. 인쇄하면 접는 순서로 놓이고 윗줄이 뒤집힙니다.
 만다라트 쪽(<div class="mb"> 묶음 8개)과 가지 지도 쪽(<ul class="tree">)은 내용을 보고 알아보므로 다른 짜임의 쪽과 한 파일에 섞어 써도 됩니다.
 검사에 걸리면 [고칠 것]을 알려 주고 0이 아닌 값으로 끝납니다. [살펴볼 것]은 결과는 만들되 확인하라는 뜻입니다.
 """
@@ -45,8 +50,9 @@ MONO = {'#d64541': '#111', '#2f6fd0': '#6b6b6b', '#2b6cb0': '#6b6b6b', '#4f8f62'
 STYLE_NAME = {'hand': '손글씨 노트', 'lined': '줄노트', 'clean': '깔끔한 정리', 'mono': '흑백 인쇄',
               'gungseo': '궁서체', 'serif': '명조', 'round': '둥근 글씨'}
 LAYOUT_NAME = {'two': '두 단', 'memo': '필기 칸', 'cornell': '코넬 노트',
-               'dense': '촘촘 세 단', 'mandal': '만다라트', 'tree': '가지 지도'}
-FLOW = ('two', 'memo', 'cornell', 'dense')   # 소제목 덩어리(sec)가 단을 따라 흐르는 짜임
+               'dense': '촘촘 세 단', 'mandal': '만다라트', 'tree': '가지 지도',
+               'handy': '핸디북', 'mini': '미니북'}
+FLOW = ('two', 'memo', 'cornell', 'dense', 'handy', 'mini')   # 소제목 덩어리(sec)가 단을 따라 흐르는 짜임
 
 # 넘침 어림(한 단의 높이, mm). 실제 넘침은 결과 화면이 다시 재고, 넘치면 빨간 테두리로 알립니다.
 # 결과 화면은 남는 공간을 글자 크기(최대 14%)와 덩어리 사이 간격으로 채웁니다.
@@ -63,6 +69,22 @@ CORNELL_W = 132.0   # 코넬 노트 정리 칸 너비(mm)
 CORNELL_SUM = 30.0  # 아래 한 줄 요약 칸 높이(mm)
 DENSE_R = 0.76      # 촘촘 세 단의 글자 크기(두 단의 몇 배인지)
 DENSE_W = 54.5      # 촘촘 세 단에서 상자 안 글이 놓이는 너비(mm)
+# 작은 책 짜임: A4 가로 한 장에 여러 쪽을 앉힌다.
+#   r = 글자 크기(두 단의 몇 배), v = 줄 높이와 여백이 글자보다 더 줄어드는 만큼, col = 글이 놓이는 너비(mm),
+#   cut = 두 단의 한 단 높이에서 줄어드는 만큼(mm),
+#   per = A4 한 장에 놓이는 쪽 수, h2 = 한 쪽에 알맞은 소제목 수(가장 많을 때), cls = 단에 붙는 class
+BOOK = {
+    'handy': {'r': 0.92, 'v': 1.0, 'col': 128.5, 'cut': 68.0, 'per': 2, 'h2': 3, 'cls': 'a5'},
+    'mini': {'r': 0.85, 'v': 0.9, 'col': 63.2, 'cut': 152.0, 'per': 8, 'h2': 2, 'cls': 'a7'},
+}
+# 자르는 선과 접는 선(A4 가로 297×210mm 위에 그린다). 미니북은 가운데 두 칸 사이만 자른다.
+GUIDE = {
+    'handy': '<svg class="guide" viewBox="0 0 297 210" aria-hidden="true"><path class="cut" d="M148.5 0V210"/></svg>',
+    'mini': ('<svg class="guide" viewBox="0 0 297 210" aria-hidden="true">'
+             '<path class="fold" d="M74.25 0V210M148.5 0V210M222.75 0V210M0 105H74.25M222.75 105H297"/>'
+             '<path class="cut" d="M74.25 105H222.75"/>'
+             '<text x="111.4" y="103.9">자르는 선</text><text x="185.6" y="103.9">자르는 선</text></svg>'),
+}
 # 가지 지도: 설명 한 줄에 들어가는 글자 수, 한 줄 높이(mm), 잔가지마다 붙는 여백(mm)
 TREE = {'hand': (32, 4.65, 1.1), 'lined': (32, 4.65, 1.1), 'clean': (38, 4.2, 1.0), 'mono': (38, 4.2, 1.0),
         'gungseo': (35, 4.45, 1.05), 'serif': (37, 4.3, 1.0), 'round': (37, 4.2, 1.0)}
@@ -82,8 +104,8 @@ def text_len(s):
     return len(html.unescape(TAG.sub('', s)).strip())
 
 
-def estimate(body, L, col_mm):
-    """한 쪽 단 내용의 높이를 mm 로 어림한다."""
+def estimate(body, L, col_mm, cells=False):
+    """한 쪽 단 내용의 높이를 mm 로 어림한다. cells=True 이면 표의 칸 안 글이 몇 줄로 접히는지도 센다(작은 책 짜임)."""
     mm = 0.0
     chars = max(8, round(L['chars'] * col_mm / L['col_mm']))
     body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
@@ -94,7 +116,21 @@ def estimate(body, L, col_mm):
     body_nosvg = re.sub(r'<svg.*?</svg>', '', body, flags=re.S)
     mm += L['h2'] * len(re.findall(r'<h2', body_nosvg))
     mm += L['h3'] * len(re.findall(r'<h3', body_nosvg))
-    mm += L['line_mm'] * 1.05 * len(re.findall(r'<tr', body_nosvg))
+    if cells:
+        for tb in re.findall(r'<table[^>]*>(.*?)</table>', body_nosvg, re.S):
+            rows = [re.findall(r'<t[dh]\b[^>]*>(.*?)</t[dh]>', r, re.S) for r in re.findall(r'<tr[^>]*>(.*?)</tr>', tb, re.S)]
+            ncol = max((len(r) for r in rows), default=1)
+            # 첫 칸은 가장 긴 글만큼(줄을 바꾸지 않음), 나머지 칸은 남은 너비를 똑같이 나눠 쓴다
+            first = min(max((text_len(r[0]) for r in rows if r), default=0) + 1.5, chars * 0.4) if ncol > 1 else 0
+            rest = max(4.0, (chars - first) / max(1, ncol - 1) - 1) if ncol > 1 else chars
+            for r in rows:
+                lines = 1
+                for k, cell in enumerate(r):
+                    w = first if (k == 0 and ncol > 1) else rest
+                    lines = max(lines, sum(max(1, -(-text_len(x) // w)) for x in re.split(r'<br\s*/?>', cell) if text_len(x)) or 1)
+                mm += L['line_mm'] * (0.92 * lines + 0.3)
+    else:
+        mm += L['line_mm'] * 1.05 * len(re.findall(r'<tr', body_nosvg))
     for inner in re.findall(r'<ol class="flow">(.*?)</ol>', body_nosvg, re.S):
         n = text_len(inner) + 3 * len(re.findall(r'<li', inner))
         rows = max(1, -(-n // chars))
@@ -162,14 +198,39 @@ def page_cap(layout, L):
         return L['col_mm'], L['col_h']
     if layout == 'dense':
         return DENSE_W, L['col_h'] * 3
+    if layout in BOOK:
+        return BOOK[layout]['col'], L['col_h'] - BOOK[layout]['cut']
     return L['col_mm'], L['col_h'] * 2
+
+
+def scaled_L(L, r, tight=1.0):
+    """글자와 여백이 r 배로 줄어든 짜임의 어림 값. tight 는 줄 높이와 여백이 글자보다 더 줄어드는 만큼."""
+    d = {k: (v * r * tight if k in ('line_mm', 'h2', 'h3', 'fig_pad') else v) for k, v in L.items()}
+    d['chars'] = L['chars'] / r
+    return d
 
 
 def dense_L(L):
     """촘촘 세 단의 어림 값: 글자와 여백이 DENSE_R 배로 줄어든다."""
-    d = {k: (v * DENSE_R if k in ('line_mm', 'h2', 'h3', 'fig_pad') else v) for k, v in L.items()}
-    d['chars'] = L['chars'] / DENSE_R
-    return d
+    return scaled_L(L, DENSE_R)
+
+
+def book_slots(n, layout, cover):
+    """작은 책 짜임의 쪽 차례. ('cover', 권) · ('page', 내용 쪽 차례) · ('memo', None) 을 종이에 놓이는 순서로 돌려준다.
+    핸디북은 A4 한 장에 두 쪽이라 짝수로 맞추고, 미니북은 한 권이 여덟 쪽(표지 + 내용 일곱 쪽)이다. 남는 쪽은 메모 쪽."""
+    per = BOOK[layout]['per']
+    if layout == 'mini':
+        room = per - (1 if cover else 0)
+        books = max(1, -(-n // room))
+        slots = []
+        for b in range(books):
+            part = range(b * room, min(n, (b + 1) * room))
+            slots += ([('cover', b)] if cover else []) + [('page', k) for k in part] + [('memo', None)] * (room - len(part))
+        return slots, books
+    slots = ([('cover', 0)] if cover else []) + [('page', k) for k in range(n)]
+    if len(slots) % per:
+        slots += [('memo', None)] * (per - len(slots) % per)
+    return slots, 1
 
 
 def build_mandal(body, title, at, must, look, i):
@@ -345,6 +406,129 @@ def split_pages(secs, layout, L, notes):
     return out
 
 
+def balance(est, n, bad=()):
+    """est 를 차례를 지키며 n 묶음으로 나눌 때, 가장 긴 묶음이 가장 짧아지는 자리(묶음마다 끝나는 차례)를 돌려준다.
+    bad 에 든 자리에서는 끊지 않는다. 나눌 수 없으면 None."""
+    m = len(est)
+    acc = [0.0]
+    for v in est:
+        acc.append(acc[-1] + v)
+    memo = {}
+
+    def go(start, k):
+        if (start, k) in memo:
+            return memo[(start, k)]
+        if k == 1:
+            v = acc[m] - acc[start]
+            best = (v, v * v, (m,))
+        else:
+            best = None
+            for cut in range(start + 1, m - k + 2):
+                if cut in bad:
+                    continue
+                rest = go(cut, k - 1)
+                if rest is None:
+                    continue
+                v = acc[cut] - acc[start]
+                cand = (max(v, rest[0]), v * v + rest[1], (cut,) + rest[2])
+                if best is None or cand[:2] < best[:2]:
+                    best = cand
+        memo[(start, k)] = best
+        return best
+    r = go(0, n)
+    return r and (r[0], r[2])
+
+
+VOID = {'br', 'hr', 'wbr', 'col', 'img', 'input', 'meta', 'link', 'source'}
+TAGS = re.compile(r'<!--.*?-->|<(/?)([a-zA-Z][\w:-]*)([^>]*)>', re.S)
+SECIN = re.compile(r'(<div class="sec(?: cont)?"[^>]*>)(.*)</div>(\s*)$', re.S)
+
+
+def top_blocks(inner):
+    """덩어리(sec) 안의 내용을 맨 위 층 부품(소제목, 문장, 그림 상자, 표, 목록 …)으로 나눈다. 태그 짝이 맞지 않으면 None."""
+    out, depth, start = [], 0, 0
+    for m in TAGS.finditer(inner):
+        if m.group(0).startswith('<!--'):
+            continue
+        close, name, rest = m.group(1), m.group(2).lower(), m.group(3)
+        if name in VOID or rest.rstrip().endswith('/'):
+            continue
+        if not close:
+            depth += 1
+            continue
+        depth -= 1
+        if depth < 0:
+            return None
+        if depth == 0:
+            out.append(inner[start:m.end()])
+            start = m.end()
+    if depth or not out:
+        return None
+    out[-1] += inner[start:]
+    return out
+
+
+def split_book(secs, layout, L, notes):
+    """핸디북·미니북: 한 쪽에 다 들어가지 않는 쪽을 여러 쪽으로 나눈다.
+    덩어리(sec) 사이뿐 아니라 덩어리 안의 부품 사이에서도 끊고(소제목 바로 뒤는 빼고), 나눈 쪽끼리 분량이 고르게 한다.
+    끊긴 덩어리의 뒷부분은 <div class="sec cont"> 가 된다."""
+    col_mm, cap = page_cap(layout, L)
+    gap = L['line_mm']
+    out = []
+    for i, (cls, attrs, body) in enumerate(secs, 1):
+        body = re.sub(r'</div>\s*<div class="sec cont">', '', body)   # 앞서 끊어 둔 덩어리는 이어 붙이고 새로 나눈다
+        chunks = re.split(r'(?=<div class="sec(?: cont)?")', body)
+        pre, parts = chunks[0], chunks[1:]
+        if not parts or estimate(body, L, col_mm, True) <= cap * 1.1:
+            out.append((cls, attrs, body)); continue
+        units = []    # [어림 높이, 덩어리 차례, 부품 html(None 이면 덩어리 통째), 덩어리의 첫 부품인지, 뒤에서 끊으면 안 되는지]
+        opens = {}
+        for k, part in enumerate(parts):
+            m = SECIN.match(part)
+            blocks = top_blocks(m.group(2)) if m else None
+            if not blocks:
+                units.append([estimate(part, L, col_mm, True) + gap, k, None, True, False]); continue
+            opens[k] = (m.group(1), m.group(3))
+            for j, blk in enumerate(blocks):
+                units.append([estimate(blk, L, col_mm, True) + (gap if j == 0 else 0), k, blk, j == 0, bool(re.match(r'\s*<h[23]\b', blk))])
+        est = [u[0] for u in units]
+        bad = {c + 1 for c, u in enumerate(units) if u[4]}
+        # 부품 하나(소제목은 바로 뒤 부품과 한 몸)가 혼자서 쪽을 넘으면 더 잘게 나눠도 소용없다. 그 높이까지만 줄인다.
+        solo = run = 0.0
+        for u in units:
+            run += u[0]
+            if not u[4]:
+                solo, run = max(solo, run), 0.0
+        limit = max(cap * 1.1, solo, run) + 0.01    # 0.01 은 높이를 더하고 뺄 때 생기는 소수 오차 몫
+        n = max(1, -(-int(sum(est)) // int(cap * 1.08)))   # 조금 넘는 것은 결과 화면이 글자를 줄여 맞춘다
+        best = None
+        while n <= len(units):
+            best = balance(est, n, bad) or balance(est, n)
+            if best and best[0] <= limit:
+                break
+            n += 1
+        if not best or n == 1:
+            out.append((cls, attrs, body)); continue
+        notes.append(f'{i}번째 쪽(「{dict(ATTR.findall(attrs)).get("title", "")}」)은 {LAYOUT_NAME[layout]} 한 쪽에 다 들어가지 않아 {n}쪽으로 나눴습니다.')
+        start = 0
+        for end in best[1]:
+            html_, cur = [], None
+            for est_, k, blk, first, _ in units[start:end]:
+                if blk is None:
+                    html_.append(parts[k]); cur = None; continue
+                if k != cur:
+                    if cur is not None:
+                        html_.append('</div>' + opens[cur][1])
+                    html_.append(opens[k][0] if first else '<div class="sec cont">')
+                    cur = k
+                html_.append(blk)
+            if cur is not None:
+                html_.append('</div>' + opens[cur][1])
+            out.append((cls, attrs, (pre if start == 0 else '') + ''.join(html_)))
+            start = end
+    return out
+
+
 def preset():
     try:
         d = json.loads(PRESET.read_text('utf-8'))
@@ -366,7 +550,10 @@ def main():
     ap.add_argument('--by', default='')
     ap.add_argument('--foot', default='')
     ap.add_argument('--merge-title', dest='merge_title', default='', help='촘촘 세 단으로 쪽을 합칠 때 쓸 큰 제목(단원 이름)')
+    ap.add_argument('--cover', action=argparse.BooleanOptionalAction, default=pre.get('cover') is not False)   # 핸디북·미니북의 표지(--no-cover 로 뺌)
+    ap.add_argument('--cover-title', dest='cover_title', default='', help='핸디북·미니북 표지에 쓸 제목(단원 이름)')
     ap.add_argument('--title', default='')
+    ap.add_argument('--debug', action='store_true', help=argparse.SUPPRESS)   # 쪽마다 어림한 높이를 알려 준다(틀을 고칠 때 맞춰 보는 용도)
     ap.add_argument('--out', default='')
     a = ap.parse_args()
 
@@ -381,21 +568,36 @@ def main():
         secs = split_pages(secs, a.layout, L, notes)
     elif a.layout == 'dense':
         secs = merge_pages(secs, L, notes, html.escape(a.merge_title))
-    total = len(secs)
+    book = BOOK.get(a.layout)     # 핸디북·미니북이면 그 판형의 값
+    if book:
+        secs = split_book(secs, a.layout, scaled_L(L, book['r'], book['v']), notes)
+    slots, books = book_slots(len(secs), a.layout, a.cover) if book else ([('page', k) for k in range(len(secs))], 1)
+    nos = {k: n for n, (what, k) in enumerate(slots, 1) if what == 'page'}   # 내용 쪽 차례 → 종이에 찍히는 쪽 번호
+    total = len(slots)
     out_pages = []
     kinds = []    # 쪽마다 실제로 쓴 짜임
+    heads = []    # 쪽마다 (쪽 번호, 큰 제목, 키워드): 표지의 차례와 키워드에 쓴다
     small_fig = False
+    mini_over = False
     blank_no = 0
 
     def band(i, label=None):
         no = label or f'{i:02d}'
         return f'  <div class="band"><span>{html.escape(a.unit)}</span><span>{html.escape(a.by)}{" / " if a.by else ""}{no}</span></div>\n'
 
-    for i, (cls, attrs, body) in enumerate(secs, 1):
+    def foot(i, layout=''):
+        left = '' if layout == 'mini' else f'<span>{html.escape(a.foot)}</span>'   # 미니북은 쪽이 좁아 출처 줄과 쪽 번호만 둔다
+        return f'  <div class="foot">{left}{CREDIT}<span>{i} / {total}</span></div>\n'
+
+    for idx, (cls, attrs, body) in enumerate(secs):
+        i = nos[idx]
         at = dict(ATTR.findall(attrs))
         title = at.get('title', '').strip()
         final = 'final' in cls
         kind = page_kind(body)
+        if kind and book:
+            must.append(f'{i}쪽: {LAYOUT_NAME[a.layout]}에는 만다라트 묶음과 가지 목록을 넣지 못합니다. 소제목 덩어리(sec)로 씁니다.')
+            kind = ''
         if kind:                      # 만다라트 묶음이나 가지 목록으로 쓴 쪽은 --layout 과 상관없이 그 짜임으로
             layout = kind
         elif final and a.layout in ('cornell', 'mandal', 'tree'):
@@ -409,6 +611,7 @@ def main():
         else:
             layout = a.layout
         kinds.append(layout)
+        heads.append((i, title, at.get('kw', '').strip()))
         if not title:
             must.append(f'{i}쪽: data-title(큰 제목)이 없습니다.')
         if re.search(r'<img|data:image|<canvas|<image\b', body, re.I):
@@ -428,15 +631,27 @@ def main():
                 look.append(f'{i}쪽: 소제목(h2)이 {n2}개입니다. 촘촘 세 단은 한 쪽에 5~9개가 알맞습니다.')
             if re.search(r'<svg[^>]*viewBox="\s*[-\d.]+\s+[-\d.]+\s+(2[5-9]\d|[3-9]\d\d)', body):
                 small_fig = True
+        elif layout == 'mini':
+            if n2 > book['h2']:
+                look.append(f'{i}쪽: 소제목(h2)이 {n2}개입니다. 미니북은 한 쪽에 덩어리 하나, 소제목은 많아야 {book["h2"]}개가 알맞습니다.')
+            if re.search(r'<svg[^>]*viewBox="\s*[-\d.]+\s+[-\d.]+\s+(2[5-9]\d|[3-9]\d\d)', body):
+                small_fig = True
+        elif book:      # 덩어리가 쪽을 넘어 이어지면 소제목 없는 쪽도 있다
+            if n2 > book['h2']:
+                look.append(f'{i}쪽: 소제목(h2)이 {n2}개입니다. {LAYOUT_NAME[layout]}은 한 쪽에 {book["h2"]}개까지가 알맞습니다.')
         elif layout in FLOW and not final and not 1 <= n2 <= 4:
             look.append(f'{i}쪽: 소제목(h2)이 {n2}개입니다. 한 쪽에 1~4개가 알맞습니다.')
         if 'colbreak' in body:
             look.append(f'{i}쪽: colbreak 는 쓰지 않습니다. 내용은 왼쪽 단을 채우고 저절로 오른쪽 단으로 넘어갑니다(무시하고 만듭니다).')
 
         col_mm, cap = page_cap(layout, L)
-        est = estimate(body, dense_L(L) if layout == 'dense' else L, col_mm) if layout in FLOW else cap * 0.8
+        eL = dense_L(L) if layout == 'dense' else scaled_L(L, BOOK[layout]['r'], BOOK[layout]['v']) if layout in BOOK else L
+        est = estimate(body, eL, col_mm, layout in BOOK) if layout in FLOW else cap * 0.8
+        if a.debug:
+            print(f'[어림] {i}쪽 {est:.0f}mm / {cap:.0f}mm')
         if est > cap * 1.22:
             must.append(f'{i}쪽: 내용이 넘칠 것 같습니다(어림 {est:.0f}mm / 쪽 {cap:.0f}mm). 문장을 줄이거나 그림 세로를 줄입니다.')
+            mini_over = mini_over or layout == 'mini'
         elif est > cap * 1.0:
             look.append(f'{i}쪽: 꽉 찹니다(어림 {est:.0f}mm / {cap:.0f}mm). 결과 화면이 글자를 조금 줄여 맞추고, 그래도 넘치면 빨간 테두리를 띄웁니다.')
         elif est < cap * 0.55:
@@ -459,6 +674,8 @@ def main():
             inner = build_tree(body, title, at, must, look, i, a.style)
         elif layout == 'dense':
             inner = f'  <div class="cols dense">\n{body.strip()}\n  </div>\n'
+        elif layout in BOOK:
+            inner = f'  <div class="cols {BOOK[layout]["cls"]}">\n{body.strip()}\n  </div>\n'
         elif layout == 'memo':
             inner = (f'  <div class="row"><div class="cols">\n{body.strip()}\n  </div>'
                      f'<div class="pad{"" if a.pad == "blank" else " " + a.pad}"></div></div>\n')
@@ -469,11 +686,49 @@ def main():
         else:
             inner = f'  <div class="cols">\n{body.strip()}\n  </div>\n'
         out_pages.append(
-            f'<section class="page{html.escape(cls)}" data-no="{i}">\n' + band(i)
+            f'<section class="page{html.escape(cls)}" data-no="{i}">\n' + ('' if layout == 'mini' else band(i))
             + f'  <div class="head"><h1>{title}</h1><small>{kw}</small></div>\n' + inner
-            + f'  <div class="foot"><span>{html.escape(a.foot)}</span>{CREDIT}<span>{i} / {total}</span></div>\n'
-            '</section>'
+            + foot(i, layout) + '</section>'
         )
+
+    if mini_over:
+        must.append('미니북 한 쪽에는 소제목 하나와 글 8~10줄(작은 그림이 있으면 글 4~5줄)이 들어갑니다. 쪽마다 덩어리 하나씩으로 다시 나눠 씁니다(references/parts.md 의 「작은 책 짜임」).')
+    if book:
+        # 표지와 메모 쪽을 끼우고, A4 가로 한 장(sheet)마다 쪽을 묶는다. 쪽은 읽는 순서대로 두고 접는 배치는 틀이 한다.
+        e = html.escape
+        toc, kws = [], []
+        for no, t, kw in heads:
+            if t and (not toc or toc[-1][0] != t):
+                toc.append((t, no))
+            for w in (x.strip() for x in kw.split('·')):
+                if w and w not in kws:
+                    kws.append(w)
+        ctitle = e(a.cover_title or a.merge_title) or merged_title([t for t, _ in toc]) or e(a.unit) or '단권화'
+        if a.cover and a.layout == 'mini' and text_len(ctitle) > 18:
+            look.append(f'표지 제목이 깁니다({text_len(ctitle)}자). 미니북 표지는 16자 안쪽이 알맞습니다. --cover-title "단원 이름" 으로 줄입니다.')
+        room = book['per'] - (1 if a.cover else 0)
+        if books > 1:
+            notes.append(f'내용이 {len(secs)}쪽이라 미니북 {books}권(A4 {books}장)이 되었습니다. 한 권에 담으려면 내용을 {room}쪽으로 줄입니다.')
+        n_memo = sum(1 for what, _ in slots if what == 'memo')
+        if n_memo:
+            notes.append(f'남는 쪽 {n_memo}개는 메모 쪽으로 채웠습니다.')
+
+        def cover(no, b):
+            part = f'<small>{b + 1}권</small>' if books > 1 else ''
+            s = f'<section class="page cover" data-no="{no}">\n  <p class="cu">{e(a.unit)}</p>\n'
+            s += (f'  <div class="ct"><h1><span>{ctitle}</span>{part}</h1>' + (f'<p class="cf">{e(a.foot)}</p>' if a.foot else '')
+                  + (f'<p class="ck">{" · ".join(kws[:5])}</p>' if kws else '') + '</div>\n')
+            if a.layout == 'handy' and len(toc) > 1:
+                s += '  <ol class="toc">' + ''.join(f'<li><span>{t}</span><i>{n}</i></li>' for t, n in toc) + '</ol>\n'
+            return s + f'  <div class="cn"><span>학번</span><span>이름</span></div>\n  <div class="foot"><span></span>{CREDIT}<span></span></div>\n</section>'
+
+        def memo(no):
+            return (f'<section class="page memo" data-no="{no}">\n' + ('' if a.layout == 'mini' else band(no))
+                    + '  <div class="head"><h1>메모</h1><small></small></div>\n  <div class="pad lines"></div>\n' + foot(no, a.layout) + '</section>')
+
+        made = [cover(n, k) if what == 'cover' else memo(n) if what == 'memo' else out_pages[k] for n, (what, k) in enumerate(slots, 1)]
+        out_pages = [f'<div class="sheet {a.layout}" data-unit="{e(a.unit)}" data-foot="{e(a.foot)}">\n' + '\n\n'.join(made[k:k + book['per']])
+                     + f'\n{GUIDE[a.layout]}\n</div>' for k in range(0, len(made), book['per'])]
 
     if a.blank and not blank_no:
         look.append('빈칸으로 바꿀 형광펜 낱말(class="hl")이 하나도 없습니다. 외워야 할 낱말에 hl 을 붙입니다.')
@@ -492,7 +747,11 @@ def main():
     other = [f'{n}쪽은 {LAYOUT_NAME[k]}' for n, k in enumerate(kinds, 1) if k != main_kind and k in ('mandal', 'tree')]
     if other:
         desc += ' (' + ', '.join(other) + ')'
-    if small_fig:
+    if book:
+        desc += f' (A4 가로 {len(out_pages)}장' + (', 첫 쪽은 표지' if a.cover else '') + ')'
+    if small_fig and a.layout == 'mini':
+        look.append('미니북은 쪽이 좁아 가로 300으로 그린 그림이 0.75배쯤으로 줄어듭니다. 결과 화면이 이름표를 겹치지 않는 만큼 키우지만, 이 짜임에 맞춰 새로 그릴 때는 viewBox 가로를 200으로 잡고 이름표를 줄입니다.')
+    elif small_fig:
         look.append('촘촘 세 단은 단이 좁아 가로 300으로 그린 그림이 0.6배쯤으로 줄어듭니다. 결과 화면이 이름표를 겹치지 않는 만큼 키우지만, 이 짜임에 맞춰 새로 그릴 때는 viewBox 가로를 200으로 잡고 이름표를 줄입니다.')
     if a.layout == 'memo' and a.pad != 'blank':
         desc += ' (필기 칸에 ' + {'lines': '줄', 'dots': '점 모눈'}[a.pad] + ')'

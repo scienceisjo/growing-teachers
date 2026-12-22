@@ -12,7 +12,8 @@
    모양: hand(손글씨 노트) · lined(줄노트) · clean(깔끔한 정리) · mono(흑백 인쇄)
          gungseo(궁서체) · serif(명조) · round(둥근 글씨)
    짜임: 두 단(.cols) · 필기 칸(.row > .cols + .pad) · 코넬 노트(.cols.cornell + .sum)
-         촘촘 세 단(.cols.dense) · 만다라트(.mandal) · 가지 지도(.tree) */
+         촘촘 세 단(.cols.dense) · 만다라트(.mandal) · 가지 지도(.tree)
+         작은 책: 핸디북(.sheet.handy > .page > .cols.a5) · 미니북(.sheet.mini > .page > .cols.a7) */
 @page{size:A4;margin:0}
 :root{--ink:#222;--red:#d64541;--blue:#2f6fd0;--gray:#a0a0a0;--green:rgba(150,220,110,.45);--yellow:rgba(255,222,70,.6);--rule:rgba(60,110,190,.3)}
 *{box-sizing:border-box}
@@ -41,6 +42,8 @@ body.hand .page{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent
 .cols li{margin:0 0 .15em}
 .sec{margin:0}
 .sec+.sec{margin-top:calc(1.1em + var(--g)*2.5)}
+/* 작은 책 짜임에서 쪽을 넘어 이어진 덩어리의 뒷부분 */
+.sec+.sec.cont{margin-top:.3em}
 
 /* 필기 칸: 왼쪽 단에만 정리하고 오른쪽은 학생이 쓰는 칸 */
 .row{flex:1;min-height:0;display:flex}
@@ -155,6 +158,108 @@ table.grid{width:100%;border-collapse:collapse;font-size:.88em;margin:calc(.4em 
 .tree>ul>li:nth-child(4n+2){--c:#2f6fd0;--t:rgba(47,111,208,.12)}
 .tree>ul>li:nth-child(4n+3){--c:#b8860b;--t:rgba(255,222,70,.42)}
 .tree>ul>li:nth-child(4n){--c:#c0504d;--t:rgba(214,69,65,.11)}
+
+/* ══ 작은 책 짜임: A4 가로 한 장(.sheet)에 작은 쪽을 여러 개 앉힙니다 ══
+   핸디북(.sheet.handy): A5 두 쪽을 차례대로. 가운데 점선을 잘라 묶습니다.
+   미니북(.sheet.mini): 74×105mm 여덟 쪽. 한 면만 인쇄해서 가운데 「자르는 선」만 자르고 접으면 8쪽 책이 됩니다.
+   쪽은 읽는 순서대로 들어 있습니다. 미니북은 인쇄할 때 접는 순서로 놓이고 윗줄이 뒤집힙니다(화면에서는 [접는 배치로 보기]를 켰을 때만). */
+@page wide{size:A4 landscape;margin:0}
+.sheet{page:wide;width:297mm;height:210mm;margin:8mm auto;background:#fff;position:relative;overflow:hidden;display:flex}
+.sheet>.page{margin:0;flex:none}
+.sheet~.page.answers{page:wide;width:297mm;height:210mm}
+.sheet~.page.answers .cols{column-count:3}
+.sheet .guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.guide path{fill:none}
+.guide .fold{stroke:#b0b0b0;stroke-width:.18;stroke-dasharray:.5 1.3}
+.guide .cut{stroke:#444;stroke-width:.25;stroke-dasharray:2.2 1.3}
+.guide text{font:600 2.1px/1 'Pretendard','Malgun Gothic',sans-serif;fill:#777;text-anchor:middle}
+
+/* 핸디북: A5 한 쪽에 한 단 */
+.sheet.handy>.page{width:148.5mm;height:210mm;padding:9mm 10mm 6.5mm}
+.sheet.handy .band{font-size:8.6pt;padding-bottom:1mm}
+.sheet.handy .head{margin:2mm 0 2.8mm;padding-bottom:1.2mm;gap:4mm}
+.sheet.handy .head h1{font-size:20pt}
+body:is(.clean,.mono,.serif,.round) .sheet.handy .head h1{font-size:18pt}
+.sheet.handy .head small{font-size:8.6pt}
+.sheet.handy .foot{font-size:7.8pt;padding-top:1.2mm;margin-top:1.6mm}
+.cols.a5{column-count:1;font-size:12.2pt}
+body.lined .cols.a5{font-size:11.8pt}
+body.clean .cols.a5,body.mono .cols.a5{font-size:9.6pt}
+body.gungseo .cols.a5{font-size:10.4pt}
+body.serif .cols.a5{font-size:9.7pt}
+body.round .cols.a5{font-size:9.9pt}
+.cols.a5 .fig svg{max-width:20em;margin:0 auto}
+body:is(.clean,.mono,.gungseo,.serif,.round) .cols.a5 .fig svg{max-width:24em}
+.cols.a5 ol.flow{font-size:.96em}
+body.gungseo .sheet.handy>.page::before{inset:4.5mm 5.5mm 3.4mm}
+
+/* 미니북: 74×105mm 한 쪽에 덩어리 하나 */
+.sheet.mini{display:grid;grid-template-columns:repeat(4,74.25mm);grid-template-rows:repeat(2,105mm)}
+.sheet.mini>.page{width:74.25mm;height:105mm;padding:5mm 5.5mm 3.4mm}
+.sheet.mini>.page:nth-child(1){grid-area:2/4}
+.sheet.mini>.page:nth-child(2){grid-area:1/4}
+.sheet.mini>.page:nth-child(3){grid-area:1/3}
+.sheet.mini>.page:nth-child(4){grid-area:1/2}
+.sheet.mini>.page:nth-child(5){grid-area:1/1}
+.sheet.mini>.page:nth-child(6){grid-area:2/1}
+.sheet.mini>.page:nth-child(7){grid-area:2/2}
+.sheet.mini>.page:nth-child(8){grid-area:2/3}
+.sheet.mini>.page:nth-child(n+2):nth-child(-n+5){transform:rotate(180deg)}
+@media screen{
+  body:not(.fold) .sheet.mini>.page{grid-area:auto!important;transform:none!important}
+  body:not(.fold) .sheet.mini .guide{display:none}
+  body:not(.fold) .sheet.mini{background:#e6e6e6;gap:0}
+  body:not(.fold) .sheet.mini>.page{outline:1px solid #e6e6e6}
+}
+.sheet.mini .head{margin:0 0 1.5mm;padding-bottom:.7mm;gap:2mm;border-bottom-width:1px}
+.sheet.mini .head h1{font-size:12.5pt;line-height:1.16}
+body:is(.clean,.mono,.serif,.round) .sheet.mini .head h1{font-size:11pt}
+.sheet.mini .head small{display:none}
+.sheet.mini .foot{font-size:5.6pt;padding-top:.6mm;margin-top:.9mm}
+.cols.a7{column-count:1;font-size:11.2pt;line-height:1.4}
+body.lined .cols.a7{font-size:10.8pt}
+body.clean .cols.a7,body.mono .cols.a7{font-size:8.8pt;line-height:1.5}
+body.gungseo .cols.a7{font-size:9.5pt;line-height:1.46}
+body.serif .cols.a7{font-size:8.9pt;line-height:1.5}
+body.round .cols.a7{font-size:8.9pt;line-height:1.5}
+.cols.a7 h2{margin:.05em 0 .3em}
+.cols.a7 h3{margin:calc(.4em + var(--g)*.5) 0 .1em}
+.cols.a7 p{margin:0 0 .14em}
+.cols.a7 ul,.cols.a7 ol{margin:0 0 .22em;padding-left:1.05em}
+.cols.a7 .sec+.sec{margin-top:calc(.6em + var(--g)*2)}
+.cols.a7 .fig{padding:.8mm 1mm;margin:calc(.25em + var(--g)*.4) 0 .35em}
+.cols.a7 .box{padding:.2em .45em;margin:calc(.25em + var(--g)*.4) 0 .35em}
+.cols.a7 .key{margin:.2em 0 .3em}
+.cols.a7 .cmp{margin:calc(.25em + var(--g)*.4) 0 .4em}
+.cols.a7 .cmp th,.cols.a7 .cmp td{padding:.14em .25em}
+.cols.a7 .cmp td:first-child,.cols.a7 .cmp th:first-child{white-space:normal}
+.cols.a7 ol.flow{gap:.3em 1.2em;margin:calc(.25em + var(--g)*.4) 0 .4em}
+body.gungseo .sheet.mini>.page::before{inset:2.2mm 2.6mm 1.9mm;border-width:1px;outline-offset:-.8mm}
+body.gungseo .sheet.mini .head h1::before{display:none}
+
+/* 표지와 메모 쪽 */
+.page.cover{justify-content:space-between}
+.cover .cu{margin:0;min-height:1.7em;padding-bottom:1.2mm;border-bottom:1px solid var(--gray);color:#666}
+.cover .ct{margin:auto 0}
+.cover h1{margin:0 0 .32em;font-size:2.5em;line-height:1.24;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.cover h1>span{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 34% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cover h1>small{font-size:.46em;color:#666;margin-left:.4em;white-space:nowrap}
+.cover .cf{margin:0 0 .35em;font-weight:700}
+.cover .ck{margin:0;font-size:.94em;line-height:1.4;color:var(--blue)}
+.cover .toc{list-style:none;margin:0 0 auto;padding:0}
+.cover .toc li{display:flex;gap:.6em;align-items:baseline;margin:0;padding:.3em .1em;border-bottom:1px dotted var(--gray)}
+.cover .toc li>span{flex:1;min-width:0}
+.cover .toc li>i{font-style:normal;color:#666}
+.cover .cn{display:flex;gap:1.4em;margin:1.2em 0 .9em}
+.cover .cn span{flex:1;border-bottom:1px solid var(--ink);padding:0 0 .25em .1em;font-size:.92em;color:#666}
+.cover .foot{border-top:0;margin-top:0}
+.sheet.handy>.cover{font-size:11.6pt}
+.sheet.mini>.cover{font-size:8.2pt}
+.sheet.mini>.cover h1{font-size:2.3em}
+body.mono .cover h1>span{background:none;text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.2em}
+body.mono .cover .ck{color:#333}
+.page.memo .pad{margin:0}
+.sheet.mini .memo .pad.lines{background-size:100% 6.4mm}
 
 /* 낱자(ㄱ, ㅏ …): 글꼴에서 작게 나오므로 조금 키웁니다(build.py 가 감쌉니다) */
 .ja{font-size:1.3em;line-height:0}
@@ -394,11 +499,13 @@ body.noans .page.answers{display:none}
 body.blank .bar .opts[data-for=blank],body.recall .bar .opts[data-for=recall],body.editing .bar .opts[data-for=edit]{display:inline-flex}
 .bar .msg{flex-basis:100%;text-align:center}
 .page.over{outline:3px solid #c0392b}
-@media print{body{background:#fff}.bar{display:none}.page{margin:0;break-after:page}.page.over{outline:0}}
+body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0;break-after:page}.page.over{outline:0}
+  .sheet{margin:0;break-after:page;break-inside:avoid}.sheet>.page{break-after:auto}}
 </style>
 </head>
 <body class="lined">
-<div class="bar"><span class="seg" id="modes"><button type="button" data-mode="note" class="on">정리본</button><button type="button" data-mode="blank">빈칸</button><button type="button" data-mode="recall">백지 인출</button></span><span class="opts" data-for="blank"><label><input type="checkbox" id="optHint"> 첫 글자 힌트</label><label><input type="checkbox" id="optFig"> 그림 속 글자도 가리기</label><label><input type="checkbox" id="ansT" checked> 정답 쪽도 뽑기</label><button type="button" class="sub" id="showAll">답 모두 보기</button></span><span class="opts" data-for="recall"><label><input type="checkbox" id="optCue" checked> 질문과 이름표 남기기</label><label><input type="checkbox" id="optKeep"> 그림 남기기</label></span><span class="opts" data-for="edit"><button type="button" class="sub" id="hlBtn">형광펜(빈칸 낱말)</button><button type="button" class="sub" id="boldBtn">굵게</button></span><button type="button" class="sub" id="editBtn">고치기</button><button type="button" class="sub" id="saveBtn">저장</button><button type="button" onclick="print()">PDF로 저장</button><span class="msg" id="msg">인쇄 창에서 대상을 「PDF로 저장」, 여백을 「없음」으로 고릅니다.</span></div>
+<div class="bar"><span class="seg" id="modes"><button type="button" data-mode="note" class="on">정리본</button><button type="button" data-mode="blank">빈칸</button><button type="button" data-mode="recall">백지 인출</button></span><span class="opts" data-for="blank"><label><input type="checkbox" id="optHint"> 첫 글자 힌트</label><label><input type="checkbox" id="optFig"> 그림 속 글자도 가리기</label><label><input type="checkbox" id="ansT" checked> 정답 쪽도 뽑기</label><button type="button" class="sub" id="showAll">답 모두 보기</button></span><span class="opts" data-for="recall"><label><input type="checkbox" id="optCue" checked> 질문과 이름표 남기기</label><label><input type="checkbox" id="optKeep"> 그림 남기기</label></span><span class="opts" data-for="mini"><label><input type="checkbox" id="optFold"> 접는 배치로 보기</label></span><span class="opts" data-for="edit"><button type="button" class="sub" id="hlBtn">형광펜(빈칸 낱말)</button><button type="button" class="sub" id="boldBtn">굵게</button></span><button type="button" class="sub" id="editBtn">고치기</button><button type="button" class="sub" id="saveBtn">저장</button><button type="button" onclick="print()">PDF로 저장</button><span class="msg" id="msg">인쇄 창에서 대상을 「PDF로 저장」, 여백을 「없음」으로 고릅니다.</span></div>
 
 <section class="page" data-no="1">
   <div class="band"><span>VII. 전기와 자기</span><span>01</span></div>
@@ -537,9 +644,9 @@ body.blank .bar .opts[data-for=blank],body.recall .bar .opts[data-for=recall],bo
       두 단 짜임은 오른쪽 단과 왼쪽 단을 따로 채웁니다(오른쪽 단부터).
    3) 줄노트 모양은 그림, 단계 흐름, 격자 표의 아래 여백을 줄 간격의 배수로 맞춰 글줄이 공책 줄에 놓이게 합니다.
    그래도 넘치는 쪽은 빨간 테두리와 안내를 띄웁니다. */
-/* 촘촘 세 단: 그림이 좁은 단에 맞춰 줄어들므로, 그림 속 이름표(두 글자 이상)를 다른 글자나 도형과 겹치지 않는 만큼 키웁니다(최대 1.4배). */
+/* 촘촘 세 단과 미니북: 그림이 좁은 단에 맞춰 줄어들므로, 그림 속 이름표(두 글자 이상)를 다른 글자나 도형과 겹치지 않는 만큼 키웁니다(최대 1.4배). */
 function growLabels(){
-  document.querySelectorAll('.cols.dense .fig svg').forEach(svg=>{
+  document.querySelectorAll('.cols.dense .fig svg,.cols.a7 .fig svg').forEach(svg=>{
     if(svg.dataset.g) return; svg.dataset.g='1';
     const vb=svg.viewBox.baseVal; if(!vb||vb.width<250) return;
     const all=[...svg.querySelectorAll('circle,rect,line,path,ellipse,polygon,polyline,text')];
@@ -585,7 +692,7 @@ function fitPages(){
     secs.forEach(x=>x.style.removeProperty('--g'));
     const row=c.parentElement.classList.contains('row');
     return {pg,c,pad,base:parseFloat(getComputedStyle(c).fontSize),secs,
-            single:row||c.classList.contains('memo')||c.classList.contains('cornell')};
+            single:row||['memo','cornell','a5','a7'].some(k=>c.classList.contains(k))};
   }).filter(Boolean);
   const snap=o=>{ if(!lined) return;
     const lh=parseFloat(getComputedStyle(o.c).lineHeight); if(!lh) return;
@@ -604,7 +711,7 @@ function fitPages(){
   const bad=[];
   pages.forEach((o,i)=>{
     const kk=o.max<1?o.max:Math.min(o.max,common+0.06); setK(o,kk); o.pg.dataset.k=kk.toFixed(2);
-    if(over(o)){ o.pg.classList.add('over'); bad.push(i+1); return; }
+    if(over(o)){ o.pg.classList.add('over'); bad.push(+o.pg.dataset.no||i+1); return; }
     o.pg.classList.remove('over');
     let groups=[o.secs];
     if(!o.single){ /* 저절로 흐르는 단: 맨 오른쪽 단에서 시작하는 덩어리부터 채우고 왼쪽으로 */
@@ -630,7 +737,7 @@ function fitPages(){
     g.style.fontSize=(base*k)+'px';
     while(ov()&&k>lo+1e-6){ k-=0.02; g.style.fontSize=(base*k)+'px'; }
     pg.dataset.k=k.toFixed(2);
-    if(ov()){ pg.classList.add('over'); bad.push(i+1); } else pg.classList.remove('over');
+    if(ov()){ pg.classList.add('over'); bad.push(+pg.dataset.no||i+1); } else pg.classList.remove('over');
   });
   bad.sort((p,q)=>p-q);
   const m=document.getElementById('msg');
@@ -646,6 +753,10 @@ addEventListener('beforeprint',fitPages);
    <body data-start="blank"> 나 "recall" 이면 그 모드로 열립니다. */
 (function(){
   const B=document.body, $=id=>document.getElementById(id);
+  /* 작은 책 짜임은 인쇄하고 자르는 법을 안내 줄에 적습니다 */
+  const BOOK=document.querySelector('.sheet.mini')?'mini':document.querySelector('.sheet.handy')?'handy':'';
+  if(BOOK) $('msg').textContent=BOOK==='mini'?'미니북: 인쇄 창에서 여백 「없음」, 한 면만 인쇄 → 긴 쪽끼리 맞대어 반 접기 → 가운데 「자르는 선」만 자르기 → 접어서 책 모양. 인쇄하면 접는 순서로 놓이고 윗줄은 뒤집혀 나옵니다.'
+    :'핸디북: 인쇄 창에서 여백 「없음」으로 한 면씩 인쇄 → 가운데 점선을 잘라 쪽 번호대로 묶습니다.';
   const MSG0=$('msg').textContent;
   const TIP={note:MSG0, blank:'빈칸을 누르면 답이 보입니다. 인쇄하면 빈칸으로 나옵니다.', recall:'소제목만 보이게 가렸습니다. 인쇄해서 빈 곳에 써 넣습니다.',
              edit:'글자를 눌러 고칩니다. 낱말을 끌어서 고르고 [형광펜(빈칸 낱말)]을 누르면 빈칸이 될 낱말이 됩니다. 그림 속 글자는 누르면 고치는 창이 뜹니다.'};
@@ -672,13 +783,15 @@ addEventListener('beforeprint',fitPages);
         h.innerHTML='<i>'+no+'</i>'+(hint?esc([...a][0])+'\u2003'.repeat(Math.max(2,n-1)):'\u2003'.repeat(n));
       });
       const h1=pg.querySelector('.head h1');
-      if(got.length) all.push('<div class="sec"><h2><span>'+(pi+1)+'쪽 · '+esc(h1?h1.textContent:'')+'</span></h2><ol class="ans">'+got.map(([n,t])=>'<li><i>'+n+'</i>'+t+'</li>').join('')+'</ol></div>');
+      if(got.length) all.push('<div class="sec"><h2><span>'+(pg.dataset.no||pi+1)+'쪽 · '+esc(h1?h1.textContent:'')+'</span></h2><ol class="ans">'+got.map(([n,t])=>'<li><i>'+n+'</i>'+t+'</li>').join('')+'</ol></div>');
     });
     const ps=pages(); if(!no||!ps.length) return no;
-    const unit=ps[0].querySelector('.band span'), foot=ps[0].querySelector('.foot span'), src=ps[0].querySelector('.foot .skill-src');
+    /* 작은 책 짜임은 표지에 띠가 없으므로 본문 쪽이나 묶음(.sheet)에 적힌 값을 씁니다. 정답 쪽은 묶음 뒤에 A4 가로 한 장으로 붙습니다 */
+    const sh=ps[ps.length-1].closest('.sheet'), txt=q=>{ const el=document.querySelector('.page:not(.answers):not(.cover) '+q); return el?el.textContent:''; };
+    const unit={textContent:txt('.band span:first-child')||(sh&&sh.dataset.unit)||''}, foot={textContent:txt('.foot span:first-child')||(sh&&sh.dataset.foot)||''}, src=document.querySelector('.foot .skill-src');
     const sec=document.createElement('section'); sec.className='page answers';
     sec.innerHTML='<div class="band"><span>'+esc(unit?unit.textContent:'')+'</span><span>정답</span></div><div class="head"><h1>빈칸 정답</h1><small>선생님용 · 빈칸 '+no+'개</small></div><div class="cols">'+all.join('')+'</div><div class="foot"><span>'+esc(foot?foot.textContent:'')+'</span>'+(src?src.outerHTML:'')+'<span>정답</span></div>';
-    ps[ps.length-1].after(sec);
+    (sh||ps[ps.length-1]).after(sec);
     return no;
   }
   function blankOff(){
@@ -697,10 +810,10 @@ addEventListener('beforeprint',fitPages);
     document.querySelectorAll('.rq').forEach(x=>x.remove());
     if(mode!=='recall') return;
     document.querySelectorAll('.cols:not(.cornell)>.sec[data-cue]').forEach(sec=>{
-      const h=sec.querySelector(':scope>h2'); if(!h) return;
+      const h=sec.querySelector(':scope>h2');   /* 소제목이 없는 덩어리(미니북)는 덩어리 맨 위에 질문을 둡니다 */
       const p=document.createElement('p'); p.className='rq';
       p.textContent=sec.dataset.cue.split('|').map(x=>x.trim()).filter(Boolean).join('   ');
-      sec.append(p); p.style.top=(h.offsetTop+h.offsetHeight+3)+'px';
+      sec.append(p); p.style.top=(h?h.offsetTop+h.offsetHeight+3:0)+'px';
     });
   }
   function setMode(m){
@@ -716,7 +829,7 @@ addEventListener('beforeprint',fitPages);
     hints();
     say(m==='blank'&&!n?'형광펜 낱말이 없어 빈칸이 생기지 않았습니다. [고치기]에서 낱말을 고르고 [형광펜(빈칸 낱말)]을 누릅니다.':TIP[m]);
   }
-  const EDIT='.head h1,.head small,.band span:first-child,.foot span:first-child,.cols>.sec,.mandal .mg>div,.tree .rt,.tree li>b,.tree li>span';
+  const EDIT='.head h1,.head small,.band span:first-child,.foot span:first-child,.cols>.sec,.mandal .mg>div,.tree .rt,.tree li>b,.tree li>span,.cover h1>span,.cover .cu,.cover .cf,.cover .ck,.cover .toc li>span';
   function editOn(){
     if(mode!=='note') setMode('note');
     editing=true; B.classList.add('editing'); $('editBtn').classList.add('on'); $('editBtn').textContent='고치기 끝';
@@ -748,7 +861,7 @@ addEventListener('beforeprint',fitPages);
     /* 쪽 맞춤이 화면에서 붙인 값은 빼고 저장합니다(다시 열면 새로 맞춥니다) */
     d.querySelectorAll('.page').forEach(x=>{ x.classList.remove('over'); x.removeAttribute('data-k'); });
     unset(d,'.cols,.pad,.mandal,.tree',['font-size']); unset(d,'.sec',['--g']); unset(d,'.fig,ol.flow,table.grid',['margin-top','margin-bottom']);
-    const body=d.querySelector('body'); body.classList.remove('editing','blank','recall','hint','keepfig','figblank','noans');
+    const body=d.querySelector('body'); body.classList.remove('editing','blank','recall','hint','keepfig','figblank','noans','fold');
     if(keep==='note') body.removeAttribute('data-start'); else body.setAttribute('data-start',keep);
     d.querySelectorAll('.rq').forEach(x=>x.remove());
     const m=d.querySelector('#msg'); m.className='msg'; m.textContent=MSG0;
@@ -774,6 +887,7 @@ addEventListener('beforeprint',fitPages);
   $('optFig').addEventListener('change',e=>B.classList.toggle('figblank',mode==='blank'&&e.target.checked));
   $('optCue').addEventListener('change',e=>B.classList.toggle('hint',mode==='recall'&&e.target.checked));
   $('optKeep').addEventListener('change',e=>B.classList.toggle('keepfig',mode==='recall'&&e.target.checked));
+  $('optFold').addEventListener('change',e=>{ B.classList.toggle('fold',e.target.checked); hints(); });
   $('showAll').addEventListener('click',e=>{ const on=!e.target.classList.contains('on'); e.target.classList.toggle('on',on); e.target.textContent=on?'답 모두 가리기':'답 모두 보기';
     document.querySelectorAll('.bl[data-a]').forEach(b=>b.classList.toggle('show',on)); });
   document.addEventListener('click',e=>{ const t=e.target; if(!t.closest) return;
