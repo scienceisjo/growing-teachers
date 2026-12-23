@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신라의 삼국 통일 · 남북국 시대의 전개 · 중2 역사</title>
+<meta name="description" content="연표와 관계 도식을 읽으며 신라가 삼국을 통일한 과정을 살펴보고, 통일의 의의와 한계를 정리하는 중학교 2학년 역사 수업 페이지입니다.">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="lesson.css">
+<link rel="stylesheet" href="design.css">
+<style>
+/* 이 페이지에서만 쓰는 그림 배치: 2단계 연표와 관계 도식(.lab), 3단계 흐름 그림(.flow) */
+.lab{display:grid;gap:26px 34px;padding:22px 18px;margin:14px 0;border:1px solid var(--line)}
+.lab .fig{margin:0;text-align:left}
+.lab svg,.fig .flow{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.lab figcaption{text-align:center}
+.lab text,.flow text{font-family:var(--font);font-size:14px;fill:currentColor}
+.lab .num,.lab .nd text,.lab #uni text,.flow .ttl,.flow .yr{font-family:var(--font-head)}
+#tl .ax{stroke:currentColor;opacity:.5}
+#tl circle{fill:var(--surface);stroke:currentColor;stroke-width:1.2}
+#tl path{fill:none;stroke:currentColor;opacity:.6}
+#tl .num{font-size:22px;fill:var(--accent);text-anchor:end}
+#tl .ev{font-size:15px}
+#tl .gap text{font-size:13px;text-anchor:end;opacity:.78}
+#tl .on circle{fill:var(--accent);stroke:var(--accent)}
+.lab-years{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0 14px}
+.lab-years button{min-height:46px;padding:0;border:1px solid currentColor;border-radius:2px;background:transparent;font-size:15px}
+.lab-years button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#rel text{text-anchor:middle}
+#rel rect,#rel line{fill:none;stroke:currentColor;stroke-width:1.2}
+#rel .nd text{font-size:19px}
+#rel .gh rect{stroke-dasharray:4 4;opacity:.6}
+#rel .gh text{opacity:.82}
+#rel #lAlly line,#rel #uni rect{stroke:var(--accent)}
+#rel #tTop.ally,#rel #uni text{fill:var(--accent)}
+#rel #uni text{font-size:16px}
+#rel .atk line,#rel #lWar line{stroke-width:1.6}
+#rel g,#rel text{transition:opacity .3s,visibility .3s}
+#rel .off{opacity:0;visibility:hidden}
+.lab-cap{min-height:5.4em;margin-top:12px;font-size:16px;line-height:1.7}
+.flow rect{fill:none;stroke:var(--k)}
+.flow .ttl{font-size:17px;fill:var(--k)}
+.flow .yr{fill:var(--k)}
+.flow line{stroke:currentColor}
+ol.plain{margin:6px 0 0 1.3em}
+.nb{white-space:nowrap}   /* 빈칸과 조사, 기호와 낱말이 줄 끝에서 떨어지지 않게 */
+@media(max-width:560px){table.cmp{min-width:0}table.cmp td:first-child{white-space:normal;min-width:5.4em}}   /* 폰에서 비교표의 한계 칸이 화면 밖으로 밀리지 않게 */
+#resumeBtn[hidden]{display:none}   /* 처음 여는 사람에게는 「이어서 하기」를 숨긴다 */
+@media(min-width:760px){.lab{grid-template-columns:minmax(0,5fr) minmax(0,6fr);padding:30px}}
+</style>
+</head>
+<body class="cover-on">
+
+<!-- ══ 표지 ═══════════════════════════════════════════════════════ -->
+<div id="cover">
+  <div class="cover-in">
+    <div class="cover-eyebrow">중2 역사 · 남북국 시대의 전개</div>
+    <h1 class="cover-title">신라의 삼국 통일</h1>
+    <p class="cover-sub">연표와 도식을 읽으며 신라가 삼국을 통일한 과정을 알아봐요.</p>
+    <div class="steps-card">
+      <h2>오늘은 이 순서로 해요</h2>
+      <ol>
+        <li><span class="sn">1</span><span><b>생각 열기</b> · 신라가 어떻게 삼국을 통일했을지 예상해요</span></li>
+        <li><span class="sn">2</span><span><b>연표와 사료 읽기</b> · 연표를 읽고 연도 단추로 네 나라의 관계를 살펴봐요</span></li>
+        <li><span class="sn">3</span><span><b>개념 잡기</b> · 통일 과정을 빈칸 여섯 개로 정리해요</span></li>
+        <li><span class="sn">4</span><span><b>까닭과 결과</b> · 신라가 당과 싸운 까닭을 쓰고 의의와 한계를 견주어 봐요</span></li>
+        <li><span class="sn">5</span><span><b>확인하기</b> · 문제 네 개를 풀고 한 줄로 정리해요</span></li>
+      </ol>
+    </div>
+    <div class="cover-cta">
+      <button class="btn xl" id="enterBtn" type="button">시작하기</button>
+      <button class="btn ghost" id="resumeBtn" type="button" hidden>이어서 하기</button>
+      <p class="cover-hint">하다가 멈춰도 이 기기에 저장돼요.</p>
+    </div>
+  </div>
+  <!-- 설계서의 표지 장식: 선으로만 그린 항아리 -->
+  <svg class="jar" viewBox="0 0 200 250" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <ellipse cx="100" cy="24" rx="34" ry="7"/>
+    <path d="M66 24c0 10 4 16-8 26C30 72 16 104 16 136c0 48 30 82 52 96h64c22-14 52-48 52-96 0-32-14-64-42-86-12-10-8-16-8-26"/>
+    <path d="M68 232c8 5 56 5 64 0"/>
+    <path d="M23 100c40 12 114 12 154 0M17 142c46 14 120 14 166 0"/>
+  </svg>
+</div>
+
+<!-- ══ 머리말 + 탭 ═══════════════════════════════════════════════ -->
+<header class="top">
+  <div class="top-bar">
+    <button class="brand" id="brandBtn" type="button" title="표지로">신라의 삼국 통일</button>
+    <div class="head-right">
+      <button class="tmode" id="tmodeBtn" type="button" title="교사 모드(교실 연결 메모 보기)" aria-pressed="false">🧑‍🏫</button>
+      <div class="progress-mini" title="완료한 활동 비율"><div class="bar"><i id="progBar"></i></div><span id="progPct">0%</span></div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="학습 단계">
+    <button type="button" data-tab="t1"><span class="sn">1</span>생각 열기</button>
+    <button type="button" data-tab="t2"><span class="sn">2</span>연표와 사료 읽기</button>
+    <button type="button" data-tab="t3"><span class="sn">3</span>개념 잡기</button>
+    <button type="button" data-tab="t4"><span class="sn">4</span>까닭과 결과</button>
+    <button type="button" data-tab="t5"><span class="sn">5</span>확인하기</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ══ 1 생각 열기 ═══════════════════════════════════════════════
+     할 일: 오늘 질문을 던지고 학생이 먼저 예상하게 한다. 정답을 알려 주지 않는다. -->
+<section class="panel" id="t1" role="tabpanel">
+  <div class="stepline"><span class="sbadge">1단계</span></div>
+  <h2>신라는 어떻게 삼국을 통일했을까?</h2>
+  <div class="card">
+    <p>고구려, 백제, 신라 가운데 가장 늦게 성장한 나라는 신라였어요. 그런데 삼국을 통일한 나라도 신라예요. 가장 늦게 성장한 나라가 어떻게 통일을 이루었을까요?</p>
+  </div>
+  <div class="card poe" data-id="p1">
+    <span class="badge">먼저 예상해 보세요</span>
+    <p class="q">삼국 가운데 가장 늦게 성장한 신라가 어떻게 삼국을 통일했을까?</p>
+    <button type="button" class="choice" data-v="a">군사력이 처음부터 가장 강해서</button>
+    <button type="button" class="choice" data-v="b">다른 나라와 손을 잡아서</button>
+    <button type="button" class="choice" data-v="c">고구려와 백제가 스스로 무너져서</button>
+    <div class="reveal">어느 것을 골랐든 그렇게 생각한 까닭이 있을 거예요. 그 까닭을 짝에게 한 문장으로 말해 보세요. 예상이 맞았는지는 2단계에서 연표를 읽으며 직접 확인해요.</div>
+  </div>
+  <div class="note myth"><b class="lbl">자주 하는 생각</b>「고구려가 멸망한 668년에 삼국 통일이 끝났다.」 → 실제로는 그 뒤에 신라가 당과 전쟁을 벌였고, 676년에 당의 군대를 몰아낸 때를 삼국 통일로 봐요.</div>
+  <div class="note class"><b class="lbl">🧑‍🏫 교실에서</b>발문: 「세 가지 가운데 하나를 고르고 까닭을 말해 볼까요?」 예상 답변: 「이긴 나라니까 군사력이 가장 셌을 것이다」, 「혼자서는 두 나라를 이기기 어려우니 다른 나라와 손잡았을 것이다」, 「두 나라가 먼저 약해졌을 것이다」. 되물을 말: 「손을 잡았다면 어느 나라와 잡았을까요? 그 사이는 끝까지 좋았을까요?」 정답은 말하지 않고 2단계로 넘어갑니다.</div>
+  <div class="next"><button type="button" class="btn" data-go="t2">연표와 사료 읽기로 →</button></div>
+</section>
+
+<!-- ══ 2 연표와 사료 읽기 ══════════════════════════════════════════
+     할 일: 간격이 햇수에 비례하는 연표를 읽고, 연도 단추로 네 나라의 관계를 살펴본 뒤 기록표에 적는다. 사료는 받은 자료에 없어 싣지 않았다. -->
+<section class="panel" id="t2" role="tabpanel">
+  <div class="stepline"><span class="sbadge">2단계</span></div>
+  <h2>연표로 읽는 삼국 통일</h2>
+  <div class="card">
+    <span class="badge">할 일</span>
+    <ol class="plain">
+      <li>연표에서 다섯 연도와 그해에 일어난 일을 찾아요. 눈금 사이의 간격도 견주어 봐요.</li>
+      <li>연도 단추를 차례로 눌러, 네 나라의 관계가 어떻게 바뀌는지 살펴봐요.</li>
+      <li>알아낸 것을 아래 기록표에 적어요.</li>
+    </ol>
+  </div>
+
+  <div class="lab" id="lab">
+    <figure class="fig">
+      <span class="badge">연표</span>
+      <!-- 세로 연표: 1년 = 9칸. 648→30, 660→138, 668→210, 675→273, 676→282 (간격 108·72·63·9 = 12년·8년·7년·1년) -->
+      <svg id="tl" viewBox="24 4 272 314" role="img" aria-labelledby="tlT tlD">
+        <title id="tlT">648년부터 676년까지의 연표</title>
+        <desc id="tlD">눈금 간격이 햇수에 비례하는 세로 연표. 648년 나당 동맹, 12년 뒤 660년 백제 멸망, 8년 뒤 668년 고구려 멸망, 7년 뒤 675년 매소성 전투, 1년 뒤 676년 기벌포 전투와 삼국 통일.</desc>
+        <line class="ax" x1="96" y1="14" x2="96" y2="298"/>
+        <g class="gap"><text x="76" y="89">12년</text><text x="76" y="179">8년</text><text x="76" y="242">7년</text><text x="76" y="282">1년</text></g>
+        <g class="yr" data-y="648"><circle cx="96" cy="30" r="3.5"/><text class="num" x="76" y="38">648</text><text class="ev" x="114" y="35">나당 동맹</text></g>
+        <g class="yr" data-y="660"><circle cx="96" cy="138" r="3.5"/><text class="num" x="76" y="146">660</text><text class="ev" x="114" y="143">백제 멸망</text></g>
+        <g class="yr" data-y="668"><circle cx="96" cy="210" r="3.5"/><text class="num" x="76" y="218">668</text><text class="ev" x="114" y="215">고구려 멸망</text></g>
+        <g class="yr" data-y="675"><circle cx="96" cy="273" r="3.5"/><path d="M92.5 273h-4l-7-11M99.5 273h4l7-11"/><text class="num" x="76" y="266">675</text><text class="ev" x="114" y="263">매소성 전투</text></g>
+        <g class="yr" data-y="676"><circle cx="96" cy="282" r="3.5"/><path d="M92.5 282h-4l-7 11M99.5 282h4l7 11"/><text class="num" x="76" y="306">676</text><text class="ev" x="114" y="303">기벌포 전투, 삼국 통일</text></g>
+      </svg>
+      <figcaption>눈금 사이의 간격은 햇수에 비례해요.</figcaption>
+    </figure>
+    <div class="lab-rel">
+      <span class="badge">네 나라의 관계 · 연도를 눌러요</span>
+      <div class="lab-years" role="group" aria-label="연도 고르기">
+        <button type="button" data-y="648" aria-pressed="true">648년</button>
+        <button type="button" data-y="660" aria-pressed="false">660년</button>
+        <button type="button" data-y="668" aria-pressed="false">668년</button>
+        <button type="button" data-y="675" aria-pressed="false">675년</button>
+        <button type="button" data-y="676" aria-pressed="false">676년</button>
+      </div>
+      <!-- 이름 상자와 선으로만 그린 도식(지도 아님). 두 줄 선 = 동맹, 화살표 = 공격·전쟁, 점선 상자 = 멸망한 나라의 빈자리 -->
+      <svg id="rel" viewBox="0 0 320 236" role="img" aria-labelledby="relT">
+        <title id="relT">신라, 당, 백제, 고구려의 관계를 이름 상자와 선으로 나타낸 도식</title>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="currentColor"/></marker></defs>
+        <g id="gBaekje" class="gh off"><rect x="12" y="176" width="92" height="46"/><text x="58" y="204">백제 멸망</text></g>
+        <g id="gGoguryeo" class="gh off"><rect x="216" y="176" width="92" height="46"/><text x="262" y="204">고구려 멸망</text></g>
+        <g id="nSilla" class="nd"><rect x="12" y="40" width="92" height="46"/><text x="58" y="70">신라</text></g>
+        <g id="nTang" class="nd"><rect x="216" y="40" width="92" height="46"/><text x="262" y="70">당</text></g>
+        <g id="nBaekje" class="nd"><rect x="12" y="176" width="92" height="46"/><text x="58" y="206">백제</text></g>
+        <g id="nGoguryeo" class="nd"><rect x="216" y="176" width="92" height="46"/><text x="262" y="206">고구려</text></g>
+        <g id="uni" class="off"><rect x="7" y="35" width="102" height="56"/><text x="58" y="25">삼국 통일</text></g>
+        <g id="lAlly"><line x1="104" y1="60" x2="216" y2="60"/><line x1="104" y1="66" x2="216" y2="66"/></g>
+        <g id="lWar" class="off"><line x1="113" y1="63" x2="207" y2="63" marker-start="url(#ah)" marker-end="url(#ah)"/></g>
+        <text id="tTop" class="ally" x="160" y="50">동맹</text>
+        <text id="tSub" x="160" y="88"></text>
+        <g id="aBaekje" class="atk off"><line x1="58" y1="90" x2="58" y2="168" marker-end="url(#ah)"/><line x1="230" y1="90" x2="112" y2="172" marker-end="url(#ah)"/><text x="112" y="128">공격</text></g>
+        <g id="aGoguryeo" class="atk off"><line x1="262" y1="90" x2="262" y2="168" marker-end="url(#ah)"/><line x1="90" y1="90" x2="208" y2="172" marker-end="url(#ah)"/><text x="208" y="128">공격</text></g>
+      </svg>
+      <p class="lab-cap" id="relCap" aria-live="polite">648년, 신라가 당과 동맹을 맺었어요(나당 동맹). 두 나라가 서로 돕기로 약속한 거예요.</p>
+    </div>
+  </div>
+
+  <h3>기록표</h3>
+  <div class="obs-wrap"><table class="obs" data-id="o1" data-rows="5" data-min="5">
+    <thead><tr><th>연도</th><th>사건</th><th>누가 누구와 싸웠나·손잡았나</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="obs-tools"><button type="button" class="btn sm ghost" data-obs-add="o1">줄 추가</button><button type="button" class="btn sm ghost" data-obs-copy="o1">표 복사</button></div>
+  <div class="card">
+    <span class="badge">내 생각</span>
+    <p>기록표의 첫 줄과 마지막 줄을 견주어 보세요. 신라와 당의 사이는 어떻게 달라졌나요? 1단계에서 한 예상과 같았는지도 써 보세요.</p>
+    <textarea class="reflect" data-id="r1" data-min="10" placeholder="한두 문장으로 써 보세요"></textarea>
+  </div>
+  <div class="note class"><b class="lbl">🧑‍🏫 교실에서</b>짝과 함께 한 사람은 단추를 누르고 한 사람은 기록표를 적게 합니다. 발문: 「눈금 사이가 가장 넓은 곳과 가장 좁은 곳은 어디일까요?」 예상 답변: 「648년과 660년 사이가 12년으로 가장 넓고, 675년과 676년 사이가 1년으로 가장 좁다.」 발문: 「668년 도식과 675년 도식에서 달라진 것은 무엇일까요?」 예상 답변: 「신라와 당 사이의 동맹 선이 전쟁 화살표로 바뀌었다.」 막히는 학생에게는 648년과 676년 단추만 번갈아 눌러 보게 합니다.</div>
+  <div class="next"><button type="button" class="btn" data-go="t3">개념 잡기로 →</button></div>
+</section>
+
+<!-- ══ 3 개념 잡기 ═══════════════════════════════════════════════
+     할 일: 통일 과정을 빈칸 여섯 개로 꺼내 보게 한다. 개념색 c1 나당 동맹 · c2 나당 연합군 · c3 나당 전쟁 · c4 삼국 통일 -->
+<section class="panel" id="t3" role="tabpanel">
+  <div class="stepline"><span class="sbadge">3단계</span></div>
+  <h2>삼국 통일의 과정</h2>
+  <div class="card cloze-set" data-id="z1">
+    <span class="badge">빈칸을 눌러 확인해요 · 먼저 머릿속으로 답하고 눌러요</span>
+    <p class="cloze-line">648년, 신라는 <span class="nb"><button type="button" class="cloze" data-ans="당" data-c="c1" data-no="1">　</button>과</span> <b class="t1">동맹</b>을 맺었다.</p>
+    <p class="cloze-line">660년, <b class="t2">나당 연합군</b>의 공격으로 <span class="nb"><button type="button" class="cloze" data-ans="백제" data-c="c2" data-no="2">　</button>가</span> 멸망하였다.</p>
+    <p class="cloze-line">668년, <b class="t2">나당 연합군</b>의 공격으로 <span class="nb"><button type="button" class="cloze" data-ans="고구려" data-c="c2" data-no="3">　</button>가</span> 멸망하였다.</p>
+    <p class="cloze-line">고구려가 멸망한 뒤 당이 한반도 전체를 지배하려 하자, 신라는 당과 전쟁을 벌였다(<b class="t3">나당 전쟁</b>).</p>
+    <p class="cloze-line">신라는 <button type="button" class="cloze" data-ans="매소성" data-c="c3" data-no="4">　</button> 전투와 기벌포 전투에서 당의 군대를 물리쳤다.</p>
+    <p class="cloze-line"><span class="nb"><button type="button" class="cloze" data-ans="676" data-c="c4" data-no="5">　</button>년,</span> 신라는 당의 군대를 몰아내고 <b class="t4">삼국 통일</b>을 이루었다.</p>
+    <p class="cloze-line">통일 뒤 신라의 영토는 <span class="nb"><button type="button" class="cloze" data-ans="대동강" data-c="c4" data-no="6">　</button>에서</span> 원산만에 이르는 선의 남쪽이었다.</p>
+    <p class="cloze-done">✓ 빈칸 여섯 개를 다 채웠어요</p>
+  </div>
+  <div class="terms">
+    <div class="term" style="--c:var(--c1)"><b>나당 동맹</b>신라와 당이 맺은 동맹. 동맹은 서로 돕기로 한 약속이다.</div>
+    <div class="term" style="--c:var(--c2)"><b>나당 연합군</b>신라와 당의 군대가 힘을 합친 것. 백제와 고구려를 차례로 멸망시켰다.</div>
+    <div class="term" style="--c:var(--c3)"><b>나당 전쟁</b>고구려가 멸망한 뒤 당이 한반도 전체를 지배하려 하자 신라가 당과 벌인 전쟁.</div>
+    <div class="term" style="--c:var(--c4)"><b>삼국 통일</b>신라가 당의 군대를 몰아내고 이룬 통일. 고구려가 멸망한 때가 아니라 이때를 통일로 본다.</div>
+  </div>
+  <h3>삼국 통일까지의 흐름</h3>
+  <figure class="fig">
+    <svg class="flow" viewBox="0 0 340 420" role="img" aria-labelledby="flT flD">
+      <title id="flT">삼국 통일까지의 흐름</title>
+      <desc id="flD">나당 동맹, 나당 연합군의 공격, 나당 전쟁, 삼국 통일이 차례로 이어지는 흐름도. 나당 연합군의 공격과 나당 전쟁 사이에는 당이 한반도 전체를 지배하려 했다는 까닭이 적혀 있다.</desc>
+      <defs><marker id="fh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1L9 5L0 9z" fill="currentColor"/></marker></defs>
+      <g style="--k:var(--c1)"><rect x="8.5" y="6.5" width="323" height="58"/><text class="ttl" x="24" y="30">나당 동맹</text><text class="yr" x="24" y="52">648년</text><text x="78" y="52">신라가 당과 동맹을 맺음</text></g>
+      <line x1="40" y1="66" x2="40" y2="86" marker-end="url(#fh)"/>
+      <g style="--k:var(--c2)"><rect x="8.5" y="88.5" width="323" height="80"/><text class="ttl" x="24" y="112">나당 연합군의 공격</text><text class="yr" x="24" y="134">660년</text><text x="78" y="134">백제 멸망</text><text class="yr" x="24" y="155">668년</text><text x="78" y="155">고구려 멸망</text></g>
+      <line x1="40" y1="170" x2="40" y2="206" marker-end="url(#fh)"/><text x="56" y="193">당이 한반도 전체를 지배하려 함</text>
+      <g style="--k:var(--c3)"><rect x="8.5" y="208.5" width="323" height="101"/><text class="ttl" x="24" y="232">나당 전쟁</text><text class="yr" x="24" y="254">675년</text><text x="78" y="254">매소성 전투</text><text class="yr" x="24" y="275">676년</text><text x="78" y="275">기벌포 전투</text><text x="24" y="296">두 전투에서 신라가 당의 군대를 물리침</text></g>
+      <line x1="40" y1="311" x2="40" y2="331" marker-end="url(#fh)"/>
+      <g style="--k:var(--c4)"><rect x="8.5" y="333.5" width="323" height="80"/><text class="ttl" x="24" y="357">삼국 통일</text><text class="yr" x="24" y="379">676년</text><text x="78" y="379">신라가 당의 군대를 몰아냄</text><text class="yr" x="24" y="400">영토</text><text x="78" y="400">대동강에서 원산만에 이르는 선의 남쪽</text></g>
+    </svg>
+    <figcaption>화살표 옆의 글은 다음 일이 일어난 까닭이에요.</figcaption>
+  </figure>
+  <div class="note class"><b class="lbl">🧑‍🏫 교실에서</b>빈칸은 위에서부터 연도 순서대로 읽고 소리 내어 답한 뒤에 누르게 합니다. 발문: 「고구려가 멸망한 668년을 삼국 통일을 이룬 때로 보지 않는 까닭은 무엇일까요?」 예상 답변: 「그 뒤에 신라가 당과 전쟁을 벌였고, 당의 군대를 몰아낸 676년을 통일로 보기 때문이다.」 칠판에는 648 동맹, 660 백제 멸망, 668 고구려 멸망, 675 매소성 전투, 676 기벌포 전투와 삼국 통일을 한 줄로 적어 둡니다.</div>
+  <div class="next"><button type="button" class="btn" data-go="t4">까닭과 결과로 →</button></div>
+</section>
+
+<!-- ══ 4 까닭과 결과 ═════════════════════════════════════════════
+     할 일: 나당 전쟁의 까닭을 내 말로 쓰고, 삼국 통일의 의의와 한계를 비교표로 본다. -->
+<section class="panel" id="t4" role="tabpanel">
+  <div class="stepline"><span class="sbadge">4단계</span></div>
+  <h2>나당 전쟁의 까닭과 삼국 통일의 결과</h2>
+  <div class="card">
+    <span class="badge">까닭을 내 말로 써 봐요</span>
+    <p>당과 손잡았던 신라가 왜 당과 싸우게 되었을까요? 3단계에서 정리한 내용을 떠올려, 까닭과 결과가 이어지도록 내 말로 써 보세요.</p>
+    <textarea class="reflect" data-id="r2" data-min="15" placeholder="당이 …하려 하자, 신라는 …"></textarea>
+  </div>
+  <h3>삼국 통일의 의의와 한계</h3>
+  <div class="obs-wrap"><table class="cmp">
+    <thead><tr><th>견줄 점</th><th>의의</th><th>한계</th></tr></thead>
+    <tbody>
+      <tr><td>당과의 관계</td><td>당의 세력을 몰아내 자주성을 지켰다.</td><td>외세인 당을 끌어들였다.</td></tr>
+      <tr><td>통일 뒤의 모습</td><td>삼국의 문화가 하나로 어우러지는 바탕이 되었다.</td><td>영토가 대동강에서 원산만에 이르는 선의 남쪽에 그쳤다.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b class="lbl">낱말 풀이</b>자주성은 다른 나라에 기대거나 끌려가지 않고 스스로 해 나가는 성질이에요. 외세는 나라 밖의 세력이고, 여기서는 당을 가리켜요.</div>
+  <div class="card">
+    <span class="badge">결과를 한 문장으로 이어 써요</span>
+    <p>표에서 의의와 한계를 한 가지씩 골라 「…했지만, …했다」로 이어 써 보세요.</p>
+    <textarea class="reflect" data-id="r4" data-min="15" placeholder="신라의 삼국 통일은 …했지만, …했다."></textarea>
+  </div>
+  <div class="note class"><b class="lbl">🧑‍🏫 교실에서</b>발문: 「동맹을 맺었던 두 나라가 왜 싸우게 되었을까요?」 예상 답변: 「고구려가 멸망한 뒤 당이 한반도 전체를 지배하려 했기 때문이다.」 되물을 말: 「표에서 '당'이 들어간 칸을 찾아볼까요? 같은 당인데 왜 한쪽은 의의이고 한쪽은 한계일까요?」 예상 답변: 「당을 끌어들인 것은 한계이고, 당의 세력을 몰아낸 것은 의의이다.」</div>
+  <div class="next"><button type="button" class="btn" data-go="t5">확인하기로 →</button></div>
+</section>
+
+<!-- ══ 5 확인하기 ════════════════════════════════════════════════
+     할 일: 오늘 목표를 확인하는 문제 4개와 한 줄 정리. 정답 번호 3 · 1 · 4 · 2 -->
+<section class="panel" id="t5" role="tabpanel">
+  <div class="stepline"><span class="sbadge">5단계</span></div>
+  <h2>오늘 배운 것을 확인해요</h2>
+  <div class="card quiz" data-id="q1" data-ans="3">
+    <p class="q">1. 다음 일을 일어난 순서대로 늘어놓은 것은?</p>
+    <p><span class="nb">(가) 고구려 멸망</span>　<span class="nb">(나) 나당 동맹</span>　<span class="nb">(다) 백제 멸망</span>　<span class="nb">(라) 기벌포 전투</span></p>
+    <button type="button" class="opt">(나) → (가) → (다) → (라)</button>
+    <button type="button" class="opt">(다) → (나) → (가) → (라)</button>
+    <button type="button" class="opt">(나) → (다) → (가) → (라)</button>
+    <button type="button" class="opt">(나) → (다) → (라) → (가)</button>
+    <div class="fb" aria-live="polite"></div>
+    <div class="explain">나당 동맹(648년)이 가장 먼저이고, 백제(660년)와 고구려(668년)가 차례로 멸망한 뒤에 기벌포 전투(676년)가 일어났다. ①은 백제와 고구려의 순서를 바꾸어 놓았다. 먼저 멸망한 나라는 백제다.</div>
+  </div>
+  <div class="card quiz" data-id="q2" data-ans="1">
+    <p class="q">2. 신라가 삼국 통일을 이루었다고 보는 때는?</p>
+    <button type="button" class="opt">당의 군대를 몰아낸 676년</button>
+    <button type="button" class="opt">고구려가 멸망한 668년</button>
+    <button type="button" class="opt">백제가 멸망한 660년</button>
+    <button type="button" class="opt">당과 동맹을 맺은 648년</button>
+    <div class="fb" aria-live="polite"></div>
+    <div class="explain">신라는 676년에 당의 군대를 몰아내고 삼국 통일을 이루었다. ②의 668년은 고구려가 멸망한 해다. 그 뒤에 신라가 당과 전쟁을 벌였으므로 668년을 통일을 이룬 때로 보지 않는다.</div>
+  </div>
+  <div class="card quiz" data-id="q3" data-ans="4">
+    <p class="q">3. 당과 동맹을 맺었던 신라가 당과 전쟁을 벌인 까닭은?</p>
+    <button type="button" class="opt">백제가 멸망한 뒤 당이 고구려와 손을 잡아서</button>
+    <button type="button" class="opt">고구려가 멸망한 뒤 신라가 당까지 지배하려 해서</button>
+    <button type="button" class="opt">나당 연합군이 고구려를 멸망시키지 못해서</button>
+    <button type="button" class="opt">고구려가 멸망한 뒤 당이 한반도 전체를 지배하려 해서</button>
+    <div class="fb" aria-live="polite"></div>
+    <div class="explain">고구려가 멸망한 뒤 당이 한반도 전체를 지배하려 하자 신라는 당과 전쟁을 벌였다. ②는 지배하려 한 쪽을 거꾸로 적었다. 한반도 전체를 지배하려 한 나라는 당이다.</div>
+  </div>
+  <div class="card quiz" data-id="q4" data-ans="2">
+    <p class="q">4. 신라의 삼국 통일이 지닌 한계로 알맞은 것은?</p>
+    <button type="button" class="opt">삼국의 문화가 하나로 어우러지는 바탕이 되었다.</button>
+    <button type="button" class="opt">외세인 당을 끌어들였다.</button>
+    <button type="button" class="opt">당의 세력을 몰아내 자주성을 지켰다.</button>
+    <button type="button" class="opt">영토가 대동강에서 원산만에 이르는 선의 북쪽까지 넓어졌다.</button>
+    <div class="fb" aria-live="polite"></div>
+    <div class="explain">외세인 당을 끌어들인 점은 삼국 통일의 한계다. ③도 당과 관련된 내용이지만, 당의 세력을 몰아내 자주성을 지킨 것은 한계가 아니라 의의다. ④는 사실과 다르다. 통일 뒤 신라의 영토는 그 선의 남쪽에 그쳤다.</div>
+  </div>
+  <div class="card">
+    <span class="badge">오늘의 한 줄</span>
+    <p>오늘 배운 것 가운데 가장 중요하다고 생각하는 것을 한 문장으로 써요.</p>
+    <textarea class="reflect" data-id="r3" data-min="8" placeholder="나의 한 줄 정리"></textarea>
+  </div>
+  <div class="note class"><b class="lbl">🧑‍🏫 교실에서</b>2번에서 ②를 고른 학생이 많으면 1단계의 「자주 하는 생각」과 3단계의 5번 빈칸을 다시 보게 합니다. 발문: 「668년과 676년 사이에 무슨 일이 있었을까요?」 예상 답변: 「신라가 당과 전쟁을 벌였고, 매소성 전투와 기벌포 전투에서 당의 군대를 물리쳤다.」</div>
+</section>
+
+</main>
+
+<footer id="app-credit">조승재 · 최종 업데이트 2026-12-22</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.LESSON={save:'lesson_ex_history_unification_v1'}; /* 페이지마다 다르게. 같은 사이트의 다른 페이지와 겹치면 기록이 섞인다 */</script>
+<script src="lesson.js"></script>
+<script>
+/* 2단계 관계 도식: 연도 단추를 누르면 받은 자료의 사실대로 상자·선·글이 바뀐다 */
+(function(){
+  var lab=document.getElementById('lab'); if(!lab) return;
+  var D={
+    648:{ally:1,bj:1,gg:1,atk:'',uni:0,top:'동맹',sub:'',cap:'648년, 신라가 당과 동맹을 맺었어요(나당 동맹). 두 나라가 서로 돕기로 약속한 거예요.'},
+    660:{ally:1,bj:0,gg:1,atk:'aBaekje',uni:0,top:'동맹',sub:'나당 연합군',cap:'660년, 나당 연합군의 공격으로 백제가 멸망했어요.'},
+    668:{ally:1,bj:0,gg:0,atk:'aGoguryeo',uni:0,top:'동맹',sub:'나당 연합군',cap:'668년, 나당 연합군의 공격으로 고구려가 멸망했어요.'},
+    675:{ally:0,bj:0,gg:0,atk:'',uni:0,top:'전쟁',sub:'매소성 전투',cap:'고구려가 멸망한 뒤 신라와 당은 전쟁을 벌였어요(나당 전쟁). 675년, 매소성 전투에서 신라가 당의 군대를 물리쳤어요.'},
+    676:{ally:0,bj:0,gg:0,atk:'',uni:1,top:'전쟁',sub:'기벌포 전투',cap:'676년, 기벌포 전투에서 신라가 당의 군대를 물리쳤어요. 신라는 당의 군대를 몰아내고 삼국 통일을 이루었어요.'}
+  };
+  var el=function(id){return document.getElementById(id);};
+  var show=function(id,on){el(id).classList.toggle('off',!on);};
+  function set(y){
+    var s=D[y]; if(!s) return;
+    show('lAlly',s.ally); show('lWar',!s.ally);
+    show('nBaekje',s.bj); show('gBaekje',!s.bj);
+    show('nGoguryeo',s.gg); show('gGoguryeo',!s.gg);
+    show('aBaekje',s.atk==='aBaekje'); show('aGoguryeo',s.atk==='aGoguryeo'); show('uni',s.uni);
+    el('tTop').textContent=s.top; el('tTop').classList.toggle('ally',!!s.ally);
+    el('tSub').textContent=s.sub; el('relCap').textContent=s.cap;
+    lab.querySelectorAll('[data-y]').forEach(function(e){
+      var on=e.dataset.y===String(y);
+      if(e.tagName==='BUTTON') e.setAttribute('aria-pressed',on); else e.classList.toggle('on',on);
+    });
+  }
+  lab.querySelector('.lab-years').addEventListener('click',function(e){var b=e.target.closest('button[data-y]'); if(b) set(b.dataset.y);});
+  set(648);
+})();
+</script>
+</body>
+</html>

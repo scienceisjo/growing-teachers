@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수요·공급과 시장 가격의 결정 · 칠판 강의</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* 햇살 게시판: 크림 바탕 + 장면마다 파스텔 면, 3px 차콜 외곽선 + 하드 그림자, 제목 Jua · 본문 Gowun Dodum */
+:root{--cream:#fff8e7;--ch:#2b2b2b;--peach:#ffd9c2;--mint:#d4f0dc;--sky:#d6e9ff;--lemon:#fff0a6;--dz:#ffc93c}
+*{box-sizing:border-box}
+.ls-deck{font-family:'Gowun Dodum',sans-serif;color:var(--ch);word-break:keep-all;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+
+/* 글자 크기는 이 다섯 가지만 쓴다 */
+.tag{font-size:28px} .title{font-size:64px;line-height:1.2} .sent{font-size:38px;line-height:1.75} .note{font-size:28px;line-height:1.5} .label{font-size:26px}
+
+.jua,.tag,.title,.label,.pbtn{font-family:'Jua',sans-serif;font-weight:400}
+.s1{background:var(--lemon)} .s2{background:var(--sky)} .s3{background:var(--cream)}
+.full{position:absolute;left:0;top:0;pointer-events:none}
+.tagp{position:absolute;left:120px;top:48px;background:#fff;border:3px solid var(--ch);border-radius:100px;padding:3px 24px;line-height:1.5;box-shadow:3px 3px 0 var(--ch);white-space:nowrap}
+.ttl{position:absolute;left:120px;top:112px;margin:0;white-space:nowrap}
+.card{position:absolute;background:#fff;border:3px solid var(--ch);border-radius:24px;box-shadow:5px 5px 0 var(--ch)}
+
+/* 단계에 맞춰 나타나는 것 */
+.st{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.st.ls-on{opacity:1;visibility:visible;transition:opacity .4s}
+
+/* 빈칸: 밑줄 + 원 안 번호. 정답은 그 단계에서 열린다 */
+.ln{margin:0}
+.bl{display:inline-block;position:relative;min-width:170px;margin:0 6px 0 30px;padding:0 14px 0 30px;border-bottom:4px solid var(--ch);text-align:center;line-height:1.1;white-space:nowrap}
+.bl.wide{min-width:232px}
+.bl .no{position:absolute;left:-20px;top:-17px;width:42px;height:42px;border-radius:50%;background:var(--dz);border:3px solid var(--ch);font-family:'Jua',sans-serif;font-style:normal;line-height:36px;text-align:center}
+.bl .ans{display:inline-block;font-family:'Jua',sans-serif;padding:0 4px;box-shadow:inset 0 -15px 0 var(--dz);visibility:hidden;opacity:0;transform:scale(.6);transition:opacity .35s,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+.bl.ls-on .ans{visibility:visible;opacity:1;transform:scale(1);transition:opacity .35s,transform .4s cubic-bezier(.2,.8,.2,1)}
+
+/* 장면 1: 표지 */
+.s1 .tagp{top:150px} .s1 .ttl{top:222px}
+.qp{position:absolute;left:120px;background:#fff;border:3px solid var(--ch);border-radius:24px;box-shadow:5px 5px 0 var(--ch);padding:4px 34px;white-space:nowrap}
+.road{left:120px;top:764px;width:746px;padding:22px 34px 24px}
+.road .bul{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--dz);border:3px solid var(--ch);margin-right:14px;vertical-align:1px}
+.ptag{position:absolute;left:1210px;top:190px;width:320px;height:120px;background:#fff;border:3px solid var(--ch);border-radius:24px;box-shadow:5px 5px 0 var(--ch);text-align:center;line-height:112px;white-space:nowrap}
+.ptag::after{content:attr(data-v)}
+.ptagname{position:absolute;left:1000px;top:234px;width:190px;text-align:right;white-space:nowrap}
+.plab{position:absolute;top:748px;transform:translateX(-50%);background:#fff;border:3px solid var(--ch);border-radius:100px;padding:5px 24px;box-shadow:3px 3px 0 var(--ch);white-space:nowrap}
+.fig{transform:scale(0);transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+.fig.in{transform:scale(1)}
+
+/* 장면 2: 가격 단추와 두 막대 */
+.pic2{left:120px;top:215px;width:1686px;height:602px}
+.ctrl{position:absolute;left:30px;top:22px;display:flex;align-items:center;gap:20px;padding:8px 14px}
+.ctrl .note{margin-right:10px;white-space:nowrap}
+.pbtn{color:var(--ch);background:#fff;border:3px solid var(--ch);border-radius:100px;padding:0 28px;margin:0;line-height:64px;box-shadow:5px 5px 0 var(--ch);cursor:pointer;white-space:nowrap}
+.pbtn.sel{background:var(--dz)}
+.pbtn:focus,.vbtn:focus,.vslider:focus{outline:none}
+.exnote{position:absolute;right:40px;top:50px;white-space:nowrap}
+.rn{position:absolute;left:44px;width:270px;line-height:1.25}
+.rn .label{display:block}
+.bar{position:absolute;left:330px;height:60px;border:3px solid var(--ch);border-radius:14px;box-shadow:4px 4px 0 var(--ch);transition:width .6s cubic-bezier(.3,.7,.2,1)}
+.bval{position:absolute;line-height:60px;white-space:nowrap;transition:left .6s cubic-bezier(.3,.7,.2,1)}
+.w2{left:120px;top:847px;width:1686px;height:132px;padding:29px 50px;display:flex}
+.w2 .ln{flex:1;white-space:nowrap}
+.w2 .dot{margin-right:14px;vertical-align:-1px}
+
+/* 장면 3: 가격 슬라이더와 그래프 */
+.g3{left:120px;top:215px;width:966px;height:795px}
+.vctl{position:absolute;left:20px;top:50px;width:100px;height:650px}
+.vbtn{position:absolute;left:12px;width:76px;height:60px;margin:0;padding:0;background:#fff;border:3px solid var(--ch);border-radius:100px;box-shadow:4px 4px 0 var(--ch);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#pUp{top:20px} #pDn{top:560px}
+.vslider{position:absolute;left:-174px;top:296px;width:448px;height:48px;margin:0;padding:0;transform:rotate(-90deg);-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;touch-action:none}
+.vslider::-webkit-slider-runnable-track{height:18px;background:#fff;border:3px solid var(--ch);border-radius:100px}
+.vslider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:48px;height:48px;margin-top:-18px;border-radius:50%;background:var(--dz);border:3px solid var(--ch);box-shadow:-4px 4px 0 var(--ch)}
+.vslider::-moz-range-track{height:12px;background:#fff;border:3px solid var(--ch);border-radius:100px}
+.vslider::-moz-range-thumb{width:42px;height:42px;border-radius:50%;background:var(--dz);border:3px solid var(--ch)}
+#g3lab{position:absolute;left:0;top:0;width:960px;height:789px;pointer-events:none}
+.pl{position:absolute;height:46px;line-height:40px;padding:0 16px;border:3px solid var(--ch);border-radius:100px;white-space:nowrap}
+.am{transform:translate(-50%,-50%)} .as{transform:translate(0,-50%)} .ae{transform:translate(-100%,-50%)}
+.r3{left:1120px;top:215px;width:686px;height:232px;padding:20px 32px}
+.stats{display:flex;margin-top:6px}
+.stat{flex:1}
+.stat .label{display:block;line-height:1.3}
+.stat b{display:block;font-weight:400;line-height:1.35}
+.dot{display:inline-block;width:24px;height:24px;border-radius:50%;border:3px solid var(--ch);margin-right:8px;vertical-align:-3px}
+.rdf{margin-top:8px}
+.w3{left:1120px;top:475px;width:686px;height:535px;padding:44px 32px}
+.w3 .ln{margin-bottom:16px}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ls-deck">
+
+  <!-- 장면 1: 표지 (레몬 면) -->
+  <section class="ls-slide s1">
+    <svg class="full" id="cvSvg" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+      <!-- 손그림 장식(해, 구름, 데이지), 윗접시저울: 받침, 기둥, 접시 두 개(#cvPanL 사려는 쪽, #cvPanR 팔려는 쪽), 저울대(#cvBeam) -->
+      <g transform="translate(1752 140)">
+      <line x1="59.2" y1="8.3" x2="69.2" y2="9.7" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="43.0" y1="41.5" x2="54.9" y2="53.0" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="10.4" y1="58.9" x2="12.1" y2="68.9" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="-26.2" y1="53.7" x2="-33.5" y2="68.6" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="-52.8" y1="28.1" x2="-61.7" y2="32.8" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="-59.2" y1="-8.3" x2="-75.6" y2="-10.6" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="-43.0" y1="-41.5" x2="-50.3" y2="-48.6" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="-10.4" y1="-58.9" x2="-13.3" y2="-75.2" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="26.2" y1="-53.7" x2="30.7" y2="-62.8" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="52.8" y1="-28.1" x2="67.4" y2="-35.8" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <circle r="46" fill="#ffc93c" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      <path transform="translate(960 150) scale(1.05)" d="M-60,24 C-94,24 -97,-14 -64,-18 C-62,-52 -14,-60 0,-34 C18,-58 62,-46 58,-14 C92,-12 92,24 60,24 Z" fill="#fff" stroke="#2b2b2b" stroke-width="2.86" stroke-linejoin="round"/>
+      <g transform="translate(58 1024) rotate(6)">
+      <ellipse cx="0" cy="-34.8" rx="13.3" ry="23.2" transform="rotate(0)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-32.4" rx="13.3" ry="21.6" transform="rotate(45)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-34.8" rx="13.3" ry="23.2" transform="rotate(90)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-32.4" rx="13.3" ry="21.6" transform="rotate(135)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-34.8" rx="13.3" ry="23.2" transform="rotate(180)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-32.4" rx="13.3" ry="21.6" transform="rotate(225)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-34.8" rx="13.3" ry="23.2" transform="rotate(270)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-32.4" rx="13.3" ry="21.6" transform="rotate(315)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <circle r="15.7" fill="#ffc93c" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      <g transform="translate(1858 1008) rotate(-14)">
+      <ellipse cx="0" cy="-30.0" rx="11.5" ry="20.0" transform="rotate(0)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-27.9" rx="11.5" ry="18.6" transform="rotate(45)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-30.0" rx="11.5" ry="20.0" transform="rotate(90)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-27.9" rx="11.5" ry="18.6" transform="rotate(135)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-30.0" rx="11.5" ry="20.0" transform="rotate(180)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-27.9" rx="11.5" ry="18.6" transform="rotate(225)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-30.0" rx="11.5" ry="20.0" transform="rotate(270)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-27.9" rx="11.5" ry="18.6" transform="rotate(315)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <circle r="13.5" fill="#ffc93c" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      <rect x="1255" y="885" width="240" height="40" rx="20" fill="#2b2b2b"/>
+      <rect x="1250" y="880" width="240" height="40" rx="20" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <rect x="1359" y="240" width="22" height="642" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <g id="cvPanL" transform="translate(1070 600)">
+      <rect x="-8" y="-44" width="16" height="44" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <g transform="translate(0 -62)">
+      <g class="fig in">
+      <path d="M-20,0 V-24 Q-20,-46 0,-46 Q20,-46 20,-24 V0 Z" fill="#ffd9c2" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-62" r="15" fill="#ffd9c2" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      </g>
+      <g transform="translate(-58 -62)">
+      <g class="fig in">
+      <path d="M-20,0 V-24 Q-20,-46 0,-46 Q20,-46 20,-24 V0 Z" fill="#ffd9c2" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-62" r="15" fill="#ffd9c2" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      </g>
+      <g transform="translate(58 -62)">
+      <g class="fig in">
+      <path d="M-20,0 V-24 Q-20,-46 0,-46 Q20,-46 20,-24 V0 Z" fill="#ffd9c2" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-62" r="15" fill="#ffd9c2" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      </g>
+      <g transform="translate(-116 -62)">
+      <g class="fig">
+      <path d="M-20,0 V-24 Q-20,-46 0,-46 Q20,-46 20,-24 V0 Z" fill="#ffd9c2" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-62" r="15" fill="#ffd9c2" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      </g>
+      <g transform="translate(116 -62)">
+      <g class="fig">
+      <path d="M-20,0 V-24 Q-20,-46 0,-46 Q20,-46 20,-24 V0 Z" fill="#ffd9c2" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-62" r="15" fill="#ffd9c2" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      </g>
+      <rect x="-170" y="-62" width="340" height="22" rx="11" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <circle r="8" fill="#2b2b2b"/>
+      </g>
+      <g id="cvPanR" transform="translate(1670 600)">
+      <rect x="-8" y="-44" width="16" height="44" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <g transform="translate(0 -62)">
+      <g class="fig in">
+      <path d="M-20,0 V-24 Q-20,-46 0,-46 Q20,-46 20,-24 V0 Z" fill="#d4f0dc" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-62" r="15" fill="#d4f0dc" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      </g>
+      <g transform="translate(-58 -62)">
+      <g class="fig in">
+      <path d="M-20,0 V-24 Q-20,-46 0,-46 Q20,-46 20,-24 V0 Z" fill="#d4f0dc" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-62" r="15" fill="#d4f0dc" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      </g>
+      <g transform="translate(58 -62)">
+      <g class="fig in">
+      <path d="M-20,0 V-24 Q-20,-46 0,-46 Q20,-46 20,-24 V0 Z" fill="#d4f0dc" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-62" r="15" fill="#d4f0dc" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      </g>
+      <g transform="translate(-116 -62)">
+      <g class="fig">
+      <path d="M-20,0 V-24 Q-20,-46 0,-46 Q20,-46 20,-24 V0 Z" fill="#d4f0dc" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-62" r="15" fill="#d4f0dc" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      </g>
+      <g transform="translate(116 -62)">
+      <g class="fig">
+      <path d="M-20,0 V-24 Q-20,-46 0,-46 Q20,-46 20,-24 V0 Z" fill="#d4f0dc" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-62" r="15" fill="#d4f0dc" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      </g>
+      <rect x="-170" y="-62" width="340" height="22" rx="11" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <circle r="8" fill="#2b2b2b"/>
+      </g>
+      <g id="cvBeam" transform="rotate(0 1370 600)">
+      <rect x="1056" y="590" width="628" height="20" rx="10" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      <circle cx="1370" cy="600" r="20" fill="#ffc93c" stroke="#2b2b2b" stroke-width="3"/>
+    </svg>
+    <div class="tag tagp">중3 사회 · 시장 가격</div>
+    <h1 class="title ttl">붕어빵 가격은<br>누가 정할까?</h1>
+    <div class="sent jua qp st" data-step="1" style="top:436px">500원으로 내리면?</div>
+    <div class="sent jua qp st" data-step="2" style="top:536px">2,500원으로 올리면?</div>
+    <div class="sent jua qp st" data-step="3" style="top:636px">가격표는 어디에서 멈출까?</div>
+    <div class="card road st" data-step="4">
+      <div class="note jua">오늘 알아볼 것</div>
+      <div class="note"><i class="bul"></i>가격에 따라 달라지는 사려는 양과 팔려는 양</div>
+      <div class="note"><i class="bul"></i>시장에서 가격이 정해지는 곳</div>
+    </div>
+    <div class="label ptagname">가격표 (예)</div>
+    <div class="title ptag" id="cvTag" data-v="1,500원"></div>
+    <div class="label plab" style="left:1070px">사려는 사람</div>
+    <div class="label plab" style="left:1670px">팔려는 사람</div>
+  </section>
+
+  <!-- 장면 2: 수요 법칙과 공급 법칙 (하늘 면) -->
+  <section class="ls-slide s2">
+    <svg class="full" id="deco2" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+      <path transform="translate(1500 112) scale(1)" d="M-60,24 C-94,24 -97,-14 -64,-18 C-62,-52 -14,-60 0,-34 C18,-58 62,-46 58,-14 C92,-12 92,24 60,24 Z" fill="#fff" stroke="#2b2b2b" stroke-width="3.00" stroke-linejoin="round"/>
+      <g transform="translate(1716 116) rotate(8)">
+      <ellipse cx="0" cy="-30.0" rx="11.5" ry="20.0" transform="rotate(0)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-27.9" rx="11.5" ry="18.6" transform="rotate(45)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-30.0" rx="11.5" ry="20.0" transform="rotate(90)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-27.9" rx="11.5" ry="18.6" transform="rotate(135)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-30.0" rx="11.5" ry="20.0" transform="rotate(180)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-27.9" rx="11.5" ry="18.6" transform="rotate(225)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-30.0" rx="11.5" ry="20.0" transform="rotate(270)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-27.9" rx="11.5" ry="18.6" transform="rotate(315)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <circle r="13.5" fill="#ffc93c" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      <g transform="translate(52 1034) rotate(-8)">
+      <ellipse cx="0" cy="-31.2" rx="12.0" ry="20.8" transform="rotate(0)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-29.0" rx="12.0" ry="19.3" transform="rotate(45)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-31.2" rx="12.0" ry="20.8" transform="rotate(90)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-29.0" rx="12.0" ry="19.3" transform="rotate(135)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-31.2" rx="12.0" ry="20.8" transform="rotate(180)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-29.0" rx="12.0" ry="19.3" transform="rotate(225)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-31.2" rx="12.0" ry="20.8" transform="rotate(270)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-29.0" rx="12.0" ry="19.3" transform="rotate(315)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <circle r="14.0" fill="#ffc93c" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+    </svg>
+    <div class="tag tagp">수요 법칙 · 공급 법칙</div>
+    <h2 class="title ttl">가격이 오르면 수요량과 공급량은?</h2>
+
+    <div class="card pic2">
+      <div class="ctrl" id="ctrl2" data-ls-nonav>
+        <span class="note jua">붕어빵 한 개 가격</span>
+        <button type="button" class="sent pbtn" data-p="500">500원</button>
+        <button type="button" class="sent pbtn" data-p="1000">1,000원</button>
+        <button type="button" class="sent pbtn" data-p="1500">1,500원</button>
+        <button type="button" class="sent pbtn" data-p="2000">2,000원</button>
+        <button type="button" class="sent pbtn" data-p="2500">2,500원</button>
+      </div>
+      <div class="label exnote">가격과 수량은 모두 (예)</div>
+
+      <div class="rn" style="top:225px"><span class="sent jua" style="line-height:1.25">수요량</span><span class="label">사려는 양</span></div>
+      <div class="bar" id="barD" style="top:236px;background:var(--peach);width:1000px"></div>
+      <div class="sent jua bval" id="valD" style="top:236px;left:1350px">100개</div>
+
+      <div class="rn" style="top:383px"><span class="sent jua" style="line-height:1.25">공급량</span><span class="label">팔려는 양</span></div>
+      <div class="bar" id="barS" style="top:394px;background:var(--mint);width:200px"></div>
+      <div class="sent jua bval" id="valS" style="top:394px;left:550px">20개</div>
+
+      <svg class="full" width="1680" height="596" viewBox="0 0 1680 596" aria-hidden="true">
+        <!-- 수량 축: 막대 10px = 1개 -->
+        <g id="ax2">
+          <path d="M330,492 H1545" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M330,492 v14" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" x="330" y="542" text-anchor="middle" fill="#2b2b2b">0</text>
+          <path d="M530,492 v14" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" x="530" y="542" text-anchor="middle" fill="#2b2b2b">20</text>
+          <path d="M730,492 v14" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" x="730" y="542" text-anchor="middle" fill="#2b2b2b">40</text>
+          <path d="M930,492 v14" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" x="930" y="542" text-anchor="middle" fill="#2b2b2b">60</text>
+          <path d="M1130,492 v14" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" x="1130" y="542" text-anchor="middle" fill="#2b2b2b">80</text>
+          <path d="M1330,492 v14" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" x="1330" y="542" text-anchor="middle" fill="#2b2b2b">100</text>
+          <path d="M1530,492 v14" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" x="1530" y="542" text-anchor="middle" fill="#2b2b2b">120</text>
+          <text class="label" x="304" y="542" text-anchor="end" fill="#2b2b2b">수량(개)</text>
+        </g>
+        <!-- 3단계: 수요량 막대가 지나온 길 -->
+        <g class="st" data-step="3">
+          <rect x="330" y="236" width="1000" height="60" rx="14" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-dasharray="10 9"/>
+          <path d="M1330,211 H550" fill="none" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M530,211 l24,-13 v26 z" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="1330" cy="211" r="7" fill="#2b2b2b"/>
+          <text class="label" x="1330" y="187" text-anchor="middle" fill="#2b2b2b">500원일 때 100개</text>
+          <text class="label" x="530" y="187" text-anchor="middle" fill="#2b2b2b">2,500원일 때 20개</text>
+        </g>
+        <!-- 5단계: 공급량 막대가 지나온 길 -->
+        <g class="st" data-step="5">
+          <rect x="330" y="394" width="200" height="60" rx="14" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-dasharray="10 9"/>
+          <path d="M530,369 H1310" fill="none" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M1330,369 l-24,-13 v26 z" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="530" cy="369" r="7" fill="#2b2b2b"/>
+          <text class="label" x="530" y="345" text-anchor="middle" fill="#2b2b2b">500원일 때 20개</text>
+          <text class="label" x="1330" y="345" text-anchor="middle" fill="#2b2b2b">2,500원일 때 100개</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="card w2">
+      <p class="sent ln"><i class="dot" style="background:var(--peach)"></i>가격이 오르면 수요량은 <span class="bl" data-step="4"><i class="no label">1</i><span class="ans">감소</span></span>한다.</p>
+      <p class="sent ln"><i class="dot" style="background:var(--mint)"></i>가격이 오르면 공급량은 <span class="bl" data-step="6"><i class="no label">2</i><span class="ans">증가</span></span>한다.</p>
+    </div>
+  </section>
+
+  <!-- 장면 3: 시장 가격의 결정 (크림 면) -->
+  <section class="ls-slide s3">
+    <svg class="full" id="deco3" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+      <g transform="translate(1734 116)">
+      <line x1="51.5" y1="7.2" x2="60.2" y2="8.5" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="37.4" y1="36.1" x2="47.8" y2="46.1" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="9.0" y1="51.2" x2="10.6" y2="59.9" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="-22.8" y1="46.7" x2="-29.1" y2="59.7" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="-45.9" y1="24.4" x2="-53.7" y2="28.5" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="-51.5" y1="-7.2" x2="-65.8" y2="-9.2" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="-37.4" y1="-36.1" x2="-43.7" y2="-42.2" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="-9.0" y1="-51.2" x2="-11.5" y2="-65.4" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="22.8" y1="-46.7" x2="26.7" y2="-54.6" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="45.9" y1="-24.4" x2="58.6" y2="-31.2" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <circle r="40" fill="#ffc93c" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      <g transform="translate(1560 130) rotate(10)">
+      <ellipse cx="0" cy="-25.2" rx="9.7" ry="16.8" transform="rotate(0)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-23.4" rx="9.7" ry="15.6" transform="rotate(45)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-25.2" rx="9.7" ry="16.8" transform="rotate(90)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-23.4" rx="9.7" ry="15.6" transform="rotate(135)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-25.2" rx="9.7" ry="16.8" transform="rotate(180)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-23.4" rx="9.7" ry="15.6" transform="rotate(225)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-25.2" rx="9.7" ry="16.8" transform="rotate(270)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-23.4" rx="9.7" ry="15.6" transform="rotate(315)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <circle r="11.3" fill="#ffc93c" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+      <g transform="translate(52 1034) rotate(12)">
+      <ellipse cx="0" cy="-31.2" rx="12.0" ry="20.8" transform="rotate(0)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-29.0" rx="12.0" ry="19.3" transform="rotate(45)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-31.2" rx="12.0" ry="20.8" transform="rotate(90)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-29.0" rx="12.0" ry="19.3" transform="rotate(135)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-31.2" rx="12.0" ry="20.8" transform="rotate(180)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-29.0" rx="12.0" ry="19.3" transform="rotate(225)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-31.2" rx="12.0" ry="20.8" transform="rotate(270)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <ellipse cx="0" cy="-29.0" rx="12.0" ry="19.3" transform="rotate(315)" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <circle r="14.0" fill="#ffc93c" stroke="#2b2b2b" stroke-width="3"/>
+      </g>
+    </svg>
+    <div class="tag tagp">시장 가격의 결정</div>
+    <h2 class="title ttl">시장 가격은 어디에서 정해질까?</h2>
+
+    <div class="card g3">
+      <svg class="full" width="960" height="789" viewBox="0 0 960 789" aria-hidden="true">
+        <!-- 축과 두 곡선. 가로 5.5px = 1개(0개가 x=250), 세로 0.2px = 1원(0원이 y=670). 수요량 = 120 − 0.04 × 가격, 공급량 = 0.04 × 가격 → (60개, 1,500원) = (580, 370)에서 만난다 -->
+        <g id="g3base">
+          <path d="M250,570 H910" stroke="#2b2b2b" stroke-opacity=".13" stroke-width="2"/>
+          <path d="M250,470 H910" stroke="#2b2b2b" stroke-opacity=".13" stroke-width="2"/>
+          <path d="M250,370 H910" stroke="#2b2b2b" stroke-opacity=".13" stroke-width="2"/>
+          <path d="M250,270 H910" stroke="#2b2b2b" stroke-opacity=".13" stroke-width="2"/>
+          <path d="M250,170 H910" stroke="#2b2b2b" stroke-opacity=".13" stroke-width="2"/>
+          <path d="M360,70 V670" stroke="#2b2b2b" stroke-opacity=".13" stroke-width="2"/>
+          <path d="M470,70 V670" stroke="#2b2b2b" stroke-opacity=".13" stroke-width="2"/>
+          <path d="M580,70 V670" stroke="#2b2b2b" stroke-opacity=".13" stroke-width="2"/>
+          <path d="M690,70 V670" stroke="#2b2b2b" stroke-opacity=".13" stroke-width="2"/>
+          <path d="M800,70 V670" stroke="#2b2b2b" stroke-opacity=".13" stroke-width="2"/>
+          <path d="M910,70 V670" stroke="#2b2b2b" stroke-opacity=".13" stroke-width="2"/>
+          <path d="M250,54 V670 H932" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M240,570 h10" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" id="yt500" x="232" y="579" text-anchor="end" fill="#2b2b2b">500</text>
+          <path d="M240,470 h10" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" id="yt1000" x="232" y="479" text-anchor="end" fill="#2b2b2b">1,000</text>
+          <path d="M240,370 h10" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" id="yt1500" x="232" y="379" text-anchor="end" fill="#2b2b2b">1,500</text>
+          <path d="M240,270 h10" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" id="yt2000" x="232" y="279" text-anchor="end" fill="#2b2b2b">2,000</text>
+          <path d="M240,170 h10" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" id="yt2500" x="232" y="179" text-anchor="end" fill="#2b2b2b">2,500</text>
+          <text class="label" id="xt0" x="250" y="730" text-anchor="middle" fill="#2b2b2b">0</text>
+          <path d="M360,670 v10" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" id="xt20" x="360" y="730" text-anchor="middle" fill="#2b2b2b">20</text>
+          <path d="M470,670 v10" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" id="xt40" x="470" y="730" text-anchor="middle" fill="#2b2b2b">40</text>
+          <path d="M580,670 v10" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" id="xt60" x="580" y="730" text-anchor="middle" fill="#2b2b2b">60</text>
+          <path d="M690,670 v10" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" id="xt80" x="690" y="730" text-anchor="middle" fill="#2b2b2b">80</text>
+          <path d="M800,670 v10" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" id="xt100" x="800" y="730" text-anchor="middle" fill="#2b2b2b">100</text>
+          <path d="M910,670 v10" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <text class="label" id="xt120" x="910" y="730" text-anchor="middle" fill="#2b2b2b">120</text>
+          <text class="label" x="250" y="38" text-anchor="middle" fill="#2b2b2b">가격(원)</text>
+          <text class="label" x="932" y="776" text-anchor="end" fill="#2b2b2b">수량(개)</text>
+          <path d="M855,620 L305,120" stroke="#2b2b2b" stroke-width="16" stroke-linecap="round"/>
+          <path d="M305,620 L855,120" stroke="#2b2b2b" stroke-width="16" stroke-linecap="round"/>
+          <path d="M855,620 L305,120" stroke="#ffd9c2" stroke-width="10" stroke-linecap="round"/>
+          <path d="M305,620 L855,120" stroke="#d4f0dc" stroke-width="10" stroke-linecap="round"/>
+          <text class="label" x="292" y="94" text-anchor="start" fill="#2b2b2b">수요 곡선</text>
+          <text class="label" x="868" y="94" text-anchor="end" fill="#2b2b2b">공급 곡선</text>
+        </g>
+        <!-- 6단계: 두 곡선이 만나는 곳 -->
+        <g class="st" data-step="6">
+          <circle cx="580" cy="370" r="31" fill="none" stroke="#2b2b2b" stroke-width="13"/>
+          <circle cx="580" cy="370" r="31" fill="none" stroke="#ffc93c" stroke-width="7"/>
+        </g>
+        <g id="g3dyn"></g>
+      </svg>
+      <div id="g3lab"></div>
+      <div class="vctl" id="ctrl3" data-ls-nonav>
+        <button type="button" class="vbtn" id="pUp" aria-label="가격 100원 올리기"><svg width="30" height="26" viewBox="0 0 30 26"><path d="M15 4 L26 22 H4 Z" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/></svg></button>
+        <input type="range" class="vslider" id="pSl" min="500" max="2500" step="100" value="1000" aria-label="가격">
+        <button type="button" class="vbtn" id="pDn" aria-label="가격 100원 내리기"><svg width="30" height="26" viewBox="0 0 30 26"><path d="M15 22 L26 4 H4 Z" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+
+    <div class="card r3">
+      <div class="note jua">붕어빵 시장 (예)</div>
+      <div class="stats">
+        <div class="stat"><span class="label">가격</span><b class="sent jua" id="rP">1,000원</b></div>
+        <div class="stat"><span class="label"><i class="dot" style="background:var(--peach)"></i>수요량</span><b class="sent jua" id="rD">80개</b></div>
+        <div class="stat"><span class="label"><i class="dot" style="background:var(--mint)"></i>공급량</span><b class="sent jua" id="rS">40개</b></div>
+      </div>
+      <div class="note rdf">두 수량의 차이: <span class="jua" id="rDf">80개 − 40개 = 40개</span></div>
+    </div>
+
+    <div class="card w3">
+      <p class="sent ln">수요량이 공급량보다 많은 상태를 <span class="bl wide" data-step="2"><i class="no label">3</i><span class="ans">초과 수요</span></span>라고 한다.</p>
+      <p class="sent ln st" data-step="3">초과 수요가 생기면 가격은 <span class="bl" data-step="5"><i class="no label">4</i><span class="ans">상승</span></span>한다.</p>
+      <p class="sent ln st" data-step="3">수요량과 공급량이 같아지는 가격을 <span class="bl wide" data-step="7"><i class="no label">5</i><span class="ans">균형 가격</span></span>이라고 한다.</p>
+    </div>
+  </section>
+
+</div>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}.ls-deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden}.ls-slide{position:absolute;inset:0;display:none}.ls-slide.ls-cur{display:block}.ls-slot:not(.ls-filled){visibility:hidden}</style>
+<script>/* 작은 엔진: 아래 큰 엔진을 불러오지 못해도 넘어가게 한다 */
+(function(){var d=document.querySelector('.ls-deck'),i=0,s=0,H=window.__lsHooks=[];
+function S(){return [].slice.call(d.querySelectorAll('.ls-slide'))}
+function M(e){var m=0;[].forEach.call(e.querySelectorAll('[data-step]'),function(x){m=Math.max(m,+x.getAttribute('data-step')||0)});return m}
+function F(){if(!LiveSlide.full)d.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}
+function R(){var a=S();a.forEach(function(c,n){c.classList.toggle('ls-cur',n===i)});[].forEach.call(a[i].querySelectorAll('[data-step]'),function(x){x.classList.toggle('ls-on',(+x.getAttribute('data-step')||0)<=s)});H.forEach(function(f){try{f(i,s,a[i])}catch(e){}})}
+function G(n){if(LiveSlide.full)return;var a=S();if(n>0){if(s<M(a[i]))s++;else if(i<a.length-1){i++;s=0}}else if(s>0)s--;else if(i>0){i--;s=M(a[i])}R()}
+window.LiveSlide={onStep:function(f){H.push(f);R()},get count(){return S().length},get index(){return i},get step(){return s}};
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();G(1)}else if(e.key==='ArrowLeft'){e.preventDefault();G(-1)}});
+addEventListener('click',function(e){if(!e.target.closest('button,a,input,select,textarea,label'))G(1)});addEventListener('resize',F);F();R()})();
+</script>
+<script src="https://scienceisjo.github.io/growing-teachers/live-engine/live-engine.js" data-ls-engine></script>
+<script>
+/* 움직이는 그림과 조작 칸. 고정된 그림(저울, 축, 두 곡선, 장식)은 위 SVG에 직접 그려 두었다.
+   모습은 장면 번호(i)와 단계(s)만 보고 정한다. 다시 실행해도 같은 모습이 된다. */
+(function(){
+'use strict';
+var CH = '#2b2b2b', PEACH = '#ffd9c2', MINT = '#d4f0dc', DZ = '#ffc93c';   /* 수요 = 복숭아, 공급 = 민트, 강조 = 데이지 */
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+/* 쓰는 값(모두 예): 수요량 = 120 − 0.04 × 가격, 공급량 = 0.04 × 가격. 1,500원에서 60개로 같다 */
+function QD(p){ return 120 - 0.04 * p; }
+function QS(p){ return 0.04 * p; }
+
+/* ---------- 장면 1: 가격표와 저울 ---------- */
+var CX = 1370, CY = 600, ARM = 300;
+var cv = { p: 1500, mode: 0, raf: 0, last: 0 };
+function setFigs(id, n){ var f = $(id).querySelectorAll('.fig'); for (var k = 0; k < f.length; k++) f[k].classList.toggle('in', k < n); }
+function coverDraw(){
+  /* 가격이 낮으면 사려는 쪽이, 높으면 팔려는 쪽이 무거워진다 */
+  var p = cv.p, qd = QD(p), qs = QS(p), th = (qs - qd) / 80 * 9, r = th * Math.PI / 180;
+  var dx = ARM * Math.cos(r), dy = ARM * Math.sin(r);
+  $('#cvBeam').setAttribute('transform', 'rotate(' + th.toFixed(2) + ' ' + CX + ' ' + CY + ')');
+  $('#cvPanL').setAttribute('transform', 'translate(' + (CX - dx).toFixed(1) + ' ' + (CY - dy).toFixed(1) + ')');
+  $('#cvPanR').setAttribute('transform', 'translate(' + (CX + dx).toFixed(1) + ' ' + (CY + dy).toFixed(1) + ')');
+  setFigs('#cvPanL', clamp(Math.round(qd / 20), 1, 5));
+  setFigs('#cvPanR', clamp(Math.round(qs / 20), 1, 5));
+  var tag = $('#cvTag'), v = cv.mode >= 3 ? '?원' : fmt(Math.round(p / 100) * 100) + '원';
+  if (tag.getAttribute('data-v') !== v) tag.setAttribute('data-v', v);
+  tag.style.transform = 'translateY(' + (-(p - 1500) / 1000 * 40).toFixed(1) + 'px)';
+}
+function coverTarget(t){
+  if (cv.mode === 0) return 1500 + 1000 * Math.sin(t * 2 * Math.PI / 9);   /* 저절로 오르내린다 */
+  if (cv.mode === 1) return 500;
+  if (cv.mode === 2) return 2500;
+  return 1500 + 150 * Math.sin(t * 2 * Math.PI / 4.5);                      /* 가운데 근처에서 흔들린다 */
+}
+function coverFrame(now){
+  cv.raf = requestAnimationFrame(coverFrame);
+  var t = now / 1000, dt = clamp(t - cv.last, 0, 0.05); cv.last = t;
+  cv.p += (coverTarget(t) - cv.p) * (1 - Math.exp(-dt / 0.3));
+  coverDraw();
+}
+function coverStep(s){
+  cv.mode = s >= 3 ? 3 : s;
+  if (still){ cv.p = [1500, 500, 2500, 1500][cv.mode]; coverDraw(); return; }
+  if (!cv.raf){ cv.last = performance.now() / 1000; cv.raf = requestAnimationFrame(coverFrame); }
+}
+function coverStop(){ if (cv.raf){ cancelAnimationFrame(cv.raf); cv.raf = 0; } }
+
+/* ---------- 장면 2: 가격 단추 → 수요량 막대, 공급량 막대 ---------- */
+var B = { p: 500 };
+function barsRender(){
+  var qd = Math.round(QD(B.p)), qs = Math.round(QS(B.p));
+  $('#barD').style.width = (qd * 10) + 'px';
+  $('#barS').style.width = (qs * 10) + 'px';
+  $('#valD').style.left = (330 + qd * 10 + 20) + 'px';
+  $('#valS').style.left = (330 + qs * 10 + 20) + 'px';
+  $('#valD').textContent = qd + '개';
+  $('#valS').textContent = qs + '개';
+  $$('.pbtn').forEach(function(b){
+    var on = +b.getAttribute('data-p') === B.p;
+    b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+/* ---------- 장면 3: 가격 슬라이더 → 가로선, 두 점, 차이 ---------- */
+var M = { p: 1000, raf: 0 };
+var sl = $('#pSl');
+function X(q){ return 250 + 5.5 * q; }     /* 가로축: 수량(개) */
+function Y(p){ return 670 - 0.2 * p; }     /* 세로축: 가격(원) */
+/* 이름표 너비 어림(26px Jua): 한글 24.5, 숫자 14.5, 빈칸 8 */
+function estW(t){ var w = 38; for (var k = 0; k < t.length; k++){ var c = t.charCodeAt(k); w += c >= 0xAC00 ? 24.5 : (c === 32 ? 8 : 14.5); } return w; }
+function pl(x, y, t, a, bg){ return '<div class="label jua pl a' + a + '" style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;background:' + bg + '">' + t + '</div>'; }
+function dot(x, y, r, c){ return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" fill="' + c + '" stroke="' + CH + '" stroke-width="3"/>'; }
+function drop(x, y, gap){ return '<path d="M' + x.toFixed(1) + ',' + (y + (gap || 20)).toFixed(1) + ' V670" stroke="' + CH + '" stroke-opacity=".6" stroke-width="3" stroke-dasharray="4 9" stroke-linecap="round"/>'; }
+function tri(x, c){ return '<path d="M' + x.toFixed(1) + ',675 l-11,17 h22 z" fill="' + c + '" stroke="' + CH + '" stroke-width="3" stroke-linejoin="round"/>'; }
+var seen = { i: -1, s: -1 };
+function marketRender(){
+  var s = seen.s, p = M.p, qd = QD(p), qs = QS(p), y = Y(p), xd = X(qd), xs = X(qs);
+  var eq = Math.abs(qd - qs) < 1, more = qd > qs;                 /* more: 수요량이 더 많다 = 가격이 낮은 쪽 */
+  var nd = Math.round(qd), ns = Math.round(qs), n = Math.abs(nd - ns);
+  var pShow = M.raf ? Math.round(p / 10) * 10 : Math.round(p);
+  var g = '', h = '', pills = [], q, t5;
+  var hole = eq ? (s >= 6 ? 46 : 26) : 0;                         /* 만나는 점 둘레는 선을 비운다 */
+  g += '<path d="M250,' + y.toFixed(1) + ' H' + (eq ? (xd - hole).toFixed(1) + ' M' + (xd + hole).toFixed(1) + ',' + y.toFixed(1) + ' H925' : '925') + '" stroke="' + CH + '" stroke-width="4" stroke-dasharray="14 11" stroke-linecap="round"/>';
+  if (s >= 6 && !eq) g += '<path d="M250,' + Y(1500) + ' H' + (X(60) - 46) + ' M' + X(60) + ',' + (Y(1500) + 46) + ' V670" fill="none" stroke="' + CH + '" stroke-width="3" stroke-dasharray="4 9" stroke-linecap="round"/>';
+  if (eq){
+    g += drop(xd, y, hole) + tri(xd, s >= 6 ? DZ : '#fff');
+    h += pl(xd, 721, nd + '개', 'm', s >= 6 ? DZ : '#fff');
+    pills.push([xd, 48]);
+  } else {
+    var gp = Math.abs(xd - xs), off = Math.max(0, (106 - gp) / 2);   /* 두 수량 이름표가 겹치지 않게 벌린다 */
+    var Lf = more ? { x: xs, n: ns, c: MINT } : { x: xd, n: nd, c: PEACH };
+    var Rt = more ? { x: xd, n: nd, c: PEACH } : { x: xs, n: ns, c: MINT };
+    g += drop(xd, y) + drop(xs, y) + tri(Lf.x, Lf.c) + tri(Rt.x, Rt.c);
+    h += pl(Lf.x - off, 721, Lf.n + '개', 'm', Lf.c) + pl(Rt.x + off, 721, Rt.n + '개', 'm', Rt.c);
+    pills.push([Lf.x - off, Lf.n > 99 ? 56 : 48], [Rt.x + off, Rt.n > 99 ? 56 : 48]);
+    if (s >= 1){
+      /* 두 수량의 차이 = 굵은 선분. 이름(초과 수요·초과 공급)은 빈칸 ③이 열린 뒤에만 쓴다 */
+      g += '<path d="M' + xs.toFixed(1) + ',' + y.toFixed(1) + ' H' + xd.toFixed(1) + '" stroke="' + CH + '" stroke-width="18" stroke-linecap="round"/>';
+      g += '<path d="M' + xs.toFixed(1) + ',' + y.toFixed(1) + ' H' + xd.toFixed(1) + '" stroke="' + DZ + '" stroke-width="12" stroke-linecap="round"/>';
+      var t = s >= 2 ? ((more ? '초과 수요 ' : '초과 공급 ') + n + '개') : ((more ? '수요량이 ' : '공급량이 ') + n + '개 더 많다');
+      var dd = Math.max(34, (estW(t) - gp) / 2.2 + 22);
+      h += pl(580, more ? y + dd + 23 : y - dd - 23, t, 'm', DZ);
+    }
+    if (s >= 5){
+      /* 빈칸 ④가 열린 뒤: 가격이 움직이는 쪽을 화살표로 */
+      var k = more ? -1 : 1;
+      g += '<path d="M290,' + (y + 78 * k).toFixed(1) + ' l18,' + (-22 * k) + ' h-10 v' + (-32 * k) + ' h-16 v' + (32 * k) + ' h-10 z" fill="' + DZ + '" stroke="' + CH + '" stroke-width="3" stroke-linejoin="round"/>';
+    }
+  }
+  if (eq) g += dot(xd, y, 17, DZ); else g += dot(xs, y, 15, MINT) + dot(xd, y, 15, PEACH);
+  /* 두 점이 만나는 곳의 이름은 빈칸 ⑤가 열린 뒤에만 쓴다 */
+  if (eq) h += pl(xd + hole + 10, y, s >= 7 ? '균형' : '두 점이 만난다', 's', s >= 7 ? DZ : '#fff');
+  h += pl(244, y, fmt(pShow) + '원', 'e', (eq && s >= 6) ? DZ : '#fff');
+  $('#g3dyn').innerHTML = g;
+  $('#g3lab').innerHTML = h;
+  /* 값 이름표와 겹치는 눈금 글자는 잠깐 숨긴다 */
+  for (q = 0; q <= 120; q += 20) $('#xt' + q).style.opacity = pills.some(function(c){ return Math.abs(X(q) - c[0]) < c[1] + 24; }) ? 0 : 1;
+  for (t5 = 500; t5 <= 2500; t5 += 500) $('#yt' + t5).style.opacity = Math.abs(Y(t5) - y) < 40 ? 0 : 1;
+  $('#rP').textContent = fmt(pShow) + '원';
+  $('#rD').textContent = nd + '개';
+  $('#rS').textContent = ns + '개';
+  $('#rDf').textContent = Math.max(nd, ns) + '개 − ' + Math.min(nd, ns) + '개 = ' + n + '개';
+}
+function cancelTween(){ if (M.raf){ cancelAnimationFrame(M.raf); M.raf = 0; } sl.step = '100'; }
+function setPrice(p){ cancelTween(); M.p = clamp(Math.round(p / 100) * 100, 500, 2500); sl.value = M.p; marketRender(); }
+function tweenPrice(from, to, ms){
+  cancelTween();
+  var t0 = performance.now();
+  sl.step = 'any'; M.p = from;
+  (function f(now){
+    var k = clamp((now - t0) / ms, 0, 1), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    M.p = from + (to - from) * e; sl.value = M.p;
+    if (k < 1){ M.raf = requestAnimationFrame(f); marketRender(); }
+    else { M.raf = 0; setPrice(to); }
+  })(t0);
+}
+function marketStep(s, fwd){
+  /* 0~3단계는 1,000원(예), 4단계부터는 1,500원(예). 4단계로 넘어올 때만 가격이 스르르 오른다 */
+  if (s === 4 && fwd && !still) tweenPrice(1000, 1500, 1200);
+  else setPrice(s >= 4 ? 1500 : 1000);
+}
+
+/* ---------- 조작 칸: 눌러도 다음 단계로 넘어가지 않는다 ---------- */
+var lastDrag = -1e9;
+$$('.pbtn').forEach(function(b){
+  b.addEventListener('click', function(){ B.p = +b.getAttribute('data-p'); barsRender(); b.blur(); });
+});
+sl.addEventListener('input', function(){ lastDrag = performance.now(); cancelTween(); M.p = clamp(Math.round(+sl.value / 100) * 100, 500, 2500); marketRender(); });
+sl.addEventListener('change', function(){ lastDrag = performance.now(); sl.blur(); });   /* 놓으면 → 키가 다시 넘기기로 돌아온다 */
+$('#pUp').addEventListener('click', function(){ setPrice(M.p + 100); this.blur(); });
+$('#pDn').addEventListener('click', function(){ setPrice(M.p - 100); this.blur(); });
+$$('[data-ls-nonav]').forEach(function(el){ el.addEventListener('click', function(e){ e.stopPropagation(); }); });
+addEventListener('click', function(e){   /* 슬라이더를 끌다가 칸 밖에서 손을 떼어도 넘어가지 않게 */
+  if (performance.now() - lastDrag < 400 && !(e.target.closest && e.target.closest('[data-ls-nonav]'))) e.stopPropagation();
+}, true);
+
+/* ---------- 단계 받기 ---------- */
+LiveSlide.onStep(function(i, s){
+  var changed = (i !== seen.i || s !== seen.s), fwd = (i === seen.i && s === seen.s + 1);
+  seen = { i: i, s: s };
+  if (i === 0) coverStep(s); else coverStop();
+  if (i === 1 && changed){ B.p = s >= 2 ? 2500 : (s === 1 ? 1500 : 500); barsRender(); }
+  if (i === 2){ if (changed) marketStep(s, fwd); else marketRender(); }
+  else cancelTween();
+});
+})();
+</script>
+</body>
+</html>

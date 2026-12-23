@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학생 기기로 여는 수업 페이지 만들기! · 수업용 HTML</title>
+<meta name="description" content="교과서 쪽이나 수업 메모를 넣고 프롬프트 한 줄이면, 표지와 학습 5단계 탭으로 된 수업용 웹 페이지 완성. 예측, 기록표, 빈칸, 확인 문제, 진행도 저장. 국어, 수학, 사회, 역사, 영어, 과학 예시와 스킬 다운로드.">
+<meta property="og:title" content="학생 기기로 여는 수업 페이지 만들기!">
+<meta property="og:description" content="교과서 쪽 넣고 프롬프트 한 줄! 예측부터 확인 문제까지 학습 5단계 수업 페이지.">
+<meta property="og:image" content="https://scienceisjo.github.io/growing-teachers/lesson-page/og.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 쓴 화면 부품: Lucian UX/UI Prompt(MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/)
+   #237 #207 #213 #307 #454 #260 #416 #251 #044 #008. 부품마다 아래에 원본 번호를 적었습니다. */
+:root{
+  color-scheme:light;
+  --ux-page:#ffffff;--ux-surface:#ffffff;--ux-surface-2:#f3f3f1;--ux-surface-3:#e7e7e3;
+  --ux-ink:#17171a;--ux-ink-2:#54555c;--ux-ink-3:#8a8b92;
+  --ux-line:rgba(23,23,26,.09);--ux-line-2:rgba(23,23,26,.18);
+  --ux-accent:#2450c8;--ux-accent-2:#1f7a52;--ux-accent-soft:rgba(36,80,200,.1);--ux-accent-ink:#ffffff;
+  --ux-mint:#1f8f60;--ux-warn:#d6731e;--ux-danger:#d93a2b;
+  --ux-glass:rgba(255,255,255,.72);--ux-glass-line:rgba(255,255,255,.9);
+  --ux-shadow:rgba(20,22,40,.12);--ux-shadow-strong:rgba(20,22,40,.3);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);--ux-spring:cubic-bezier(.34,1.45,.64,1);
+  --hl:#ffe066;--red:#d93a2b;--blue:#2450c8;--paper:#f6f6f3;
+  --sans:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --wrap:1120px;
+}
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{font-family:var(--sans);color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:break-word}
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ux-ink);font-family:var(--sans);font-size:17px;line-height:1.6;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+q{quotes:"「" "」"}
+
+/* 머리줄 */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.is-scrolled{border-bottom-color:var(--ux-line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:17px;color:var(--ux-ink);white-space:nowrap;letter-spacing:-.03em}
+.brand:hover{text-decoration:none}
+.brand i{position:relative;width:18px;height:23px;border-radius:2px;background:#fff;box-shadow:0 0 0 1.6px var(--ux-ink)}
+.brand i::before{content:"";position:absolute;left:3px;right:3px;top:5px;height:4px;background:var(--hl)}
+.brand i::after{content:"";position:absolute;left:3px;right:5px;top:12px;height:1.6px;background:var(--ux-ink);box-shadow:0 4px 0 var(--ux-ink)}
+.top nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none;padding:6px 10px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ux-ink-2);white-space:nowrap}
+.top nav a:hover{text-decoration:none;color:var(--ux-ink);background:var(--ux-surface-2)}
+.top .cta{flex:none;height:36px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--ux-ink);color:#fff;font-size:14px;font-weight:750}
+.top .cta:hover{text-decoration:none;background:#000}
+
+/* 단추 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:var(--ux-ink);box-shadow:inset 0 0 0 1px var(--ux-line-2);font-size:15px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap;transition:background-color .2s,box-shadow .2s,transform .35s var(--ux-spring)}
+.btn:hover{text-decoration:none;background:var(--ux-surface-2)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.pri{background:var(--ux-ink);color:#fff;box-shadow:none}
+.btn.pri:hover{background:#000}
+.btn.lg{height:52px;padding:0 24px;font-size:16.5px}
+.btn.sm{height:34px;padding:0 13px;font-size:13.5px}
+
+/* 구역 머리 */
+.blk{padding:120px 0}
+.blk.alt{background:var(--paper)}
+#subjects{position:relative}
+.anc{position:absolute;top:0;left:0;width:1px;height:1px}
+.sh small{display:block;font-size:15px;font-weight:800;color:var(--blue)}
+.sh h2{margin-top:10px;font-size:clamp(32px,4.4vw,50px);line-height:1.16;font-weight:860;letter-spacing:-.048em}
+.sh p{margin-top:16px;max-width:36em;font-size:18.5px;line-height:1.65;color:var(--ux-ink-2)}
+/* 들어오는 순간 형광펜이 왼쪽부터 그어집니다(#251 제목 밑줄) */
+.sh h2 mark{color:inherit;background:linear-gradient(transparent 60%,var(--hl) 60%,var(--hl) 94%,transparent 94%) 0 0/0% 100% no-repeat;transition:background-size .8s cubic-bezier(.2,.8,.2,1) .2s}
+.sh.is-in h2 mark{background-size:100% 100%}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.is-in{opacity:1;transform:none}
+
+/* ── 첫 화면 ── */
+.hero{position:relative;padding:52px 0 92px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(36,80,200,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(36,80,200,.075) 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px;-webkit-mask-image:linear-gradient(#000 35%,transparent 92%);mask-image:linear-gradient(#000 35%,transparent 92%);pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:44px;align-items:center}
+.eyebrow{font-size:15.5px;font-weight:800;color:var(--blue)}
+.lead{margin-top:22px;max-width:25em;font-size:20px;line-height:1.6;color:var(--ux-ink-2)}
+.lead b{color:var(--ux-ink);font-weight:800;background:linear-gradient(transparent 58%,var(--hl) 58%)}
+.lead small{display:block;margin-top:8px;font-size:15.5px;color:var(--ux-ink-3)}
+.hero-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.hero-src{margin-top:18px;font-size:14.5px;color:var(--ux-ink-3)}
+.hero-src a{font-weight:750}
+
+/* #237 줄마다 올라오는 마스크 제목: 첫 화면 제목으로 한 번만 재생합니다 */
+.u237{position:relative;margin:16px 0 0;font-size:clamp(33px,4.7vw,60px);line-height:1.14;font-weight:860;letter-spacing:-.055em}
+.u237-ln{display:block;overflow:hidden;padding:0 0 .06em}
+.u237-in{display:inline-block;transform:translateY(108%) rotate(4deg);transform-origin:0 100%}
+.u237.is-in .u237-in{transform:none;transition:transform .9s cubic-bezier(.2,.9,.2,1) calc(var(--i) * 95ms)}
+.u237-u{position:absolute;left:-4px;top:0;width:210px;height:22px;overflow:visible;fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset .2s ease;pointer-events:none}
+.u237.is-drawn .u237-u{stroke-dashoffset:0;transition:stroke-dashoffset .7s cubic-bezier(.6,0,.2,1)}
+
+/* #207 두 줄로 흐르는 후기 벽: 후기 카드 자리에 예시 노트 첫 쪽을 놓았습니다. 누르면 크게 보입니다 */
+.u207{position:relative;height:min(660px,78vh);min-height:480px;border-radius:32px;overflow:hidden;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);color:var(--ux-ink)}
+.u207-hd{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:18px 22px 22px;background:linear-gradient(var(--ux-surface) 55%,transparent);pointer-events:none}
+.u207-hd b{font-size:16px;font-weight:850;letter-spacing:-.03em}
+.u207-hd span{font-size:13px;font-weight:700;color:var(--ux-ink-3)}
+.u207-wl{position:absolute;left:14px;right:14px;top:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent)}
+.u207-co{position:relative;overflow:hidden}
+.u207-tr{display:flex;flex-direction:column;gap:12px;animation:u207-up var(--t) linear infinite;animation-direction:var(--dir)}
+.u207-co:hover .u207-tr,.u207-co.is-hold .u207-tr{animation-play-state:paused}
+.u207.is-off .u207-tr{animation-play-state:paused}
+@keyframes u207-up{to{transform:translateY(calc(-50% - 6px))}}
+.u207-cd{flex:none;display:block;width:100%;margin:0;padding:0;border:0;border-radius:8px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line-2);text-align:left;cursor:zoom-in;overflow:hidden;transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s,background .3s}
+.u207-cd.is-hl{transform:translateY(-3px) scale(1.02);box-shadow:inset 0 0 0 1px var(--ux-line-2),0 14px 26px -14px var(--ux-shadow-strong)}
+.u207-cd img{display:block;width:100%;height:auto;aspect-ratio:827/1170;background:var(--ux-surface-2)}
+.u207-cd span{display:block;padding:9px 12px 11px;border-top:1px solid var(--ux-line);font-size:12.5px;font-weight:650;line-height:1.4;color:var(--ux-ink-2)}
+.u207-cd span b{display:block;font-size:13.5px;font-weight:850;color:var(--ux-ink)}
+@media (prefers-reduced-motion: reduce){.u207-tr{animation:none}.u207-wl{overflow-y:auto}.u207-co{overflow:visible}}
+
+
+/* ── 만드는 과정: #213 탭을 가로로 놓고 탭마다 장면을 하나씩 둡니다 ── */
+.flow.u213{display:block;margin-top:40px}
+.flow .u213-tl{flex-direction:row;gap:6px;padding:2px;overflow-x:auto;scrollbar-width:none}
+.flow .u213-tl::-webkit-scrollbar{display:none}
+.flow .u213-tb{flex:1 0 auto;width:auto;padding:13px 16px 19px}
+.flow .u213-tb .nm{display:flex;align-items:center;gap:9px;font-size:17px;white-space:nowrap}
+.flow .u213-tb .nm em{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--ux-surface-3);color:var(--ux-ink-2);font-style:normal;font-size:13px;font-weight:850;letter-spacing:0;transition:background-color .25s,color .25s}
+.flow .u213-tb.is-on .nm em{background:var(--ux-ink);color:#fff}
+.flow .u213-tb>i{left:16px;right:16px}
+.flow .u213-pv{order:0;width:100%;margin-top:14px;aspect-ratio:auto;height:clamp(420px,56vh,520px);border-radius:28px;background-color:#fff;background-image:linear-gradient(rgba(36,80,200,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(36,80,200,.06) 1px,transparent 1px);background-size:26px 26px;box-shadow:inset 0 0 0 1px var(--ux-line-2);overflow:hidden}
+.flow .u213-pn{display:grid;place-items:center;padding:24px 28px 68px}
+.flow .u213-pn .tag{left:50%;bottom:20px;max-width:calc(100% - 32px);padding:9px 16px;font-size:14.5px;text-align:center;transform:translate(-50%,8px)}
+.flow .u213-pn.is-play .tag{transform:translate(-50%,0)}
+
+/* 장면 1: 채팅 입력창에 자료와 스킬이 하나씩 떨어집니다 */
+.cmp{width:min(640px,100%);padding:18px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong)}
+.cmp-f{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}
+.cmp-c{display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 16px 0 9px;border-radius:14px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line);font-size:15.5px;font-weight:700;white-space:nowrap;opacity:0;transform:translateY(-36px) rotate(-7deg) scale(.9)}
+.cmp-c i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--red);color:#fff;font-style:normal;font-size:10px;font-weight:850;letter-spacing:0}
+.cmp-c.sk i{background:var(--ux-ink)}
+.is-play .cmp-c{opacity:1;transform:none;transition:opacity .3s var(--ux-ease) var(--d),transform .6s var(--ux-spring) var(--d)}
+.cmp-in{display:flex;align-items:center;gap:10px;min-height:58px;margin-top:14px;padding:6px 6px 6px 16px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--ux-line-2);font-size:16px;color:var(--ux-ink-3)}
+.cmp-in span{flex:1}
+.cmp-in i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--ux-surface-3);color:#fff}
+.cmp-in i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.is-play .cmp-in i{background:var(--ux-ink);transition:background-color .35s var(--ux-ease) 1.7s}
+
+/* #307 타자기로 바뀌는 핵심 단어: 프롬프트 한 줄에서 모양 이름만 바뀝니다 */
+.u307{position:relative;width:min(600px,100%);display:flex;flex-direction:column;padding:22px 22px 18px;border-radius:26px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);overflow:hidden;--c:var(--ux-accent)}
+.u307::after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);transition:background .6s var(--ux-ease);pointer-events:none}
+.u307-k{position:relative;margin:0;font-size:13px;font-weight:800;color:var(--ux-ink-3)}
+.u307-line{position:relative;margin:12px 0 0;min-height:88px;font-size:31px;line-height:1.3;font-weight:820;letter-spacing:-.045em}
+.u307-a{display:block;color:var(--ux-ink-2)}
+.u307-b{display:inline}
+.u307-w{position:relative;color:var(--ux-ink);background:linear-gradient(var(--c),var(--c)) 0 100%/100% .14em no-repeat;padding-bottom:.04em;transition:background-size .3s var(--ux-ease);white-space:nowrap}
+.u307-w:empty{padding:0}
+.u307-caret{display:inline-block;width:3px;height:.95em;margin:0 2px 0 3px;vertical-align:-.1em;border-radius:2px;background:var(--c);animation:u307-blink 1s steps(1) infinite;transition:background-color .4s}
+.u307.is-typing .u307-caret{animation:none}
+@keyframes u307-blink{50%{opacity:0}}
+.u307-tail{color:var(--ux-ink)}
+.u307-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.u307-chips{position:relative;margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.u307-chip{height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--ux-surface-2);font-size:13px;font-weight:700;color:var(--ux-ink-2);box-shadow:inset 0 0 0 1px var(--ux-line);transition:background-color .3s,color .3s,box-shadow .3s,transform .35s var(--ux-spring)}
+.u307-chip:hover{color:var(--ux-ink)}
+.u307-chip:active{transform:scale(.93)}
+.u307-chip[aria-pressed="true"]{background:var(--k);color:#fff;box-shadow:none}
+
+
+/* 장면 3: 왼쪽에서 AI가 일하고(#454), 끝나면 오른쪽에 종이가 날아와 놓입니다 */
+.s3{position:relative;display:flex;align-items:center;justify-content:center;gap:40px;width:100%;height:100%}
+.stack{position:relative;flex:none;height:100%;max-height:440px;aspect-ratio:827/1170;margin:0;padding:0;border:0;background:none;cursor:zoom-in}
+.sheets{position:absolute;inset:0;display:block}
+.sheets::before{content:"";position:absolute;inset:0;border:2px dashed var(--ux-line-2);border-radius:6px}
+.sheet{position:absolute;inset:0;display:block;border-radius:3px;background:#fff;box-shadow:0 0 0 1px var(--ux-line),0 2px 4px var(--ux-shadow),0 34px 60px -30px var(--ux-shadow-strong);transform:translateY(var(--y,0px)) rotate(var(--r,0deg));transition:transform .9s var(--ux-spring),opacity .45s var(--ux-ease)}
+.sheet img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+.sheet.is-new{opacity:0;transform:translate(70px,46px) rotate(10deg)}
+.sheet-cap{position:absolute;left:-14px;top:18px;z-index:3;display:block;padding:7px 12px;border-radius:999px;background:rgba(23,23,26,.88);color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
+.sheet-cap:empty{display:none}
+
+/* #454 에이전트 작업 단계: 단권화가 만들어지는 순서 */
+.u454{position:relative;flex:none}
+.u454-c{position:relative;width:282px;padding:9px 0 0;border-radius:18px;background:var(--ux-surface);background:light-dark(var(--ux-surface),var(--ux-surface-2));box-shadow:0 0 0 1px var(--ux-line-2),0 16px 34px -20px var(--ux-shadow-strong),0 2px 6px -3px var(--ux-shadow)}
+.u454-l{position:relative;margin:0;padding:0 16px;list-style:none}
+.u454-tr{position:absolute;left:26px;top:19px;width:1.5px;height:114px;border-radius:2px;background:var(--ux-line-2);overflow:hidden}
+.u454-tr i{position:absolute;inset:0;background:var(--ux-mint);transform-origin:50% 0;transform:scaleY(var(--u454-p,0));transition:transform .6s cubic-bezier(.5,0,.2,1)}
+.u454 .u454-l:focus{outline:none}
+.u454-s{position:relative;display:flex;align-items:center;gap:12px;height:38px}
+.u454-ic{position:relative;flex:none;width:21px;height:21px;border-radius:50%;background:var(--ux-surface);background:light-dark(var(--ux-surface),var(--ux-surface-2))}
+.u454-ic>*{position:absolute;left:50%;top:50%;border-radius:50%;transition:opacity .25s var(--ux-ease),transform .5s cubic-bezier(.34,1.7,.5,1)}
+.u454-d{width:9px;height:9px;margin:-4.5px;box-shadow:inset 0 0 0 1.5px var(--ux-ink-3);opacity:.7}
+.u454-sp{width:17px;height:17px;margin:-8.5px;border:2px solid var(--ux-accent-soft);border-top-color:var(--ux-accent);opacity:0;transform:scale(.4);animation:u454-spin .7s linear infinite}
+@keyframes u454-spin{to{rotate:360deg}}
+.u454-ck{width:21px;height:21px;margin:-10.5px;display:grid;place-items:center;background:var(--ux-mint);color:var(--ux-surface);color:light-dark(#FFFFFF,var(--ux-page));opacity:0;transform:scale(.3)}
+.u454-ck svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.u454-ck path{stroke-dasharray:18;stroke-dashoffset:18;transition:stroke-dashoffset .35s var(--ux-ease) .12s}
+.u454-s[data-s="run"] .u454-d,.u454-s[data-s="done"] .u454-d{opacity:0;transform:scale(.3)}
+.u454-s[data-s="run"] .u454-sp{opacity:1;transform:none}
+.u454-s[data-s="done"] .u454-ck{opacity:1;transform:none}
+.u454-s[data-s="done"] .u454-ck path{stroke-dashoffset:0}
+.u454-t{flex:1;min-width:0;font-size:14px;font-weight:500;color:var(--ux-ink-3);white-space:nowrap;transition:color .35s var(--ux-ease)}
+.u454-s[data-s="run"] .u454-t{color:var(--ux-ink-3);background:linear-gradient(100deg,var(--ux-ink-3) 0 36%,var(--ux-ink) 50%,var(--ux-ink-3) 64% 100%);background-size:280% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:u454-sh 1.5s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes u454-sh{to{background-position:0 0}}
+.u454-s[data-s="done"] .u454-t{color:var(--ux-ink)}
+.u454-m{flex:none;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ux-ink-3);opacity:0;transform:translateX(6px);transition:opacity .3s var(--ux-ease),transform .5s cubic-bezier(.3,1.5,.5,1)}
+.u454-s[data-s="done"] .u454-m{opacity:1;transform:none;transition-delay:.15s}
+.u454-f{position:relative;display:flex;align-items:center;gap:10px;height:48px;margin-top:7px;padding:0 10px 0 16px;border-top:1px solid var(--ux-line)}
+.u454-fi{position:relative;flex:none;width:21px;height:21px}
+.u454-fi>*{position:absolute;inset:0;margin:auto;transition:opacity .25s var(--ux-ease),transform .5s cubic-bezier(.34,1.7,.5,1)}
+.u454-pu{width:7px;height:7px;border-radius:50%;background:var(--ux-accent);box-shadow:0 0 0 0 var(--ux-accent-soft);animation:u454-pulse 1.4s ease-out infinite}
+@keyframes u454-pulse{0%{box-shadow:0 0 0 0 var(--ux-accent-soft)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.u454-ok{width:21px;height:21px;fill:none;stroke:var(--ux-mint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.4) rotate(-30deg)}
+.u454-fx{flex:1;min-width:0;display:grid;font-size:13.5px}
+.u454-fx>span{grid-area:1/1;display:flex;align-items:baseline;gap:6px;white-space:nowrap;transition:opacity .3s var(--ux-ease),transform .45s var(--ux-ease),filter .3s var(--ux-ease)}
+.u454-fx b{font-weight:600}
+.u454-fx small{font-size:12.5px;color:var(--ux-ink-3);font-variant-numeric:tabular-nums}
+.u454-fw b{font-weight:500;color:var(--ux-ink-2)}
+.u454-fd{opacity:0;transform:translateY(8px);filter:blur(3px)}
+.u454-re{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:9px;display:grid;place-items:center;background:none;color:var(--ux-ink-3);opacity:0;transform:scale(.6) rotate(-90deg);visibility:hidden;transition:opacity .25s var(--ux-ease),transform .5s cubic-bezier(.34,1.6,.5,1),background-color .15s,color .15s,visibility 0s linear .5s}
+.u454-re:hover{background:var(--ux-surface-2);background:light-dark(var(--ux-surface-2),var(--ux-surface-3));color:var(--ux-ink)}
+.u454-re svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ux-ease)}
+.u454-re:active svg{transform:rotate(-120deg)}
+.u454 .u454-re:focus-visible{outline:2px solid var(--ux-accent);outline-offset:1px}
+.u454.is-done .u454-pu{opacity:0;transform:scale(0)}
+.u454.is-done .u454-ok{opacity:1;transform:none}
+.u454.is-done .u454-fw{opacity:0;transform:translateY(-8px);filter:blur(3px)}
+.u454.is-done .u454-fd{opacity:1;transform:none;filter:none}
+.u454.is-done .u454-re{opacity:1;transform:none;visibility:visible;transition-delay:.2s,.2s,0s,0s,0s}
+
+
+/* ── #260 스크롤에 맞춰 채워지는 문장: 카드 안 스크롤 대신 쪽 스크롤에 맞춥니다 ── */
+.u260{position:relative;background:#fff}
+.u260-run{height:170vh}
+.u260-pin{position:sticky;top:60px;height:calc(100vh - 60px);min-height:420px;display:flex;flex-direction:column;justify-content:center;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.u260-k{margin:0;font-size:15px;font-weight:800;color:var(--ux-ink-3)}
+.u260-p{margin:16px 0 0;max-width:19em;font-size:clamp(28px,4.4vw,56px);line-height:1.34;font-weight:830;letter-spacing:-.045em}
+.u260-w{color:color-mix(in oklab,var(--ux-ink) calc(var(--f,0) * 100%),var(--ux-line-2));transition:color .15s}
+.u260-w.em{color:color-mix(in oklab,var(--ux-accent) calc(var(--f,0) * 100%),var(--ux-line-2))}
+.u260-w.em.on{text-shadow:0 0 18px color-mix(in srgb,var(--ux-accent) 35%,transparent)}
+.u260-nx{margin-top:36px;align-self:flex-start;height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;background:var(--ux-ink);color:#fff;font-size:15px;font-weight:750;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .5s var(--ux-spring);pointer-events:none}
+.u260-nx:hover{text-decoration:none}
+.u260.is-done .u260-nx{opacity:1;transform:none;pointer-events:auto}
+.u260-pg{position:absolute;right:24px;top:50%;width:3px;height:120px;margin-top:-60px;border-radius:3px;background:var(--ux-line)}
+.u260-pg i{display:block;width:100%;height:100%;border-radius:3px;background:var(--ux-ink);transform-origin:50% 0;transform:scaleY(0)}
+
+/* ── #251 스크롤하면 차례로 떠오르는 기능 카드 ── */
+.u251-gd{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.u251-cd{position:relative;padding:28px 26px 30px;border-radius:24px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line);min-height:250px;opacity:0;transform:translateY(26px) scale(.97);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d)}
+.u251-cd.is-in{opacity:1;transform:none}
+.u251-ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff;background:var(--ux-ink);transform:scale(.4);transition:transform .55s cubic-bezier(.3,1.7,.5,1);transition-delay:calc(var(--d) + .18s)}
+.u251-cd.is-in .u251-ic{transform:none}
+.u251-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.u251-cd em{position:absolute;right:24px;top:20px;font-style:normal;font-size:44px;font-weight:860;letter-spacing:-.05em;color:var(--ux-surface-3)}
+.u251-cd b{display:block;margin-top:22px;font-size:21px;font-weight:850;letter-spacing:-.035em}
+.u251-cd span{display:block;margin-top:8px;font-size:16px;line-height:1.6;color:var(--ux-ink-2)}
+@media (prefers-reduced-motion: reduce){.u251-cd,.u251-ic,.sh h2 mark,.rv{transition:none!important;opacity:1!important;transform:none!important}.sh h2 mark{background-size:100% 100%}}
+
+
+/* ── #213 저절로 넘어가는 기능 소개 탭: 모양 일곱 가지 ── */
+.u213{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:36px;margin-top:52px;align-items:start}
+.u213-tl{display:flex;flex-direction:column;gap:4px}
+.u213-tb{position:relative;display:block;width:100%;padding:14px 18px 18px;border:0;border-radius:16px;background:none;text-align:left;color:var(--ux-ink-3);cursor:pointer;transition:color .25s,background .25s}
+.u213-tb .nm{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.u213-tb .ds{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ux-ease)}
+.u213-tb .ds>span{overflow:hidden;min-height:0}
+.u213-tb .ds>span>span{display:block;padding-top:6px;font-size:15px;line-height:1.6;color:var(--ux-ink-2)}
+.u213-tb .ds q{display:block;margin-top:6px;font-size:14px;font-weight:700;color:var(--blue)}
+.u213-tb.is-on{color:var(--ux-ink);background:#fff;box-shadow:0 0 0 1px var(--ux-line),0 18px 30px -24px var(--ux-shadow-strong)}
+.u213-tb.is-on .ds{grid-template-rows:1fr}
+.u213-tb:hover{color:var(--ux-ink-2)}
+.u213-tb.is-on:hover{color:var(--ux-ink)}
+.u213-tb>i{position:absolute;left:18px;right:18px;bottom:8px;height:3px;border-radius:2px;background:var(--ux-line);overflow:hidden;opacity:0;transition:opacity .25s}
+.u213-tb.is-on>i{opacity:1}
+.u213-tb>i b{display:block;height:100%;border-radius:2px;background:var(--ux-ink);transform:scaleX(0);transform-origin:0 50%}
+.u213-pv{position:relative;justify-self:center;width:min(100%,480px);aspect-ratio:827/1170}
+.u213-pn{position:absolute;inset:0;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.u213-pn.is-on{opacity:1;transform:none;pointer-events:auto}
+.u213-pn>button{display:block;width:100%;height:100%;padding:0;border:0;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--ux-line),0 40px 70px -40px var(--ux-shadow-strong);cursor:zoom-in;overflow:hidden}
+.u213-pn>button img{display:block;width:100%;height:100%;object-fit:cover}
+.u213-pn .tag{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:999px;background:rgba(23,23,26,.86);color:#fff;font-size:13px;font-weight:700;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .5s var(--ux-spring);pointer-events:none}
+.u213-pn.is-play .tag{opacity:1;transform:none;transition-delay:.25s}
+@media (prefers-reduced-motion: reduce){.u213-pn,.u213-tb .ds{transition:none!important}}
+
+
+/* ── #416 탭: 손잡이가 젤리처럼 늘었다 줄며 미끄러집니다 ── */
+.u416-tl{position:relative;display:inline-flex;max-width:100%;padding:4px;border-radius:14px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line);overflow-x:auto;scrollbar-width:none}
+.u416-tl::-webkit-scrollbar{display:none}
+.u416-th{position:absolute;top:4px;bottom:4px;left:var(--l,4px);right:var(--r,4px);border-radius:10px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 1px 2px var(--ux-shadow),0 6px 14px -8px var(--ux-shadow-strong);transition:left var(--tl,.5s) cubic-bezier(.3,1.25,.45,1),right var(--tr,.5s) cubic-bezier(.3,1.25,.45,1)}
+.u416-tab{position:relative;z-index:1;flex:none;min-width:96px;height:42px;padding:0 18px;border:0;border-radius:10px;background:none;font-size:15.5px;font-weight:700;color:var(--ux-ink-3);transition:color .25s;cursor:pointer}
+.u416-tab:hover{color:var(--ux-ink-2)}
+.u416-tab[aria-selected="true"]{color:var(--ux-ink)}
+.u416-tab:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+.u416-pv{display:grid;overflow-x:clip}
+.u416-pn{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(calc(var(--d,1) * 22px));filter:blur(3px);transition:opacity .25s,transform .35s var(--ux-ease),filter .25s,visibility 0s .35s}
+.u416-pn.is-on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .35s var(--ux-ease) .06s,transform .6s cubic-bezier(.3,1.3,.45,1) .04s,filter .35s .06s,visibility 0s}
+@media (prefers-reduced-motion:reduce){.u416-th,.u416-pn{transition:none!important}}
+
+/* ── 과목별 스킬 ── */
+.subj-tabs{margin-top:40px}
+.panel{margin-top:30px}
+.panel .what{font-size:19px;line-height:1.6;max-width:40em}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.card{padding:20px 22px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--ux-line)}
+.card h3{font-size:14px;font-weight:800;color:var(--ux-ink-3);margin-bottom:8px}
+.card ul li{position:relative;padding-left:1em;margin:.35em 0;font-size:15.5px}
+.card ul li::before{content:"";position:absolute;left:.1em;top:.7em;width:.32em;height:.32em;border-radius:50%;background:var(--ux-ink-3)}
+.card ul li small{color:var(--ux-ink-2);font-size:.92em}
+.card ul li.must{font-weight:700}
+.exh{margin:40px 0 14px}
+.exh h3{font-size:20px;font-weight:850;letter-spacing:-.03em}
+.exh p{margin-top:6px;max-width:48em;color:var(--ux-ink-2);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.shot{display:block;border:0;background:none;padding:0;text-align:left;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--ux-line);transition:transform .4s var(--ux-spring),box-shadow .3s}
+.shot:hover img{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 0 0 1px var(--ux-line-2),0 22px 34px -22px var(--ux-shadow-strong)}
+.shot span{display:block;margin-top:8px;font-size:13.5px;line-height:1.35;color:var(--ux-ink-2)}
+.shot span b{display:block;color:var(--ux-ink);font-weight:700}
+
+
+/* ── 부탁하는 말 만들기 ── */
+.maker{margin-top:40px;padding:28px 30px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -44px var(--ux-shadow-strong)}
+.maker fieldset{border:0;margin:0 0 14px;padding:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.maker legend{float:left;width:5.4em;font-size:14px;font-weight:800;color:var(--ux-ink-3);padding:0}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:block;padding:7px 14px;border-radius:999px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line);font-size:14.5px;font-weight:600;color:var(--ux-ink-2);transition:background-color .2s,color .2s,transform .35s var(--ux-spring)}
+.opt:hover span{color:var(--ux-ink)}
+.opt input:checked+span{background:var(--ux-ink);color:#fff;box-shadow:none}
+.opt input:active+span{transform:scale(.94)}
+.opt input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.maker input[type=number]{width:4.4em;height:36px;font:inherit;font-size:15px;padding:0 10px;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ux-line-2)}
+.get{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.gmsg{font-size:14px;color:var(--ux-ink-2)}
+.maker .note{margin-top:12px;font-size:14.5px;color:var(--ux-ink-2)}
+.maker textarea{display:block;width:100%;min-height:9em;margin-bottom:16px;padding:14px 16px;border:0;border-radius:16px;box-shadow:inset 0 0 0 1px var(--ux-line-2);background:var(--paper);font:inherit;font-size:14.5px;line-height:1.55;color:var(--ux-ink);resize:vertical}
+.maker textarea:focus{outline:2px solid var(--blue);outline-offset:0;background:#fff}
+
+/* #008 복사 단추: 누르면 아이콘이 체크로 다시 그려지고 글 위로 빛이 지나갑니다 */
+.u008{position:relative;margin-top:18px}
+.u008-box{position:relative;display:flex;align-items:center;gap:12px;min-height:72px;padding:14px 12px 14px 22px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 1px var(--ux-line-2);transition:box-shadow .45s var(--ux-ease)}
+.u008-code{position:relative;flex:1;min-width:0;overflow:hidden;margin:0;font-size:17.5px;line-height:1.6;font-weight:600;color:var(--ux-ink)}
+.u008-code::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,color-mix(in srgb,var(--ux-mint) 26%,transparent) 50%,transparent 80%);transform:translateX(-110%);pointer-events:none}
+.u008.is-copied .u008-code::after{animation:u008-sweep .7s var(--ux-ease)}
+@keyframes u008-sweep{to{transform:translateX(110%)}}
+.u008-btn{position:relative;flex:none;width:48px;height:48px;border:0;padding:0;border-radius:13px;background:var(--ux-ink);color:#fff;display:grid;place-items:center;transition:background-color .35s var(--ux-ease),color .35s var(--ux-ease),transform .45s var(--ux-spring)}
+.u008-btn:hover{background:#000}
+.u008-btn:active{transform:scale(.88)}
+.u008-btn svg{position:absolute;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s var(--ux-ease),transform .5s var(--ux-spring)}
+.u008-ok{opacity:0;transform:scale(.4) rotate(-30deg)}
+.u008-ok path{stroke-width:2.6;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .4s var(--ux-ease) .1s}
+.u008.is-copied .u008-btn{background:var(--ux-mint);color:#fff}
+.u008.is-copied .u008-cp{opacity:0;transform:scale(.4) rotate(30deg)}
+.u008.is-copied .u008-ok{opacity:1;transform:none}
+.u008.is-copied .u008-ok path{stroke-dashoffset:0}
+.u008.is-copied .u008-box{box-shadow:0 0 0 1.5px var(--ux-mint),0 0 0 6px color-mix(in srgb,var(--ux-mint) 16%,transparent)}
+.u008-tip{position:absolute;right:4px;top:-40px;padding:7px 12px;border-radius:10px;background:var(--ux-ink);color:#fff;font-size:13px;font-weight:650;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(8px) scale(.8);transform-origin:80% 100%;transition:opacity .25s var(--ux-ease),transform .5s var(--ux-spring)}
+.u008-tip::after{content:"";position:absolute;right:20px;bottom:-5px;width:10px;height:10px;background:inherit;border-radius:2px;transform:rotate(45deg)}
+.u008.is-copied .u008-tip{opacity:1;transform:none}
+
+
+/* ── 쓰는 순서 ── */
+.how-tabs{margin-top:40px}
+.how-tabs .u416-pv{margin-top:22px}
+ol.how{counter-reset:n}
+ol.how li{counter-increment:n;position:relative;padding:18px 0 18px 58px;border-bottom:1px solid var(--ux-line)}
+ol.how li::before{content:counter(n);position:absolute;left:0;top:16px;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line);font-size:16px;font-weight:850}
+ol.how li b{display:block;font-size:18px;font-weight:800;letter-spacing:-.025em}
+ol.how li span{display:block;margin-top:4px;color:var(--ux-ink-2);font-size:16px}
+.faq-h{margin-top:90px}
+
+/* #044 자주 묻는 질문 아코디언: 막혔을 때 */
+.u044{display:flex;flex-direction:column;gap:8px;margin-top:28px}
+.u044-it{position:relative;border-radius:20px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line);transition:background-color .4s var(--ux-ease),box-shadow .5s var(--ux-ease),transform .5s var(--ux-spring)}
+.u044-it.open{box-shadow:0 0 0 1px var(--ux-line-2),0 22px 40px -22px var(--ux-shadow-strong);transform:translateY(-2px)}
+.u044-q{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 16px 10px 20px;border:0;border-radius:20px;background:none;font-size:16.5px;font-weight:700;letter-spacing:-.02em;color:var(--ux-ink);text-align:left}
+.u044-q:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+.u044-n{font-size:13px;font-weight:800;color:var(--ux-ink-3);font-variant-numeric:tabular-nums;transition:color .3s}
+.u044-it.open .u044-n{color:var(--ux-accent)}
+.u044-t{flex:1}
+.u044-pm{position:relative;width:32px;height:32px;flex:none;border-radius:50%;background:var(--ux-surface-2);transition:background-color .35s var(--ux-ease),transform .45s var(--ux-spring)}
+.u044-q:hover .u044-pm{transform:scale(1.1)}
+.u044-q:active .u044-pm{transform:scale(.9)}
+.u044-pm::before,.u044-pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--ux-ink);transition:transform .5s var(--ux-spring),background-color .3s}
+.u044-pm::after{transform:rotate(90deg)}
+.u044-it.open .u044-pm{background:var(--ux-ink)}
+.u044-it.open .u044-pm::before,.u044-it.open .u044-pm::after{background:#fff}
+.u044-it.open .u044-pm::after{transform:rotate(180deg)}
+.u044-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ux-ease)}
+.u044-it.open .u044-body{grid-template-rows:1fr}
+.u044-body>div{overflow:hidden;min-height:0}
+.u044-a{padding:0 20px 18px 50px;opacity:0;transform:translateY(-8px);transition:opacity .25s var(--ux-ease),transform .45s var(--ux-spring)}
+.u044-it.open .u044-a{opacity:1;transform:none;transition-delay:.12s}
+.u044-a p{margin:0;font-size:15.5px;line-height:1.65;color:var(--ux-ink-2)}
+.more{margin-top:28px;font-size:15px;color:var(--ux-ink-2)}
+
+
+/* 글씨체 출처 */
+.credits{padding:96px 0}
+.fsrc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px}
+.fsrc li{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--ux-line)}
+.fsrc .mk b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.fsrc .mk em{display:block;margin-top:2px;font-style:normal;font-size:13px;font-weight:650;color:var(--ux-ink-3)}
+.fsrc p{font-size:14.5px;line-height:1.6;color:var(--ux-ink-2)}
+.fsrc a{margin-top:auto;font-size:14px;font-weight:750}
+@media (max-width:960px){.fsrc{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.fsrc{grid-template-columns:1fr}.credits{padding:72px 0}}
+
+/* ── 과목 칸: 정리본 버전과 빈칸 버전 ── */
+.vers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.vcard{display:flex;flex-direction:column;padding:22px 24px 24px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--ux-line-2)}
+.vcard small{font-size:13.5px;font-weight:800;color:var(--blue)}
+.vcard>b{margin-top:4px;font-size:22px;font-weight:860;letter-spacing:-.035em}
+.vcard>p{margin-top:6px;font-size:15px;color:var(--ux-ink-2)}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.vcard>.gmsg{margin-top:10px;min-height:1.5em;font-size:14px}
+.vcard.main{background:var(--ux-ink);box-shadow:none;color:#fff}
+.vcard.main small{color:var(--hl)}
+.vcard.main>p{color:rgba(255,255,255,.68)}
+.vcard.main .btn{box-shadow:none}
+
+
+/* ── 학생용 안내 ── */
+.stu .u251-gd{grid-template-columns:repeat(4,1fr);gap:14px}
+.stu .u251-cd{min-height:0;padding:24px 22px 26px;background:#fff}
+.stu .u251-cd b{font-size:19px}
+.stu .u251-cd span{font-size:15.5px}
+.stu-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.stu-notes li{padding:18px 20px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--ux-line);font-size:15px;line-height:1.6;color:var(--ux-ink-2)}
+.stu-notes b{display:block;margin-bottom:4px;font-size:15.5px;font-weight:800;color:var(--ux-ink)}
+.stu-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+
+
+#app-credit{width:100%;margin:0;padding:22px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;border-top:1px solid rgba(128,128,128,.25)}
+
+@media (max-width:960px){
+  .top nav{display:none}
+  .top .cta{margin-left:auto}
+  .hero-in{grid-template-columns:1fr;gap:28px}
+  .u207{height:440px;min-height:0}
+  .flow .u213-pv{height:440px}
+  .u251-gd{grid-template-columns:1fr}
+  .u251-cd{min-height:0}
+  .stu .u251-gd{grid-template-columns:1fr 1fr}
+  .stu-notes,.vers{grid-template-columns:1fr}
+  .u213{grid-template-columns:1fr;gap:22px}
+  .u213-pv{order:-1;width:min(100%,420px)}
+  .two,.two.rev{grid-template-columns:1fr;gap:44px}
+  .two.rev .ed-win{order:2}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .blk{padding:84px 0}
+  .hero{padding:30px 0 64px}
+  .lead{font-size:18px}
+  .u207{height:400px;border-radius:24px}
+  .u207-hd span{display:none}
+  .flow .u213-tb{padding:11px 12px 17px}
+  .flow .u213-tb .nm{gap:7px;font-size:15px}
+  .flow .u213-tb>i{left:12px;right:12px}
+  .flow .u213-pv{height:470px;border-radius:22px}
+  .flow .u213-pn{padding:16px 14px 88px}
+  .flow .u213-pn .tag{width:calc(100% - 28px);border-radius:16px;font-size:13.5px}
+  .cmp{padding:12px}
+  .cmp-c{height:42px;font-size:13.5px}
+  .u307{padding:18px 16px 14px}
+  .u307-line{font-size:22px;min-height:70px}
+  .s3{display:block}
+  .stack{position:absolute;right:4px;top:0;height:300px;max-height:none}
+  .u454{position:absolute;left:0;bottom:0;z-index:2;transform:scale(.84);transform-origin:0 100%}
+  .sheet-cap{left:auto;right:6px;top:-10px;bottom:auto;font-size:11.5px}
+  .med-bar{gap:6px;padding:0 10px;font-size:12px}
+  .med-seg span{padding:4px 8px}
+  .med-pp{padding:16px 16px 20px;font-size:20px}
+  .med-pp.f2{font-size:17.5px}
+  .sh p{font-size:17px}
+  .u339-cd{width:250px}
+  .cols2{grid-template-columns:1fr}
+  .stu .u251-gd{grid-template-columns:1fr}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .fold4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .maker{padding:22px 18px}
+  .maker legend{float:none;width:100%;margin-bottom:6px}
+  .keys div{grid-template-columns:1fr}
+  .ed-body{grid-template-columns:1fr}
+  .ed-side{display:flex;gap:4px;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid var(--ux-line)}
+  .ed-side small{display:none}
+  .ed-f{flex:none;width:auto;white-space:nowrap}
+  .u260-pg{display:none}
+  .u044-a{padding-left:20px}
+  .u416-tab{min-width:0;padding:0 12px;font-size:14.5px}
+}
+
+/* ══ 수업용 HTML 소개 페이지에서 더한 것 ══ */
+/* 머리줄 표시: 탭이 달린 페이지 한 장 */
+.brand i{width:22px;height:24px;border-radius:5px}
+.brand i::before{left:4px;right:4px;top:4px;height:3px;border-radius:2px}
+.brand i::after{left:4px;right:9px;top:11px;height:1.6px;box-shadow:0 4px 0 currentColor}
+
+/* #207 예시 벽: 카드를 누르면 그 페이지가 새 창에서 열립니다 */
+.u207-cd{cursor:pointer;color:inherit}
+.u207-cd:hover{text-decoration:none}
+.u207-cd img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+
+/* 장면 3: 종이 더미 자리에 완성된 페이지 화면이 놓입니다 */
+.flow .stack{height:auto;width:min(48%,430px);max-height:none;aspect-ratio:16/10;cursor:pointer}
+.flow .sheet img{object-fit:cover;object-position:top}
+.flow .sheet-cap{left:-10px;top:-14px}
+
+/* 장면 4: 학생 휴대폰 화면. 빈칸 두 개가 열리고 문제의 정답을 고릅니다 */
+.ph{display:grid;place-items:center;width:100%}
+.ph-dev{width:min(330px,100%);padding:14px 14px 16px;border-radius:30px;background:#fff;box-shadow:0 0 0 1px var(--ux-line-2),0 0 0 7px var(--ux-surface-2),0 0 0 8px var(--ux-line-2),0 40px 70px -40px var(--ux-shadow-strong);font-size:13.5px;line-height:1.55}
+.ph-top{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.ph-top b{font-size:14px;font-weight:850;letter-spacing:-.03em}
+.ph-top em{font-style:normal;font-size:12px;font-weight:800;color:var(--blue)}
+.ph-pg{grid-column:1/-1;height:5px;border-radius:99px;background:var(--ux-surface-3);overflow:hidden}
+.ph-pg i{display:block;height:100%;width:0;border-radius:99px;background:var(--blue);transition:width .6s var(--ux-ease)}
+.ph-tabs{display:flex;gap:4px;margin-top:10px}
+.ph-tabs span{flex:none;min-width:28px;height:28px;padding:0 9px;border-radius:9px;display:grid;place-items:center;background:var(--ux-surface-2);font-size:12px;font-weight:750;color:var(--ux-ink-3)}
+.ph-tabs .on{background:var(--ux-ink);color:#fff}
+.ph-card{margin-top:9px;padding:11px 12px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--ux-line)}
+.ph-card p+p{margin-top:6px}
+.ph-bl{display:inline-block;min-width:3.6em;padding:0 6px;border-radius:7px;text-align:center;background:rgba(36,80,200,.1);box-shadow:inset 0 0 0 1.5px var(--blue);transition:background-color .3s,transform .4s var(--ux-spring)}
+.ph-bl em{font-style:normal;font-weight:850;color:var(--blue);opacity:0;transition:opacity .25s}
+.ph.s1 .b1,.ph.s2 .b2{background:#fff;transform:scale(1.06)}
+.ph.s1 .b1 em,.ph.s2 .b2 em{opacity:1}
+.ph-card.q p{font-weight:750}
+.ph-o{display:block;margin-top:6px;padding:7px 10px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--ux-line-2);transition:background-color .3s,box-shadow .3s,color .3s}
+.ph.s3 .ph-o.ok{background:rgba(31,157,97,.12);box-shadow:inset 0 0 0 1.5px var(--ux-mint);color:#0f6b3f;font-weight:800}
+.ph-fb{display:block;margin-top:7px;font-style:normal;font-size:12.5px;font-weight:800;color:var(--ux-mint);opacity:0;transform:translateY(5px);transition:opacity .3s,transform .5s var(--ux-spring)}
+.ph.s3 .ph-fb{opacity:1;transform:none}
+
+/* 장면 5: 같은 표지가 디자인 세 가지로 바뀝니다 */
+.thm{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.thm-pg{width:min(520px,100%);padding:30px 32px 32px;border-radius:var(--tr,16px);background:var(--tb,#f6f7f9);border:var(--tbw,1px) solid var(--tl,#d8dde6);box-shadow:var(--tsh,0 30px 56px -36px var(--ux-shadow-strong));color:var(--ti,#1b2330);transition:background-color .5s,border-color .5s,border-radius .5s,box-shadow .5s,color .5s}
+.thm-eb{display:block;font-size:13px;font-weight:800;color:var(--ta,#2563eb);transition:color .5s}
+.thm-h{display:block;margin-top:8px;font-family:var(--tf,inherit);font-size:27px;line-height:1.3;font-weight:var(--tw,850);letter-spacing:-.03em}
+.thm-p{margin-top:8px;font-size:15.5px;opacity:.78}
+.thm-btn{display:inline-flex;align-items:center;height:42px;margin-top:18px;padding:0 20px;border-radius:var(--tbr,12px);background:var(--ta,#2563eb);color:var(--tai,#fff);border:var(--tbw2,0) solid var(--tl,transparent);box-shadow:var(--tbs,none);font-size:14.5px;font-weight:800;transition:background-color .5s,color .5s,border-radius .5s,box-shadow .5s}
+.thm.t1 .thm-pg{--tb:#fdfdfb;--tl:#22252b;--tbw:1.5px;--tr:4px;--ti:#17191d;--ta:#d93a2b;--tsh:none;background-image:linear-gradient(rgba(36,80,200,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(36,80,200,.13) 1px,transparent 1px);background-size:20px 20px}
+.thm.t1 .thm-btn{--ta:#17191d;--tbr:3px}
+.thm.t2 .thm-pg{--tb:#fff8e7;--tl:#2b2b2b;--tbw:3px;--tr:20px;--ti:#2b2b2b;--ta:#d9480f;--tsh:6px 6px 0 #2b2b2b}
+.thm.t2 .thm-btn{--ta:#ffd43b;--tai:#2b2b2b;--tbr:999px;--tbw2:3px;--tl:#2b2b2b;--tbs:3px 3px 0 #2b2b2b}
+.thm-ch{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.thm-ch span{height:32px;display:inline-flex;align-items:center;padding:0 13px;border-radius:999px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line);font-size:13px;font-weight:750;color:var(--ux-ink-2);transition:background-color .3s,color .3s}
+.thm.t0 .thm-ch span:nth-child(1),.thm.t1 .thm-ch span:nth-child(2),.thm.t2 .thm-ch span:nth-child(3){background:var(--ux-ink);color:#fff;box-shadow:none}
+
+/* 직접 해 보기: 왼쪽에 교과 고르기, 오른쪽에 휴대폰 크기 화면 */
+.try2{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+.try2 .sh{margin-bottom:26px}
+.pl-cap{margin-top:20px;max-width:30em;font-size:16px;line-height:1.6;color:var(--ux-ink-2)}
+.pl-cap b{display:block;font-size:19px;font-weight:850;letter-spacing:-.03em;color:var(--ux-ink)}
+.pl-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.phone{position:relative;width:390px;height:720px;border-radius:38px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--ux-line-2),0 0 0 9px var(--ux-ink),0 0 0 10px var(--ux-line-2),0 50px 90px -50px var(--ux-shadow-strong)}
+.phone iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.pl-cover{position:absolute;inset:0;z-index:2;display:grid;place-items:end center;margin:0;padding:0 0 40px;border:0;background:#fff;cursor:pointer}
+.pl-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .3s}
+.pl-cover:hover img{opacity:.85}
+.pl-cover span{position:relative;height:52px;display:inline-flex;align-items:center;padding:0 26px;border-radius:999px;background:var(--ux-ink);color:#fff;font-size:16.5px;font-weight:820;box-shadow:0 18px 36px -14px rgba(0,0,0,.5);transition:transform .4s var(--ux-spring)}
+.pl-cover:hover span{transform:scale(1.05)}
+
+/* 학습 5단계 카드 */
+#stages .u251-cd{min-height:0;padding:24px 24px 26px}
+#stages .u251-cd em{font-size:38px}
+.small-note{margin-top:22px;max-width:48em;font-size:14.5px;color:var(--ux-ink-2)}
+.small-note a{color:var(--ux-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* 교과별 예시: 단계 이름 목록, 결과 화면 */
+.stg{margin:0;padding:0;list-style:none;counter-reset:s}
+.stg li{counter-increment:s;position:relative;padding:7px 0 7px 34px;font-weight:800;border-top:1px solid var(--ux-line)}
+.stg li:first-child{border-top:0}
+.stg li::before{content:counter(s);position:absolute;left:0;top:8px;width:23px;height:23px;border-radius:8px;display:grid;place-items:center;background:var(--ux-ink);color:#fff;font-size:12.5px;font-weight:800}
+.stg small{display:block;font-size:14px;font-weight:500;color:var(--ux-ink-2)}
+.exb{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;margin-top:12px;padding:22px;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--ux-line)}
+.exb-th{display:block;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--ux-line-2),0 26px 44px -30px var(--ux-shadow-strong);transition:transform .4s var(--ux-spring)}
+.exb-th:hover{transform:translateY(-3px)}
+.exb-th img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.exb small{font-size:13.5px;font-weight:800;color:var(--blue)}
+.exb b{display:block;margin-top:4px;font-size:24px;line-height:1.3;font-weight:860;letter-spacing:-.04em}
+.exb p{margin-top:8px;font-size:15.5px;color:var(--ux-ink-2)}
+.exb-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.keysh{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.keysh a{display:block;color:inherit}
+.keysh a:hover{text-decoration:none}
+.keysh img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--ux-line)}
+.keysh span{display:block;margin-top:6px;font-size:13px;font-weight:750;color:var(--ux-ink-2)}
+
+/* 디자인 */
+.dz{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.dz a{display:block;border-radius:16px;overflow:hidden;background:#fff;color:inherit;box-shadow:0 0 0 1px var(--ux-line);transition:transform .4s var(--ux-spring),box-shadow .3s}
+.dz a:hover{text-decoration:none;transform:translateY(-4px);box-shadow:0 0 0 1px var(--ux-line-2),0 22px 34px -22px var(--ux-shadow-strong)}
+.dz img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--ux-line)}
+.dz span{display:block;padding:12px 16px 15px;font-size:13.5px;line-height:1.45;color:var(--ux-ink-2)}
+.dz span b{display:block;font-size:16.5px;font-weight:850;color:var(--ux-ink)}
+
+/* 스킬 네 가지 */
+.vers.sk4{grid-template-columns:repeat(4,1fr)}
+.sk4 .vcard{display:flex;flex-direction:column}
+.sk4 .vcard p{flex:1}
+
+/* 프롬프트와 한 파일로 묶기 */
+.maker .u008-code{white-space:normal}
+#op{margin-top:36px}
+#op .get{margin-top:14px}
+
+@media (max-width:960px){
+  .try2{grid-template-columns:1fr;gap:36px;justify-items:center}
+  .try2>div:first-child{width:100%}
+  .exb{grid-template-columns:1fr;gap:18px}
+  .vers.sk4{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .flow .s3{display:block}
+  .flow .stack{position:absolute;right:0;top:6px;width:66%;height:auto}
+  .flow .sheet-cap{left:auto;right:6px;top:-12px}
+  .ph-dev{width:min(300px,100%)}
+  .thm-pg{padding:22px 22px 24px}
+  .thm-h{font-size:21px}
+  .phone{width:min(100%,345px);height:640px;border-radius:30px}
+  .keysh{grid-template-columns:repeat(2,1fr)}
+  .dz{grid-template-columns:1fr 1fr;gap:10px}
+  .vers.sk4{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+
+<header class="top" id="topBar"><div class="wrap">
+  <a class="brand" href="#top"><i aria-hidden="true"></i>수업용 HTML</a>
+  <nav aria-label="이 페이지 안에서 이동">
+    <a href="#steps">만드는 과정</a>
+    <a href="#try">직접 해 보기</a>
+    <a href="#stages">학습 5단계</a>
+    <a href="#subjects">교과별 예시</a>
+    <a href="#design">디자인</a>
+    <a href="#skills">스킬 다운로드</a>
+    <a href="#maker">프롬프트</a>
+    <a href="#how">쓰는 순서</a>
+  </nav>
+  <a class="cta" href="#skills">스킬 다운로드</a>
+</div></header>
+
+<main id="top">
+
+<!-- 첫 화면 -->
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <p class="eyebrow">AI 스킬 · 국어 · 수학 · 사회 · 역사 · 영어 · 과학</p>
+    <!-- Lucian UX/UI Prompt #237 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#237 -->
+    <h1 class="u237" id="heroH" aria-label="학생 기기로 여는 학습 5단계 수업 페이지 만들기!">
+      <span class="u237-ln" aria-hidden="true"><span class="u237-in" style="--i:0">학생 기기로 여는</span></span>
+      <span class="u237-ln" aria-hidden="true"><span class="u237-in" style="--i:1">학습 5단계</span></span>
+      <span class="u237-ln" aria-hidden="true"><span class="u237-in" style="--i:2">수업 페이지 만들기!</span></span>
+      <svg class="u237-u" viewBox="0 0 210 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14c30-8 62-9 96-5s70 6 108-4"/></svg>
+    </h1>
+    <p class="lead">교과서 쪽 넣고 <b>프롬프트 한 줄</b>. 예측부터 확인 문제까지, 학생이 눌러 가며 배우는 수업용 HTML 완성!<small>Claude는 스킬로, ChatGPT와 Gemini는 채팅용 파일로</small></p>
+    <div class="hero-act"><a class="btn pri lg" href="#skills">스킬 다운로드</a><a class="btn lg" href="#try">직접 해 보기</a></div>
+    <p class="hero-src">칠판에 띄울 화면은 <a href="../live-slide/">라이브 슬라이드</a>, 인쇄물은 <a href="../summary-note/">단권화</a>!</p>
+  </div>
+  <!-- Lucian UX/UI Prompt #207 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#207 -->
+  <div class="ux u207" id="wall">
+    <div class="u207-hd"><b>전부 이 스킬로 만든 페이지</b><span>누르면 새 창에서 열림</span></div>
+    <div class="u207-wl"></div>
+  </div>
+</div></section>
+
+<!-- 만드는 과정 -->
+<section class="blk alt" id="steps"><div class="wrap">
+  <div class="sh" data-rv><small>만드는 과정</small><h2>자료 넣기부터 <mark>학생 화면</mark>까지</h2></div>
+  <!-- Lucian UX/UI Prompt #213 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#213 -->
+  <div class="ux u213 flow" id="flow">
+    <div class="u213-tl" role="tablist" aria-label="만드는 과정">
+      <button type="button" class="u213-tb" role="tab" id="ft0" aria-controls="fp0"><span class="nm"><em>1</em>자료 넣기</span><i><b></b></i></button>
+      <button type="button" class="u213-tb" role="tab" id="ft1" aria-controls="fp1"><span class="nm"><em>2</em>프롬프트 한 줄</span><i><b></b></i></button>
+      <button type="button" class="u213-tb" role="tab" id="ft2" aria-controls="fp2"><span class="nm"><em>3</em>페이지 완성</span><i><b></b></i></button>
+      <button type="button" class="u213-tb" role="tab" id="ft3" aria-controls="fp3"><span class="nm"><em>4</em>학생이 눌러 가며</span><i><b></b></i></button>
+      <button type="button" class="u213-tb" role="tab" id="ft4" aria-controls="fp4"><span class="nm"><em>5</em>디자인 바꾸기</span><i><b></b></i></button>
+    </div>
+    <div class="u213-pv">
+      <div class="u213-pn" role="tabpanel" id="fp0" aria-labelledby="ft0">
+        <div class="cmp" aria-hidden="true">
+          <div class="cmp-f">
+            <span class="cmp-c" style="--d:.2s"><i>PDF</i>수학 2 교과서 3쪽</span>
+            <span class="cmp-c" style="--d:.6s"><i>글</i>오늘 수업 목표 두 줄</span>
+            <span class="cmp-c sk" style="--d:1s"><i>스킬</i>수업 페이지 스킬</span>
+          </div>
+          <div class="cmp-in"><span>AI에게 보낼 말</span><i><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div>
+        </div>
+        <span class="tag">교과서 쪽이나 수업 메모, 다운로드한 스킬을 AI에 넣기</span>
+      </div>
+      <div class="u213-pn" role="tabpanel" id="fp1" aria-labelledby="ft1">
+        <!-- Lucian UX/UI Prompt #307 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#307 -->
+        <div class="ux u307" id="ask">
+          <p class="u307-k">프롬프트 한 줄</p>
+          <p class="u307-line"><span class="u307-a">첨부한 자료로</span> <span class="u307-sr"></span><span class="u307-b"><span class="u307-w" aria-hidden="true"></span><span class="u307-caret" aria-hidden="true"></span><span class="u307-tail"> 만들어 줘</span></span></p>
+          <div class="u307-chips" role="group" aria-label="교과 바꾸기"></div>
+        </div>
+        <span class="tag">「수업용 HTML 만들어 줘」 한 줄이면 충분!</span>
+      </div>
+      <div class="u213-pn" role="tabpanel" id="fp2" aria-labelledby="ft2">
+        <div class="s3">
+          <!-- Lucian UX/UI Prompt #454 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#454 -->
+          <div class="ux u454" id="agent">
+            <div class="u454-c">
+              <i class="u454-tr" aria-hidden="true"><i></i></i>
+              <ol class="u454-l" aria-label="페이지가 만들어지는 순서">
+                <li class="u454-s" data-s="wait"><span class="u454-ic" aria-hidden="true"><i class="u454-d"></i><i class="u454-sp"></i><span class="u454-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span></span><span class="u454-t">5단계 짜기</span><span class="u454-m">탭 5개</span></li>
+                <li class="u454-s" data-s="wait"><span class="u454-ic" aria-hidden="true"><i class="u454-d"></i><i class="u454-sp"></i><span class="u454-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span></span><span class="u454-t">빈칸 뚫기</span><span class="u454-m">핵심어 자리</span></li>
+                <li class="u454-s" data-s="wait"><span class="u454-ic" aria-hidden="true"><i class="u454-d"></i><i class="u454-sp"></i><span class="u454-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span></span><span class="u454-t">확인 문제 쓰기</span><span class="u454-m">해설까지</span></li>
+                <li class="u454-s" data-s="wait"><span class="u454-ic" aria-hidden="true"><i class="u454-d"></i><i class="u454-sp"></i><span class="u454-ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span></span><span class="u454-t">눌러 보며 점검</span><span class="u454-m">휴대폰 폭까지</span></li>
+              </ol>
+              <div class="u454-f">
+                <span class="u454-fi" aria-hidden="true"><i class="u454-pu"></i><svg class="u454-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="m8 12.3 2.8 2.8L16.2 9.6"/></svg></span>
+                <span class="u454-fx"><span class="u454-fw"><b>만드는 중</b></span><span class="u454-fd" aria-hidden="true"><b>완성</b><small class="u454-tot"></small></span></span>
+                <button type="button" class="u454-re" aria-label="만드는 순서 다시 보기" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.8h3.8"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <a class="stack" id="stackBtn" href="ex/lp-m/" target="_blank" rel="noopener" aria-label="완성된 페이지 새 창에서 열기"><span class="sheets" id="sheets"></span><span class="sheet-cap" id="sheetCap" aria-hidden="true"></span></a>
+        </div>
+        <span class="tag">표지 + 학습 5단계 탭. 폴더째 올리면 주소 하나로 공유</span>
+      </div>
+      <div class="u213-pn" role="tabpanel" id="fp3" aria-labelledby="ft3">
+        <div class="ph" id="sc4" aria-hidden="true">
+          <div class="ph-dev">
+            <div class="ph-top"><b>일차함수의 그래프</b><span class="ph-pg"><i></i></span><em id="phPct">0%</em></div>
+            <div class="ph-tabs"><span>1</span><span>2</span><span class="on">3 개념 잡기</span><span>4</span><span>5</span></div>
+            <div class="ph-card">
+              <p>그래프가 y축과 만나는 점의 y좌표를 <span class="ph-bl b1"><em>y절편</em></span>이라고 한다.</p>
+              <p>a &gt; 0 이면 그래프는 오른쪽 <span class="ph-bl b2"><em>위</em></span>로 향하는 직선이다.</p>
+            </div>
+            <div class="ph-card q"><p>기울기가 2인 일차함수는?</p><span class="ph-o">① y = x + 2</span><span class="ph-o ok">② y = 2x − 1</span><i class="ph-fb">정답이에요</i></div>
+          </div>
+        </div>
+        <span class="tag">빈칸은 누르면 정답, 문제는 고르면 해설. 진행도는 기기에 저장</span>
+      </div>
+      <div class="u213-pn" role="tabpanel" id="fp4" aria-labelledby="ft4">
+        <div class="thm t0" id="sc5" aria-hidden="true">
+          <div class="thm-pg"><span class="thm-eb">일차함수와 그래프</span><b class="thm-h">일차함수 y = ax + b 의 그래프</b><p class="thm-p">a 와 b 를 바꾸면 직선은 어떻게 움직일까?</p><span class="thm-btn">시작하기</span></div>
+          <div class="thm-ch"><span>기본</span><span>모눈 노트</span><span>햇살 게시판</span></div>
+        </div>
+        <span class="tag">DESIGN.md를 첨부하면 색과 글꼴만 변경. 내용과 기능은 그대로</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Lucian UX/UI Prompt #260 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#260 -->
+<section class="ux u260" id="stmt" aria-label="만드는 법 한 줄" data-text="*교과서 쪽 넣고 프롬프트 한 줄.* 표지부터 확인 문제까지 *한 번에 완성!*">
+  <div class="u260-run"><div class="u260-pin">
+    <p class="u260-k">만드는 법은 이게 전부</p>
+    <p class="u260-p"></p>
+    <a class="u260-nx" href="#try">직접 해 보기 →</a>
+    <span class="u260-pg" aria-hidden="true"><i></i></span>
+  </div></div>
+</section>
+
+<!-- 직접 해 보기 -->
+<section class="blk alt" id="try"><div class="wrap">
+  <div class="try2" id="player">
+    <div>
+      <div class="sh" data-rv><small>직접 해 보기</small><h2>학생 화면 <mark>그대로</mark></h2><p>교과를 고르고 [시작하기]. 예측 고르기, 빈칸 누르기, 문제 풀기까지!</p></div>
+      <!-- Lucian UX/UI Prompt #416 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#416 -->
+      <div class="u416-tl" role="tablist" aria-label="해 볼 교과">
+        <span class="u416-th" aria-hidden="true"></span>
+        <button class="u416-tab" type="button" role="tab" aria-selected="true" data-ex="lp-m">수학</button>
+        <button class="u416-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-ex="lp-k">국어</button>
+        <button class="u416-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-ex="lp-s">사회</button>
+        <button class="u416-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-ex="lp-h">역사</button>
+        <button class="u416-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-ex="lp-e">영어</button>
+        <button class="u416-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-ex="sci">과학</button>
+      </div>
+      <p class="pl-cap" id="plCap"></p>
+      <div class="pl-bar"><a class="btn pri" id="plOpen" target="_blank" rel="noopener">새 창에서 크게 열기</a><a class="btn" id="plSlide" target="_blank" rel="noopener">같은 차시의 라이브 슬라이드</a></div>
+    </div>
+    <div class="phone">
+      <iframe id="plFrame" title="수업용 HTML 예시" hidden></iframe>
+      <button type="button" class="pl-cover" id="plCover"><img id="plPoster" alt="" width="375" height="700"><span>눌러서 시작</span></button>
+    </div>
+  </div>
+</div></section>
+
+<!-- 학습 5단계 -->
+<section class="blk" id="stages"><div class="wrap">
+  <div class="sh" data-rv><small>학습 5단계</small><h2>질문에서 시작해 <mark>확인 문제</mark>까지</h2><p>글만 읽는 페이지가 아니라, 단계마다 학생이 할 일 하나씩!</p></div>
+  <!-- Lucian UX/UI Prompt #251 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#251 -->
+  <div class="u251-gd">
+    <div class="u251-cd" data-rv style="--d:0s"><em>1</em><div class="u251-ic"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.1 1-1.1 1.8M12 16.6v.1"/><circle cx="12" cy="12" r="9"/></svg></div><b>생각 열기</b><span>질문 하나 + 예측 고르기. 정답은 아직 알려 주지 않기.</span></div>
+    <div class="u251-cd" data-rv style="--d:.08s"><em>2</em><div class="u251-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 5v14"/></svg></div><b>탐구하기</b><span>직접 해 보는 활동 하나 + 기록표. 표는 단추 하나로 복사.</span></div>
+    <div class="u251-cd" data-rv style="--d:.16s"><em>3</em><div class="u251-ic"><svg viewBox="0 0 24 24"><path d="M4 8h9M4 16h5M12 16h8M16 8h4"/><path d="M13 6v4M9 14v4"/></svg></div><b>개념 잡기</b><span>핵심어 자리에 빈칸. 누르면 정답, 개념마다 색 하나.</span></div>
+    <div class="u251-cd" data-rv style="--d:.24s"><em>4</em><div class="u251-ic"><svg viewBox="0 0 24 24"><path d="M5 19l3.5-1 9-9-2.5-2.5-9 9zM13.5 8l2.5 2.5"/></svg></div><b>적용하기</b><span>생활 속 사례 + 배운 낱말로 내 생각 쓰기.</span></div>
+    <div class="u251-cd" data-rv style="--d:.32s"><em>5</em><div class="u251-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.6"/></svg></div><b>확인하기</b><span>문제 3~5개. 틀리면 다시 고르고, 맞히면 해설.</span></div>
+    <div class="u251-cd" data-rv style="--d:.4s"><em>+</em><div class="u251-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M5 7h14M5 17h8"/><circle cx="18" cy="17" r="2.2"/></svg></div><b>저장 + 교사 모드</b><span>진행도는 학생 기기에 저장. 교사 모드에서는 발문과 예상 답변 표시.</span></div>
+  </div>
+  <p class="small-note">수학은 「살펴보기」와 「문제 풀기」, 국어는 「읽고 살펴보기」와 「써 보기」처럼 2단계와 4단계는 교과에 맞게 변경.</p>
+</div></section>
+
+<!-- 교과별 예시 -->
+<section class="blk alt" id="subjects"><div class="wrap">
+  <div class="sh" data-rv><small>교과별 예시</small><h2>여섯 교과, <mark>교과마다 다른 5단계</mark></h2><p>뼈대는 그대로, 탭 이름과 활동은 교과에 맞게!</p></div>
+  <div class="subj-tabs" id="subjTabs">
+    <div class="u416-tl" role="tablist" aria-label="교과">
+      <span class="u416-th" aria-hidden="true"></span>
+      <button class="u416-tab" type="button" role="tab" id="st-kor" aria-controls="sp-kor" aria-selected="true" data-subj="kor">국어</button>
+      <button class="u416-tab" type="button" role="tab" id="st-math" aria-controls="sp-math" aria-selected="false" tabindex="-1" data-subj="math">수학</button>
+      <button class="u416-tab" type="button" role="tab" id="st-soc" aria-controls="sp-soc" aria-selected="false" tabindex="-1" data-subj="soc">사회</button>
+      <button class="u416-tab" type="button" role="tab" id="st-his" aria-controls="sp-his" aria-selected="false" tabindex="-1" data-subj="his">역사</button>
+      <button class="u416-tab" type="button" role="tab" id="st-eng" aria-controls="sp-eng" aria-selected="false" tabindex="-1" data-subj="eng">영어</button>
+      <button class="u416-tab" type="button" role="tab" id="st-sci" aria-controls="sp-sci" aria-selected="false" tabindex="-1" data-subj="sci">과학</button>
+    </div>
+    <div class="u416-pv">
+
+      <div class="u416-pn panel is-on" role="tabpanel" id="sp-kor" aria-labelledby="st-kor">
+        <p class="what">예문을 직접 나눠 보고, 배운 성분으로 내 문장 쓰기.</p>
+        <div class="cols2">
+          <div class="card"><h3>단계 이름</h3><ol class="stg">
+            <li>생각 열기 <small>어색한 문장에서 질문 꺼내기</small></li>
+            <li>읽고 살펴보기 <small>예문을 나누고 찾아보기</small></li>
+            <li>개념 잡기 <small>용어와 뜻을 빈칸으로</small></li>
+            <li>써 보기 <small>배운 것을 넣어 내 문장 쓰기</small></li>
+            <li>확인하기 <small>확인 문제 3~5개</small></li>
+          </ol></div>
+          <div class="card"><h3>이 교과에서 더 챙기는 것</h3><ul>
+            <li>지문과 작품은 받은 자료의 것만, 짧게</li>
+            <li>문법 용어는 학교 문법 이름 그대로</li>
+            <li>같은 성분은 끝까지 같은 색</li>
+            <li>예문의 맞춤법과 띄어쓰기 한 번 더 확인</li>
+          </ul></div>
+        </div>
+        <div class="exb" data-ex="lp-k"></div>
+      </div>
+
+      <div class="u416-pn panel" role="tabpanel" id="sp-math" aria-labelledby="st-math">
+        <p class="what">표를 채우고 그래프를 움직여 규칙 찾기, 예제는 풀이 단계로.</p>
+        <div class="cols2">
+          <div class="card"><h3>단계 이름</h3><ol class="stg">
+            <li>생각 열기 <small>생활 장면 하나와 예측 질문</small></li>
+            <li>살펴보기 <small>표 채우기, 그래프 움직여 보기</small></li>
+            <li>개념 잡기 <small>정의와 성질을 빈칸으로</small></li>
+            <li>문제 풀기 <small>단계로 푸는 예제 + 스스로 풀기</small></li>
+            <li>확인하기 <small>확인 문제 3~5개</small></li>
+          </ol></div>
+          <div class="card"><h3>이 교과에서 더 챙기는 것</h3><ul>
+            <li>그래프는 식으로 계산한 좌표로</li>
+            <li>가로와 세로 눈금 한 칸은 같은 길이</li>
+            <li>식 표기 <small>「1x」 대신 「x」, 「+ −3」 대신 「− 3」</small></li>
+            <li>오답 보기는 학생이 실제로 하는 실수에서</li>
+          </ul></div>
+        </div>
+        <div class="exb" data-ex="lp-m"></div>
+      </div>
+
+      <div class="u416-pn panel" role="tabpanel" id="sp-soc" aria-labelledby="st-soc">
+        <p class="what">표와 그래프를 읽고 적은 뒤, 주변 사례로 설명하기.</p>
+        <div class="cols2">
+          <div class="card"><h3>단계 이름</h3><ol class="stg">
+            <li>생각 열기 <small>겪어 본 장면에서 질문 꺼내기</small></li>
+            <li>자료 읽기 <small>표나 그래프를 읽고 적기</small></li>
+            <li>개념 잡기 <small>용어와 관계를 빈칸으로</small></li>
+            <li>주변에서 찾기 <small>개념으로 설명하는 생활 사례</small></li>
+            <li>확인하기 <small>확인 문제 3~5개</small></li>
+          </ol></div>
+          <div class="card"><h3>이 교과에서 더 챙기는 것</h3><ul>
+            <li>통계와 수치는 받은 자료의 것만</li>
+            <li>만든 숫자에는 (예) 표시</li>
+            <li>지도 대신 상자와 화살표 도식</li>
+            <li>사례에는 실제 가게나 상품 이름 쓰지 않기</li>
+          </ul></div>
+        </div>
+        <div class="exb" data-ex="lp-s"></div>
+      </div>
+
+      <div class="u416-pn panel" role="tabpanel" id="sp-his" aria-labelledby="st-his">
+        <p class="what">연표에서 순서를 찾고, 사건의 까닭과 결과를 내 말로 잇기.</p>
+        <div class="cols2">
+          <div class="card"><h3>단계 이름</h3><ol class="stg">
+            <li>생각 열기 <small>「왜 그렇게 되었을까」 질문 하나</small></li>
+            <li>연표와 사료 읽기 <small>순서 찾기, 짧은 사료 읽기</small></li>
+            <li>개념 잡기 <small>사건, 나라, 연도를 빈칸으로</small></li>
+            <li>까닭과 결과 <small>까닭과 결과를 내 말로 잇기</small></li>
+            <li>확인하기 <small>확인 문제 3~5개</small></li>
+          </ol></div>
+          <div class="card"><h3>이 교과에서 더 챙기는 것</h3><ul>
+            <li>연도, 이름, 순서는 자료와 하나씩 대조</li>
+            <li>연표 간격은 시간에 비례</li>
+            <li>지도와 인물 초상은 그리지 않기</li>
+            <li>평가가 갈리는 내용은 자료의 표현대로</li>
+          </ul></div>
+        </div>
+        <div class="exb" data-ex="lp-h"></div>
+      </div>
+
+      <div class="u416-pn panel" role="tabpanel" id="sp-eng" aria-labelledby="st-eng">
+        <p class="what">예문에서 규칙을 스스로 찾고, 상황을 보고 문장 쓰기.</p>
+        <div class="cols2">
+          <div class="card"><h3>단계 이름</h3><ol class="stg">
+            <li>생각 열기 <small>상황 하나와 질문</small></li>
+            <li>예문 살펴보기 <small>예문에서 규칙 찾기</small></li>
+            <li>규칙 잡기 <small>문법 규칙을 빈칸으로</small></li>
+            <li>써 보기 <small>상황을 보고 문장 쓰기</small></li>
+            <li>확인하기 <small>확인 문제 3~5개</small></li>
+          </ol></div>
+          <div class="card"><h3>이 교과에서 더 챙기는 것</h3><ul>
+            <li>예문은 받은 자료의 것 그대로</li>
+            <li>새 예문은 그 학년 낱말로</li>
+            <li>설명은 우리말, 예문은 영어</li>
+            <li>단추로 조합하는 문장은 전부 확인</li>
+          </ul></div>
+        </div>
+        <div class="exb" data-ex="lp-e"></div>
+      </div>
+
+      <div class="u416-pn panel" role="tabpanel" id="sp-sci" aria-labelledby="st-sci">
+        <p class="what">예측하고, 직접 해 보고, 관찰한 것으로 개념 정리.</p>
+        <div class="cols2">
+          <div class="card"><h3>단계 이름</h3><ol class="stg">
+            <li>생각 열기 <small>질문과 예측, 흔한 오개념 짚기</small></li>
+            <li>탐구하기 <small>활동 하나와 기록표</small></li>
+            <li>개념 잡기 <small>핵심어를 빈칸으로</small></li>
+            <li>적용하기 <small>생활 속 사례</small></li>
+            <li>확인하기 <small>확인 문제 3~5개</small></li>
+          </ol></div>
+          <div class="card"><h3>이 교과에서 더 챙기는 것</h3><ul>
+            <li>예측에서는 정답을 알려 주지 않기</li>
+            <li>오개념은 「→ 실제로는」까지</li>
+            <li>단순하게 나타낸 모형은 그렇다고 밝히기</li>
+            <li>시뮬레이션은 링크로, 3D 실험판은 3D 스킬로</li>
+          </ul></div>
+        </div>
+        <div class="exb" data-ex="sci"></div>
+      </div>
+
+    </div>
+  </div>
+</div></section>
+
+<!-- 디자인 -->
+<section class="blk" id="design"><div class="wrap">
+  <div class="sh" data-rv><small>디자인</small><h2>같은 내용, <mark>색과 글꼴만 변경</mark></h2><p>DESIGN.md 파일 하나를 함께 첨부. 눌러서 그 디자인의 페이지 열기!</p></div>
+  <div class="dz" id="dz"></div>
+  <p class="small-note">한글 디자인의 색과 글꼴은 직접 고른 것. 화면을 나누고 꾸미는 생각은 <a href="https://k-slide.web.app/" target="_blank" rel="noopener">k-slide</a>와 그 바탕인 <a href="https://github.com/zarazhangrui/frontend-slides" target="_blank" rel="noopener">frontend-slides</a>(MIT License)에서 배움.</p>
+</div></section>
+
+<!-- 스킬 다운로드 -->
+<section class="blk alt" id="skills"><div class="wrap">
+  <div class="sh" data-rv><small>스킬 다운로드</small><h2>가진 자료에 맞춰 <mark>스킬 네 가지</mark></h2><p>처음이라면 기본형 하나로 충분!</p></div>
+  <div class="vers sk4">
+    <div class="vcard main"><small>교과서 쪽만 있을 때</small><b>기본형</b><p>교과서 쪽이나 수업 메모만으로. 국어, 수학, 사회, 역사, 영어의 단계 바꾸기 안내 포함.</p><div class="vbtns"><a class="btn" href="files/lesson-page-basic.zip" download>기본형 스킬 다운로드</a></div></div>
+    <div class="vcard"><small>학습지가 있을 때</small><b>학습지형</b><p>학습지의 빈칸, 번호, 순서 그대로 페이지로.</p><div class="vbtns"><a class="btn" href="../vibecoding/kit/skills/lesson-page-worksheet.zip" download>학습지형 스킬 다운로드</a></div></div>
+    <div class="vcard"><small>시뮬레이션 링크가 있을 때</small><b>링크형</b><p>가상실험실, 영상, 지도 링크를 2단계 활동에.</p><div class="vbtns"><a class="btn" href="../vibecoding/kit/skills/lesson-page-links.zip" download>링크형 스킬 다운로드</a></div></div>
+    <div class="vcard"><small>3D 실험판을 직접 넣을 때</small><b>3D형</b><p>슬라이더로 조작하고 돌려 보는 3D 실험판. 코드가 많이 드는 고급 방식.</p><div class="vbtns"><a class="btn" href="../vibecoding/kit/skills/lesson-page-3d.zip" download>3D형 스킬 다운로드</a></div></div>
+  </div>
+</div></section>
+
+<!-- 프롬프트 만들기 -->
+<section class="blk" id="maker"><div class="wrap">
+  <div class="sh" data-rv><small>프롬프트</small><h2>교과 선택 + <mark>프롬프트 한 줄</mark></h2></div>
+  <form class="maker" id="mk" onsubmit="return false">
+    <fieldset><legend>쓰는 곳</legend>
+      <label class="opt"><input type="radio" name="ai" value="claude" checked><span>Claude(스킬)</span></label>
+      <label class="opt"><input type="radio" name="ai" value="chat"><span>ChatGPT, Gemini(채팅에 파일)</span></label>
+    </fieldset>
+    <fieldset><legend>교과</legend>
+      <label class="opt"><input type="radio" name="subj" value="kor"><span>국어</span></label>
+      <label class="opt"><input type="radio" name="subj" value="math" checked><span>수학</span></label>
+      <label class="opt"><input type="radio" name="subj" value="soc"><span>사회</span></label>
+      <label class="opt"><input type="radio" name="subj" value="his"><span>역사</span></label>
+      <label class="opt"><input type="radio" name="subj" value="eng"><span>영어</span></label>
+      <label class="opt"><input type="radio" name="subj" value="sci"><span>과학</span></label>
+      <label class="opt"><input type="radio" name="subj" value="etc"><span>다른 교과</span></label>
+    </fieldset>
+    <fieldset><legend>가진 자료</legend>
+      <label class="opt"><input type="radio" name="mat" value="book" checked><span>교과서 쪽이나 메모</span></label>
+      <label class="opt"><input type="radio" name="mat" value="sheet"><span>학습지</span></label>
+      <label class="opt"><input type="radio" name="mat" value="link"><span>시뮬레이션 링크</span></label>
+    </fieldset>
+    <fieldset><legend>디자인</legend>
+      <label class="opt"><input type="radio" name="dz" value="basic" checked><span>기본</span></label>
+      <label class="opt"><input type="radio" name="dz" value="graph-note"><span>모눈 노트</span></label>
+      <label class="opt"><input type="radio" name="dz" value="sunny-board"><span>햇살 게시판</span></label>
+      <label class="opt"><input type="radio" name="dz" value="parchment-ink"><span>양피지 잉크</span></label>
+      <label class="opt"><input type="radio" name="dz" value="clay-celadon"><span>흙과 청자</span></label>
+      <label class="opt"><input type="radio" name="dz" value="paper-collage"><span>색종이 콜라주</span></label>
+      <label class="opt"><input type="radio" name="dz" value="violet-night"><span>보랏빛 밤</span></label>
+      <label class="opt"><input type="radio" name="dz" value="corkboard"><span>코르크 보드</span></label>
+      <label class="opt"><input type="radio" name="dz" value="arcade"><span>오락실 교무실</span></label>
+    </fieldset>
+    <!-- Lucian UX/UI Prompt #008 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#008 -->
+    <div class="ux u008" id="mkBox">
+      <div class="u008-box">
+        <p class="u008-code" id="mkLine" aria-live="polite"></p>
+        <button class="u008-btn" type="button" id="mkCopy" aria-label="프롬프트 복사">
+          <svg class="u008-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>
+          <svg class="u008-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>
+        </button>
+      </div>
+      <span class="u008-tip" role="status"></span>
+    </div>
+    <div class="get" id="mkGet"></div>
+    <p class="note" id="mkNote"></p>
+  </form>
+</div></section>
+
+<!-- 쓰는 순서 -->
+<section class="blk alt" id="how"><div class="wrap">
+  <div class="sh" data-rv><small>쓰는 순서</small><h2>Claude 스킬 <mark>+ 채팅용 파일</mark></h2></div>
+  <div class="how-tabs" id="howTabs">
+    <div class="u416-tl" role="tablist" aria-label="쓰는 곳">
+      <span class="u416-th" aria-hidden="true"></span>
+      <button class="u416-tab" type="button" role="tab" id="ht-skill" aria-controls="hp-skill" aria-selected="true">Claude</button>
+      <button class="u416-tab" type="button" role="tab" id="ht-chat" aria-controls="hp-chat" aria-selected="false" tabindex="-1">ChatGPT · Gemini</button>
+    </div>
+    <div class="u416-pv">
+      <div class="u416-pn is-on" role="tabpanel" id="hp-skill" aria-labelledby="ht-skill">
+        <ol class="how">
+          <li><b>스킬 올리기</b><span>받은 스킬 zip을 Claude의 [Customize] → [Skills] → ＋ → [Upload a skill]에 올리기. 네 스킬은 이름이 달라서 함께 올려도 OK.</span></li>
+          <li><b>자료 넣고 프롬프트 한 줄</b><span>새 대화에 교과서 쪽 사진이나 수업 메모를 첨부하고, 위에서 만든 프롬프트 보내기. 학년과 차시 제목을 함께 적으면 더 정확!</span></li>
+          <li><b>설계 확인</b><span>5단계마다 무엇을 하는지 한 줄씩 먼저 나옴. 바꿀 곳이 있으면 여기서 말하기.</span></li>
+          <li><b>파일 네 개 받기</b><span>index.html, theme.css, lesson.css, lesson.js. 한 폴더에 두고 index.html을 더블클릭.</span></li>
+          <li><b>내용 확인 + 공유</b><span>빈칸 정답과 문제 해설을 끝까지 눌러 보며 확인. 폴더째 GitHub Pages 같은 곳에 올리면 주소 하나로 공유.</span></li>
+        </ol>
+      </div>
+      <div class="u416-pn" role="tabpanel" id="hp-chat" aria-labelledby="ht-chat">
+        <ol class="how">
+          <li><b>채팅용 파일 다운로드</b><span>위 「프롬프트」 칸에서 쓰는 곳을 「ChatGPT, Gemini」로 고르고 [채팅용 파일 다운로드]. txt 파일 하나.</span></li>
+          <li><b>파일과 자료 넣고 프롬프트 한 줄</b><span>새 채팅에 받은 txt 파일과 교과서 쪽을 함께 첨부하고, 같은 칸의 프롬프트 보내기.</span></li>
+          <li><b>설계 확인 + 「좋아」</b><span>5단계 계획이 먼저 나옴. 확인하고 「좋아」.</span></li>
+          <li><b>받은 코드 붙여 넣기</b><span>AI 답의 코드 블록에서 [복사] → 아래 「한 파일로 묶기」에 붙여 넣기. 모양과 동작을 넣은 HTML 파일 하나로 저장!</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh faq-h" id="open" data-rv><small>한 파일로 묶기</small><h2>받은 코드 <mark>붙여 넣고 저장</mark></h2><p>AI가 준 index.html에 모양과 동작을 넣어 파일 하나로. 학습 플랫폼에 올리거나 메신저로 보내기 좋게!</p></div>
+  <form class="maker" id="op" onsubmit="return false">
+    <textarea id="opSrc" rows="6" spellcheck="false" aria-label="AI가 준 index.html 코드" placeholder="AI 답의 코드 블록에서 [복사] → 여기에 붙여 넣기"></textarea>
+    <div class="get"><button type="button" class="btn pri" id="opGo">한 파일로 저장</button><button type="button" class="btn" id="opView">새 창에서 미리 보기</button><span class="gmsg" id="opMsg" role="status"></span></div>
+    <p class="note">붙여 넣은 글은 이 브라우저 안에서만 처리. 어디에도 보내지 않음.</p>
+  </form>
+
+  <div class="sh faq-h" data-rv><small>자주 묻는 질문</small><h2>만들다 <mark>궁금한 것</mark></h2></div>
+  <!-- Lucian UX/UI Prompt #044 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#044 -->
+  <div class="ux u044" id="faq"></div>
+</div></section>
+
+<!-- 출처 -->
+<section class="credits" id="credits"><div class="wrap">
+  <div class="sh" data-rv><small>출처</small><h2>쓴 것과 <mark>만든 방법</mark></h2></div>
+  <ul class="fsrc">
+    <li><div class="mk"><b>예시 페이지</b><em>국어, 수학, 사회, 역사, 영어</em></div><p>특정 교과서 없이 교육과정에 나오는 개념으로 새로 쓴 것. 그림은 SVG로 직접 그림. 숫자는 설명용으로 만든 것(예). 과학 예시의 시뮬레이션은 PhET(콜로라도대학교, CC BY 4.0) 것을 링크로 넣음.</p></li>
+    <li><div class="mk"><b>만든 AI</b><em>Claude</em></div><p>이 페이지의 예시는 모두 Claude로 만든 것. ChatGPT와 Gemini의 채팅용 파일은 아직 시험 전.</p></li>
+    <li><div class="mk"><b>칠판용 화면</b><em>같은 차시</em></div><p>교과별 예시는 라이브 슬라이드와 같은 차시. 칠판에는 슬라이드, 학생 기기에는 수업 페이지.</p><a href="../live-slide/">라이브 슬라이드</a></li>
+    <li><div class="mk"><b>한글 디자인</b><em>색과 글꼴은 직접 고름</em></div><p>화면을 나누고 꾸미는 생각은 k-slide와 frontend-slides(MIT License, zarazhangrui)에서 배움.</p><a href="https://github.com/zarazhangrui/frontend-slides" target="_blank" rel="noopener">frontend-slides</a></li>
+    <li><div class="mk"><b>글꼴</b><em>SIL Open Font License</em></div><p>Pretendard, 주아, 고운돋움, 고운바탕, 함렛, 도현, 검은고딕, 나눔명조, 개구, 갈무리11.</p></li>
+    <li><div class="mk"><b>이 페이지의 화면 부품</b><em>MIT License</em></div><p>Lucian UX/UI Prompt (c) 2026 Seokwoooo. 부품 번호는 페이지 소스에 표기.</p><a href="https://lucianlabs.dev/uxui-prompt/" target="_blank" rel="noopener">lucianlabs.dev</a></li>
+  </ul>
+</div></section>
+
+</main>
+
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-23</span></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 복사: #008 상자 안 단추는 체크로 바뀌는 움직임, 나머지는 글자로 알린다 */
+function copy(text,btn){
+  const fx=btn.closest('.u008');
+  const done=()=>{
+    if(fx){ const tip=fx.querySelector('.u008-tip'); clearTimeout(fx._t); fx.classList.remove('is-copied'); void fx.offsetWidth; fx.classList.add('is-copied'); tip.textContent='복사됨';
+      fx._t=setTimeout(()=>{ fx.classList.remove('is-copied'); tip.textContent=''; },1800); return; }
+    const t=btn.textContent; btn.textContent='복사됨'; setTimeout(()=>btn.textContent=t,1200);
+  };
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(text).then(done,()=>fallback());
+  else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
+}
+/* 글을 txt 파일로 내려받기 */
+function saveText(name,text){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'})); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },800);
+}
+
+/* 머리줄: 내리면 아래 줄이 생깁니다 */
+(()=>{ const t=$('topBar'); const f=()=>t.classList.toggle('is-scrolled',scrollY>8); addEventListener('scroll',f,{passive:true}); f(); })();
+
+/* 들어오면 켜고, 아래로 다시 빠져나가면 꺼서 다음에 다시 재생합니다(#251) */
+(()=>{
+  const R=[...document.querySelectorAll('[data-rv]')];
+  if(RM||!('IntersectionObserver' in window)){ R.forEach(el=>el.classList.add('is-in')); return; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('is-in');
+    else if(e.boundingClientRect.top>(e.rootBounds?e.rootBounds.bottom:innerHeight)-1) e.target.classList.remove('is-in');
+  }),{threshold:.18});
+  R.forEach(el=>io.observe(el));
+})();
+
+/* #237 첫 화면 제목: 줄마다 올라오고 마지막 줄 밑에 빨간 펜 밑줄이 그어집니다 */
+(()=>{
+  const root=$('heroH'), lines=root.querySelectorAll('.u237-ln'), last=root.querySelectorAll('.u237-in')[2], u=root.querySelector('.u237-u');
+  function place(){ const ln=lines[2]; u.style.width=Math.max(80,last.offsetWidth+10)+'px'; u.style.top=(ln.offsetTop+ln.offsetHeight-14)+'px'; }
+  place(); addEventListener('resize',place); if(document.fonts) document.fonts.ready.then(place);
+  requestAnimationFrame(()=>{ root.classList.add('is-in'); setTimeout(()=>root.classList.add('is-drawn'),RM?0:950); });
+})();
+
+/* 한글 음절은 초성 → 초성+중성 → 받침까지 세 단계로 나눠 칩니다(입력기가 조합하는 모습) */
+const CHO=[0x3131,0x3132,0x3134,0x3137,0x3138,0x3139,0x3141,0x3142,0x3143,0x3145,0x3146,0x3147,0x3148,0x3149,0x314A,0x314B,0x314C,0x314D,0x314E];
+function jamo(word){
+  const out=[]; let pre='';
+  Array.from(word).forEach(ch=>{
+    const c=ch.charCodeAt(0)-0xAC00;
+    if(c>=0&&c<11172){ const jong=c%28, base=ch.charCodeAt(0)-jong; out.push(pre+String.fromCharCode(CHO[Math.floor(c/588)])); out.push(pre+String.fromCharCode(base)); if(jong) out.push(pre+ch); }
+    else out.push(pre+ch);
+    pre+=ch;
+  });
+  return out;
+}
+
+/* #207 예시 벽: 두 줄이 서로 반대로 흐르고, 손을 올린 줄은 멈추며 가리킨 카드가 살짝 떠오릅니다.
+   W = 줄마다 [주소, 그림, 굵은 글, 작은 글] 목록. 줄을 두 번 이어 붙여 절반만큼 올라가면 처음과 같은 모습이 됩니다 */
+function wall(root,W,size){
+  const wl=root.querySelector('.u207-wl'), late=[];
+  function card(c,dup,now){
+    const b=document.createElement('a'); b.className='u207-cd'; b.href=c[0]; b.target='_blank'; b.rel='noopener';
+    if(dup){ b.setAttribute('aria-hidden','true'); b.tabIndex=-1; }
+    const im=document.createElement('img'); im.width=size[0]; im.height=size[1]; im.decoding='async'; im.draggable=false;
+    im.alt=dup?'':c[2]+' 예시, '+c[3];
+    if(now) im.src=c[1]; else { im.dataset.src=c[1]; late.push(im); }
+    const s=document.createElement('span'), t=document.createElement('b'); t.textContent=c[2]; s.append(t,c[3]);
+    b.append(im,s); return b;
+  }
+  W.forEach((ids,c)=>{
+    const co=document.createElement('div'); co.className='u207-co';
+    const tr=document.createElement('div'); tr.className='u207-tr';
+    tr.style.setProperty('--t',c?'70s':'58s'); tr.style.setProperty('--dir',c?'reverse':'normal');
+    [0,1].forEach(rep=>{ if(rep&&RM) return; ids.forEach((x,k)=>tr.appendChild(card(x,rep===1,k<3))); });
+    co.appendChild(tr); wl.appendChild(co);
+    co.addEventListener('focusin',()=>co.classList.add('is-hold')); co.addEventListener('focusout',()=>co.classList.remove('is-hold'));
+    let hl=null;
+    const mark=el=>{ if(hl===el) return; if(hl) hl.classList.remove('is-hl'); hl=el; if(el) el.classList.add('is-hl'); };
+    co.addEventListener('pointermove',e=>{ const y=e.clientY; mark([...tr.children].find(el=>{ const r=el.getBoundingClientRect(); return y>=r.top&&y<=r.bottom; })||null); });
+    co.addEventListener('pointerleave',()=>mark(null));
+  });
+  const rest=()=>late.forEach(im=>{ im.src=im.dataset.src; delete im.dataset.src; });
+  if(document.readyState==='complete') rest(); else addEventListener('load',rest);
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>root.classList.toggle('is-off',!es[0].isIntersecting)).observe(root);
+}
+
+/* #454 만들어지는 순서: 단계가 차례로 돌다가 체크로 바뀌고, 잇는 선이 아래로 차오릅니다 */
+function agent(root){
+  const list=root.querySelector('.u454-l'), steps=[].slice.call(root.querySelectorAll('.u454-s')), fill=root.querySelector('.u454-tr i');
+  const tot=root.querySelector('.u454-tot'), re=root.querySelector('.u454-re'), fw=root.querySelector('.u454-fw'), fd=root.querySelector('.u454-fd');
+  const START=350, STEP=1050, WORK=900;
+  let gen=0, onDone=null;
+  function later(fn,ms){ const g=gen; setTimeout(function(){ if(root.isConnected&&g===gen) fn(); },RM?0:ms); }
+  function setStep(i,s){ steps[i].dataset.s=s; if(s==='run') steps[i].setAttribute('aria-current','step'); else steps[i].removeAttribute('aria-current'); }
+  function setFill(k){ fill.style.setProperty('--u454-p',(k/(steps.length-1)).toFixed(3)); }
+  function run(cb,total){
+    gen+=1;
+    if(cb) onDone=cb;
+    if(total) tot.textContent=total;
+    root.classList.remove('is-done');
+    fw.removeAttribute('aria-hidden'); fd.setAttribute('aria-hidden','true');
+    re.tabIndex=-1;
+    steps.forEach(function(s,i){ setStep(i,'wait'); });
+    setFill(0);
+    steps.forEach(function(s,i){
+      later(function(){ setStep(i,'run'); setFill(i); },START+i*STEP);
+      later(function(){ setStep(i,'done'); if(i===steps.length-1) setFill(i); },START+i*STEP+WORK);
+    });
+    later(function(){
+      root.classList.add('is-done');
+      fd.removeAttribute('aria-hidden'); fw.setAttribute('aria-hidden','true');
+      re.tabIndex=0;
+      if(document.activeElement===list) re.focus({preventScroll:true});
+      if(onDone) onDone();
+    },START+(steps.length-1)*STEP+WORK+220);
+  }
+  re.addEventListener('click',function(){
+    if(!root.classList.contains('is-done')) return;
+    var had=document.activeElement===re;
+    run();
+    if(had){ list.tabIndex=-1; list.focus({preventScroll:true}); }
+  });
+  return {run, stop(){ gen+=1; }};
+}
+
+/* #213 저절로 넘어가는 탭: 몇 초마다 다음 탭으로 넘어가고, 지금 탭 아래 막대가 남은 시간만큼 찹니다 */
+function u213(root,T,P,opt){
+  opt=opt||{};
+  const tl=root.querySelector('.u213-tl'), pv=root.querySelector('.u213-pv');
+  let cur=-1, acc=0, last=0, hold=false, vis=false, raf=0;
+  const dur=()=>(opt.dur&&opt.dur[cur])||4200;
+  const bar=t=>t.querySelector(':scope>i>b');
+  function go(i){
+    if(i===cur) return;
+    cur=i; acc=0;
+    T.forEach((t,k)=>{ const on=k===i; t.classList.toggle('is-on',on); t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; bar(t).style.transform='scaleX('+(on&&RM?1:0)+')'; });
+    P.forEach((p,k)=>{ p.classList.toggle('is-on',k===i); p.setAttribute('aria-hidden',k!==i); p.inert=k!==i; if(k!==i) p.classList.remove('is-play'); });
+    const p=P[i]; p.classList.remove('is-play'); void p.offsetWidth; p.classList.add('is-play');
+    if(opt.onGo) opt.onGo(i);
+  }
+  /* 손을 올렸거나 화면 밖이면 시간이 흐르지 않습니다 */
+  function tick(now){
+    raf=0;
+    if(RM) return;
+    if(!hold&&vis) acc+=Math.min(64,now-last);
+    last=now;
+    const pr=Math.min(1,acc/dur());
+    bar(T[cur]).style.transform='scaleX('+pr.toFixed(3)+')';
+    if(pr>=1) go((cur+1)%T.length);
+    if(vis) raf=requestAnimationFrame(tick);
+  }
+  function run(){ if(!raf&&!RM){ last=performance.now(); raf=requestAnimationFrame(tick); } }
+  T.forEach((t,i)=>{
+    t.addEventListener('click',()=>{ go(i); run(); });
+    t.addEventListener('keydown',e=>{
+      const d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;
+      if(d){ e.preventDefault(); const n=(i+d+T.length)%T.length; go(n); T[n].focus(); }
+    });
+  });
+  tl.setAttribute('aria-orientation',opt.row?'horizontal':'vertical');
+  pv.addEventListener('pointerenter',()=>{hold=true}); pv.addEventListener('pointerleave',()=>{hold=false});
+  root.addEventListener('focusin',()=>{hold=true}); root.addEventListener('focusout',()=>{hold=false});
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis) run(); if(opt.onVis) opt.onVis(vis); },{threshold:.25}).observe(root);
+  else vis=true;
+  go(0); run();
+  return {go, get cur(){ return cur; }};
+}
+
+/* #260 쪽을 내리는 만큼 문장이 앞에서부터 채워집니다. 문장은 data-text 에, 강조할 곳은 * 로 감쌉니다 */
+document.querySelectorAll('.u260').forEach(root=>{
+  const run=root.querySelector('.u260-run'), p=root.querySelector('.u260-p'), pg=root.querySelector('.u260-pg i');
+  const words=[];
+  root.dataset.text.split('*').forEach((chunk,ci)=>chunk.split(' ').forEach(w=>{
+    if(!w) return;
+    if(words.length) p.appendChild(document.createTextNode(' '));
+    const s=document.createElement('span'); s.className='u260-w'+(ci%2?' em':''); s.textContent=w; p.appendChild(s); words.push(s);
+  }));
+  let raf=0;
+  function draw(){
+    raf=0;
+    const r=run.getBoundingClientRect(), max=r.height-innerHeight, t=max>0?Math.min(1,Math.max(0,-r.top/max)):1, f=t*1.15*words.length;
+    words.forEach((w,i)=>{ const v=Math.max(0,Math.min(1,f-i)); w.style.setProperty('--f',v.toFixed(2)); w.classList.toggle('on',v>=1); });
+    pg.style.transform='scaleY('+Math.min(1,t*1.15).toFixed(3)+')';
+    root.classList.toggle('is-done',t*1.15>=1);
+  }
+  addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(draw); },{passive:true});
+  addEventListener('resize',draw); draw();
+});
+
+/* #416 탭: 손잡이의 움직이는 쪽 끝은 빠르게, 반대쪽 끝은 조금 늦게 따라와 늘어났다 줄어듭니다 */
+function jelly(tl,onSel){
+  const th=tl.querySelector('.u416-th'), tabs=[...tl.querySelectorAll('[role=tab]')];
+  let cur=Math.max(0,tabs.findIndex(t=>t.getAttribute('aria-selected')==='true'));
+  function thumb(i,dir){
+    const t=tabs[i], W=tl.scrollWidth;
+    th.style.setProperty('--tl',dir>0?'.62s':'.38s'); th.style.setProperty('--tr',dir>0?'.38s':'.62s');
+    th.style.setProperty('--l',t.offsetLeft+'px'); th.style.setProperty('--r',(W-t.offsetLeft-t.offsetWidth)+'px');
+  }
+  function select(i,focus){
+    if(i===cur){ if(focus) tabs[i].focus({preventScroll:true}); return; }
+    const d=i>cur?1:-1, old=cur;
+    tabs.forEach((t,k)=>{ t.setAttribute('aria-selected',String(k===i)); t.tabIndex=k===i?0:-1; });
+    thumb(i,d); cur=i; onSel(i,d,old);
+    if(focus) tabs[i].focus({preventScroll:true});
+  }
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>select(i)));
+  tl.addEventListener('keydown',e=>{
+    const n=tabs.length, to=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:e.key==='Home'?0:e.key==='End'?n-1:null;
+    if(to===null) return; e.preventDefault(); select((to+n)%n,true);
+  });
+  const reset=()=>{ th.style.transition='none'; thumb(cur,1); void th.offsetWidth; th.style.transition=''; };
+  reset(); addEventListener('resize',reset); if(document.fonts) document.fonts.ready.then(reset);
+  return {select,reset,get cur(){return cur},tabs};
+}
+/* 패널을 고른 방향에서 미끄러져 들어오게 합니다 */
+function swapPn(pns,i,d,old){
+  const o=pns[old], n=pns[i];
+  if(o){ o.style.setProperty('--d',-d); o.classList.remove('is-on'); }
+  n.style.transition='none'; n.style.setProperty('--d',d); void n.offsetWidth; n.style.transition=''; n.classList.add('is-on');
+}
+/* #416 탭 묶음 하나: 탭 줄과 패널들을 잇습니다 */
+function tabset(w){ const pns=[...w.querySelectorAll(':scope>.u416-pv>.u416-pn')]; return jelly(w.querySelector('.u416-tl'),(i,d,old)=>swapPn(pns,i,d,old)); }
+
+/* #044 자주 묻는 질문: 한 번에 하나만 열리고 나머지는 접힙니다 */
+function faq(root,Q,uid){
+  const items=Q.map(([q,a],i)=>{
+    const it=document.createElement('div'); it.className='u044-it';
+    it.innerHTML='<button class="u044-q" type="button" aria-expanded="false"><span class="u044-n"></span><span class="u044-t"></span><span class="u044-pm" aria-hidden="true"></span></button><div class="u044-body" role="region"><div><div class="u044-a"><p></p></div></div></div>';
+    it.querySelector('.u044-n').textContent=String(i+1).padStart(2,'0');
+    it.querySelector('.u044-t').textContent=q; it.querySelector('.u044-a p').textContent=a;
+    const qb=it.querySelector('.u044-q'), body=it.querySelector('.u044-body');
+    qb.id=uid+'-q'+i; body.id=uid+'-a'+i; qb.setAttribute('aria-controls',body.id); body.setAttribute('aria-labelledby',qb.id);
+    root.append(it); return it;
+  });
+  const qs=items.map(it=>it.querySelector('.u044-q'));
+  function set(it,open){ it.classList.toggle('open',open); it.querySelector('.u044-q').setAttribute('aria-expanded',String(open)); }
+  items.forEach((it,i)=>{
+    qs[i].addEventListener('click',()=>{ const will=!it.classList.contains('open'); items.forEach(o=>{ if(o!==it) set(o,false); }); set(it,will); });
+    qs[i].addEventListener('keydown',e=>{
+      const n=e.key==='ArrowDown'?i+1:e.key==='ArrowUp'?i-1:e.key==='Home'?0:e.key==='End'?qs.length-1:-2;
+      if(n===-2) return; e.preventDefault(); qs[(n+qs.length)%qs.length].focus();
+    });
+  });
+  set(items[0],true);
+}
+
+
+/* ══ 수업용 HTML 소개 페이지 ══ */
+/* 예시 페이지: 교과, 학년, 차시, 디자인, 한 줄 설명, 탭 이름, 같은 차시의 라이브 슬라이드 */
+const EX={
+  'lp-k':{s:'국어',g:'중2',t:'문장 성분 가운데 주성분',d:'양피지 잉크',sim:'예문의 어절을 눌러 성분을 찾고, 주성분만 남겼을 때 뜻이 통하는지 살펴보는 페이지.',tabs:['생각 열기','읽고 살펴보기','개념 잡기','써 보기','확인하기'],slide:'k-1'},
+  'lp-m':{s:'수학',g:'중2',t:'일차함수 y = ax + b 의 그래프',d:'모눈 노트',sim:'a 와 b 를 움직여 직선이 어떻게 바뀌는지 보고, 표를 채워 규칙을 찾는 페이지.',tabs:['생각 열기','살펴보기','개념 잡기','문제 풀기','확인하기'],slide:'m-1'},
+  'lp-s':{s:'사회',g:'중3',t:'수요·공급과 시장 가격의 결정',d:'햇살 게시판',sim:'가격을 움직이며 수요량과 공급량을 읽고, 남거나 모자라는 양을 표에 적는 페이지.',tabs:['생각 열기','자료 읽기','개념 잡기','주변에서 찾기','확인하기'],slide:'s-1'},
+  'lp-h':{s:'역사',g:'중2',t:'신라의 삼국 통일',d:'흙과 청자',sim:'연표의 사건을 눌러 세력 관계가 바뀌는 모습을 보고, 까닭과 결과를 잇는 페이지.',tabs:['생각 열기','연표와 사료 읽기','개념 잡기','까닭과 결과','확인하기'],slide:'h-1'},
+  'lp-e':{s:'영어',g:'중1',t:'현재진행형 be동사 + 동사-ing',d:'색종이 콜라주',sim:'주어와 동사를 골라 문장을 만들며 규칙을 찾고, 그림 상황을 보고 문장을 쓰는 페이지.',tabs:['생각 열기','예문 살펴보기','규칙 잡기','써 보기','확인하기'],slide:'e-1'},
+  'sci':{s:'과학',g:'중2',t:'저항의 직렬연결과 병렬연결',d:'기본',sim:'전구의 밝기를 예측하고, 회로를 바꿔 가며 전류와 전압을 기록하는 페이지.',tabs:['생각 열기','탐구하기','개념 잡기','적용하기','확인하기'],slide:''},
+  'sci-graph-note':{s:'과학',g:'중2',t:'저항의 직렬연결과 병렬연결',d:'모눈 노트',tabs:[]},
+  'sci-sunny-board':{s:'과학',g:'중2',t:'저항의 직렬연결과 병렬연결',d:'햇살 게시판',tabs:[]}
+};
+Object.keys(EX).forEach(id=>{ const e=EX[id]; e.id=id; e.href='ex/'+id+'/'; e.th=e.href+'thumb.webp'; });
+const who=e=>e.s+' '+e.g;
+
+/* #207 첫 화면 예시 벽: 표지와 단계 화면을 섞어 보여 줍니다 */
+const shot=(id,k)=>{ const e=EX[id]; return k?[e.href+'#t'+k,e.href+'s'+k+'.webp',who(e),k+' '+e.tabs[k-1]]:[e.href,e.th,who(e),e.t]; };
+wall($('wall'),[
+  [shot('lp-m',0),shot('lp-k',2),shot('lp-s',3),shot('sci',0),shot('lp-h',2),shot('lp-e',5),shot('lp-m',3)],
+  [shot('lp-k',0),shot('lp-s',2),shot('lp-e',0),shot('lp-m',2),shot('lp-h',0),shot('sci',2),shot('lp-s',0)]
+],[960,600]);
+
+/* #307 프롬프트 한 줄에서 교과 이름만 타자기처럼 바뀝니다. 장면 2가 켜질 때마다 다음 교과를 칩니다 */
+const ASK=(()=>{
+  const root=$('ask'), wEl=root.querySelector('.u307-w'), sr=root.querySelector('.u307-sr'), box=root.querySelector('.u307-chips');
+  const H=[{chip:'수학',c:'#2450c8'},{chip:'국어',c:'#8a5a1c'},{chip:'사회',c:'#c2620e'},{chip:'역사',c:'#2f7d6b'},{chip:'영어',c:'#b3261e'},{chip:'과학',c:'#4e9a2a'}];
+  H.forEach(h=>{ h.w=h.chip+' 수업용 HTML'; });
+  const chips=H.map(h=>{ const b=document.createElement('button'); b.className='u307-chip'; b.type='button'; b.textContent=h.chip; b.style.setProperty('--k',h.c); b.setAttribute('aria-pressed','false'); box.append(b); return b; });
+  let cur=-1, timer=0;
+  function wait(ms,fn){ clearTimeout(timer); timer=setTimeout(fn,ms); }
+  function done(){ root.classList.remove('is-typing'); root.style.setProperty('--c',H[cur].c); sr.textContent=H[cur].w; }
+  function go(i){
+    cur=i;
+    chips.forEach((c,k)=>c.setAttribute('aria-pressed',String(k===i)));
+    const seq=jamo(H[i].w);
+    root.classList.add('is-typing');
+    if(RM){ clearTimeout(timer); wEl.textContent=H[i].w; done(); return; }
+    (function del(){
+      const s=wEl.textContent;
+      if(s.length){ wEl.textContent=s.slice(0,-1); wait(45,del); return; }
+      root.style.setProperty('--c',H[i].c);
+      let k=0;
+      wait(220,function type(){ wEl.textContent=seq[k++]; if(k<seq.length) wait(60+Math.random()*60,type); else done(); });
+    })();
+  }
+  chips.forEach((c,i)=>c.addEventListener('click',()=>go(i)));
+  return {next(){ go((cur+1)%H.length); }, stop(){ clearTimeout(timer); if(cur>=0){ wEl.textContent=H[cur].w; done(); } }};
+})();
+
+/* 만드는 과정: 탭 다섯 개가 차례로 넘어가고, 탭이 켜질 때마다 그 장면이 처음부터 다시 재생됩니다 */
+(()=>{
+  const root=$('flow'), T=[...root.querySelectorAll('.u213-tb')], P=[...root.querySelectorAll('.u213-pn')];
+  const AG=agent($('agent'));
+  let tm=[];
+  const at=(ms,fn)=>tm.push(setTimeout(fn,RM?0:ms));
+  const stop=()=>{ tm.forEach(clearTimeout); tm=[]; AG.stop(); ASK.stop(); };
+  /* 장면 3: 끝나면 완성된 페이지의 화면 세 장이 차례로 날아와 놓입니다 */
+  const sheets=$('sheets'), cap=$('sheetCap'), SH=[['thumb','표지'],['s2','2 살펴보기'],['s3','3 개념 잡기']];
+  function put(k){
+    const im=new Image(); im.src='ex/lp-m/'+SH[k][0]+'.webp'; im.alt=''; im.width=640; im.height=400; im.decoding='async';
+    const f=document.createElement('span'); f.className='sheet'+(RM?'':' is-new');
+    f.style.setProperty('--r',(k%2?1.6:-1.2)+'deg'); f.append(im); sheets.append(f);
+    [...sheets.children].slice(0,-1).reverse().forEach((s,j)=>{ s.style.setProperty('--y',(-(j+1)*9)+'px'); s.style.setProperty('--r',(j%2?-3.2:2.8)+'deg'); });
+    if(f.classList.contains('is-new')){ void f.offsetWidth; f.classList.remove('is-new'); }
+    cap.textContent=SH[k][1];
+  }
+  /* 장면 4: 빈칸 두 개가 열리고 문제의 정답을 고르는 동안 진행도가 올라갑니다 */
+  const s4=$('sc4'), pct=$('phPct'), pg=s4.querySelector('.ph-pg i');
+  const prog=v=>{ pct.textContent=v+'%'; pg.style.width=v+'%'; };
+  /* 장면 5: 같은 표지가 기본, 모눈 노트, 햇살 게시판으로 바뀝니다 */
+  const s5=$('sc5');
+  function scene(i){
+    stop();
+    if(i===1) ASK.next();
+    if(i===2){ sheets.replaceChildren(); cap.textContent=''; AG.run(()=>[0,1,2].forEach(k=>at(k*420,()=>put(k))),'파일 네 개'); }
+    if(i===3){ s4.className='ph'; prog(40); [[900,'s1',48],[2100,'s2',56],[3500,'s3',72]].forEach(([ms,c,v])=>at(ms,()=>{ s4.classList.add(c); prog(v); })); }
+    if(i===4){ s5.className='thm t0'; at(1700,()=>{ s5.className='thm t1'; }); at(3500,()=>{ s5.className='thm t2'; }); }
+  }
+  addEventListener('load',()=>SH.forEach(s=>{ const p=new Image(); p.src='ex/lp-m/'+s[0]+'.webp'; }));
+  u213(root,T,P,{row:true,dur:[4200,4600,7600,5600,5800],onGo:scene});
+})();
+
+/* 직접 해 보기: 예시 페이지를 휴대폰 크기 틀 안에 띄웁니다 */
+(()=>{
+  const root=$('player'), fr=$('plFrame'), cover=$('plCover'), poster=$('plPoster'), cap=$('plCap'), open=$('plOpen'), slide=$('plSlide');
+  const tl=root.querySelector('.u416-tl'), tabs=[...tl.querySelectorAll('[role=tab]')];
+  let cur=tabs[0].dataset.ex, started=false;
+  function show(id){
+    cur=id; const e=EX[id];
+    poster.src=e.href+'m.webp'; poster.alt=who(e)+' 수업 페이지 표지: '+e.t; open.href=e.href;
+    slide.hidden=!e.slide; if(e.slide) slide.href='../live-slide/ex/'+e.slide+'/';
+    const b=document.createElement('b'); b.textContent=who(e)+' · '+e.t; cap.replaceChildren(b,e.sim);
+    fr.title=who(e)+' 수업 페이지: '+e.t;
+    if(started) fr.src=e.href;
+  }
+  cover.addEventListener('click',()=>{ if(started) return; started=true; fr.hidden=false; fr.src=EX[cur].href; cover.hidden=true; });
+  jelly(tl,i=>show(tabs[i].dataset.ex));
+  show(cur);
+})();
+
+/* 교과별 예시: 결과 화면 한 장, 설명, 단계 화면 네 장 */
+const SUBJ={kor:{n:'국어',ex:'lp-k'},math:{n:'수학',ex:'lp-m'},soc:{n:'사회',ex:'lp-s'},his:{n:'역사',ex:'lp-h'},eng:{n:'영어',ex:'lp-e'},sci:{n:'과학',ex:'sci'},etc:{n:'',ex:''}};
+const DZN={basic:'기본','graph-note':'모눈 노트','sunny-board':'햇살 게시판','parchment-ink':'양피지 잉크','clay-celadon':'흙과 청자','paper-collage':'색종이 콜라주','violet-night':'보랏빛 밤',corkboard:'코르크 보드',arcade:'오락실 교무실'};
+const subjTabs=tabset($('subjTabs'));
+document.querySelectorAll('.exb').forEach(el=>{
+  const e=EX[el.dataset.ex], subj=Object.keys(SUBJ).find(k=>SUBJ[k].ex===e.id), dz=Object.keys(DZN).find(k=>DZN[k]===e.d)||'basic';
+  const a=document.createElement('a'); a.className='exb-th'; a.href=e.href; a.target='_blank'; a.rel='noopener';
+  const im=document.createElement('img'); im.src=e.th; im.alt=who(e)+' 수업 페이지 표지: '+e.t; im.width=960; im.height=600; im.loading='lazy'; im.decoding='async'; a.append(im);
+  const box=document.createElement('div');
+  const sm=document.createElement('small'); sm.textContent='결과 예시 · '+who(e)+' · '+e.d+' 디자인';
+  const b=document.createElement('b'); b.textContent=e.t;
+  const p=document.createElement('p'); p.textContent=e.sim;
+  const act=document.createElement('div'); act.className='exb-act';
+  const o=document.createElement('a'); o.className='btn pri'; o.href=e.href; o.target='_blank'; o.rel='noopener'; o.textContent='열어 보기';
+  const g=document.createElement('button'); g.type='button'; g.className='btn'; g.textContent=e.s+' 프롬프트 만들러 가기';
+  g.addEventListener('click',()=>{ setMaker(subj,dz); $('maker').scrollIntoView({behavior:RM?'auto':'smooth'}); });
+  act.append(o,g); box.append(sm,b,p,act);
+  const ks=document.createElement('div'); ks.className='keysh';
+  [1,2,3,5].forEach(k=>{ const l=document.createElement('a'); l.href=e.href+'#t'+k; l.target='_blank'; l.rel='noopener';
+    const s=document.createElement('img'); s.src=e.href+'s'+k+'.webp'; s.alt=e.t+', '+k+'단계 '+e.tabs[k-1]+' 화면'; s.width=640; s.height=400; s.loading='lazy'; s.decoding='async';
+    const c=document.createElement('span'); c.textContent=k+' '+e.tabs[k-1]; l.append(s,c); ks.append(l); });
+  el.append(a,box,ks);
+});
+
+/* 디자인: 같은 과학 차시 세 가지 + 교과 예시 세 가지 */
+(()=>{
+  const D=[['기본','흰 면과 파랑 하나','sci'],['모눈 노트','모눈종이, 검정 글씨, 빨간 펜 하나','sci-graph-note'],['햇살 게시판','크림 바탕과 파스텔 면, 둥근 제목','sci-sunny-board'],
+    ['양피지 잉크','양피지 종이와 남색 잉크, 명조 제목','lp-k'],['흙과 청자','흙빛 두 면과 청자색 하나','lp-h'],['색종이 콜라주','도화지 위에 오려 붙인 색종이','lp-e']];
+  const g=$('dz');
+  D.forEach(([n,l,id])=>{ const e=EX[id];
+    const a=document.createElement('a'); a.href=e.href; a.target='_blank'; a.rel='noopener';
+    const im=document.createElement('img'); im.src=e.th; im.alt=n+' 디자인으로 만든 '+who(e)+' 수업 페이지'; im.width=960; im.height=600; im.loading='lazy'; im.decoding='async';
+    const s=document.createElement('span'), b=document.createElement('b'); b.textContent=n; s.append(b,l+' · '+who(e)); a.append(im,s); g.append(a); });
+})();
+
+/* 프롬프트 만들기: 쓰는 곳, 교과, 가진 자료, 디자인에 맞춰 한 줄과 받을 파일을 바꿉니다 */
+const TABS={kor:'생각 열기, 읽고 살펴보기, 개념 잡기, 써 보기, 확인하기',math:'생각 열기, 살펴보기, 개념 잡기, 문제 풀기, 확인하기',soc:'생각 열기, 자료 읽기, 개념 잡기, 주변에서 찾기, 확인하기',his:'생각 열기, 연표와 사료 읽기, 개념 잡기, 까닭과 결과, 확인하기',eng:'생각 열기, 예문 살펴보기, 규칙 잡기, 써 보기, 확인하기'};
+const SKILL={book:['기본형','files/lesson-page-basic.zip'],sheet:['학습지형','../vibecoding/kit/skills/lesson-page-worksheet.zip'],link:['링크형','../vibecoding/kit/skills/lesson-page-links.zip']};
+const got={};
+const get=u=>got[u]||(got[u]=fetch(u).then(r=>{ if(!r.ok) throw new Error(r.status); return r.text(); }).then(t=>t.replace(/^\ufeff/,'').replace(/\r\n/g,'\n')));
+const mk=$('mk'), mkLine=$('mkLine'), mkGet=$('mkGet'), mkNote=$('mkNote');
+const pickd=()=>{ const f=new FormData(mk); return {ai:f.get('ai'),subj:f.get('subj'),mat:f.get('mat'),dz:f.get('dz')}; };
+function promptOf(o){
+  const n=SUBJ[o.subj].n, sn=n?n+' ':'';
+  let t;
+  if(o.ai==='chat'){
+    t='첨부한 「수업페이지_채팅용.txt」의 규칙대로, 함께 첨부한 '+(o.mat==='sheet'?'학습지':'자료')+'로 '+sn+'수업용 HTML 만들어 줘.';
+    if(o.mat==='sheet') t+=' 빈칸, 번호, 순서는 학습지 그대로.';
+    if(o.mat==='link') t+=' 2단계에는 이 링크를 넣어 줘: (여기에 링크 붙여 넣기)';
+    return t;
+  }
+  if(o.mat==='sheet') t='첨부한 학습지로 '+sn+'수업 페이지 만들어 줘. 빈칸, 번호, 순서는 학습지 그대로.';
+  else if(o.mat==='link') t='시뮬레이션 링크 넣은 '+sn+'수업 페이지 만들어 줘.';
+  else t='첨부한 자료로 '+sn+'수업용 HTML 만들어 줘.';
+  if(o.mat!=='book'&&TABS[o.subj]) t+=' 탭 이름은 '+TABS[o.subj]+'.';
+  if(o.dz!=='basic') t+=' 디자인은 첨부한 DESIGN.md대로.';
+  if(o.mat==='link') t+=' 링크: (여기에 링크 붙여 넣기)';
+  return t;
+}
+function saveFile(name,text,type){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:type})); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },800);
+}
+function chatFile(o){
+  return Promise.all([get('files/lesson-page-chat.txt'),o.dz==='basic'?'':get('../vibecoding/design/kr/'+o.dz+'.md')])
+    .then(([t,md])=>md?t.trimEnd()+'\n\n════════════════════════════════════════\n■ DESIGN.md ('+DZN[o.dz]+')\n'+md.trim()+'\n':t);
+}
+function paint(){
+  const o=pickd();
+  mkLine.textContent=promptOf(o);
+  mkGet.replaceChildren();
+  const link=(txt,href,pri)=>{ const a=document.createElement('a'); a.className='btn'+(pri?' pri':''); a.href=href; a.download=''; a.textContent=txt; mkGet.append(a); return a; };
+  if(o.ai==='chat'){
+    const b=document.createElement('button'); b.type='button'; b.className='btn pri'; b.textContent='채팅용 파일 다운로드';
+    const m=document.createElement('span'); m.className='gmsg'; m.setAttribute('role','status');
+    b.addEventListener('click',()=>chatFile(o).then(t=>{ saveText('수업페이지_채팅용.txt',t); m.textContent=o.dz==='basic'?'다운로드 완료':'다운로드 완료, '+DZN[o.dz]+' 설계서 포함'; },()=>{ m.textContent='파일을 불러오지 못함. 새로 고침 뒤 다시!'; }));
+    mkGet.append(b,m);
+    mkNote.textContent='받은 txt 파일과 교과서 쪽을 함께 첨부. AI가 준 코드는 아래 「한 파일로 묶기」에 붙여 넣기!';
+  } else {
+    const sk=SKILL[o.mat];
+    link(sk[0]+' 스킬 다운로드',sk[1],true);
+    if(o.dz!=='basic') link(DZN[o.dz]+' DESIGN.md 다운로드','../vibecoding/design/kr/'+o.dz+'.md').download=o.dz+'.DESIGN.md';
+    mkNote.textContent='학년과 차시 제목을 한마디 덧붙이면 더 정확! 예: 「중2, 일차함수의 그래프 첫 차시」';
+  }
+}
+function setMaker(subj,dz){ const a=mk.querySelector('[name=subj][value="'+subj+'"]'), b=mk.querySelector('[name=dz][value="'+dz+'"]'); if(a) a.checked=true; if(b) b.checked=true; paint(); }
+mk.addEventListener('change',paint);
+$('mkCopy').addEventListener('click',e=>copy(promptOf(pickd()),e.currentTarget));
+paint();
+
+/* 쓰는 순서 탭(#416) */
+tabset($('howTabs'));
+
+/* 한 파일로 묶기: AI가 준 index.html의 theme.css, lesson.css, lesson.js 줄을 파일 내용으로 바꿉니다.
+   붙여 넣은 글은 이 브라우저 안에서만 다루고 어디에도 보내지 않습니다 */
+(()=>{
+  const src=$('opSrc'), msg=$('opMsg'), END='</'+'script>';
+  function bundle(){
+    let h=src.value.trim().replace(/^```[a-zA-Z]*\s*\n/,'').replace(/\n```\s*$/,'');
+    if(!h){ return Promise.reject('먼저 AI가 준 코드를 붙여 넣기!'); }
+    if(!/<html[\s>]/i.test(h)||!/<\/html>/i.test(h)) return Promise.reject('<!DOCTYPE html>부터 </html>까지 전부 붙여 넣기!');
+    return Promise.all(['tpl/theme.css','tpl/lesson.css','tpl/lesson.js'].map(get)).then(([th,cs,js])=>{
+      let n=0;
+      const put=(re,body)=>{ if(re.test(h)){ h=h.replace(re,()=>body); n++; } };
+      put(/<link\b[^>]*href=["']theme\.css["'][^>]*>/i,'<style>\n'+th+'\n</style>');
+      put(/<link\b[^>]*href=["']lesson\.css["'][^>]*>/i,'<style>\n'+cs+'\n</style>');
+      put(/<script\b[^>]*src=["']lesson\.js["'][^>]*>\s*<\/script>/i,'<script>\n'+js.replace(/<\/script/gi,'<\\/script')+'\n'+END);
+      if(n<3) return Promise.reject('theme.css, lesson.css, lesson.js 줄을 찾지 못함. 틀의 <link>와 <script> 줄이 그대로인지 확인!');
+      const m=h.match(/<title>([^<]*)<\/title>/i);
+      const name=((m&&m[1].split('·')[0].trim())||'수업페이지').replace(/[\\/:*?"<>|]/g,'').slice(0,40)||'수업페이지';
+      return {html:h,name:name+'.html'};
+    },e=>Promise.reject(typeof e==='string'?e:'묶을 파일을 불러오지 못함. 새로 고침 뒤 다시!'));
+  }
+  const fail=e=>{ msg.textContent=typeof e==='string'?e:'묶지 못함. 코드를 다시 확인!'; };
+  $('opGo').addEventListener('click',()=>bundle().then(r=>{ saveFile(r.name,r.html,'text/html;charset=utf-8'); msg.textContent='「'+r.name+'」 저장. 더블클릭으로 열기!'; },fail));
+  $('opView').addEventListener('click',()=>{ const w=window.open('about:blank','_blank'); bundle().then(r=>{ const u=URL.createObjectURL(new Blob([r.html],{type:'text/html;charset=utf-8'})); if(w) w.location.href=u; else location.href=u; msg.textContent='새 창에서 미리 보기'; },e=>{ if(w) w.close(); fail(e); }); });
+})();
+
+/* #044 자주 묻는 질문 */
+faq($('faq'),[
+  ['스킬은 어디에 올리나요?','Claude의 [Customize] → [Skills] → ＋ → [Upload a skill]. zip 파일 그대로 올리기.'],
+  ['파일이 네 개인데 어떻게 열어요?','네 파일을 한 폴더에 두고 index.html을 더블클릭. 한 파일로 만들고 싶으면 index.html 내용을 「한 파일로 묶기」에 붙여 넣기.'],
+  ['학생에게는 어떻게 나눠 주나요?','폴더째 GitHub Pages 같은 곳에 올리면 주소 하나로 공유. 한 파일로 묶은 HTML은 학습 플랫폼이나 메신저로 보내도 OK.'],
+  ['학생 답은 선생님이 볼 수 있나요?','기본형은 학생 기기에만 저장. 선생님에게 모이지 않음. 2단계 기록표는 [표 복사]로 붙여 내게 하는 방식.'],
+  ['빈칸 정답이나 문제가 틀렸어요','「3단계 두 번째 빈칸 정답을 y절편으로 고쳐 줘」처럼 단계와 고칠 내용을 한 문장으로. AI가 만든 페이지라 수업 전에 끝까지 눌러 보며 확인은 꼭!'],
+  ['탭 이름을 바꾸고 싶어요','「2단계 이름을 자료 읽기로 바꿔 줘」라고 보내기. 탭 수는 다섯 개 그대로.'],
+  ['여섯 교과 말고 다른 교과도 되나요?','「프롬프트」 칸에서 교과를 「다른 교과」로. 받은 자료의 범위 안에서 5단계로 제작. 탭 이름은 만든 뒤에 바꿔 달라고 하기.'],
+  ['직접 조작하는 그림도 넣을 수 있나요?','「2단계에 a 와 b 를 움직이는 그래프를 넣어 줘」처럼 부탁. 과학 시뮬레이션은 링크형 스킬로 가상실험실 링크를 넣는 쪽이 빠름.'],
+  ['디자인은 어떻게 바꿔요?','「프롬프트」 칸에서 디자인을 고르고 DESIGN.md를 받아 함께 첨부. 색과 글꼴만 바뀌고 내용과 기능은 그대로.'],
+  ['진행도는 어디에 저장되나요?','학생 기기의 브라우저 안. 같은 기기와 같은 브라우저로 다시 열면 [이어서 하기]가 뜸.'],
+  ['칠판에 띄울 화면도 필요해요','같은 자료로 라이브 슬라이드까지. 교과별 예시는 수업 페이지와 같은 차시.'],
+  ['ChatGPT나 Gemini에서도 되나요?','채팅용 파일을 첨부하는 방법으로 준비. 다만 이 페이지의 예시는 모두 Claude로 만들었고, ChatGPT와 Gemini에서는 아직 시험 전.']
+],'u044f');
+
+/* 주소 끝이 #kor, #math, #soc, #his, #eng, #sci 이면 그 교과를 열고 교과 칸으로 갑니다 */
+(()=>{
+  const go=()=>{ const h=location.hash.slice(1), i=subjTabs.tabs.findIndex(t=>t.dataset.subj===h); if(i<0) return; subjTabs.select(i); $('subjects').scrollIntoView(); };
+  addEventListener('hashchange',go); go();
+})();
+
+</script>
+</body>
+</html>

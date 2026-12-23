@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문장 성분 · 빼면 안 되는 말</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 양피지 잉크: 양피지 바탕 + 남색 잉크 한 가지, 선으로만 나눈다.
+   성분 색(주어·서술어·목적어·보어·부사어)은 뜻을 가리키는 색이라 따로 둔다. 세 장면에서 같은 색을 쓴다. */
+*{box-sizing:border-box}
+.ls-deck{
+  --paper:#f3ecd9;--ink:#1f2a44;--soft:rgba(31,42,68,.68);--hair:rgba(31,42,68,.28);--glow:#f6d36b;
+  --c-s:#b93a1a;   /* 주어 */
+  --c-p:#17714e;   /* 서술어 */
+  --c-o:#1f5fae;   /* 목적어 */
+  --c-c:#8a3a94;   /* 보어 */
+  --c-a:#6b7183;   /* 부사어(부속 성분) */
+  background:var(--paper);color:var(--ink);
+  font-family:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;font-weight:300;
+  word-break:keep-all;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+.ls-slide{background:var(--paper)}
+
+/* 글자 크기(이 다섯 가지만 쓴다) */
+.tag{font-size:28px} .title{font-size:64px;line-height:1.2} .sent{font-size:38px;line-height:1.75} .note{font-size:28px;line-height:1.5} .label{font-size:26px}
+
+.tag{margin:0;letter-spacing:.3em;font-weight:500;color:var(--ink)}
+.title{margin:0;font-family:'Gowun Batang','Batang',serif;font-weight:400;letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
+.sent{margin:0;color:var(--ink)}
+.note{margin:0;color:var(--soft)}
+.label{font-family:'Gowun Batang','Batang',serif;color:var(--soft)}
+
+/* 자리 */
+.head{position:absolute;left:120px;top:60px}
+.head .title{margin-top:12px}
+.rule{position:absolute;left:120px;width:1680px;height:2px;background:var(--hair)}
+.folio{position:absolute;right:120px;top:1030px;letter-spacing:.12em}
+.ctr{position:absolute;left:0;width:1920px;text-align:center}
+.ctr.tag{padding-left:.3em}
+
+/* 어절 카드: 조사는 앞말에 붙여 한 장으로 */
+.row{display:flex;justify-content:center;align-items:flex-start}
+.wcol{display:flex;flex-direction:column;align-items:center;transition:opacity .6s}
+.wc{display:block;margin:0;font-family:'Gowun Batang','Batang',serif;font-weight:400;color:var(--ink);background:none;
+  border:2px solid var(--ink);border-radius:0;outline:3px solid transparent;outline-offset:0;white-space:nowrap;
+  transition:border-color .35s,outline-color .35s}
+button.wc{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.wc:active span{transform:translateY(2px)}
+.wc span{display:block}
+.s2 .wc{font-size:96px;line-height:1.25;padding:20px 44px 28px}
+.s1 .wc,.s3 .wc{font-size:72px;line-height:1.25;padding:18px 30px 24px}
+.s2 .row{gap:64px}
+.s1 .row,.s3 .row{gap:26px}
+
+/* 이름표: 카드 아래에 선으로 이어 붙는다. 이름이 열리기 전에는 점선 테두리에 물음말, 열린 뒤에는 실선 테두리에 이름 */
+.tick{display:block;width:2px;height:28px;background:var(--c);opacity:0;transition:opacity .3s}
+.tg{display:block;border:2px dashed var(--c);color:var(--c);line-height:1.3;font-weight:400;padding:7px 26px 9px;white-space:nowrap;
+  visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.open .wc{border-color:var(--c);outline-color:var(--c)}
+.open .tick{opacity:1}
+.open .tg{visibility:visible;opacity:1;transform:none;transition:opacity .35s,transform .35s,visibility 0s}
+.named .tg{border-style:solid;font-family:'Gowun Batang','Batang',serif}
+.wcol.dim{opacity:.14}
+
+/* 조작 칸 */
+.panel{position:absolute;left:120px;width:1680px}
+.s2 .panel{top:232px;height:400px}
+.s2 .row{padding-top:44px}
+.pn{position:absolute;left:0;width:1680px;top:340px;text-align:center}
+.s3 .panel{top:226px;height:476px}
+.ctrl{display:flex;justify-content:space-between;align-items:flex-end;height:82px;padding-bottom:16px}
+.tbs{display:flex;gap:44px;align-items:flex-end}
+.tb{font-family:inherit;font-weight:400;color:var(--soft);background:none;border:0;border-radius:0;
+  border-bottom:2px solid var(--hair);padding:6px 2px 8px;margin:0;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.tb.sel{color:var(--ink);border-bottom:4px solid var(--ink);padding-bottom:6px}
+.wc:focus-visible,.tb:focus-visible{outline:2px dashed var(--ink);outline-offset:4px}
+.panel .rule{left:0;top:82px}
+.s3 .row{padding-top:82px}
+.s3 .wcol{animation:cin .45s}
+@keyframes cin{from{opacity:0;transform:translateY(10px)}}
+
+/* 학습지 줄 */
+.sheet{position:absolute;left:120px;width:1680px;border-top:2px solid var(--ink);display:grid;grid-template-columns:190px 1fr}
+.sh-l{padding-top:29px}
+.ln{min-height:92px;padding:12px 0 11px;border-bottom:2px solid var(--hair)}
+.st{visibility:hidden;opacity:0;transition:opacity .45s,visibility 0s .45s}
+.st.ls-on{visibility:visible;opacity:1;transition:opacity .45s,visibility 0s}
+.k{font-weight:500}
+
+/* 빈칸: 밑줄 + 원 안 번호. 정답은 그 단계가 되어야 보인다 */
+.bl{display:inline-block;position:relative;min-width:236px;margin:0 8px;padding:0 14px 0 54px;border-bottom:3px solid var(--ink);
+  line-height:1.3;text-align:center;white-space:nowrap}
+.bl .no{position:absolute;left:2px;top:50%;width:42px;height:42px;margin-top:-22px;border-radius:50%;background:var(--ink);color:var(--paper);
+  font-family:'Gowun Batang','Batang',serif;font-style:normal;font-weight:400;line-height:42px;text-align:center}
+.bl .ans{display:inline-block;font-family:'Gowun Batang','Batang',serif;font-weight:400;color:var(--c,var(--ink));
+  visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s,visibility 0s .4s}
+.bl .ans.ls-on{visibility:visible;opacity:1;transform:none;transition:opacity .4s,transform .4s,visibility 0s}
+
+/* 표지 */
+.glow{position:absolute;left:440px;top:50px;width:1040px;height:1040px;border-radius:50%;
+  background:radial-gradient(circle,rgba(246,211,107,.55),rgba(246,211,107,0) 68%);pointer-events:none}
+.s1 .row{position:absolute;left:0;width:1920px;top:492px}
+.s1 .wc span{transition:opacity .5s;animation:blank 12s linear infinite both;animation-delay:calc(var(--i)*2.4s)}
+@keyframes blank{0%{opacity:1}3%{opacity:.08}15.5%{opacity:.08}18.5%{opacity:1}100%{opacity:1}}
+.s1:not([data-s="0"]) .wc span{animation:none}
+.s1[data-s="1"] .w1 span,.s1[data-s="2"] .w3 span,.s1[data-s="3"] .w4 span{opacity:.08}
+.cap{position:absolute;left:0;width:1920px;top:716px;text-align:center;color:var(--soft);visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s}
+.c4{color:var(--ink)}
+.s1[data-s="0"] .c0,.s1[data-s="1"] .c1,.s1[data-s="2"] .c2,.s1[data-s="3"] .c3,.s1[data-s="4"] .c4{visibility:visible;opacity:1;transition:opacity .4s .15s,visibility 0s .15s}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ls-deck">
+
+  <!-- 장면 1: 표지 — 질문 하나 + 어절이 하나씩 흐려졌다 돌아오는 문장 -->
+  <section class="ls-slide s1" data-s="0">
+    <div class="glow"></div>
+    <p class="tag ctr" style="top:226px">중2 국어 · 문장 성분</p>
+    <h1 class="title ctr" style="top:284px">이 문장에서 빼면 안 되는 말은 무엇일까?</h1>
+    <div class="row">
+      <div class="wcol"><div class="wc w0" style="--i:0"><span>동생이</span></div></div>
+      <div class="wcol"><div class="wc w1" style="--i:1"><span>어제</span></div></div>
+      <div class="wcol"><div class="wc w2" style="--i:2"><span>공원에서</span></div></div>
+      <div class="wcol"><div class="wc w3" style="--i:3"><span>강아지를</span></div></div>
+      <div class="wcol"><div class="wc w4" style="--i:4"><span>만났다.</span></div></div>
+    </div>
+    <p class="sent cap c0">말을 하나씩 빼고 읽어 본다.</p>
+    <p class="sent cap c1" data-step="1">‘어제’ 없이 읽는다.</p>
+    <p class="sent cap c2" data-step="2">‘강아지를’ 없이 읽는다.</p>
+    <p class="sent cap c3" data-step="3">‘만났다’ 없이 읽는다.</p>
+    <p class="sent cap c4" data-step="4">빼도 되는 말이 있고, 빼면 안 되는 말이 있다.</p>
+    <div class="rule" style="top:1016px"></div>
+    <div class="label folio">1 / 3</div>
+  </section>
+
+  <!-- 장면 2: 어절 카드 세 장 — 누르면 색 이름표가 붙는다 -->
+  <section class="ls-slide s2" data-s="0">
+    <div class="head">
+      <p class="tag">문장 성분 · 첫째</p>
+      <h2 class="title">문장 속 말은 저마다 맡은 일이 있다</h2>
+    </div>
+    <div class="rule" style="top:222px"></div>
+    <div class="panel" data-ls-nonav>
+      <div class="row" id="row2"><div class="wcol" style="--c:var(--c-s)"><button class="wc" type="button" data-k="0" aria-pressed="false"><span>동생이</span></button><i class="tick"></i><b class="tg sent"></b></div><div class="wcol" style="--c:var(--c-o)"><button class="wc" type="button" data-k="1" aria-pressed="false"><span>강아지를</span></button><i class="tick"></i><b class="tg sent"></b></div><div class="wcol" style="--c:var(--c-p)"><button class="wc" type="button" data-k="2" aria-pressed="false"><span>만났다.</span></button><i class="tick"></i><b class="tg sent"></b></div></div>
+      <p class="note pn">카드를 누르면 이름표가 붙는다.</p>
+    </div>
+    <div class="sheet" style="top:660px">
+      <p class="tag sh-l">학습지</p>
+      <div class="sh-r">
+        <div class="ln"><p class="sent">동작이나 상태의 주체가 되는 말을 <span class="bl" style="--c:var(--c-s)"><i class="no label">1</i><b class="ans" data-step="2">주어</b></span>라고 한다.</p></div>
+        <div class="ln"><p class="sent st" data-step="3"><span class="k" style="color:var(--c-s)">주어</span>의 동작, 상태, 성질을 풀이하는 말을 <span class="bl" style="--c:var(--c-p)"><i class="no label">2</i><b class="ans" data-step="4">서술어</b></span>라고 한다.</p></div>
+        <div class="ln"><p class="sent st" data-step="5"><span class="k" style="color:var(--c-p)">서술어</span>의 동작 대상이 되는 말을 <span class="bl" style="--c:var(--c-o)"><i class="no label">3</i><b class="ans" data-step="6">목적어</b></span>라고 한다.</p></div>
+      </div>
+    </div>
+    <div class="rule" style="top:1016px"></div>
+    <div class="label folio">2 / 3</div>
+  </section>
+
+  <!-- 장면 3: 시뮬레이터 — 문장을 고르고, 꼭 필요한 말만 남긴다 -->
+  <section class="ls-slide s3" data-s="0">
+    <div class="head">
+      <p class="tag">문장 성분 · 둘째</p>
+      <h2 class="title">꼭 필요한 말만 남겨도 문장이 된다</h2>
+    </div>
+    <div class="rule" style="top:222px"></div>
+    <div class="panel" data-ls-nonav>
+      <div class="ctrl">
+        <div class="tbs" id="sbox"><button class="tb note sel" type="button" data-k="0">동생이 어제 공원에서 강아지를 만났다.</button><button class="tb note" type="button" data-k="1">물이 얼음이 되었다.</button><button class="tb note" type="button" data-k="2">그는 아직 학생이 아니다.</button></div>
+        <div class="tbs"><button class="tb note sel" type="button" id="kOff">모두 보기</button><button class="tb note" type="button" id="kOn">꼭 필요한 말만 남기기</button></div>
+      </div>
+      <div class="rule"></div>
+      <div class="row" id="row3"><div class="wcol" style="--c:var(--c-s)"><button class="wc" type="button" data-k="0" aria-pressed="false"><span>동생이</span></button><i class="tick"></i><b class="tg sent"></b></div><div class="wcol" style="--c:var(--c-a)"><button class="wc" type="button" data-k="1" aria-pressed="false"><span>어제</span></button><i class="tick"></i><b class="tg sent"></b></div><div class="wcol" style="--c:var(--c-a)"><button class="wc" type="button" data-k="2" aria-pressed="false"><span>공원에서</span></button><i class="tick"></i><b class="tg sent"></b></div><div class="wcol" style="--c:var(--c-o)"><button class="wc" type="button" data-k="3" aria-pressed="false"><span>강아지를</span></button><i class="tick"></i><b class="tg sent"></b></div><div class="wcol" style="--c:var(--c-p)"><button class="wc" type="button" data-k="4" aria-pressed="false"><span>만났다.</span></button><i class="tick"></i><b class="tg sent"></b></div></div>
+    </div>
+    <div class="sheet" style="top:744px">
+      <p class="tag sh-l">학습지</p>
+      <div class="sh-r">
+        <div class="ln"><p class="sent">‘되다’, ‘아니다’ 앞에서 뜻을 보충하는 말을 <span class="bl" style="--c:var(--c-c)"><i class="no label">4</i><b class="ans" data-step="4">보어</b></span>라고 한다.</p></div>
+        <div class="ln"><p class="sent st" data-step="6"><span class="k" style="color:var(--c-s)">주어</span>, <span class="k" style="color:var(--c-p)">서술어</span>, <span class="k" style="color:var(--c-o)">목적어</span>, <span class="k" style="color:var(--c-c)">보어</span>처럼 문장을 이루는 데 꼭 필요한 성분을 <span class="bl"><i class="no label">5</i><b class="ans" data-step="7">주성분</b></span>이라고 한다.</p></div>
+      </div>
+    </div>
+    <div class="rule" style="top:1016px"></div>
+    <div class="label folio">3 / 3</div>
+  </section>
+
+</div>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}.ls-deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden}.ls-slide{position:absolute;inset:0;display:none}.ls-slide.ls-cur{display:block}.ls-slot:not(.ls-filled){visibility:hidden}</style>
+<script>/* 작은 엔진: 아래 큰 엔진을 불러오지 못해도 넘어가게 한다 */
+(function(){var d=document.querySelector('.ls-deck'),i=0,s=0,H=window.__lsHooks=[];
+function S(){return [].slice.call(d.querySelectorAll('.ls-slide'))}
+function M(e){var m=0;[].forEach.call(e.querySelectorAll('[data-step]'),function(x){m=Math.max(m,+x.getAttribute('data-step')||0)});return m}
+function F(){if(!LiveSlide.full)d.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}
+function R(){var a=S();a.forEach(function(c,n){c.classList.toggle('ls-cur',n===i)});[].forEach.call(a[i].querySelectorAll('[data-step]'),function(x){x.classList.toggle('ls-on',(+x.getAttribute('data-step')||0)<=s)});H.forEach(function(f){try{f(i,s,a[i])}catch(e){}})}
+function G(n){if(LiveSlide.full)return;var a=S();if(n>0){if(s<M(a[i]))s++;else if(i<a.length-1){i++;s=0}}else if(s>0)s--;else if(i>0){i--;s=M(a[i])}R()}
+window.LiveSlide={onStep:function(f){H.push(f);R()},get count(){return S().length},get index(){return i},get step(){return s}};
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();G(1)}else if(e.key==='ArrowLeft'){e.preventDefault();G(-1)}});
+addEventListener('click',function(e){if(!e.target.closest('button,a,input,select,textarea,label'))G(1)});addEventListener('resize',F);F();R()})();
+</script>
+<script src="https://scienceisjo.github.io/growing-teachers/live-engine/live-engine.js" data-ls-engine></script>
+<script>
+/* 그림과 조작 칸. 넘기기는 위 뼈대가 맡는다.
+   단계가 바뀌면 그 단계의 기본 모습으로 맞추고(s 값만 본다), 그 사이에는 카드와 단추를 자유롭게 누를 수 있다. */
+(function(){
+  'use strict';
+  var deck = document.querySelector('.ls-deck');
+  var slides = deck.querySelectorAll('.ls-slide');
+  var NAME = { s:'주어', p:'서술어', o:'목적어', c:'보어', a:'부사어' };
+
+  /* 장면 2 예문: [어절, 성분, 이름이 열리기 전 물음말] */
+  var W2 = [ ['동생이','s','누가'], ['강아지를','o','무엇을'], ['만났다.','p','어찌하다'] ];
+  /* 장면 3 예문 세 개: [어절, 성분] */
+  var SENT = [
+    [ ['동생이','s'], ['어제','a'], ['공원에서','a'], ['강아지를','o'], ['만났다.','p'] ],
+    [ ['물이','s'], ['얼음이','c'], ['되었다.','p'] ],
+    [ ['그는','s'], ['아직','a'], ['학생이','c'], ['아니다.','p'] ]
+  ];
+
+  var row2 = document.getElementById('row2'), row3 = document.getElementById('row3');
+  var sbox = document.getElementById('sbox'), kOff = document.getElementById('kOff'), kOn = document.getElementById('kOn');
+
+  function cardHTML(w, k){
+    return '<div class="wcol" style="--c:var(--c-' + w[1] + ')"><button class="wc" type="button" data-k="' + k + '" aria-pressed="false"><span>' + w[0] +
+      '</span></button><i class="tick"></i><b class="tg sent"></b></div>';
+  }
+  function setCol(col, open, named, text){
+    col.classList.toggle('open', !!open);
+    col.classList.toggle('named', !!named);
+    col.querySelector('.tg').textContent = text;
+    col.querySelector('.wc').setAttribute('aria-pressed', open ? 'true' : 'false');
+  }
+
+  /* 지금 상태(카드·단추를 눌러 바뀌는 값) */
+  var st2 = { open:[false, false, false] };
+  var st3 = { sent:0, keep:false, open:[] };
+  var drawn3 = -1, last = '';
+
+  /* 장면 2: 이름은 그 빈칸이 열린 뒤에만 이름표에 적는다(주어 2단계, 서술어 4단계, 목적어 6단계) */
+  function draw2(s){
+    var named = { s: s >= 2, p: s >= 4, o: s >= 6 };
+    W2.forEach(function(w, k){ setCol(row2.children[k], st2.open[k], named[w[1]], named[w[1]] ? NAME[w[1]] : w[2]); });
+  }
+
+  /* 장면 3: 보어라는 이름은 4단계부터, 단추의 「주성분」은 7단계부터 */
+  function draw3(s){
+    var ws = SENT[st3.sent];
+    if (drawn3 !== st3.sent){ row3.innerHTML = ws.map(cardHTML).join(''); drawn3 = st3.sent; }
+    ws.forEach(function(w, k){
+      var r = w[1], named = r !== 'c' || s >= 4, col = row3.children[k];
+      setCol(col, st3.open[k], named, named ? NAME[r] : '?');
+      col.classList.toggle('dim', st3.keep && r === 'a');   /* 흐려지는 것은 부사어뿐 */
+    });
+    [].forEach.call(sbox.children, function(b, k){ b.classList.toggle('sel', k === st3.sent); b.setAttribute('aria-pressed', k === st3.sent ? 'true' : 'false'); });
+    kOn.textContent = s >= 7 ? '주성분만 남기기' : '꼭 필요한 말만 남기기';
+    kOff.classList.toggle('sel', !st3.keep); kOff.setAttribute('aria-pressed', st3.keep ? 'false' : 'true');
+    kOn.classList.toggle('sel', st3.keep); kOn.setAttribute('aria-pressed', st3.keep ? 'true' : 'false');
+  }
+
+  /* 처음 한 번 채운다(다시 실행해도 같은 모습) */
+  row2.innerHTML = W2.map(cardHTML).join('');
+  sbox.innerHTML = SENT.map(function(ws, k){
+    return '<button class="tb note" type="button" data-k="' + k + '">' + ws.map(function(w){ return w[0]; }).join(' ') + '</button>';
+  }).join('');
+
+  function nowStep(){ return (window.LiveSlide && LiveSlide.step) || 0; }
+
+  /* 조작: 카드를 누르면 이름표가 붙고, 다시 누르면 떨어진다 */
+  row2.addEventListener('click', function(e){
+    var b = e.target.closest('.wc'); if (!b) return;
+    var k = +b.getAttribute('data-k'); st2.open[k] = !st2.open[k]; draw2(nowStep()); b.blur();
+  });
+  row3.addEventListener('click', function(e){
+    var b = e.target.closest('.wc'); if (!b) return;
+    var k = +b.getAttribute('data-k'); st3.open[k] = !st3.open[k]; draw3(nowStep()); b.blur();
+  });
+  /* 문장 고르기: 이름표가 모두 붙어 있었으면 새 문장에도 붙인 채로, 아니면 뗀 채로 */
+  sbox.addEventListener('click', function(e){
+    var b = e.target.closest('.tb'); if (!b) return;
+    var k = +b.getAttribute('data-k');
+    if (k !== st3.sent){
+      var all = st3.open.length > 0 && st3.open.every(Boolean);
+      st3.sent = k; st3.open = SENT[k].map(function(){ return all; });
+    }
+    draw3(nowStep()); b.blur();
+  });
+  kOff.addEventListener('click', function(){ st3.keep = false; draw3(nowStep()); kOff.blur(); });
+  kOn.addEventListener('click', function(){ st3.keep = true; draw3(nowStep()); kOn.blur(); });
+  /* 조작 칸 안(카드 사이 빈 곳 포함)을 눌러도 다음 단계로 넘어가지 않게 */
+  [].forEach.call(deck.querySelectorAll('.panel'), function(p){ p.addEventListener('click', function(e){ e.stopPropagation(); }); });
+
+  /* 단계마다: s 값만 보고 기본 모습을 정한다 */
+  LiveSlide.onStep(function(i, s){
+    var key = i + '.' + s;
+    if (slides[i]) slides[i].setAttribute('data-s', s);
+    if (key !== last){
+      last = key;
+      if (i === 1) st2.open = [s >= 1, s >= 5, s >= 3];          /* 동생이 1단계, 만났다 3단계, 강아지를 5단계 */
+      if (i === 2){
+        st3.sent = s >= 5 ? 2 : s >= 3 ? 1 : 0;                   /* 3단계 「물이 얼음이 되었다.」, 5단계 「그는 아직 학생이 아니다.」 */
+        st3.keep = s >= 2;                                         /* 2단계부터 꼭 필요한 말만 남긴다 */
+        st3.open = SENT[st3.sent].map(function(){ return s >= 1; }); /* 1단계부터 이름표 */
+      }
+    }
+    if (i === 1) draw2(s);
+    if (i === 2) draw3(s);
+  });
+
+  /* 글꼴을 미리 불러 둔다(장면이 바뀔 때 글자가 늦게 바뀌지 않게). 표지 글꼴이 다 온 뒤에 시작한다 */
+  try{
+    if (document.fonts && document.fonts.load && document.fonts.ready){
+      var txt = deck.textContent + '주어서술어목적어보어부사어누가무엇을어찌하다?주성분만남기기';
+      setTimeout(function(){
+        document.fonts.ready.then(function(){
+          ["400 64px 'Gowun Batang'", "300 38px 'Pretendard Variable'"].forEach(function(f){ document.fonts.load(f, txt).catch(function(){}); });
+        }).catch(function(){});
+      }, 300);
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
