@@ -273,7 +273,7 @@ html[data-mode="present"] .only-detail-inline{display:none}
     if(off) return {ok:false};
     var pass=getPass();
     if(!pass){ pass=await ask(); if(!pass){ off=true; badge('진행 화면 · 따라가기 꺼짐',true); return {ok:false}; } }
-    var h={'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json'};
+    var h={'apikey':key,'Content-Type':'application/json'};
     var r;
     try{ r=await fetch(url+'/rest/v1/rpc/yeonsu_follow',{method:'POST',headers:h,body:JSON.stringify({p_s:s,p_pass:pass,p_body:body})}); }
     catch(e){ return {ok:false}; }
@@ -803,7 +803,7 @@ const CONFIG = {
   page: 'm6',                  // 이 페이지: hub · m1 … m8
   supabase: {
     url: 'https://vbvtnmnodeoocbbjauap.supabase.co',
-    key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc'
+    key: 'sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN'
   },
   pollMs: 6000,                      // 실시간 벽 새로고침 간격
   followMs: 2500                     // 따라오기: 참여자 화면이 강사 위치를 확인하는 간격
@@ -962,7 +962,7 @@ document.querySelectorAll('.say').forEach(box=>{
 
 /* ── 실시간 벽 (Supabase REST, 폴링) ── */
 const SB = CONFIG.supabase;
-const sbHeaders = ()=>({ 'apikey':SB.key, 'Authorization':'Bearer '+SB.key, 'Content-Type':'application/json' });
+const sbHeaders = ()=>({ 'apikey':SB.key, 'Content-Type':'application/json' });
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let myName=''; try{ myName = localStorage.getItem('yeonsu:name')||''; }catch(e){}
 document.querySelectorAll('.live[data-kind]').forEach(box=>{

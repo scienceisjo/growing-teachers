@@ -1201,7 +1201,7 @@ const CONFIG = {
   code: (new URLSearchParams(location.search).get('s')||'').trim() || '2026-yangjin',   // 연수 코드 = 주소의 ?s= (학교마다 다르게). 없으면 아래 DEFAULTS.code
   supabase: {
     url: 'https://vbvtnmnodeoocbbjauap.supabase.co',
-    key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc'
+    key: 'sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN'
   },
   pollMs: 6000                       // 실시간 벽 새로고침 간격
 };
@@ -1347,7 +1347,7 @@ document.querySelectorAll('.frame[data-embed]').forEach(f=>{
 
 /* ── 실시간 벽 (Supabase REST, 폴링) ── */
 const SB = CONFIG.supabase;
-const sbHeaders = ()=>({ 'apikey':SB.key, 'Authorization':'Bearer '+SB.key, 'Content-Type':'application/json' });
+const sbHeaders = ()=>({ 'apikey':SB.key, 'Content-Type':'application/json' });
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const linkify = t=>t.replace(/(https?:\/\/[^\s<]+)/g, u=>`<a href="${u}" target="_blank" rel="noopener">${u.length>60?u.slice(0,57)+'…':u}</a>`);
 let myName=''; try{ myName = localStorage.getItem('yeonsu:name')||''; }catch(e){}

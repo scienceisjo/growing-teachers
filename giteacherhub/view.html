@@ -25,7 +25,7 @@ iframe{flex:1;width:100%;border:0;display:block}
 <p class="msg" id="msg">앱을 불러오는 중입니다…</p>
 <script>
 'use strict';
-const SB = { url: 'https://vbvtnmnodeoocbbjauap.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc' };
+const SB = { url: 'https://vbvtnmnodeoocbbjauap.supabase.co', key: 'sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN' };
 /* index.html 과 같은 대체 스크립트 — 격리한 채로 localStorage 를 쓰는 앱이 돌게 한다 */
 const SHIM = '<script>(function(){function M(){var d={};return{getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[String(k)]=String(v)},removeItem:function(k){delete d[String(k)]},clear:function(){d={}},key:function(i){var a=Object.keys(d);return i<a.length?a[i]:null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){try{window[n].getItem("__t")}catch(e){try{Object.defineProperty(window,n,{value:M(),configurable:true})}catch(e2){}}});try{document.cookie}catch(e){try{Object.defineProperty(document,"cookie",{get:function(){return""},set:function(){},configurable:true})}catch(e2){}}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href^=\'#\']");if(!a)return;e.preventDefault();var id=decodeURIComponent(a.getAttribute("href").slice(1));if(!id)return;try{location.hash=id}catch(e3){}var t=document.getElementById(id)||document.getElementsByName(id)[0];if(t&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth"});},true);})();<\/script>';
 const withShim = html => { const m = /^\s*<!doctype[^>]*>/i.exec(html); return m ? m[0] + SHIM + html.slice(m[0].length) : SHIM + html; };
@@ -35,7 +35,7 @@ const msg = document.getElementById('msg');
   if (!/^[0-9a-f-]{36}$/i.test(id)) { msg.textContent = '주소가 올바르지 않습니다.'; return; }
   document.getElementById('back').href = './#/app/' + id;
   try {
-    const r = await fetch(`${SB.url}/rest/v1/gth_apps?id=eq.${id}&select=title,html`, { headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key } });
+    const r = await fetch(`${SB.url}/rest/v1/gth_apps?id=eq.${id}&select=title,html`, { headers: { apikey: SB.key } });
     const rows = r.ok ? await r.json() : [];
     const a = rows[0];
     if (!a) { msg.textContent = '이 앱은 지금 볼 수 없습니다. 확인을 기다리고 있거나 내려간 앱입니다.'; return; }

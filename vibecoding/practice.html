@@ -747,8 +747,8 @@ renderExtra(); renderSpec(); renderChosen();
     document.getElementById('wishSt').textContent = 'PDF 선택·요청문·다운로드는 사용할 수 있습니다.';
     return;
   }
-  const SB = {"url": "https://vbvtnmnodeoocbbjauap.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc"}, S = CODE || 'practice', ok = !!(SB.url && SB.key);
-  const hdr = () => ({ apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json' });
+  const SB = {"url": "https://vbvtnmnodeoocbbjauap.supabase.co", "key": "sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN"}, S = CODE || 'practice', ok = !!(SB.url && SB.key);
+  const hdr = () => ({ apikey: SB.key, 'Content-Type': 'application/json' });
   const rows = kind => fetch(`${SB.url}/rest/v1/yeonsu_live?s=eq.${encodeURIComponent(S)}&kind=eq.${kind}&select=id,kind,name,body,created_at&order=created_at.desc&limit=1000`, { headers: hdr() }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const add = o => fetch(`${SB.url}/rest/v1/yeonsu_live`, { method: 'POST', headers: { ...hdr(), Prefer: 'return=representation' }, body: JSON.stringify({ s: S, n: null, ...o }) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(a => a[0]);
   let DEV = ''; try { DEV = localStorage.getItem('opening:dev') || ''; } catch (e) {}
