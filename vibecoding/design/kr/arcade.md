@@ -3,9 +3,9 @@
 > 이 파일을 **ChatGPT·Claude·Gemini 같은 AI**에게 주면, 이 디자인으로 웹 페이지·수업 앱을 만들거나 이미 있는 앱의 옷만 바꿔 줍니다.
 > 이 설계서로 만든 예시 홈페이지(주제: 행복한 교사로 살아간다는 것): https://scienceisjo.github.io/growing-teachers/vibecoding/design/kr/arcade/
 
-- 남색 격자 바탕 + 네온 세 색(청록·분홍·노랑), 네온은 본문에 안 씀
-- 모든 치수 4px 단위, 계단 하드 그림자 단추
-- 스캔라인과 반짝이는 별
+- 오락실 화면처럼, 남색 격자 위에 청록, 분홍, 노랑 네온
+- 갈무리 픽셀 글꼴 제목, 본문은 네온 없이 밝은 글씨
+- 4px 눈금에 맞춘 픽셀 상자와 계단 그림자, 화면에 흐르는 스캔라인과 별
 
 밝기 어두움 · 꾸밈 정도 보통 · 제목 Galmuri11 Bold · 본문 Pretendard 400
 
@@ -20,7 +20,7 @@
 알아 둘 점
 - 글꼴은 인터넷에서 불러오므로 **열 때 인터넷이 필요**합니다(없으면 비슷한 기본 글꼴로 보입니다).
 - 학생 이름·사진 같은 개인정보는 AI에게 넣지 마세요.
-- 이 설계서의 색·글꼴·모양·문장은 조승재(해누리중)가 웹 페이지와 수업 앱용으로 직접 정했습니다. 설계서를 「사람이 읽을 곳 / AI가 읽을 곳」 둘로 나누는 생각은 한글 글꼴 슬라이드 갤러리 k-slide.web.app 에서 배웠습니다.
+- 이 디자인의 구상은 한글 글꼴 슬라이드 갤러리 k-slide.web.app 의 `8-bit-orbit` 에서 가져왔습니다. `8-bit-orbit` 디자인은 zarazhangrui/frontend-slides(MIT License, Copyright (c) 2025 Zara Zhang)에 들어 있습니다. 색 값, 한글 글꼴, 치수, 규칙 문장은 조승재(해누리중)가 웹 페이지와 수업 앱용으로 다시 정했습니다. 설계서를 「사람이 읽을 곳 / AI가 읽을 곳」 둘로 나누는 생각도 k-slide 에서 배웠습니다.
 
 ## 글꼴과 라이선스
 
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 ```
 
-- 설계서 글은 자유롭게 고쳐 쓰고 나눌 수 있습니다. 나눌 때 출처(조승재 · 바이브코딩 연수 디자인 서랍)를 남겨 주세요.
+- 설계서 글은 자유롭게 고쳐 쓰고 나눌 수 있습니다. 나눌 때 출처(조승재 · 바이브코딩 연수 디자인 서랍)와 위의 k-slide, frontend-slides 표기를 함께 남겨 주세요.
 
 ---
 
