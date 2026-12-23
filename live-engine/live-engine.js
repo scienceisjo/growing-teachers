@@ -1,6 +1,7 @@
-/* 라이브 슬라이드 공통 엔진 — 시안 0.2 (2026-11-27, 해누리중 조승재)
+/* 라이브 슬라이드 공통 엔진 — 시안 0.3 (2026-12-24, 해누리중 조승재)
+ *   0.3 판서 도구(레이저 · 빨간 펜 · 칠판 · 전체 화면)를 더함 / 0.2(2026-11-27) 넘기기 · 단계 · 편집 · 저장
  *
- * 화면 파일은 내용만 적고, 넘기기·단계·편집·저장은 이 파일이 맡는다.
+ * 화면 파일은 내용만 적고, 넘기기·단계·편집·저장·판서 도구는 이 파일이 맡는다.
  *
  * 약속(화면 파일이 지킬 것)
  *   <div class="ls-deck">                      무대(1920×1080). 엔진이 창 크기에 맞춘다
@@ -13,6 +14,8 @@
  *   · 움직이는 그림·시뮬레이터: 엔진 뒤에 오는 스크립트에서 LiveSlide.onStep(function(i, s, el){ … }) 로 단계를 받는다.
  *           스크립트는 다시 실행해도 같은 모습이 되게 쓴다(저장한 파일을 다시 열면 한 번 더 실행된다).
  *   · 저장하면 이 엔진이 파일 안에 들어가서, 인터넷이 없어도 열린다.
+ *   · 판서 도구: 오른쪽 아래 둥근 단추(레이저 L · 빨간 펜 P · 칠판 D · 전체 화면 F). 화면 파일은 아무것도 하지 않아도 된다.
+ *           화면 속 요소를 끌어서 움직이는 시뮬레이터는 그 요소에 data-ls-nonav 를 적으면 펜을 켠 채로도 끌린다.
  */
 function __liveEngine() {
   'use strict';
@@ -59,6 +62,34 @@ function __liveEngine() {
     '#ls-pick .list{overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}',
     '#ls-pick img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:6px;cursor:pointer}',
     '.ls-editing #ls-bar{display:flex}.ls-editing #ls-tip{display:block}.ls-editing #ls-go{display:none}',
+    /* 판서 도구 */
+    '#ls-ink{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}',
+    '.ls-ink-on,.ls-ink-on body,.ls-ink-on .ls-deck{touch-action:none}',
+    '.ls-ink-on .ls-deck{cursor:crosshair;user-select:none;-webkit-user-select:none}',
+    '.ls-ink-laser .ls-deck{cursor:none}',
+    '#ls-ui kbd{font:inherit;font-weight:700;opacity:.6;margin-left:8px}',
+    '#ls-ui button.sel,#ls-ui button.sel:hover{background:#d6332a;border-color:#d6332a}',
+    '#ls-tb{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:auto}',
+    '#ls-tbm{display:none;flex-direction:column;align-items:stretch;gap:6px}',
+    '#ls-tb.open #ls-tbm{display:flex}',
+    '#ls-tbm button{display:flex;justify-content:space-between;align-items:center;padding:9px 16px}',
+    '#ls-ui #ls-tbo{width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;opacity:.45}',
+    '#ls-ui #ls-tbo:hover,#ls-tb.open #ls-tbo,#ls-ui #ls-tbo.sel{opacity:1}',
+    '#ls-tbo svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
+    '#ls-bd{position:absolute;display:none;pointer-events:auto;touch-action:none;overflow:hidden;cursor:crosshair;user-select:none;-webkit-user-select:none}',
+    '#ls-bd.open{display:block}',
+    '#ls-bd.rub{cursor:cell}',
+    '#ls-bd canvas{position:absolute;left:0;top:0;width:100%;height:100%}',
+    '#ls-bd.bg-chalk{background:#25392f;box-shadow:inset 0 0 0 5px #5d4a35,inset 0 0 60px rgba(0,0,0,.35)}',
+    '#ls-bd.bg-paper{background:#fdfdfb;box-shadow:inset 0 0 0 1px #c7c7cc}',
+    '#ls-bd.bg-grid{background-color:#fdfdfb;background-image:linear-gradient(rgba(30,60,120,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(30,60,120,.16) 1px,transparent 1px);box-shadow:inset 0 0 0 1px #c7c7cc}',
+    '#ls-bd.bg-black{background:#000;box-shadow:inset 0 0 0 1px #3a3a3c}',
+    '#ls-bdbar{position:absolute;left:10px;right:68px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;cursor:default}',
+    '#ls-bdbar .pg{color:#fff;background:rgba(44,44,46,.94);border-radius:9999px;padding:7px 12px;white-space:nowrap}',
+    '#ls-ui #ls-bdbar .c{width:34px;height:34px;padding:0;border:3px solid rgba(142,142,147,.9)}',
+    '#ls-ui #ls-bdbar .c.on{border-color:#0a84ff;outline:3px solid #fff;outline-offset:-1px}',
+    '#ls-ui.ls-bd-on #ls-go{display:none}',
+    '.ls-editing #ls-tb,.ls-editing #ls-bd,.ls-editing #ls-ink{display:none}',
     '@media print{#ls-ui{display:none}}'
   ].join('\n');
   var st = document.getElementById('ls-style');
@@ -70,7 +101,7 @@ function __liveEngine() {
   var i = (before && before.index) || 0, s = (before && before.step) || 0, editing = false, sel = null, hooks = window.__lsHooks || (window.__lsHooks = []);
 
   function fit() { var top = editing ? 52 : 0;   /* 편집 줄이 무대를 가리지 않게 */
-    k = Math.min(innerWidth / W, (innerHeight - top) / H); deck.style.top = 'calc(50% + ' + (top / 2) + 'px)'; deck.style.transform = 'translate(-50%,-50%) scale(' + k + ')'; }
+    k = Math.min(innerWidth / W, (innerHeight - top) / H); deck.style.top = 'calc(50% + ' + (top / 2) + 'px)'; deck.style.transform = 'translate(-50%,-50%) scale(' + k + ')'; if (ink) ink.fit(); }
   function render() {
     var S = slides(); if (!S.length) return;
     i = Math.max(0, Math.min(S.length - 1, i));
@@ -79,6 +110,7 @@ function __liveEngine() {
     [].forEach.call(S[i].querySelectorAll('[data-step]'), function (e) { e.classList.toggle('ls-on', (+e.getAttribute('data-step') || 0) <= s); });
     hooks.forEach(function (f) { try { f(i, s, S[i]); } catch (e) { console.error(e); } });
     if (!editing) { try { history.replaceState(null, '', '#' + (i + 1) + '.' + s); } catch (e) {} }
+    if (ink) ink.slide(i);
     paintBar();
   }
   function next() { var S = slides(); if (editing) { if (i < S.length - 1) { i++; select(null); } } else if (s < stepsOf(S[i])) s++; else if (i < S.length - 1) { i++; s = 0; } render(); }
@@ -112,7 +144,7 @@ function __liveEngine() {
     paintBar();
   }
   function setEdit(on) {
-    editing = on; select(null);
+    editing = on; select(null); if (on && ink) ink.off();
     document.documentElement.classList.toggle('ls-editing', on); deck.classList.toggle('ls-edit', on);
     if (!on) pick.style.display = 'none';
     fit(); render();
@@ -189,7 +221,7 @@ function __liveEngine() {
     select(null);
     var doc = document.documentElement.cloneNode(true);
     var gone = doc.querySelector('#ls-ui'); if (gone) gone.remove();
-    doc.classList.remove('ls-editing');
+    doc.classList.remove('ls-editing', 'ls-ink-on', 'ls-ink-laser');
     [].forEach.call(doc.querySelectorAll('.ls-cur,.ls-on,.ls-edit,.ls-sel'), function (e) { e.classList.remove('ls-cur', 'ls-on', 'ls-edit', 'ls-sel'); });
     [].forEach.call(doc.querySelectorAll('[data-ls-badge]'), function (e) { e.removeAttribute('data-ls-badge'); });
     [].forEach.call(doc.querySelectorAll('.ls-handle'), function (e) { e.remove(); });
@@ -244,6 +276,8 @@ function __liveEngine() {
     if (e.target.closest('#ls-ui')) return;
     var inDeck = e.target.closest('.ls-deck');
     if (editing) { if (inDeck) { e.stopPropagation(); e.preventDefault(); } return; }
+    if (ink && ink.recent()) { e.stopPropagation(); e.preventDefault(); return; }   /* 방금 그은 선의 끝 눌림 */
+    if (ink && ink.hold()) return;                                                  /* 레이저 · 펜을 켠 동안에는 눌러도 넘어가지 않는다 */
     if (!inDeck && e.target !== document.body && e.target !== document.documentElement) return;
     if (e.target.closest('button,a,input,select,textarea,label,summary,video,audio,[data-ls-nonav]')) return;
     next();
@@ -251,6 +285,10 @@ function __liveEngine() {
   addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target; if (t && t.matches && t.matches('input,textarea,select,[contenteditable]')) return;
+    if (ink && !editing) {
+      if (ink.key(e)) { e.preventDefault(); return; }
+      if (ink.covers() && /^(ArrowRight|ArrowLeft| |PageDown|PageUp|Home|End)$/.test(e.key)) { e.preventDefault(); return; }
+    }
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
     else if (e.key === 'Home') { i = 0; s = 0; render(); }
@@ -270,8 +308,230 @@ function __liveEngine() {
   });
   addEventListener('resize', fit);
 
+  /* ── 판서 도구: 레이저(L) · 빨간 펜(P) · 칠판(D) · 전체 화면(F) ──
+   * 오른쪽 아래 둥근 단추를 누르면 도구가 펼쳐진다. 편집 중에는 쓰지 않는다.
+   * 레이저: 끄는 동안 자취가 보이고 떼면 사라진다. 켜 둔 동안 화면을 눌러도 넘어가지 않는다(넘기기는 → 키).
+   * 빨간 펜: 같은 슬라이드에서는 단계를 넘겨도 남고, 다른 슬라이드로 가면 지워진다. Z 한 획 지우기 · C 모두 지우기.
+   * 칠판: 슬라이드 위에 띄우는 판서 화면. 자리(전체 · 오른쪽 반 · 왼쪽 반), 바탕(칠판 · 흰 종이 · 모눈 · 검정), 여러 장.
+   *       쓴 것은 이 기기의 브라우저에 화면 파일마다 기억한다(다른 기기로는 옮겨 가지 않는다). 저장한 HTML 에는 들어가지 않는다.
+   * 누가 그리나: 펜슬과 마우스는 늘 그린다. 손가락은 펜슬을 한 번도 쓰지 않은 동안만 그린다(펜슬을 쓰면 손가락은 넘기기).
+   * 화면 속 단추 · 슬라이더는 도구를 켠 채로도 눌린다. 선은 무대(1920×1080) 좌표로 기억해서 창 크기가 바뀌어도 제자리에 다시 그린다. */
+  function setupInk() {
+    var root = document.documentElement, dpr = 1;
+    var SKIP = 'button,a,input,select,textarea,label,summary,video,audio,[contenteditable],[data-ls-nonav]';
+    var CHALK = ['#f4f4ee', '#ffd84d', '#86d4ff', '#ff9db2'], INK = ['#1d1d1f', '#1f5fd1', '#d6332a', '#16824a'];
+    var WIDTHS = [5, 9, 15], WIDTHN = ['가늘게', '보통', '굵게'];
+    var BGS = ['chalk', 'paper', 'grid', 'black'], BGN = { chalk: '칠판', paper: '흰 종이', grid: '모눈', black: '검정' };
+    var BGC = { chalk: '#25392f', paper: '#fdfdfb', grid: '#fdfdfb', black: '#000000' };
+    var SIDES = ['full', 'right', 'left'], SIDEN = { full: '전체', right: '오른쪽 반', left: '왼쪽 반' };
+
+    var cv = document.createElement('canvas'); cv.id = 'ls-ink'; cv.setAttribute('aria-hidden', 'true');
+    var cx = cv.getContext('2d'); if (!cx) return null;
+    var bd = document.createElement('div'); bd.id = 'ls-bd';
+    bd.innerHTML = '<canvas aria-hidden="true"></canvas><div id="ls-bdbar">' +
+      '<button type="button" data-b="prev" aria-label="앞 장">◀</button><span class="pg" id="ls-bdpg"></span><button type="button" data-b="next" aria-label="다음 장">▶</button>' +
+      '<button type="button" data-b="add">새 장</button>' +
+      '<button type="button" class="c" data-c="0" aria-label="색 1"></button><button type="button" class="c" data-c="1" aria-label="색 2"></button>' +
+      '<button type="button" class="c" data-c="2" aria-label="색 3"></button><button type="button" class="c" data-c="3" aria-label="색 4"></button>' +
+      '<button type="button" data-b="width"></button><button type="button" data-b="erase">지우개<kbd>E</kbd></button>' +
+      '<button type="button" data-b="undo">되돌리기<kbd>Z</kbd></button><button type="button" data-b="clear">모두 지우기<kbd>C</kbd></button>' +
+      '<button type="button" data-b="bg"></button><button type="button" data-b="side"></button>' +
+      '<button type="button" data-b="png">PNG 저장</button><button type="button" data-b="close">닫기<kbd>D</kbd></button></div>';
+    var tb = document.createElement('div'); tb.id = 'ls-tb';
+    tb.innerHTML = '<div id="ls-tbm"><button type="button" data-t="laser">레이저<kbd>L</kbd></button><button type="button" data-t="pen">빨간 펜<kbd>P</kbd></button>' +
+      '<button type="button" data-t="undo">한 획 지우기<kbd>Z</kbd></button><button type="button" data-t="clear">모두 지우기<kbd>C</kbd></button>' +
+      '<button type="button" data-t="board">칠판<kbd>D</kbd></button><button type="button" data-t="full">전체 화면<kbd>F</kbd></button></div>' +
+      '<button type="button" id="ls-tbo" aria-label="판서 도구" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/></svg></button>';
+    ui.insertBefore(bd, ui.firstChild); ui.insertBefore(cv, bd); ui.appendChild(tb);
+    var bc = bd.querySelector('canvas'), bx = bc.getContext('2d'), bar = bd.querySelector('#ls-bdbar');
+
+    var tool = null, strokes = [], lasers = [], cur = null, hover = null, penSeen = false, lastDraw = 0, raf = 0, rafB = 0, lastSlide = i;
+    var KEY = 'ls-board:' + location.pathname, B = null, bopen = false, bcolor = 0, bwidth = 1, berase = false, keepT = 0;
+    try { B = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (!B || B.v !== 1 || !B.pages || !B.pages.length) B = { v: 1, side: 'full', cur: 0, pages: [{ bg: 'chalk', s: [] }] };
+    B.cur = Math.max(0, Math.min(B.pages.length - 1, B.cur | 0)); if (SIDES.indexOf(B.side) < 0) B.side = 'full';
+    function keep() { clearTimeout(keepT); keepT = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(B)); } catch (e) {} }, 400); }
+    function page() { var p = B.pages[B.cur]; if (BGS.indexOf(p.bg) < 0) p.bg = 'chalk'; if (!p.s) p.s = []; return p; }
+
+    /* 선 하나: 점 사이를 둥글게 잇는다. p = [x0, y0, x1, y1, …] */
+    function path(c, p) {
+      c.beginPath(); c.moveTo(p[0], p[1]);
+      if (p.length < 4) c.lineTo(p[0] + 0.01, p[1]);
+      for (var n = 2; n < p.length - 2; n += 2) c.quadraticCurveTo(p[n], p[n + 1], (p[n] + p[n + 2]) / 2, (p[n + 1] + p[n + 3]) / 2);
+      if (p.length >= 4) c.lineTo(p[p.length - 2], p[p.length - 1]);
+      c.stroke();
+    }
+    function draw() {
+      raf = 0;
+      var r = deck.getBoundingClientRect(), now = performance.now(), again = false;
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
+      cx.setTransform(dpr * k, 0, 0, dpr * k, dpr * r.left, dpr * r.top);
+      cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.shadowBlur = 0; cx.globalAlpha = 1;
+      cx.strokeStyle = '#e5342b'; cx.lineWidth = 7;
+      strokes.forEach(function (st) { path(cx, st.p); });
+      lasers = lasers.filter(function (L) { return !L.up || now - L.up < 700; });
+      lasers.forEach(function (L) {
+        if (L.up) again = true;
+        cx.globalAlpha = L.up ? Math.max(0, 1 - (now - L.up) / 700) : 1;
+        cx.shadowColor = '#ff2d1f'; cx.shadowBlur = 20 * dpr; cx.strokeStyle = '#ff3b30'; cx.lineWidth = 9; path(cx, L.p);
+        cx.shadowBlur = 0; cx.strokeStyle = '#ffffff'; cx.lineWidth = 3; path(cx, L.p);
+      });
+      cx.globalAlpha = 1;
+      if (tool === 'laser' && hover) {
+        cx.shadowColor = '#ff2d1f'; cx.shadowBlur = 22 * dpr; cx.fillStyle = '#ff3b30'; cx.beginPath(); cx.arc(hover[0], hover[1], 10, 0, 6.2832); cx.fill();
+        cx.shadowBlur = 0; cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(hover[0], hover[1], 4, 0, 6.2832); cx.fill();
+      }
+      cx.shadowBlur = 0;
+      if (again) ask();
+    }
+    function ask() { if (!raf) raf = requestAnimationFrame(draw); }
+
+    /* ── 칠판 ── */
+    function dark(bg) { return bg === 'chalk' || bg === 'black'; }
+    function strokeBoard(c, pg) {
+      var pal = dark(pg.bg) ? CHALK : INK; c.lineCap = 'round'; c.lineJoin = 'round';
+      pg.s.forEach(function (st) { c.strokeStyle = pal[st.c] || pal[0]; c.lineWidth = WIDTHS[st.w] || WIDTHS[1]; path(c, st.p); });
+    }
+    function paintBoard() {
+      if (rafB) return;
+      rafB = requestAnimationFrame(function () {
+        rafB = 0; bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, bc.width, bc.height);
+        if (!bopen) return;
+        bx.setTransform(dpr * k, 0, 0, dpr * k, 0, 0); strokeBoard(bx, page());
+      });
+    }
+    function layBoard() {
+      var r = deck.getBoundingClientRect(), pg = page(), w = B.side === 'full' ? r.width : r.width / 2, pal = dark(pg.bg) ? CHALK : INK;
+      bd.style.left = (r.left + (B.side === 'right' ? r.width / 2 : 0)) + 'px'; bd.style.top = r.top + 'px'; bd.style.width = w + 'px'; bd.style.height = r.height + 'px';
+      bd.className = 'bg-' + pg.bg + (bopen ? ' open' : '') + (berase ? ' rub' : '');
+      bd.style.backgroundSize = (48 * k) + 'px ' + (48 * k) + 'px';
+      bc.width = Math.max(1, Math.round(w * dpr)); bc.height = Math.max(1, Math.round(r.height * dpr));
+      bar.querySelector('#ls-bdpg').textContent = (B.cur + 1) + ' / ' + B.pages.length;
+      bar.querySelector('[data-b=prev]').disabled = B.cur === 0; bar.querySelector('[data-b=next]').disabled = B.cur >= B.pages.length - 1;
+      bar.querySelector('[data-b=width]').textContent = '굵기: ' + WIDTHN[bwidth];
+      bar.querySelector('[data-b=bg]').textContent = '바탕: ' + BGN[pg.bg];
+      bar.querySelector('[data-b=side]').textContent = '자리: ' + SIDEN[B.side];
+      bar.querySelector('[data-b=erase]').classList.toggle('sel', berase);
+      [].forEach.call(bar.querySelectorAll('.c'), function (b, n) { b.style.background = pal[n]; b.classList.toggle('on', n === bcolor && !berase); });
+      paintBoard();
+    }
+    function rub(p) { var pg = page(); pg.s = pg.s.filter(function (st) { for (var n = 0; n < st.p.length; n += 2) { var dx = st.p[n] - p[0], dy = st.p[n + 1] - p[1]; if (dx * dx + dy * dy < 576) return false; } return true; }); }
+    function png() {
+      var pg = page(), w = B.side === 'full' ? W : W / 2, c = document.createElement('canvas'); c.width = w; c.height = H;
+      var g = c.getContext('2d'); g.fillStyle = BGC[pg.bg]; g.fillRect(0, 0, w, H);
+      if (pg.bg === 'grid') { g.strokeStyle = 'rgba(30,60,120,.16)'; g.lineWidth = 1; g.beginPath(); for (var x = 48; x < w; x += 48) { g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, H); } for (var y = 48; y < H; y += 48) { g.moveTo(0, y + 0.5); g.lineTo(w, y + 0.5); } g.stroke(); }
+      strokeBoard(g, pg);
+      c.toBlob(function (bl) {
+        if (!bl) return; var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = '칠판_' + (B.cur + 1) + '.png';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+      }, 'image/png');
+    }
+
+    /* ── 켜고 끄기 ── */
+    function paint() {
+      root.classList.toggle('ls-ink-on', !!tool); root.classList.toggle('ls-ink-laser', tool === 'laser'); ui.classList.toggle('ls-bd-on', bopen);
+      [].forEach.call(tb.querySelectorAll('[data-t]'), function (b) { var t = b.getAttribute('data-t'); b.classList.toggle('sel', t === tool || (t === 'board' && bopen)); });
+      tb.querySelector('#ls-tbo').classList.toggle('sel', !!tool);
+    }
+    function setTool(t) { tool = (!t || tool === t) ? null : t; if (tool !== 'laser') { lasers = []; hover = null; } paint(); ask(); }
+    function shut() { tb.classList.remove('open'); tb.querySelector('#ls-tbo').setAttribute('aria-expanded', 'false'); }
+    function setBoard(on) { bopen = !!on; berase = false; if (bopen) shut(); layBoard(); paint(); }   /* 칠판을 열면 도구 목록은 접는다(칠판 아래 줄을 가리지 않게) */
+    function full() { try { if (document.fullscreenElement) document.exitFullscreen(); else if (root.requestFullscreen) { var pr = root.requestFullscreen(); if (pr && pr.catch) pr.catch(function () {}); } } catch (e) {} }
+    function undo() { if (bopen) { page().s.pop(); keep(); paintBoard(); } else { strokes.pop(); ask(); } }
+    function clear() { if (bopen) { page().s = []; keep(); paintBoard(); } else { strokes = []; ask(); } }
+
+    tb.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; b.blur();
+      if (b.id === 'ls-tbo') { var on = tb.classList.toggle('open'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); return; }
+      var t = b.getAttribute('data-t');
+      if (t === 'laser' || t === 'pen') setTool(t); else if (t === 'board') setBoard(!bopen); else if (t === 'full') full(); else if (t === 'undo') undo(); else if (t === 'clear') clear();
+    });
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; b.blur();
+      var a = b.getAttribute('data-b'), c = b.getAttribute('data-c'), pg = page();
+      if (c !== null) { bcolor = +c; berase = false; }
+      else if (a === 'prev') { if (B.cur > 0) B.cur--; }
+      else if (a === 'next') { if (B.cur < B.pages.length - 1) B.cur++; }
+      else if (a === 'add') { B.pages.splice(B.cur + 1, 0, { bg: pg.bg, s: [] }); B.cur++; }
+      else if (a === 'width') bwidth = (bwidth + 1) % WIDTHS.length;
+      else if (a === 'erase') berase = !berase;
+      else if (a === 'undo') pg.s.pop();
+      else if (a === 'clear') pg.s = [];
+      else if (a === 'bg') pg.bg = BGS[(BGS.indexOf(pg.bg) + 1) % BGS.length];
+      else if (a === 'side') B.side = SIDES[(SIDES.indexOf(B.side) + 1) % SIDES.length];
+      else if (a === 'png') { png(); return; }
+      else if (a === 'close') { setBoard(false); return; }
+      keep(); layBoard();
+    });
+
+    /* ── 그리기: 창 전체에서 먼저 받아(capture) 그릴 포인터만 가져간다 ── */
+    function accepts(e) { if (e.pointerType === 'pen') { penSeen = true; return true; } if (e.pointerType === 'touch') return !penSeen; return e.button === 0; }
+    function at(e, el) { var r = el.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / k * 10) / 10, Math.round((e.clientY - r.top) / k * 10) / 10]; }
+    addEventListener('pointerdown', function (e) {
+      lastDraw = 0;   /* 새로 누르면, 앞서 그은 선 때문에 눌림을 막던 것을 푼다 */
+      if (editing || cur) return;
+      var t = e.target; if (!t || !t.closest) return;
+      if (bopen && t.closest('#ls-bd')) {
+        if (t.closest('#ls-bdbar') || !accepts(e)) return;
+        var p = at(e, bd); cur = { id: e.pointerId, on: 'board', st: null };
+        if (berase) rub(p); else { cur.st = { c: bcolor, w: bwidth, p: p }; page().s.push(cur.st); }
+        e.preventDefault(); paintBoard(); return;
+      }
+      if (!tool || t.closest('#ls-ui') || t.closest(SKIP) || !accepts(e)) return;
+      cur = { id: e.pointerId, on: tool, st: { p: at(e, deck), up: 0 } };
+      (tool === 'laser' ? lasers : strokes).push(cur.st);
+      if (tool === 'laser') hover = cur.st.p.slice(0, 2);
+      e.preventDefault(); e.stopPropagation(); ask();
+    }, true);
+    addEventListener('pointermove', function (e) {
+      if (cur && e.pointerId === cur.id) {
+        var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : null; if (!evs || !evs.length) evs = [e];
+        evs.forEach(function (v) {
+          var p = at(v, cur.on === 'board' ? bd : deck);
+          if (cur.on === 'board' && berase) rub(p); else if (cur.st) cur.st.p.push(p[0], p[1]);
+        });
+        if (cur.on === 'board') paintBoard(); else { if (cur.on === 'laser') hover = at(e, deck); ask(); }
+        return;
+      }
+      if (tool === 'laser' && e.pointerType === 'mouse') { hover = at(e, deck); ask(); }
+    }, true);
+    function end(e) {
+      if (!cur || e.pointerId !== cur.id) return;
+      if (cur.on === 'laser') { cur.st.up = performance.now(); if (e.pointerType !== 'mouse') hover = null; }
+      if (cur.on === 'board') { keep(); paintBoard(); }
+      cur = null; lastDraw = performance.now(); ask();
+    }
+    addEventListener('pointerup', end, true); addEventListener('pointercancel', end, true);
+    document.addEventListener('mouseleave', function () { if (hover) { hover = null; ask(); } });
+
+    return {
+      get tool() { return tool; }, get board() { return bopen; },
+      setTool: setTool, setBoard: setBoard,
+      /* 도구가 눌림을 가져가는 동안에는 화면을 눌러도 넘어가지 않는다 */
+      hold: function () { return !!tool; },
+      /* 방금 선을 그었으면, 뒤따라오는 눌림(click)이 화면 속 단추로 가지 않게 한다 */
+      recent: function () { return performance.now() - lastDraw < 350; },
+      /* 칠판이 화면을 다 가리는 동안에는 슬라이드를 넘기지 않는다 */
+      covers: function () { return bopen && B.side === 'full'; },
+      key: function (e) {
+        var c = e.code, hit = true;
+        if (e.key === 'Escape') { if (bopen) setBoard(false); else if (tool) setTool(null); else hit = false; return hit; }
+        if (c !== 'KeyL' && c !== 'KeyP' && c !== 'KeyD' && c !== 'KeyF' && c !== 'KeyZ' && c !== 'KeyC' && !(c === 'KeyE' && bopen)) return false;
+        if (e.repeat) return true;
+        if (c === 'KeyL') setTool('laser'); else if (c === 'KeyP') setTool('pen'); else if (c === 'KeyD') setBoard(!bopen); else if (c === 'KeyF') full();
+        else if (c === 'KeyZ') undo(); else if (c === 'KeyC') clear(); else if (c === 'KeyE') { berase = !berase; layBoard(); }
+        return true;
+      },
+      slide: function (n) { if (n !== lastSlide) { lastSlide = n; strokes = []; lasers = []; ask(); } },
+      off: function () { tool = null; lasers = []; hover = null; cur = null; bopen = false; berase = false; shut(); layBoard(); paint(); ask(); },
+      fit: function () { dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.max(1, Math.round(innerWidth * dpr)); cv.height = Math.max(1, Math.round(innerHeight * dpr)); layBoard(); ask(); }
+    };
+  }
+  var ink = null;
+  try { ink = setupInk(); } catch (e) { console.error(e); }
+
   window.LiveSlide = {
-    version: '0.2', full: true,
+    version: '0.3', full: true, ink: ink,
     get index() { return i; }, get step() { return s; }, get count() { return slides().length; }, get editing() { return editing; },
     go: function (a, b) { i = a; s = b || 0; render(); }, next: next, prev: prev,
     onStep: function (f) { hooks.push(f); render(); },

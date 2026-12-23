@@ -20,7 +20,7 @@
 알아 둘 점
 - 글꼴은 인터넷에서 불러오므로 **열 때 인터넷이 필요**합니다(없으면 비슷한 기본 글꼴로 보입니다).
 - 학생 이름·사진 같은 개인정보는 AI에게 넣지 마세요.
-- 이 디자인의 구상은 한글 글꼴 슬라이드 갤러리 k-slide.web.app 의 `scatterbrain` 에서 가져왔습니다. `scatterbrain` 디자인은 zarazhangrui/frontend-slides(MIT License, Copyright (c) 2025 Zara Zhang)에 들어 있습니다. 색 값, 한글 글꼴, 치수, 규칙 문장은 조승재(해누리중)가 웹 페이지와 수업 앱용으로 다시 정했습니다. 설계서를 「사람이 읽을 곳 / AI가 읽을 곳」 둘로 나누는 생각도 k-slide 에서 배웠습니다.
+- 이 디자인의 구상은 한글 글꼴 슬라이드 갤러리 k-slide.web.app 의 `scatterbrain` 에서 가져왔습니다. `scatterbrain` 디자인은 zarazhangrui/frontend-slides(MIT License, Copyright (c) 2025 Zara Zhang)에 들어 있습니다. 색 값, 한글 글꼴, 치수, 규칙 문장은 조승재(해누리중)가 웹 페이지와 수업 앱용으로 다시 정했습니다. 설계서를 「사람이 읽을 곳 / AI가 읽을 곳」 둘로 나눈 짜임도 k-slide 를 따랐습니다.
 
 ## 글꼴과 라이선스
 

@@ -674,6 +674,68 @@ ol.how li span{display:block;margin-top:4px;color:var(--ux-ink-2);font-size:16px
   .keys-h{margin-top:52px}
 }
 
+/* 만드는 법 한 줄 아래: 제작자의 솔직한 마음(누르면 펼침) */
+.frank{margin-top:26px;max-width:33em}
+.frank summary{display:inline-flex;align-items:center;gap:9px;min-height:40px;font-size:15px;font-weight:750;color:var(--ux-ink-2);cursor:pointer;list-style:none;border-bottom:1.5px solid var(--ux-line-2);transition:color .2s,border-color .2s}
+.frank summary::-webkit-details-marker{display:none}
+.frank summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s var(--ux-ease)}
+.frank[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.frank summary:hover,.frank[open] summary{color:var(--ux-ink);border-color:var(--ux-ink)}
+.frank summary:focus-visible{outline:2px solid var(--ux-accent);outline-offset:4px;border-radius:3px}
+.frank p{margin:14px 0 0;font-size:clamp(16px,1.45vw,19px);line-height:1.75;font-weight:560;color:var(--ux-ink-2);word-break:keep-all;text-wrap:pretty}
+.frank[open] p{animation:frankIn .4s var(--ux-ease) both}
+@keyframes frankIn{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.frank[open] p{animation:none}.frank summary::after{transition:none}}
+
+/* ── 판서 도구 소개: 움직이는 그림 세 개(레이저 · 빨간 펜 · 칠판) ── */
+.ink-lead{margin:10px 0 0;font-size:16px;color:var(--ux-ink-2)}
+.ink3{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ink3 li{min-width:0}
+.ink-sv{display:block;width:100%;height:auto;border-radius:14px;overflow:hidden;background:#fbfaf6;box-shadow:0 0 0 1px var(--ux-line-2)}
+.ink-sv text{font-family:var(--sans);fill:var(--ux-ink)}
+.ink-sv .sl{fill:#fbfaf6}
+.ink-sv .gr{fill:none;stroke:rgba(23,23,26,.09);stroke-width:1}
+.ink-sv .ax{fill:none;stroke:var(--ux-ink);stroke-width:1.6}
+.ink-sv .ln{fill:none;stroke:var(--ux-accent);stroke-width:3;stroke-linecap:round}
+.ink-sv .tt{font-size:19px;font-weight:850;letter-spacing:-.03em}
+.ink-sv .tx{font-size:15px;font-weight:600}
+.ink-sv .tx.dim{fill:var(--ux-ink-3)}
+.ink-sv .bk{fill:#fff;stroke:var(--ux-ink);stroke-width:1.5}
+.ink-sv .an{font-size:15px;font-weight:800;fill:var(--ux-danger)}
+.ink-sv .bar{fill:none;stroke:rgba(23,23,26,.15);stroke-width:9;stroke-linecap:round}
+.ink-n{display:flex;align-items:center;gap:10px;margin-top:14px}
+.ink-n b{font-size:17.5px;font-weight:850;letter-spacing:-.03em}
+.ink3 kbd{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:7px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line-2),0 1.5px 0 var(--ux-line-2);font:800 13px/1 var(--sans);color:var(--ux-ink)}
+.ink3 p{margin:6px 0 0;font-size:15.5px;color:var(--ux-ink-2)}
+.ink3 p small{display:block;margin-top:3px;font-size:13.5px;color:var(--ux-ink-3)}
+/* 레이저: 자취가 직선을 따라가고, 점이 앞에서 끈다 */
+.lz-t{fill:none;stroke:#ff3b30;stroke-width:5;stroke-linecap:round;stroke-dasharray:26 300;stroke-dashoffset:-102;filter:drop-shadow(0 0 4px #ff3b30);animation:lzT 3.8s linear infinite}
+.lz-g{fill:#ff3b30;filter:drop-shadow(0 0 6px #ff3b30)}
+.lz-d{transform:translate(158px,44px);animation:lzD 3.8s linear infinite}
+@keyframes lzT{0%{stroke-dashoffset:27}62%{stroke-dashoffset:-74}76%,100%{stroke-dashoffset:-102}}
+@keyframes lzD{0%{transform:translate(92px,176px);opacity:0}6%{opacity:1}62%,88%{transform:translate(158px,44px);opacity:1}100%{transform:translate(158px,44px);opacity:0}}
+/* 빨간 펜: 동그라미를 치고 밑줄을 긋는다 */
+.pn{fill:none;stroke:#e5342b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:0}
+.p1{animation:pn1 5.4s ease-in-out infinite}
+.p2{animation:pn2 5.4s ease-in-out infinite}
+@keyframes pn1{0%,6%{stroke-dashoffset:1.05;opacity:1}30%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pn2{0%,38%{stroke-dashoffset:1.05;opacity:1}58%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+/* 칠판: 오른쪽 반에 열리고, 분필로 축 → 직선 → 계단을 그린다 */
+.bdg{animation:bdIn 7.6s var(--ux-ease) infinite}
+.ink-sv .bd{fill:#25392f;stroke:#5d4a35;stroke-width:3}
+.ck{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:0}
+.c1{stroke:#f4f4ee;animation:ck1 7.6s linear infinite}
+.c2{stroke:#ffd84d;animation:ck2 7.6s linear infinite}
+.c3{stroke:#86d4ff;animation:ck3 7.6s linear infinite}
+.ink-sv .ckt{font-size:15px;font-weight:800;fill:#f4f4ee;animation:ck4 7.6s linear infinite}
+@keyframes bdIn{0%{transform:translateX(165px)}9%,90%{transform:translateX(0)}100%{transform:translateX(165px)}}
+@keyframes ck1{0%,13%{stroke-dashoffset:1.05}32%,100%{stroke-dashoffset:0}}
+@keyframes ck2{0%,34%{stroke-dashoffset:1.05}50%,100%{stroke-dashoffset:0}}
+@keyframes ck3{0%,52%{stroke-dashoffset:1.05}63%,100%{stroke-dashoffset:0}}
+@keyframes ck4{0%,65%{opacity:0}71%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ink-sv *{animation:none!important}}
+@media (max-width:860px){.ink3{grid-template-columns:1fr;max-width:440px}}
+
 </style>
 </head>
 <body>
@@ -820,6 +882,10 @@ ol.how li span{display:block;margin-top:4px;color:var(--ux-ink-2);font-size:16px
   <div class="u260-run"><div class="u260-pin">
     <p class="u260-k">만드는 법은 이게 전부</p>
     <p class="u260-p"></p>
+    <details class="frank">
+      <summary>제작자의 솔직한 마음</summary>
+      <p>사실 제작자는 「딸깍」이라는 말을 가장 경계합니다. 첫 결과물은 그럴싸하게 나올 뿐입니다. 선생님만의 설명 방식, 비유 같은 디테일한 부분은 인공지능과 씨름하며 계속 추가하셔야 합니다!</p>
+    </details>
     <a class="u260-nx" href="#try">직접 넘겨 보기 →</a>
     <span class="u260-pg" aria-hidden="true"><i></i></span>
   </div></div>
@@ -827,7 +893,7 @@ ol.how li span{display:block;margin-top:4px;color:var(--ux-ink-2);font-size:16px
 
 <!-- 직접 넘겨 보기 -->
 <section class="blk alt" id="try"><div class="wrap">
-  <div class="sh" data-rv><small>직접 넘겨 보기</small><h2>누를 때마다 <mark>한 단계씩</mark></h2><p>교과를 고르고 [다음]. 화면 속 단추와 슬라이더도 그대로 작동!</p></div>
+  <div class="sh" data-rv><small>직접 넘겨 보기</small><h2>누를 때마다 <mark>한 단계씩</mark></h2><p>교과를 고르고 [다음]. 화면 속 단추와 슬라이더, 오른쪽 아래 둥근 단추의 레이저와 빨간 펜도 그대로 작동!</p></div>
   <div class="player" id="player">
     <!-- Lucian UX/UI Prompt #416 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#416 -->
     <div class="u416-tl" role="tablist" aria-label="넘겨 볼 교과">
@@ -1001,7 +1067,7 @@ ol.how li span{display:block;margin-top:4px;color:var(--ux-ink-2);font-size:16px
 
 <!-- 수업 기능 -->
 <section class="blk alt" id="features"><div class="wrap">
-  <div class="sh" data-rv><small>수업 기능</small><h2>움직이는 그림 + <mark>번호 붙은 빈칸</mark></h2><p>파워포인트 없이 크롬에서 바로. 전자칠판에서는 손가락으로!</p></div>
+  <div class="sh" data-rv><small>수업 기능</small><h2>움직이는 그림 + <mark>번호 붙은 빈칸</mark></h2><p>파워포인트 없이 크롬에서 바로. 레이저, 빨간 펜, 칠판까지 화면 안에!</p></div>
   <div class="ux u213 feat" id="feat">
     <div class="u213-tl" role="tablist" aria-label="수업 기능">
       <button type="button" class="u213-tb" role="tab" id="vt0" aria-controls="vp0"><span class="nm">움직이는 그림</span><span class="ds"><span><span>단계마다 그림이 움직임. 입자가 많아지면 벽에 더 자주 부딪히는 장면.<q>중1 기체의 압력</q></span></span></span><i><b></b></i></button>
@@ -1018,11 +1084,63 @@ ol.how li span{display:block;margin-top:4px;color:var(--ux-ink-2);font-size:16px
       <div class="u213-pn" role="tabpanel" id="vp4" aria-labelledby="vt4"><video muted playsinline loop preload="none" poster="clip5-answers.jpg" src="clip5-answers.mp4" aria-label="학생이 보낸 답이 칠판 화면에 모이는 장면"></video></div>
     </div>
   </div>
+  <h3 class="keys-h">레이저 + 빨간 펜 + 칠판</h3>
+  <p class="ink-lead">판서 도구는 오른쪽 아래 연필 단추에. 전자칠판에서는 손가락으로, 태블릿에서는 펜슬로!</p>
+  <ul class="ink3">
+    <li>
+      <svg class="ink-sv" viewBox="0 0 320 200" role="img" aria-label="레이저의 빨간 점이 그래프의 직선을 따라 움직이는 그림">
+        <rect class="sl" width="320" height="200"/>
+        <path class="gr" d="M30 60H296M30 100H296M30 180H296M70 16V192M150 16V192M190 16V192M230 16V192M270 16V192"/>
+        <path class="ax" d="M30 140H296M110 192V16"/>
+        <path class="ln" d="M88 184L162 36"/>
+        <text class="tx" x="174" y="46">y = 2x</text>
+        <path class="lz-t" pathLength="100" d="M92 176L158 44"/>
+        <g class="lz-d"><circle class="lz-g" r="9"/><circle r="3.5" fill="#fff"/></g>
+      </svg>
+      <div class="ink-n"><b>레이저</b><kbd>L</kbd></div>
+      <p>끄는 동안 빨간 자취, 떼면 사라짐.<small>켜 둔 동안 넘기기는 → 키로</small></p>
+    </li>
+    <li>
+      <svg class="ink-sv" viewBox="0 0 320 200" role="img" aria-label="빨간 펜이 문장 속 빈칸에 동그라미를 치고 아래에 밑줄을 긋는 그림">
+        <rect class="sl" width="320" height="200"/>
+        <text class="tt" x="28" y="52">a 가 양수일 때</text>
+        <text class="tx" x="28" y="100">그래프는 오른쪽</text>
+        <rect class="bk" x="152" y="80" width="44" height="28" rx="5"/><text class="an" x="174" y="100" text-anchor="middle">위</text>
+        <text class="tx" x="204" y="100">로 향한다.</text>
+        <text class="tx dim" x="28" y="146">a 가 음수이면 오른쪽 아래로</text>
+        <path class="pn p1" pathLength="1" d="M146 96c-3-17 13-26 30-25s30 9 28 25-16 23-32 22-25-8-26-22"/>
+        <path class="pn p2" pathLength="1" d="M30 158c38-6 74 5 112-1s64-2 92 1"/>
+      </svg>
+      <div class="ink-n"><b>빨간 펜</b><kbd>P</kbd></div>
+      <p>화면 위에 바로 쓰기. 다른 슬라이드로 가면 지워짐.<small>Z 한 획 지우기, C 모두 지우기</small></p>
+    </li>
+    <li>
+      <svg class="ink-sv" viewBox="0 0 320 200" role="img" aria-label="슬라이드 오른쪽 반에 칠판이 열리고 분필로 그래프를 그리는 그림">
+        <rect class="sl" width="320" height="200"/>
+        <text class="tt" x="24" y="52">a 가 양수일 때</text>
+        <path class="bar" d="M26 84h108M26 108h86M26 132h98"/>
+        <g class="bdg">
+          <rect class="bd" x="161.5" y="1.5" width="157" height="197"/>
+          <path class="ck c1" pathLength="1" d="M182 150H300M206 176V30"/>
+          <path class="ck c2" pathLength="1" d="M193 176L263 36"/>
+          <path class="ck c3" pathLength="1" d="M226 110h20v-40"/>
+          <text class="ckt" x="254" y="96">2</text><text class="ckt" x="231" y="128">1</text>
+        </g>
+      </svg>
+      <div class="ink-n"><b>칠판</b><kbd>D</kbd></div>
+      <p>슬라이드 위에 띄우는 판서 화면. 전체나 반쪽, 여러 장.<small>바탕은 칠판, 흰 종이, 모눈, 검정. PNG 저장</small></p>
+    </li>
+  </ul>
+  <p class="small-note">프롬프트로 만든 화면에 기본. Claude 스킬로 만든 화면에는 레이저와 빨간 펜.</p>
   <h3 class="keys-h">수업할 때 누르는 것</h3>
   <dl class="keys">
     <div><dt>→ · Space</dt><dd>다음 단계. 전자칠판과 태블릿에서는 화면 누르기</dd></div>
     <div><dt>←</dt><dd>한 단계 전. 되돌아와도 같은 모습</dd></div>
     <div><dt>Home · End</dt><dd>맨 처음, 맨 끝으로</dd></div>
+    <div><dt>L</dt><dd>레이저. 끄는 동안 빨간 자취, 떼면 사라짐</dd></div>
+    <div><dt>P · Z · C</dt><dd>빨간 펜, 한 획 지우기, 모두 지우기</dd></div>
+    <div><dt>D · E</dt><dd>칠판 열고 닫기, 칠판 지우개<small>칠판에 쓴 것은 그 컴퓨터의 브라우저에 남음. 저장한 파일에는 들어가지 않음</small></dd></div>
+    <div><dt>F · Esc</dt><dd>전체 화면, 켜 둔 도구 끄기</dd></div>
     <div><dt>[편집]</dt><dd>그림 파일이나 PPT 파일 끌어다 놓기, 복사한 그림은 Ctrl+V. 크기와 나타날 단계 변경</dd></div>
     <div><dt>[저장]</dt><dd>넣은 그림까지 HTML 파일 하나로. 인터넷 없는 교실에서도 열림<small>글꼴은 인터넷에서 불러오는 것이라, 연결이 없으면 컴퓨터의 기본 글꼴로 표시</small></dd></div>
   </dl>
@@ -1032,7 +1150,7 @@ ol.how li span{display:block;margin-top:4px;color:var(--ux-ink-2);font-size:16px
 <section class="blk" id="design"><div class="wrap">
   <div class="sh" data-rv><small>디자인</small><h2>같은 프롬프트, <mark>디자인 열 가지</mark></h2><p>기본, 손글씨 노트, 한글 글꼴로 만든 디자인 여덟 개. 눌러서 그 디자인으로 만든 화면 열기!</p></div>
   <div class="dz" id="dz"></div>
-  <p class="small-note">한글 디자인 여덟 개의 색과 글꼴은 직접 고른 것. 화면을 나누고 꾸미는 생각은 <a href="https://k-slide.web.app/" target="_blank" rel="noopener">k-slide</a>와 그 바탕인 <a href="https://github.com/zarazhangrui/frontend-slides" target="_blank" rel="noopener">frontend-slides</a>(MIT License)에서 배움.</p>
+  <p class="small-note">한글 디자인 여덟 개 가운데 여섯 개는 <a href="https://k-slide.web.app/" target="_blank" rel="noopener">k-slide</a> 디자인을 바탕으로 색과 글꼴, 치수를 다시 정한 것. k-slide의 바탕은 <a href="https://github.com/zarazhangrui/frontend-slides" target="_blank" rel="noopener">frontend-slides</a>(MIT License). 모눈 노트와 색종이 콜라주는 직접 구상.</p>
 </div></section>
 
 <!-- 프롬프트 만들기 -->
@@ -1143,7 +1261,7 @@ ol.how li span{display:block;margin-top:4px;color:var(--ux-ink-2);font-size:16px
     <li><div class="mk"><b>예시 화면</b><em>국어, 수학, 사회, 역사, 영어</em></div><p>특정 교과서 없이 교육과정에 나오는 개념으로 새로 쓴 것. 그림은 전부 SVG로 직접 그림. 숫자는 설명용으로 만든 것(예).</p></li>
     <li><div class="mk"><b>과학 예시 24개</b><em>중1 ~ 통합과학</em></div><p>교과서 쪽을 AI에 넣어 만든 화면. 교과서의 사진과 삽화는 싣지 않았고, 그림은 SVG로 새로 그린 것.</p><a href="../lecture-board-ai/examples/">예시 모음</a></li>
     <li><div class="mk"><b>만든 AI</b><em>Claude</em></div><p>이 페이지의 예시는 모두 Claude로 만든 것. ChatGPT와 Gemini에서는 같은 프롬프트로 아직 시험 전.</p></li>
-    <li><div class="mk"><b>한글 디자인 여덟 개</b><em>색과 글꼴은 직접 고름</em></div><p>화면을 나누고 꾸미는 생각은 k-slide와 frontend-slides(MIT License, zarazhangrui)에서 배움.</p><a href="https://github.com/zarazhangrui/frontend-slides" target="_blank" rel="noopener">frontend-slides</a></li>
+    <li><div class="mk"><b>한글 디자인 여덟 개</b><em>여섯 개의 바탕은 k-slide</em></div><p>k-slide 디자인에서 구상을 가져와 색과 글꼴, 치수를 다시 정한 것. k-slide의 바탕은 frontend-slides(MIT License, Copyright (c) 2025 Zara Zhang). 모눈 노트와 색종이 콜라주는 직접 구상.</p><a href="https://github.com/zarazhangrui/frontend-slides" target="_blank" rel="noopener">frontend-slides</a></li>
     <li><div class="mk"><b>글꼴</b><em>SIL Open Font License</em></div><p>Pretendard, 주아, 고운돋움, 고운바탕, 함렛, 도현, 검은고딕, 나눔명조, 개구, 갈무리11. 손글씨 노트는 나눔손글씨 바른히피(네이버).</p></li>
     <li><div class="mk"><b>이 페이지의 화면 부품</b><em>MIT License</em></div><p>Lucian UX/UI Prompt (c) 2026 Seokwoooo. 부품 번호는 페이지 소스에 표기.</p><a href="https://lucianlabs.dev/uxui-prompt/" target="_blank" rel="noopener">lucianlabs.dev</a></li>
   </ul>
@@ -1151,7 +1269,7 @@ ol.how li span{display:block;margin-top:4px;color:var(--ux-ink-2);font-size:16px
 
 </main>
 
-<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-23</span></footer>
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-24</span></footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -1644,7 +1762,8 @@ faq($('faq'),[
   ['학습지가 없어요','교과서 쪽만 넣어도 OK. AI가 빈칸 문장을 새로 쓰고, 끝에 학생용 빈칸 학습지 글을 함께 줌.'],
   ['지도나 사진이 필요해요','AI는 지도와 사진을 그리지 않고 「그림 자리」만 비워 둠. 화면의 [편집]을 누르고 내 그림을 끌어다 놓기.'],
   ['한 차시 전체를 만들고 싶어요','「프롬프트」 칸 아래의 한 차시 프롬프트 사용. 채울 칸 없이 자료만 첨부하면 AI가 모자란 것만 질문. 「추천대로」라고 답해도 OK.'],
-  ['인터넷이 없는 교실에서도 열리나요?','넘기기는 파일 안에 들어 있어 그대로 작동. 인터넷이 될 때 화면의 [저장]을 한 번 눌러 두면 편집 기능까지 파일 안에. 글꼴은 컴퓨터 기본 글꼴로 표시.'],
+  ['레이저와 칠판은 어떻게 켜나요?','화면 오른쪽 아래의 연필 단추. 키보드로는 L 레이저, P 빨간 펜, D 칠판. 전자칠판에서는 손가락으로 쓰고, 태블릿에서 펜슬을 한 번 쓰면 그때부터 펜슬만 쓰기, 손가락은 넘기기. 도구를 켠 채로도 화면 속 단추와 슬라이더는 그대로 눌림.'],
+  ['인터넷이 없는 교실에서도 열리나요?','넘기기는 파일 안에 들어 있어 그대로 작동. 인터넷이 될 때 화면의 [저장]을 한 번 눌러 두면 편집 기능과 판서 도구까지 파일 안에. 글꼴은 컴퓨터 기본 글꼴로 표시.'],
   ['학생 답은 어떻게 모으나요?','「프롬프트」 칸에서 학생 답을 「휴대폰으로 모으기」로. 수업 때 화면에 코드와 QR이 뜨고, 학생이 보낸 답이 칠판에 모임. 학생 이름은 받지 않음.'],
   ['ChatGPT나 Gemini에서도 되나요?','프롬프트는 세 곳에서 모두 쓰도록 쓴 것. 다만 이 페이지의 예시는 모두 Claude로 만들었고, ChatGPT와 Gemini에서는 아직 시험 전.']
 ],'u044f');
