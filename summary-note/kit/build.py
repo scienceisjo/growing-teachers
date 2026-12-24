@@ -92,7 +92,7 @@ TREE = {'hand': (32, 4.65, 1.1), 'lined': (32, 4.65, 1.1), 'clean': (38, 4.2, 1.
 MB = re.compile(r'<div class="mb"\s+data-t="([^"]*)"\s*>(.*?)</div>', re.S)
 CIRC = '①②③④⑤⑥⑦⑧⑨⑩'
 
-# 아래 띠 오른쪽 끝에 작게 넣는 스킬 출처 줄(자리와 크기는 틀의 CSS가 정한다). 빼고 쓰려면 제작자 허락이 필요하다(스킬 모음 페이지에 적은 약속)
+# 첫 쪽과 마지막 쪽의 아래 띠 오른쪽 끝에 작게 넣는 스킬 출처 줄(자리와 크기는 틀의 CSS가 정한다). 빼고 쓰려면 제작자 허락이 필요하다(스킬 모음 페이지에 적은 약속)
 CREDIT = '<a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a>'
 
 SEC = re.compile(r'<section\s+class="page([^"]*)"([^>]*)>(.*?)</section>', re.S)
@@ -595,9 +595,16 @@ def main():
         no = label or f'{i:02d}'
         return f'  <div class="band"><span>{html.escape(a.unit)}</span><span>{html.escape(a.by)}{" / " if a.by else ""}{no}</span></div>\n'
 
+    # 스킬 출처 줄은 첫 쪽과 마지막 쪽에만 넣는다(미니북은 권마다 표지와 마지막 쪽)
+    per = book['per'] if a.layout == 'mini' else total
+    credit_on = {n for n in range(1, total + 1) if n % per in (1 % per, 0)}
+
     def foot(i, layout=''):
-        left = '' if layout == 'mini' else f'<span>{html.escape(a.foot)}</span>'   # 미니북은 쪽이 좁아 출처 줄과 쪽 번호만 둔다
-        return f'  <div class="foot">{left}{CREDIT}<span>{i} / {total}</span></div>\n'
+        src = CREDIT if i in credit_on else ''
+        # 미니북은 쪽이 좁아 왼쪽 글을 두지 않는다. 출처 줄이 없는 쪽에는 빈 <i>를 앞에 둬서 쪽 번호가 첫 칸이 되지 않게 한다
+        # (결과 화면과 편집실이 「아래 띠의 첫 span」을 왼쪽 글로 읽는다)
+        left = ('' if src else '<i></i>') if layout == 'mini' else f'<span>{html.escape(a.foot)}</span>'
+        return f'  <div class="foot">{left}{src}<span>{i} / {total}</span></div>\n'
 
     for idx, (cls, attrs, body) in enumerate(secs):
         i = nos[idx]

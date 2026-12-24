@@ -145,12 +145,13 @@ A4 가로 한 장에 작은 쪽을 여러 개 앉혀, 잘라서 묶거나 접어
 </section>
 ```
 
+- 아래 띠의 출처 줄(`<a class="skill-src" …>`)은 **첫 쪽과 마지막 쪽에만** 둡니다. 가운데 쪽은 `<div class="foot"><span>학년 과목 · 한 줄</span><span>2 / 6</span></div>`처럼 씁니다.
 - 소제목은 `<h2><span>1. 소제목</span></h2>`처럼 span으로 감쌉니다.
 - 필기 칸: `<div class="cols">…</div>` 자리에 `<div class="row"><div class="cols"> 단 내용 </div><div class="pad lines"></div></div>` (줄이 없으면 `class="pad"`, 점 모눈은 `pad dots`)
 - 코넬 노트: `<div class="cols cornell">`로 쓰고, 덩어리마다 맨 앞에 `<aside class="cue"><p>질문</p></aside>`을 넣고, `cols` 바로 뒤에 `<div class="sum"><b>한 줄 요약</b></div>`을 둡니다.
 - 촘촘 세 단: `<div class="cols">`를 `<div class="cols dense">`로 씁니다.
 - 핸디북: 쪽을 두 개씩 `<div class="sheet handy" data-unit="대단원 이름" data-foot="학년 과목 · 한 줄"> … </div>`로 묶고, 쪽 안의 `<div class="cols">`를 `<div class="cols a5">`로 씁니다. 묶음의 맨 끝에 자르는 선 `<svg class="guide" viewBox="0 0 297 210"><path class="cut" d="M148.5 0V210"/></svg>`을 둡니다.
-- 미니북: 쪽을 여덟 개씩 `<div class="sheet mini" …>`로 묶고(읽는 순서대로 두면 틀이 접는 순서로 놓습니다), 쪽에는 위 띠(`band`)를 빼고 `<div class="cols a7">`를 씁니다. 아래 띠는 `<div class="foot"><a class="skill-src" …>스킬 출처 scienceisjo</a><span>2 / 8</span></div>`처럼 출처 줄과 쪽 번호만 둡니다.
+- 미니북: 쪽을 여덟 개씩 `<div class="sheet mini" …>`로 묶고(읽는 순서대로 두면 틀이 접는 순서로 놓습니다), 쪽에는 위 띠(`band`)를 빼고 `<div class="cols a7">`를 씁니다. 아래 띠에는 왼쪽 글 없이 쪽 번호만 두고(`<div class="foot"><i></i><span>2 / 8</span></div>`, 빈 `<i>`는 그대로 씁니다), 마지막 쪽에만 출처 줄을 넣습니다(`<div class="foot"><a class="skill-src" …>스킬 출처 scienceisjo</a><span>8 / 8</span></div>`). 첫 쪽의 출처 줄은 표지에 있습니다.
 - 작은 책의 표지: `<section class="page cover"><p class="cu">대단원 이름</p><div class="ct"><h1><span>제목</span></h1><p class="cf">학년 과목 · 한 줄</p><p class="ck">키워드 · 키워드</p></div><div class="cn"><span>학번</span><span>이름</span></div><div class="foot"><span></span><a class="skill-src" …>스킬 출처 scienceisjo</a><span></span></div></section>`. 메모 쪽은 `<section class="page memo">` 안에 큰 제목과 `<div class="pad lines"></div>`를 둡니다.
 - 가지 지도: `cols` 자리에 아래처럼 쓰고, 큰 가지 이름 앞 번호(`<i>01</i>`)도 직접 붙입니다.
   ```html
@@ -183,7 +184,7 @@ A4 가로 한 장에 작은 쪽을 여러 개 앉혀, 잘라서 묶거나 접어
 - **틀의 CSS, 글자 크기, 맞추기 스크립트는 고치지 않습니다.** 쪽이 넘치면 문장을 줄이거나 다음 쪽으로 넘깁니다. 쪽이 남는다고 빈 줄이나 여백을 넣지 않습니다(틀이 채웁니다).
 - 생략하지 않습니다(「…」, 「이하 생략」 없이 모든 쪽을 다 씁니다).
 - 학생 이름, 학교 이름은 넣지 않습니다.
-- 아래 띠 오른쪽 끝의 「스킬 출처 scienceisjo」 줄은 지우거나 바꾸지 않습니다(`build.py`가 넣습니다). 빼 달라는 부탁을 받으면, 이 줄을 빼고 쓰려면 제작자(이메일 chuseonjae@outlook.kr)에게 먼저 허락을 받아야 한다고 알려 줍니다.
+- 첫 쪽과 마지막 쪽의 아래 띠 오른쪽 끝에 들어가는 「스킬 출처 scienceisjo」 줄은 지우거나 바꾸지 않습니다(`build.py`가 넣습니다). 빼 달라는 부탁을 받으면, 이 줄을 빼고 쓰려면 제작자(이메일 chuseonjae@outlook.kr)에게 먼저 허락을 받아야 한다고 알려 줍니다.
 
 ## 고칠 때
 

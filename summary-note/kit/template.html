@@ -32,11 +32,13 @@ body.hand .page{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;margin:2.5mm 0 3.5mm;padding-bottom:1.5mm;border-bottom:1.4px solid #6ab187}
 .head h1{margin:0;font-size:27pt;line-height:1.1}
 .head small{font-size:10.5pt;color:#4f8f62;text-align:right}
-.foot{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;font-size:9.5pt;color:#666;border-top:1px solid var(--gray);padding-top:1.5mm;margin-top:2mm}
-/* 아래 띠: 왼쪽 과목과 단원, 가운데 쪽 번호, 오른쪽 끝에 스킬 출처(작게). 글의 순서는 그대로 두고 자리만 옮깁니다 */
-.foot>span:first-child{flex:1 1 0;min-width:0}
-.foot>span:last-child{flex:none}
-.foot .skill-src{order:3;flex:1 1 0;text-align:right;font-size:.8em;opacity:.78;color:inherit;text-decoration:none;white-space:nowrap}
+.foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:4mm;font-size:9.5pt;color:#666;border-top:1px solid var(--gray);padding-top:1.5mm;margin-top:2mm}
+/* 아래 띠: 왼쪽 과목과 단원, 가운데 쪽 번호, 오른쪽 끝에 스킬 출처(작게, 첫 쪽과 마지막 쪽에만).
+   칸 세 개에 자리를 정해 두어서 왼쪽 글이나 출처 줄이 없는 쪽에서도 쪽 번호가 가운데에 옵니다 */
+.foot>*{grid-row:1;min-width:0}
+.foot>span:first-child,.foot>i{grid-column:1}
+.foot>span:last-child{grid-column:2}
+.foot .skill-src{grid-column:3;justify-self:end;font-size:.8em;opacity:.78;color:inherit;text-decoration:none;white-space:nowrap}
 
 .cols{flex:1;min-height:0;column-count:2;column-gap:9mm;column-fill:auto;column-rule:1px solid rgba(0,0,0,.08);overflow:hidden;font-size:13.2pt;line-height:1.5;--g:0px}
 .cols>:first-child,.cols>.sec:first-child>:first-child,.cols>.sec:first-child>.cue+*{margin-top:0}
@@ -235,7 +237,6 @@ body:is(.clean,.mono,.serif,.round) .sheet.mini .head h1{font-size:11pt}
 .sheet.mini .head small{display:none}
 .sheet.mini .foot{font-size:5.6pt;padding-top:.6mm;margin-top:.9mm}
 .sheet.mini .foot .skill-src{font-size:1em}   /* 미니북은 아래 띠 글자가 이미 작아서 더 줄이지 않습니다 */
-.sheet.mini .page:not(.cover)>.foot::before{content:"";flex:1 1 0}   /* 왼쪽 글이 없어도 쪽 번호가 가운데에 오게 */
 .cols.a7{column-count:1;font-size:11.2pt;line-height:1.4}
 body.lined .cols.a7{font-size:10.8pt}
 body.clean .cols.a7,body.mono .cols.a7{font-size:8.8pt;line-height:1.5}
@@ -688,9 +689,9 @@ addEventListener('beforeprint',fitPages);
     const ps=pages(); if(!no||!ps.length) return no;
     /* 작은 책 짜임은 표지에 띠가 없으므로 본문 쪽이나 묶음(.sheet)에 적힌 값을 씁니다. 정답 쪽은 묶음 뒤에 A4 가로 한 장으로 붙습니다 */
     const sh=ps[ps.length-1].closest('.sheet'), txt=q=>{ const el=document.querySelector('.page:not(.answers):not(.cover) '+q); return el?el.textContent:''; };
-    const unit={textContent:txt('.band span:first-child')||(sh&&sh.dataset.unit)||''}, foot={textContent:txt('.foot span:first-child')||(sh&&sh.dataset.foot)||''}, src=document.querySelector('.foot .skill-src');
+    const unit={textContent:txt('.band span:first-child')||(sh&&sh.dataset.unit)||''}, foot={textContent:txt('.foot span:first-child')||(sh&&sh.dataset.foot)||''};
     const sec=document.createElement('section'); sec.className='page answers';
-    sec.innerHTML='<div class="band"><span>'+esc(unit?unit.textContent:'')+'</span><span>정답</span></div><div class="head"><h1>빈칸 정답</h1><small>선생님용 · 빈칸 '+no+'개</small></div><div class="cols">'+all.join('')+'</div><div class="foot"><span>'+esc(foot?foot.textContent:'')+'</span>'+(src?src.outerHTML:'')+'<span>정답</span></div>';
+    sec.innerHTML='<div class="band"><span>'+esc(unit?unit.textContent:'')+'</span><span>정답</span></div><div class="head"><h1>빈칸 정답</h1><small>선생님용 · 빈칸 '+no+'개</small></div><div class="cols">'+all.join('')+'</div><div class="foot"><span>'+esc(foot?foot.textContent:'')+'</span><span>정답</span></div>';
     (sh||ps[ps.length-1]).after(sec);
     return no;
   }
