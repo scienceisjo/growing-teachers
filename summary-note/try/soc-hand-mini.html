@@ -73,6 +73,17 @@ body.hand .page{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent
 .fig{break-inside:avoid;border:1px solid var(--gray);border-radius:2mm;padding:1.5mm 2mm;margin:calc(.4em + var(--g)*.6) 0 .6em;background:#fff}
 .fig svg{display:block;width:100%;height:auto;font-family:inherit}
 .fig .cap{font-size:.84em;color:#555;margin:.3em 0 0;text-align:center}
+/* 그림 자리: 사진, 지도, 교과서 그림처럼 선과 도형으로 그릴 수 없는 것을 넣는 칸. 결과 화면에서 칸을 눌러 그림 파일을 넣습니다.
+   칸 높이는 글 여섯 줄(작게 s 네 줄, 크게 l 아홉 줄)이고, 넣은 그림은 칸 안에 다 보이게 맞춥니다(fill 이면 칸을 꽉 채움). */
+.fig.pic{padding:1.2mm}
+.pic::before{content:"눌러서 그림 넣기";display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:9em;height:6lh;border:1px dashed #b9b9b9;border-radius:1.2mm;color:#a0a0a0}
+.pic>img{display:block;width:100%;height:9em;height:6lh;object-fit:contain}
+.pic.s::before,.pic.s>img{height:6em;height:4lh}
+.pic.l::before,.pic.l>img{height:13.5em;height:9lh}
+.pic:has(>img)::before{display:none}
+.pic.fill>img{object-fit:cover}
+.pic .cap:empty{display:none}
+body.mono .pic>img{filter:grayscale(1)}
 .box{break-inside:avoid;border:1px solid #8cc084;background:rgba(150,220,110,.13);border-radius:1.5mm;padding:.35em .6em;margin:calc(.4em + var(--g)*.6) 0 .6em}
 .box p{margin:0}
 .cmp{width:100%;border-collapse:collapse;font-size:.92em;margin:calc(.4em + var(--g)*.6) 0 .7em;break-inside:avoid}
@@ -470,7 +481,14 @@ body.round .tree>ul>li:nth-child(4n){--c:#d9694f;--t:#ffe6dc}
   body.editing [contenteditable]{outline:1px dashed rgba(47,111,208,.5);outline-offset:1px;border-radius:2px}
   body.editing [contenteditable]:focus{outline:2px solid #2f6fd0}
   body.editing .fig svg text{cursor:pointer}
+  .pic{cursor:pointer}
+  .pic:hover{outline:2px solid rgba(47,111,208,.45);outline-offset:1px}
 }
+.pictool{position:absolute;z-index:6;display:none;gap:4px;padding:4px;background:#fff;border:1px solid #c9c9c9;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.14);font:13px/1.3 'Pretendard','Malgun Gothic',sans-serif;white-space:nowrap}
+.pictool.on{display:flex}
+.pictool button{font:inherit;padding:4px 9px;border:1px solid #c9c9c9;background:#fff;color:#222;border-radius:5px;cursor:pointer}
+.pictool button.on{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
+.pictool button[hidden]{display:none}
 body.blank.figblank .fig svg text{visibility:hidden}
 /* 백지 인출: 소제목만 남기고 자리는 그대로 둡니다(쪽 수가 달라지지 않음) */
 body.recall .cols>.sec{position:relative}
@@ -500,12 +518,12 @@ body.blank .bar .opts[data-for=blank],body.recall .bar .opts[data-for=recall],bo
 .bar .msg{flex-basis:100%;text-align:center}
 .page.over{outline:3px solid #c0392b}
 body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
-@media print{body{background:#fff}.bar{display:none}.page{margin:0;break-after:page}.page.over{outline:0}
+@media print{body{background:#fff}.bar,.pictool{display:none!important}.pic::before{color:transparent}.page{margin:0;break-after:page}.page.over{outline:0}
   .sheet{margin:0;break-after:page;break-inside:avoid}.sheet>.page{break-after:auto}}
 </style>
 </head>
 <body class="hand">
-<div class="bar"><span class="seg" id="modes"><button type="button" data-mode="note" class="on">정리본</button><button type="button" data-mode="blank">빈칸</button><button type="button" data-mode="recall">백지 인출</button></span><span class="opts" data-for="blank"><label><input type="checkbox" id="optHint"> 첫 글자 힌트</label><label><input type="checkbox" id="optFig"> 그림 속 글자도 가리기</label><label><input type="checkbox" id="ansT" checked> 정답 쪽도 뽑기</label><button type="button" class="sub" id="showAll">답 모두 보기</button></span><span class="opts" data-for="recall"><label><input type="checkbox" id="optCue" checked> 질문과 이름표 남기기</label><label><input type="checkbox" id="optKeep"> 그림 남기기</label></span><span class="opts" data-for="mini"><label><input type="checkbox" id="optFold"> 접는 배치로 보기</label></span><span class="opts" data-for="edit"><button type="button" class="sub" id="hlBtn">형광펜(빈칸 낱말)</button><button type="button" class="sub" id="boldBtn">굵게</button></span><button type="button" class="sub" id="editBtn">고치기</button><button type="button" class="sub" id="saveBtn">저장</button><button type="button" onclick="print()">PDF로 저장</button><span class="msg" id="msg">인쇄 창에서 대상을 「PDF로 저장」, 여백을 「없음」으로 고릅니다.</span></div>
+<div class="bar"><span class="seg" id="modes"><button type="button" data-mode="note" class="on">정리본</button><button type="button" data-mode="blank">빈칸</button><button type="button" data-mode="recall">백지 인출</button></span><span class="opts" data-for="blank"><label><input type="checkbox" id="optHint"> 첫 글자 힌트</label><label><input type="checkbox" id="optFig"> 그림 속 글자도 가리기</label><label><input type="checkbox" id="ansT" checked> 정답 쪽도 뽑기</label><button type="button" class="sub" id="showAll">답 모두 보기</button></span><span class="opts" data-for="recall"><label><input type="checkbox" id="optCue" checked> 질문과 이름표 남기기</label><label><input type="checkbox" id="optKeep"> 그림 남기기</label></span><span class="opts" data-for="mini"><label><input type="checkbox" id="optFold"> 접는 배치로 보기</label></span><span class="opts" data-for="edit"><button type="button" class="sub" id="hlBtn">형광펜(빈칸 낱말)</button><button type="button" class="sub" id="boldBtn">굵게</button><button type="button" class="sub" id="picBtn">그림 자리 넣기</button></span><button type="button" class="sub" id="editBtn">고치기</button><button type="button" class="sub" id="saveBtn">저장</button><button type="button" onclick="print()">PDF로 저장</button><span class="msg" id="msg">인쇄 창에서 대상을 「PDF로 저장」, 여백을 「없음」으로 고릅니다.</span></div>
 
 <div class="sheet mini" data-unit="IV. 문화와 다양성" data-foot="통합사회1 · 문화 변동과 전통문화">
 <section class="page cover" data-no="1">
@@ -798,7 +816,7 @@ addEventListener('beforeprint',fitPages);
     :'핸디북: 인쇄 창에서 여백 「없음」으로 한 면씩 인쇄 → 가운데 점선을 잘라 쪽 번호대로 묶습니다.';
   const MSG0=$('msg').textContent;
   const TIP={note:MSG0, blank:'빈칸을 누르면 답이 보입니다. 인쇄하면 빈칸으로 나옵니다.', recall:'소제목만 보이게 가렸습니다. 인쇄해서 빈 곳에 써 넣습니다.',
-             edit:'글자를 눌러 고칩니다. 낱말을 끌어서 고르고 [형광펜(빈칸 낱말)]을 누르면 빈칸이 될 낱말이 됩니다. 그림 속 글자는 누르면 고치는 창이 뜹니다.'};
+             edit:'글자를 눌러 고칩니다. 낱말을 끌어서 고르고 [형광펜(빈칸 낱말)]을 누르면 빈칸이 될 낱말이 됩니다. 그림 속 글자는 누르면 고치는 창이 뜹니다. [그림 자리 넣기]는 글자를 누른 곳 아래에 사진 넣을 칸을 만듭니다.'};
   let mode='note', editing=false, dirty=false, timer=0, noteOk=true;
   const kept=new Map();
   const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -865,7 +883,7 @@ addEventListener('beforeprint',fitPages);
     B.classList.toggle('figblank',m==='blank'&&$('optFig').checked);
     document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
     let n=1; if(m==='blank') n=blankFit(); else fit();
-    hints();
+    hints(); picPlace();
     say(m==='blank'&&!n?'형광펜 낱말이 없어 빈칸이 생기지 않았습니다. [고치기]에서 낱말을 고르고 [형광펜(빈칸 낱말)]을 누릅니다.':TIP[m]);
   }
   const EDIT='.head h1,.head small,.band span:first-child,.foot span:first-child,.cols>.sec,.mandal .mg>div,.tree .rt,.tree li>b,.tree li>span,.cover h1>span,.cover .cu,.cover .cf,.cover .ck,.cover .toc li>span';
@@ -893,6 +911,84 @@ addEventListener('beforeprint',fitPages);
     }
     dirty=true; clearTimeout(timer); timer=setTimeout(fit,200);
   }
+  /* 그림 자리(<div class="fig pic">): 칸을 눌러 그림 파일을 고르거나, 끌어다 놓거나, 붙여 넣습니다.
+     그림은 긴 쪽 1600px 까지 줄여 파일 안에 담으므로 [저장]한 파일과 PDF에 그대로 남습니다. */
+  let picHot=null, picOver=null, picT=0;
+  const picOf=t=>t&&t.closest?t.closest('.fig.pic'):null;
+  const picImg=f=>f.querySelector(':scope>img');
+  /* 바꾸기 앞뒤로 알림을 보냅니다(편집실이 되돌리기 단계와 고친 표시를 남기는 데 씁니다) */
+  const picTell=(el,fn)=>{ el.dispatchEvent(new Event('beforeinput',{bubbles:true})); fn(); dirty=true;
+    el.dispatchEvent(new Event('input',{bubbles:true})); clearTimeout(timer); timer=setTimeout(()=>{ fit(); picPlace(); },120); picPlace(); };
+  async function picData(file){
+    if(!file||!/^image\//.test(file.type)) throw new Error('type');
+    const url=URL.createObjectURL(file);
+    try{
+      const im=new Image(); im.src=url; await im.decode();
+      const W=im.naturalWidth, H=im.naturalHeight; if(!W||!H) throw new Error('size');
+      const k=Math.min(1,1600/Math.max(W,H));
+      const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(W*k)); c.height=Math.max(1,Math.round(H*k));
+      const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+      const jpg=c.toDataURL('image/jpeg',.86);
+      /* 화면 캡처나 도식(PNG)은 글자와 선이 또렷하게 PNG로 두고, 사진처럼 커지면 JPG로 담습니다 */
+      if(/png|gif|svg|bmp/.test(file.type)){ const png=c.toDataURL('image/png'); if(png.length<Math.max(jpg.length*1.5,400000)) return png; }
+      return jpg;
+    }finally{ URL.revokeObjectURL(url); }
+  }
+  async function picPut(f,file){
+    say('그림을 담는 중입니다.');
+    let data; try{ data=await picData(file); }catch(e){ return say('이 파일은 그림으로 읽지 못했습니다. JPG나 PNG 파일을 넣습니다.'); }
+    if(!f.isConnected) return;
+    picTell(f,()=>{ let im=picImg(f); if(!im){ im=document.createElement('img'); im.alt=''; f.prepend(im); } im.src=data; });
+    say('그림을 넣었습니다. [저장]을 누르면 그림까지 파일에 담기고, [PDF로 저장]하면 그대로 인쇄됩니다.');
+  }
+  function picPick(f){
+    document.querySelectorAll('input.pic-in').forEach(x=>x.remove());
+    const i=document.createElement('input'); i.type='file'; i.accept='image/*'; i.className='pic-in'; i.hidden=true;
+    i.addEventListener('change',()=>{ const file=i.files&&i.files[0]; i.remove(); if(file) picPut(f,file); });
+    document.body.append(i); i.click();
+  }
+  const tool=document.createElement('div'); tool.className='pictool';
+  tool.innerHTML='<button type="button" data-p="pick">그림 넣기</button><button type="button" data-p="s">작게</button><button type="button" data-p="m">보통</button><button type="button" data-p="l">크게</button><button type="button" data-p="fill">꽉 채우기</button><button type="button" data-p="out">그림 빼기</button><button type="button" data-p="del">칸 지우기</button>';
+  function picPlace(){
+    const f=picHot; if(!f||!f.isConnected||mode==='recall'){ tool.classList.remove('on'); return; }
+    if(!tool.isConnected) document.body.append(tool);
+    const has=!!picImg(f), sz=f.classList.contains('s')?'s':f.classList.contains('l')?'l':'m', q=k=>tool.querySelector('[data-p='+k+']');
+    q('pick').textContent=has?'그림 바꾸기':'그림 넣기'; q('fill').hidden=!has; q('out').hidden=!has;
+    q('fill').classList.toggle('on',f.classList.contains('fill'));
+    ['s','m','l'].forEach(k=>q(k).classList.toggle('on',k===sz));
+    tool.classList.add('on');
+    const r=f.getBoundingClientRect(), w=tool.offsetWidth, h=tool.offsetHeight;
+    tool.style.left=Math.max(scrollX+4,Math.min(scrollX+r.right-w,scrollX+document.documentElement.clientWidth-w-4))+'px';
+    tool.style.top=Math.max(scrollY+4,scrollY+r.top-h-4)+'px';
+  }
+  function picAdd(){
+    const sel=getSelection(); let n=sel.rangeCount?sel.getRangeAt(0).startContainer:null; n=n&&(n.nodeType===1?n:n.parentElement);
+    const sec=n&&n.closest?n.closest('.cols>.sec'):null;
+    if(!sec) return say('그림 자리를 넣을 곳의 글자를 먼저 누른 뒤 [그림 자리 넣기]를 누릅니다.');
+    let blk=n; while(blk!==sec&&blk.parentElement!==sec) blk=blk.parentElement;
+    const f=document.createElement('div'); f.className='fig pic'; f.innerHTML='<p class="cap">그림 설명</p>';
+    picTell(sec,()=>{ if(blk===sec) sec.append(f); else blk.after(f); });
+    picHot=f; picPlace();
+    say('그림 자리를 넣었습니다. 칸을 눌러 그림 파일을 고르거나, 끌어다 놓거나, 붙여 넣습니다.');
+  }
+  tool.addEventListener('mousedown',e=>e.preventDefault());
+  tool.addEventListener('mouseenter',()=>clearTimeout(picT));
+  tool.addEventListener('click',e=>{ const b=e.target.closest('button'), f=picHot; if(!b||!f||!f.isConnected) return; const p=b.dataset.p;
+    if(p==='pick') return picPick(f);
+    if(p==='del'){ const host=f.parentElement; picHot=picOver=null; picTell(host,()=>f.remove()); return; }
+    picTell(f,()=>{ if(p==='out'){ const im=picImg(f); if(im) im.remove(); f.classList.remove('fill'); }
+      else if(p==='fill') f.classList.toggle('fill');
+      else{ f.classList.remove('s','l'); if(p!=='m') f.classList.add(p); } }); });
+  document.addEventListener('mouseover',e=>{ const f=picOf(e.target);
+    if(f){ clearTimeout(picT); picOver=picHot=f; picPlace(); return; }
+    picOver=null; if(e.target.closest&&e.target.closest('.pictool')) return void clearTimeout(picT);
+    clearTimeout(picT); picT=setTimeout(()=>tool.classList.remove('on'),380); });
+  const hasFile=e=>!!e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
+  document.addEventListener('dragover',e=>{ if(!hasFile(e)) return; e.preventDefault(); e.dataTransfer.dropEffect=picOf(e.target)?'copy':'none'; });
+  document.addEventListener('drop',e=>{ if(!hasFile(e)) return; e.preventDefault(); const f=picOf(e.target);
+    if(!f||mode==='recall') return say('그림 파일은 그림 자리 위에 놓습니다. 그림 자리는 [고치기] → [그림 자리 넣기]로 만듭니다.');
+    const file=[...e.dataTransfer.files].find(x=>/^image\//.test(x.type));
+    if(file) picPut(f,file); else say('그림 파일(JPG, PNG)을 놓습니다.'); });
   const unset=(root,sel,props)=>root.querySelectorAll(sel).forEach(x=>{ props.forEach(p=>x.style.removeProperty(p)); if(!x.getAttribute('style')) x.removeAttribute('style'); });
   async function save(){
     const keep=mode, was=editing; if(was) editOff(); if(keep!=='note') setMode('note');
@@ -902,7 +998,7 @@ addEventListener('beforeprint',fitPages);
     unset(d,'.cols,.pad,.mandal,.tree',['font-size']); unset(d,'.sec',['--g']); unset(d,'.fig,ol.flow,table.grid',['margin-top','margin-bottom']);
     const body=d.querySelector('body'); body.classList.remove('editing','blank','recall','hint','keepfig','figblank','noans','fold');
     if(keep==='note') body.removeAttribute('data-start'); else body.setAttribute('data-start',keep);
-    d.querySelectorAll('.rq').forEach(x=>x.remove());
+    d.querySelectorAll('.rq,.pictool,input.pic-in').forEach(x=>x.remove());
     const m=d.querySelector('#msg'); m.className='msg'; m.textContent=MSG0;
     const html='<!DOCTYPE html>\n'+d.outerHTML+'\n';
     if(keep!=='note') setMode(keep); if(was) editOn();
@@ -922,6 +1018,7 @@ addEventListener('beforeprint',fitPages);
   $('saveBtn').addEventListener('click',save);
   $('hlBtn').addEventListener('mousedown',e=>e.preventDefault()); $('hlBtn').addEventListener('click',()=>mark('hl','span'));
   $('boldBtn').addEventListener('mousedown',e=>e.preventDefault()); $('boldBtn').addEventListener('click',()=>mark('','b'));
+  $('picBtn').addEventListener('mousedown',e=>e.preventDefault()); $('picBtn').addEventListener('click',picAdd);
   $('optHint').addEventListener('change',()=>{ if(mode==='blank') setMode('blank'); });
   $('optFig').addEventListener('change',e=>B.classList.toggle('figblank',mode==='blank'&&e.target.checked));
   $('optCue').addEventListener('change',e=>B.classList.toggle('hint',mode==='recall'&&e.target.checked));
@@ -931,6 +1028,7 @@ addEventListener('beforeprint',fitPages);
     document.querySelectorAll('.bl[data-a]').forEach(b=>b.classList.toggle('show',on)); });
   document.addEventListener('click',e=>{ const t=e.target; if(!t.closest) return;
     const b=t.closest('.bl[data-a]'); if(b&&mode==='blank') return void b.classList.toggle('show');
+    const pf=picOf(t); if(pf&&mode!=='recall'&&!t.closest('.cap')){ picHot=pf; if(!picImg(pf)) return void picPick(pf); picPlace(); }
     const x=editing&&t.closest('.fig svg text');
     if(x){ const el=t.closest('tspan')||x; if(el.children.length) return;
       let v=null; try{ v=prompt('그림 속 글자를 고칩니다.',el.textContent); }catch(err){}
@@ -939,9 +1037,14 @@ addEventListener('beforeprint',fitPages);
     const t=e.target.closest&&e.target.closest('.band span:first-child,.foot span:first-child');
     if(t){ const sel=t.parentElement.className==='band'?'.band span:first-child':'.foot span:first-child'; document.querySelectorAll(sel).forEach(x=>{ if(x!==t) x.textContent=t.textContent; }); }
     clearTimeout(timer); timer=setTimeout(fit,400); });
-  document.addEventListener('paste',e=>{ if(!editing) return; e.preventDefault(); document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain')); });
+  document.addEventListener('paste',e=>{
+    /* 그림을 붙여 넣으면 마우스가 올라가 있는 그림 자리에, 없으면 비어 있는 첫 그림 자리에 넣습니다 */
+    const file=[...((e.clipboardData&&e.clipboardData.files)||[])].find(x=>/^image\//.test(x.type));
+    if(file&&mode!=='recall'){ const f=(picOver&&picOver.isConnected&&picOver)||document.querySelector('.fig.pic:not(:has(>img))');
+      if(f){ e.preventDefault(); e.stopImmediatePropagation(); return void picPut(f,file); } }
+    if(!editing) return; e.preventDefault(); document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain')); });
   addEventListener('beforeprint',hints); addEventListener('resize',hints);
-  addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+  addEventListener('beforeunload',e=>{ if(dirty&&window.top===window){ e.preventDefault(); e.returnValue=''; } });   /* 편집실처럼 다른 화면 안에 띄운 때는 묻지 않습니다 */
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{ const st=B.dataset.start; if(st==='blank'||st==='recall') setMode(st); },160));
 })();
 </script>

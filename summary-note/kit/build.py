@@ -23,6 +23,7 @@
 핸디북은 한 쪽에 두 단의 절반쯤 들어갑니다. 두 단용으로 쓴 쪽은 덩어리(sec) 사이에서 나눠 A5 쪽으로 놓습니다.
 미니북은 표지 + 내용 7쪽이 한 권(A4 한 장)입니다. 쪽마다 덩어리 하나(글 8~10줄)로 따로 씁니다. 인쇄하면 접는 순서로 놓이고 윗줄이 뒤집힙니다.
 만다라트 쪽(<div class="mb"> 묶음 8개)과 가지 지도 쪽(<ul class="tree">)은 내용을 보고 알아보므로 다른 짜임의 쪽과 한 파일에 섞어 써도 됩니다.
+사진, 지도처럼 그릴 수 없는 그림은 그림 자리(<div class="fig pic">)로 비워 두면 결과 화면에서 칸을 눌러 그림 파일을 넣을 수 있습니다.
 검사에 걸리면 [고칠 것]을 알려 주고 0이 아닌 값으로 끝납니다. [살펴볼 것]은 결과는 만들되 확인하라는 뜻입니다.
 """
 import argparse
@@ -98,6 +99,10 @@ SEC = re.compile(r'<section\s+class="page([^"]*)"([^>]*)>(.*?)</section>', re.S)
 ATTR = re.compile(r'data-(\w+)="([^"]*)"')
 TAG = re.compile(r'<[^>]+>')
 SECDIV = re.compile(r'<div class="sec"([^>]*)>')
+# 그림 자리: 사진처럼 그릴 수 없는 그림을 결과 화면에서 넣는 칸. (class 값, 칸 안)
+PIC = re.compile(r'<div class="((?=[^"]*\bfig\b)(?=[^"]*\bpic\b)[^"]*)"[^>]*>(.*?)</div>', re.S)
+PIC_LINES = {'s': 4, 'l': 9}   # 칸 높이(글 몇 줄): 보통 6, 작게 4, 크게 9
+PIC_SRC = re.compile(r'\ssrc="data:image/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+"')
 
 
 def text_len(s):
@@ -110,6 +115,10 @@ def estimate(body, L, col_mm, cells=False):
     chars = max(8, round(L['chars'] * col_mm / L['col_mm']))
     body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
     body = re.sub(r'<aside class="cue">.*?</aside>', '', body, flags=re.S)
+    body = re.sub(r'<img\b[^>]*>', '', body)          # 그림 자리에 담긴 그림(긴 글자열)은 빼고 센다
+    for m in PIC.finditer(body):                       # 그림 자리: 칸 높이는 글 몇 줄로 정해져 있다
+        c = m.group(1).split()
+        mm += L['line_mm'] * next((PIC_LINES[k] for k in PIC_LINES if k in c), 6) + L['fig_pad']
     for m in re.finditer(r'<svg[^>]*viewBox="\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)\s*"', body):
         w, h = float(m.group(1)), float(m.group(2))
         mm += (min(col_mm, 84.0) - 4) * h / w + L['fig_pad']
@@ -580,6 +589,7 @@ def main():
     small_fig = False
     mini_over = False
     blank_no = 0
+    n_pic = 0     # 비어 있는 그림 자리 수
 
     def band(i, label=None):
         no = label or f'{i:02d}'
@@ -614,8 +624,16 @@ def main():
         heads.append((i, title, at.get('kw', '').strip()))
         if not title:
             must.append(f'{i}쪽: data-title(큰 제목)이 없습니다.')
-        if re.search(r'<img|data:image|<canvas|<image\b', body, re.I):
-            must.append(f'{i}쪽: 그림 파일·이미지가 들어 있습니다. 그림은 <svg> 안에 선·도형·글자로 직접 그립니다.')
+        if re.search(r'<img|data:image|<canvas|<image\b', PIC.sub('', body), re.I):
+            must.append(f'{i}쪽: 그림 파일·이미지가 들어 있습니다. 그림은 <svg> 안에 선·도형·글자로 직접 그립니다. 사진을 넣을 곳은 그림 자리(<div class="fig pic">)로 비워 둡니다(references/parts.md).')
+        pics = PIC.findall(body)
+        n_pic += sum(1 for _, inner in pics if '<img' not in inner)
+        if any(not PIC_SRC.search(tag) for _, inner in pics for tag in re.findall(r'<img\b[^>]*>', inner)):
+            must.append(f'{i}쪽: 그림 자리에는 결과 화면에서 넣은 그림(파일 안에 담긴 것)만 둘 수 있습니다. 주소로 불러오는 그림은 지우고 칸을 비워 둡니다.')
+        if len(pics) > 2 and layout not in ('mandal', 'tree'):
+            look.append(f'{i}쪽: 그림 자리가 {len(pics)}개입니다. 한 쪽에 둘까지가 알맞습니다(칸만큼 글 자리가 줄어듭니다).')
+        if pics and layout in ('mandal', 'tree'):
+            must.append(f'{i}쪽: 만다라트와 가지 지도에는 그림 자리를 둘 수 없습니다. 두 단이나 핸디북 쪽에 둡니다.')
         for m in re.finditer(r'<svg(?![^>]*viewBox)[^>]*>', body):
             must.append(f'{i}쪽: viewBox 가 없는 <svg> 가 있습니다 → viewBox="0 0 가로 세로" 를 넣습니다.')
         if re.search(r'이하\s*생략|중략|\.\.\.|…', TAG.sub('', body)):
@@ -730,6 +748,8 @@ def main():
         out_pages = [f'<div class="sheet {a.layout}" data-unit="{e(a.unit)}" data-foot="{e(a.foot)}">\n' + '\n\n'.join(made[k:k + book['per']])
                      + f'\n{GUIDE[a.layout]}\n</div>' for k in range(0, len(made), book['per'])]
 
+    if n_pic:
+        notes.append(f'그림 자리 {n_pic}곳이 비어 있습니다. 결과 화면에서 칸을 눌러 그림 파일을 넣습니다(끌어다 놓기, 붙여 넣기도 됩니다). 넣은 뒤 [저장]하면 그림까지 파일에 담깁니다.')
     if a.blank and not blank_no:
         look.append('빈칸으로 바꿀 형광펜 낱말(class="hl")이 하나도 없습니다. 외워야 할 낱말에 hl 을 붙입니다.')
 

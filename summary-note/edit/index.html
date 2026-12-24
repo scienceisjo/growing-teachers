@@ -391,6 +391,7 @@ body.dragging .drop{border-color:var(--ink);background:#fff;transform:scale(1.01
   <span class="vs"></span>
   <button data-b="cue" title="이 덩어리의 질문 (코넬 노트와 백지 인출에 표시)"><svg class="i"><use href="#i-q"/></svg>질문</button>
   <button data-b="add" title="아래에 새 덩어리"><svg class="i"><use href="#i-plus"/></svg>새 덩어리</button>
+  <button data-b="pic" title="글자를 누른 곳 아래(없으면 덩어리 끝)에 사진 넣을 칸"><svg class="i"><use href="#i-plus"/></svg>그림 자리</button>
   <button data-b="dup" title="복제"><svg class="i"><use href="#i-copy"/></svg></button>
   <button data-b="del" class="del" title="지우기"><svg class="i"><use href="#i-trash"/></svg></button>
 </div>
@@ -554,10 +555,13 @@ _buf.getvalue()
 const OK_TAGS=new Set('section div p span b strong i em u s sub sup br h1 h2 h3 h4 h5 h6 ul ol li table thead tbody tfoot tr th td caption colgroup col small aside mark hr code dl dt dd figure figcaption blockquote ruby rt rp'.split(' '));
 const SVG_TAGS=new Set('svg g path line polyline polygon rect circle ellipse text tspan defs marker title desc lineargradient radialgradient stop pattern clippath mask use symbol textpath'.split(' '));
 const DROP_TAGS=new Set('script style iframe object embed link meta base form input button textarea select option img image video audio source track canvas foreignobject animate set animatemotion animatetransform noscript template frame frameset applet portal math'.split(' '));
+/* 그림 자리(.fig.pic)에 담긴 그림: 파일 안에 담긴 그림(data:)만 남기고 src 말고는 뗀다 */
+const PIC_SRC=/^data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/;
 function sanitize(root){
   (function walk(el){
     for(const c of [...el.children]){
       const t=c.tagName.toLowerCase();
+      if(t==='img'&&el.classList.contains('fig')&&el.classList.contains('pic')&&PIC_SRC.test(c.getAttribute('src')||'')){ for(const a of [...c.attributes]) if(a.name!=='src') c.removeAttribute(a.name); c.setAttribute('alt',''); continue; }
       if(DROP_TAGS.has(t)){ c.remove(); continue; }
       for(const a of [...c.attributes]){
         const n=a.name.toLowerCase(), v=a.value;
@@ -633,7 +637,7 @@ function unbuildPages(pages,mono){
         const ps=[...a.querySelectorAll('p')]; const q=(ps.length?ps.map(x=>x.textContent):a.textContent.split('\n')).map(x=>x.trim()).filter(Boolean);
         if(sec&&sec!==c){ if(q.length) sec.setAttribute('data-cue',q.join(' | ')); else sec.removeAttribute('data-cue'); }
         a.remove(); });
-      p.body=c.innerHTML.trim();
+      p.body=intern(c.innerHTML.trim());
       const sm=pg.querySelector(':scope>.sum.filled'); if(sm){ const s=sm.cloneNode(true); s.querySelector('b')?.remove(); p.sum=txt(s); }
     }
     if(mono) p.body=unMono(p.body);
@@ -670,7 +674,7 @@ function parseInput(text){
     else if(d.querySelector('.row>.cols')){ o.layout='memo'; model.split=true; const pad=d.querySelector('.pad'); o.pad=pad?.classList.contains('lines')?'lines':pad?.classList.contains('dots')?'dots':'blank'; }
     else if(d.querySelector('.cols.dense')) o.layout='dense';
   }else{
-    model={unit:h.unit||'',by:h.by||'',foot:h.foot||'',pages:pages.map(s=>({final:s.classList.contains('final'),title:s.dataset.title||'',kw:s.dataset.kw||'',sum:s.dataset.sum||'',center:s.dataset.center||'',root:s.dataset.root||'',body:s.innerHTML.trim()}))};
+    model={unit:h.unit||'',by:h.by||'',foot:h.foot||'',pages:pages.map(s=>({final:s.classList.contains('final'),title:s.dataset.title||'',kw:s.dataset.kw||'',sum:s.dataset.sum||'',center:s.dataset.center||'',root:s.dataset.root||'',body:intern(s.innerHTML.trim())}))};
     if(h.layout&&LAYOUT_NAME[h.layout]) o.layout=h.layout;
     if(h.pad) o.pad=h.pad;
     if(h.title&&BOOKS[o.layout]) model.cover=h.title;   /* 채팅용 첫 줄 주석의 title 은 작은 책의 표지 제목 */
@@ -678,12 +682,21 @@ function parseInput(text){
   model.title=h.title||docTitle||'';
   return {model,opts:o,view:(start==='blank'||start==='recall')?start:'note'};
 }
+/* 그림 자리에 담긴 그림은 길어서(수백 KB) 쪽 내용에는 짧은 이름표(sn-img:1)만 두고 따로 간직한다.
+   되돌리기 단계와 이 브라우저에 맡겨 두는 글이 가벼워진다. 묶을 때(toSource) 다시 그림으로 바꾼다 */
+const IMG=new Map(); let imgN=0;
+function intern(h){
+  if(!h.includes('data:image/')) return h;
+  return h.replace(/(<img\b[^>]*?\ssrc=["])(data:image\/[^"]+)(")/g,(m,a,u,z)=>{ let k=''; for(const [key,v] of IMG) if(v===u){ k=key; break; }
+    if(!k){ k='sn-img:'+(++imgN); IMG.set(k,u); } return a+k+z; });
+}
+function extern(h){ return h.includes('sn-img:')?h.replace(/<img\b[^>]*?\ssrc=["](sn-img:\d+)"[^>]*>/g,(m,k)=>IMG.has(k)?m.replace(k,()=>IMG.get(k)):''):h; }
 /* 쪽 내용 → build.py가 읽는 pages.html */
 function toSource(m){
   return m.pages.map(p=>{
     let a=' data-title="'+attr(p.title)+'" data-kw="'+attr(p.kw)+'"';
     if(p.sum) a+=' data-sum="'+attr(p.sum)+'"'; if(p.center) a+=' data-center="'+attr(p.center)+'"'; if(p.root) a+=' data-root="'+attr(p.root)+'"';
-    return '<section class="page'+(p.final?' final':'')+'"'+a+'>\n'+p.body+'\n</section>';
+    return '<section class="page'+(p.final?' final':'')+'"'+a+'>\n'+extern(p.body)+'\n</section>';
   }).join('\n\n');
 }
 
@@ -772,7 +785,10 @@ function keep(){
   try{
     if(!S.docs.length){ localStorage.removeItem(KEY); return; }
     if(!S.typing) sync();
-    localStorage.setItem(KEY,JSON.stringify({cur:S.cur?.id,view:S.view,docs:S.docs.map(d=>({id:d.id,name:d.name,model:d.model,opts:d.opts,unsaved:d.unsaved}))}));
+    const body=JSON.stringify({cur:S.cur?.id,view:S.view,docs:S.docs.map(d=>({id:d.id,name:d.name,model:d.model,opts:d.opts,unsaved:d.unsaved}))});
+    const imgs={}; for(const k of new Set(body.match(/sn-img:\d+/g)||[])) if(IMG.has(k)) imgs[k]=IMG.get(k);
+    try{ localStorage.setItem(KEY,body.slice(0,-1)+',"imgs":'+JSON.stringify(imgs)+'}'); }
+    catch(e){ localStorage.setItem(KEY,body); }   /* 그림이 커서 다 못 맡기면 글만 맡긴다(다시 열면 그림 자리는 빈 칸) */
   }catch(e){}
 }
 
@@ -1037,6 +1053,7 @@ async function blockAct(a){
     edited(); return;
   }
   const i=pages.indexOf(pg);
+  if(a==='pic'&&!b.matches('.cols>.sec')) return toast('그림 자리는 소제목 덩어리 안에만');
   if(a==='up'&&!b.previousElementSibling&&!(i>0&&pages[i-1].querySelector('.cols'))) return toast('맨 앞 덩어리');
   if(a==='down'&&!b.nextElementSibling&&!(i<pages.length-1&&pages[i+1].querySelector('.cols'))) return toast('맨 끝 덩어리');
   endTyping(); snap();
@@ -1051,6 +1068,12 @@ async function blockAct(a){
   }else if(a==='dup'){ const c=b.cloneNode(true); c.classList.remove('ed-hot'); b.after(c); }
   else if(a==='del'){ b.remove(); S.hot=null; toast('지움. 되돌리기는 Ctrl+Z'); }
   else if(a==='add'){ const s=newSec(doc); b.after(s); setEditable(doc,true); const h=s.querySelector('h2 span'); const rg=doc.createRange(); rg.selectNodeContents(h); const sl=doc.getSelection(); sl.removeAllRanges(); sl.addRange(rg); s.querySelector('h2').focus?.(); }
+  else if(a==='pic'){   /* 그림 자리: 칸을 누르면 그림 파일을 고른다(틀이 하는 일). 글자를 누른 곳이 이 덩어리 안이면 그 아래에 */
+    const f=doc.createElement('div'); f.className='fig pic'; f.innerHTML='<p class="cap">그림 설명</p>';
+    const sl=doc.getSelection(); let k=sl&&sl.rangeCount?elOf(sl.getRangeAt(0).startContainer):null; if(!k||!b.contains(k)) k=b;
+    while(k!==b&&k.parentElement!==b) k=k.parentElement;
+    if(k===b) b.append(f); else k.after(f);
+    toast('그림 자리 넣음. 칸을 눌러 그림 파일 고르기, 붙여 넣기도 OK',3200); }
   if(a!=='add') renumber(); else renumber();
   setEditable(doc,true); edited();
   try{ fw().fitPages(); }catch(e){}
@@ -1287,7 +1310,8 @@ async function openList(items){
   let last=null;
   for(const it of items){
     try{ const file=it.handle?await it.handle.getFile():it.file; if(!file) continue;
-      if(file.size>8e6){ toast('「'+file.name+'」은 너무 커서 열지 않음'); continue; }
+      if(/^image\//.test(file.type)){ toast('그림 파일은 쪽 안의 그림 자리를 눌러서 넣기. 붙여 넣기도 OK',4200); continue; }
+      if(file.size>3e7){ toast('「'+file.name+'」은 너무 커서 열지 않음'); continue; }
       const d=addDoc(file.name,await file.text(),it.handle||null); if(d) last=d; }
     catch(e){ toast('열기 실패. '+e.message); }
   }
@@ -1400,7 +1424,9 @@ new ResizeObserver(fitStage).observe($('stage'));
 
 /* ───────── 시작 ───────── */
 buildCards(); paintSide(); paintTabs();
-(()=>{ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null');
+(()=>{ try{ const raw=localStorage.getItem(KEY)||'null', s=JSON.parse(raw);
+  for(const m of raw.matchAll(/sn-img:(\d+)/g)) imgN=Math.max(imgN,+m[1]);   /* 맡겨 둔 글에 남은 번호와 새 그림 번호가 겹치지 않게 */
+  if(s&&s.imgs) for(const [k,v] of Object.entries(s.imgs)) IMG.set(k,v);
   if(s&&s.docs&&s.docs.length){ S.docs=s.docs.map(x=>{ const d=newDoc(x.name,x.model,x.opts,null); d.unsaved=!!x.unsaved; return d; });
     S.view=s.view||'note'; S.cur=S.docs.find((d,i)=>s.docs[i].id===s.cur)||S.docs[0]; paintTabs(); paintSide(); render({y:0});
     toast('지난번에 고치던 파일 '+S.docs.length+'개 다시 열림',3600); } }catch(e){} })();
