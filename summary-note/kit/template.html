@@ -32,8 +32,11 @@ body.hand .page{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;margin:2.5mm 0 3.5mm;padding-bottom:1.5mm;border-bottom:1.4px solid #6ab187}
 .head h1{margin:0;font-size:27pt;line-height:1.1}
 .head small{font-size:10.5pt;color:#4f8f62;text-align:right}
-.foot{display:flex;justify-content:space-between;gap:4mm;font-size:9.5pt;color:#666;border-top:1px solid var(--gray);padding-top:1.5mm;margin-top:2mm}
-.foot .skill-src{flex:none;color:inherit;text-decoration:none;white-space:nowrap}
+.foot{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;font-size:9.5pt;color:#666;border-top:1px solid var(--gray);padding-top:1.5mm;margin-top:2mm}
+/* 아래 띠: 왼쪽 과목과 단원, 가운데 쪽 번호, 오른쪽 끝에 스킬 출처(작게). 글의 순서는 그대로 두고 자리만 옮깁니다 */
+.foot>span:first-child{flex:1 1 0;min-width:0}
+.foot>span:last-child{flex:none}
+.foot .skill-src{order:3;flex:1 1 0;text-align:right;font-size:.8em;opacity:.78;color:inherit;text-decoration:none;white-space:nowrap}
 
 .cols{flex:1;min-height:0;column-count:2;column-gap:9mm;column-fill:auto;column-rule:1px solid rgba(0,0,0,.08);overflow:hidden;font-size:13.2pt;line-height:1.5;--g:0px}
 .cols>:first-child,.cols>.sec:first-child>:first-child,.cols>.sec:first-child>.cue+*{margin-top:0}
@@ -196,6 +199,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:.88em;margin:calc(.4em 
 body:is(.clean,.mono,.serif,.round) .sheet.handy .head h1{font-size:18pt}
 .sheet.handy .head small{font-size:8.6pt}
 .sheet.handy .foot{font-size:7.8pt;padding-top:1.2mm;margin-top:1.6mm}
+.sheet.handy .foot .skill-src{font-size:.85em}
 .cols.a5{column-count:1;font-size:12.2pt}
 body.lined .cols.a5{font-size:11.8pt}
 body.clean .cols.a5,body.mono .cols.a5{font-size:9.6pt}
@@ -230,6 +234,8 @@ body.gungseo .sheet.handy>.page::before{inset:4.5mm 5.5mm 3.4mm}
 body:is(.clean,.mono,.serif,.round) .sheet.mini .head h1{font-size:11pt}
 .sheet.mini .head small{display:none}
 .sheet.mini .foot{font-size:5.6pt;padding-top:.6mm;margin-top:.9mm}
+.sheet.mini .foot .skill-src{font-size:1em}   /* 미니북은 아래 띠 글자가 이미 작아서 더 줄이지 않습니다 */
+.sheet.mini .page:not(.cover)>.foot::before{content:"";flex:1 1 0}   /* 왼쪽 글이 없어도 쪽 번호가 가운데에 오게 */
 .cols.a7{column-count:1;font-size:11.2pt;line-height:1.4}
 body.lined .cols.a7{font-size:10.8pt}
 body.clean .cols.a7,body.mono .cols.a7{font-size:8.8pt;line-height:1.5}

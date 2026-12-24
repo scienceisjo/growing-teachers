@@ -92,7 +92,7 @@ TREE = {'hand': (32, 4.65, 1.1), 'lined': (32, 4.65, 1.1), 'clean': (38, 4.2, 1.
 MB = re.compile(r'<div class="mb"\s+data-t="([^"]*)"\s*>(.*?)</div>', re.S)
 CIRC = '①②③④⑤⑥⑦⑧⑨⑩'
 
-# 아래 띠 가운데에 넣는 스킬 출처 줄. 빼고 쓰려면 제작자 허락이 필요하다(스킬 모음 페이지에 적은 약속)
+# 아래 띠 오른쪽 끝에 작게 넣는 스킬 출처 줄(자리와 크기는 틀의 CSS가 정한다). 빼고 쓰려면 제작자 허락이 필요하다(스킬 모음 페이지에 적은 약속)
 CREDIT = '<a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a>'
 
 SEC = re.compile(r'<section\s+class="page([^"]*)"([^>]*)>(.*?)</section>', re.S)
