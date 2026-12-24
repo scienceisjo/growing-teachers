@@ -322,7 +322,7 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
      공감 kind='like',  n=공감한 답의 id (한 기기에서 한 번, localStorage 로 막음)
    ───────────────────────────────────────────── */
 const CONFIG = {
-  supabase: { url: 'https://vbvtnmnodeoocbbjauap.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc' },
+  supabase: { url: 'https://vbvtnmnodeoocbbjauap.supabase.co', key: 'sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN' },
   code: 'ai-nozone',
   app: 'ai-nozone'
 };
@@ -604,7 +604,7 @@ $('#csvBtn').addEventListener('click',()=>{
 });
 
 /* ── 불러오기 ── */
-function H(){ const k=CONFIG.supabase.key; return {'Content-Type':'application/json','apikey':k,'Authorization':'Bearer '+k}; }
+function H(){ const k=CONFIG.supabase.key; return {'Content-Type':'application/json','apikey':k}; }
 async function load(){
   try{
     const r = await fetch(`${CONFIG.supabase.url}/rest/v1/yeonsu_live?s=eq.${encodeURIComponent(CONFIG.code)}&select=id,kind,body,n,created_at&order=created_at.desc&limit=10000`,{headers:H()});
@@ -637,7 +637,7 @@ if(P.get('tab')==='gb') go('gb');
   try{
     var U=CONFIG.supabase.url, K=CONFIG.supabase.key;
     var APP=CONFIG.app, PAGE="index";
-    var H={"Content-Type":"application/json","apikey":K,"Authorization":"Bearer "+K};
+    var H={"Content-Type":"application/json","apikey":K};
     var n=function(v){ return Number(v||0).toLocaleString("ko-KR"); };
     function paint(c){
       if(!c||typeof c!=="object") return;

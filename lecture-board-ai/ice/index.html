@@ -251,11 +251,11 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
 <script>
 /* 데이터는 연수 공용 표 yeonsu_live 하나. 코드(s)는 연수 본 페이지(../)의 CONFIG.code 와 같은 'lecture-board-ai'.
    다른 회차는 ?s=다른코드 로 엽니다. 앞 화면은 ?mode=present 또는 p 키 */
-const SB={ url:'https://vbvtnmnodeoocbbjauap.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc' };
+const SB={ url:'https://vbvtnmnodeoocbbjauap.supabase.co', key:'sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN' };
 const DEFAULT_CODE='lecture-board-ai';
 const P=new URLSearchParams(location.search);
 const CODE=(P.get('s')||DEFAULT_CODE).slice(0,60), POLL=5000;
-const H=()=>({ 'apikey':SB.key, 'Authorization':'Bearer '+SB.key, 'Content-Type':'application/json' });
+const H=()=>({ 'apikey':SB.key, 'Content-Type':'application/json' });
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={ get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
 let DEV=ls.get('yeonsu:dev',''); if(!DEV){ DEV='d'+Math.random().toString(36).slice(2,10); ls.set('yeonsu:dev',DEV); }   // 공감을 기기당 한 번으로 세는 무작위 글자

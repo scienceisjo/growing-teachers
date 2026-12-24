@@ -247,7 +247,7 @@ input:focus,select:focus,textarea:focus,.drop:focus{outline:2px solid var(--blue
 <script>
 'use strict';
 /* ════════ 설정 ════════ */
-const SB = { url: 'https://vbvtnmnodeoocbbjauap.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc' };   // Supabase A(과학이조선생) 공개 키
+const SB = { url: 'https://vbvtnmnodeoocbbjauap.supabase.co', key: 'sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN' };   // Supabase A(과학이조선생) 공개 키
 const LEVELS = ['유치원','초등','중학교','고등학교','특수','학교급 무관'];
 const PURPOSES = ['수업','평가','학급 운영','업무','기타'];
 const SUBJECTS = ['국어','수학','영어','사회','역사','도덕','과학','기술·가정','정보','체육','음악','미술','제2외국어','한문','창체','과목 무관','기타'];
@@ -347,7 +347,7 @@ async function imageToThumb(blob) {
 
 /* ════════ 서버(Supabase) ════════ */
 async function rest(path, opt = {}) {
-  const r = await fetch(SB.url + '/rest/v1/' + path, { ...opt, headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json', ...(opt.headers || {}) } });
+  const r = await fetch(SB.url + '/rest/v1/' + path, { ...opt, headers: { apikey: SB.key, 'Content-Type': 'application/json', ...(opt.headers || {}) } });
   if (!r.ok) {
     let m = '', code = '';
     try { const j = await r.json(); m = j.message || j.hint || ''; code = j.code || ''; } catch (e) {}

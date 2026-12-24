@@ -373,7 +373,7 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
     if(off) return {ok:false};
     var pass=getPass();
     if(!pass){ pass=await ask(); if(!pass){ off=true; badge('진행 화면 · 따라가기 꺼짐',true); return {ok:false}; } }
-    var h={'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json'};
+    var h={'apikey':key,'Content-Type':'application/json'};
     var r;
     try{ r=await fetch(url+'/rest/v1/rpc/yeonsu_follow',{method:'POST',headers:h,body:JSON.stringify({p_s:s,p_pass:pass,p_body:body})}); }
     catch(e){ return {ok:false}; }
@@ -1155,9 +1155,9 @@ const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
    host=1 주소는 참여자에게 주지 않는다 */
 (function(){
   const P=new URLSearchParams(location.search), IS_HOST=P.has('host');
-  const SB={ url:'https://vbvtnmnodeoocbbjauap.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc' };
+  const SB={ url:'https://vbvtnmnodeoocbbjauap.supabase.co', key:'sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN' };
   const CODE=(P.get('s')||'live-slide-1125').slice(0,60), MS=1500;
-  const H=()=>({ 'apikey':SB.key, 'Authorization':'Bearer '+SB.key, 'Content-Type':'application/json' });
+  const H=()=>({ 'apikey':SB.key, 'Content-Type':'application/json' });
   const root=document.documentElement, art=document.querySelector('article');
   const marks=[...art.querySelectorAll('h2, h3')];
   marks.forEach((h,i)=>{ if(!h.id) h.id='p'+(i+1); });
@@ -1505,9 +1505,9 @@ document.addEventListener('click', e=>{
 <script>
 /* ── 의견 벽 + 공감 (연수용 페이지에만) — Supabase yeonsu_live, 글은 kind, 공감은 kind-like(기기당 한 번) ── */
 (function(){
-  const SB={ url:'https://vbvtnmnodeoocbbjauap.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc' };
+  const SB={ url:'https://vbvtnmnodeoocbbjauap.supabase.co', key:'sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN' };
   const CODE=(new URLSearchParams(location.search).get('s')||'live-slide-1125').slice(0,60), POLL=5000;
-  const H=()=>({ 'apikey':SB.key, 'Authorization':'Bearer '+SB.key, 'Content-Type':'application/json' });
+  const H=()=>({ 'apikey':SB.key, 'Content-Type':'application/json' });
   const e2=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ls={ get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
   let DEV=ls.get('yeonsu:dev',''); if(!DEV){ DEV='d'+Math.random().toString(36).slice(2,10); ls.set('yeonsu:dev',DEV); }   // 이름이 아니라 무작위 글자

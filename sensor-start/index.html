@@ -724,7 +724,7 @@ const CONFIG = {
   code: (new URLSearchParams(location.search).get('s')||'').trim() || 'sensor-start',   // 연수 코드 = 주소의 ?s= (학교마다 다르게). 없으면 sensor-start
   supabase: {
     url: 'https://vbvtnmnodeoocbbjauap.supabase.co',
-    key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc'
+    key: 'sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN'
   },
   pollMs: 6000                   // 실시간 벽 새로고침 간격
 };
@@ -1174,7 +1174,7 @@ document.addEventListener('click',ev=>{ const b=ev.target.closest('button[data-x
 
 /* ── 실시간 벽 (Supabase REST, 폴링) ── */
 const SB = CONFIG.supabase;
-const sbHeaders = ()=>({ 'apikey':SB.key, 'Authorization':'Bearer '+SB.key, 'Content-Type':'application/json' });
+const sbHeaders = ()=>({ 'apikey':SB.key, 'Content-Type':'application/json' });
 let myName=''; try{ myName = localStorage.getItem('yeonsu:name')||''; }catch(e){}
 document.querySelectorAll('.live[data-kind]').forEach(box=>{
   const kind=box.dataset.kind, form=box.querySelector('form'), st=box.querySelector('.st'), wall=box.querySelector('.wall');

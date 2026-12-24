@@ -395,7 +395,7 @@ footer.maker .credit{color:var(--ink);font-weight:600}
     if(off) return {ok:false};
     var pass=getPass();
     if(!pass){ pass=await ask(); if(!pass){ off=true; badge('진행 화면 · 따라가기 꺼짐',true); return {ok:false}; } }
-    var h={'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json'};
+    var h={'apikey':key,'Content-Type':'application/json'};
     var r;
     try{ r=await fetch(url+'/rest/v1/rpc/yeonsu_follow',{method:'POST',headers:h,body:JSON.stringify({p_s:s,p_pass:pass,p_body:body})}); }
     catch(e){ return {ok:false}; }
@@ -1177,14 +1177,14 @@ footer.maker .credit{color:var(--ink);font-weight:600}
   // 진행 화면(주소 끝에 ?host=1)이 단계를 넘기면, 같은 연수 코드로 연 다른 화면도 그 단계로 넘어갑니다.
   // 연수 페이지(index.html)와 같은 표 yeonsu_live 에 적되, 연수 코드 뒤에 -pages 를 붙여 연수 페이지의 따라오기와 섞이지 않게 합니다.
   (function(){
-    var SB={ url:'https://vbvtnmnodeoocbbjauap.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc' };
+    var SB={ url:'https://vbvtnmnodeoocbbjauap.supabase.co', key:'sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN' };
     var q=new URLSearchParams(location.search);
     var CODE=(q.get('s')||'2026-11-29-ms').slice(0,54)+'-pages';
     var IS_HOST=q.has('host');
     var CLOSED=true;   // 연수가 끝나 진행 화면의 따라오기 기록을 더 남기지 않습니다. 다시 쓰려면 false
     var FRESH=3*60*60*1000;   // 진행 화면이 3시간 안에 넘긴 기록만 따라갑니다. 연수 뒤에 혼자 열면 따라가지 않습니다.
     var POLL=2500;
-    function headers(){ return {'apikey':SB.key,'Authorization':'Bearer '+SB.key,'Content-Type':'application/json'}; }
+    function headers(){ return {'apikey':SB.key,'Content-Type':'application/json'}; }
     function label(id){ var p=document.querySelector('.pill[data-tab="'+id+'"]'); return p?p.textContent:id; }
     var baseGo=goTab, cur='start', applying=false;
     var btn=document.getElementById('followBtn'), bar=document.getElementById('followBar'), msg=document.getElementById('followMsg');

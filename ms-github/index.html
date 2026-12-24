@@ -857,7 +857,7 @@ html[data-mode="present"] .rp2 .ptext{max-height:none}
     if(off) return {ok:false};
     var pass=getPass();
     if(!pass){ pass=await ask(); if(!pass){ off=true; badge('진행 화면 · 따라가기 꺼짐',true); return {ok:false}; } }
-    var h={'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json'};
+    var h={'apikey':key,'Content-Type':'application/json'};
     var r;
     try{ r=await fetch(url+'/rest/v1/rpc/yeonsu_follow',{method:'POST',headers:h,body:JSON.stringify({p_s:s,p_pass:pass,p_body:body})}); }
     catch(e){ return {ok:false}; }
@@ -2194,7 +2194,7 @@ const CONFIG = {
   reflect: '',                       // Microsoft Reflect 체크인 링크(없으면 비움)
   supabase: {
     url: 'https://vbvtnmnodeoocbbjauap.supabase.co',
-    key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc'
+    key: 'sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN'
   },
   pollMs: 6000,       // 나눔 벽·대회 모아 보기 새로고침
   followMs: 2500      // 따라오기 확인
@@ -2207,7 +2207,7 @@ const CODE = (params.get('s') || CONFIG.code).slice(0, 60);   // 리허설은 ?s
 const html = document.documentElement;
 const SB = CONFIG.supabase;
 const sbOn = !!(SB.url && SB.key) && !CONFIG.closed;   // closed 면 표에 쓰지도 읽지도 않습니다
-const sbHeaders = ()=>({ 'apikey':SB.key, 'Authorization':'Bearer '+SB.key, 'Content-Type':'application/json' });
+const sbHeaders = ()=>({ 'apikey':SB.key, 'Content-Type':'application/json' });
 const esc = s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
              set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
