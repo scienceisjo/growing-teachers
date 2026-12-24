@@ -25,6 +25,8 @@
  * 보는 학생 수·나간 학생: 서버에 answers_v2.sql 이 있어야 한다. 없으면 그 칸만 숨는다.
  * 주소 끝에 ?ansfake=1 을 붙이면 서버 대신 이 브라우저 안의 가짜 서버를 쓴다(시험용).
  *
+ * 기본 서버는 정해 둔 사이트(answers_setup.sql 의 ans_allow)에 올린 화면에서만 방을 연다(2026-12-24). 그 밖의 화면에서 「시작」을 누르면
+ *   「내 Supabase를 연결해 주세요」 안내가 뜬다. 시험: ?ansfake=1&anslock=1
  * 내 Supabase 로 쓰기(2026-11-25): answers_setup.sql 을 내 프로젝트에 돌린 뒤, 강의 화면에서 이 파일보다 먼저
  *   <script>window.ANSWERS_CONFIG={url:'https://(프로젝트).supabase.co',key:'(공개 키)'};</script>
  * 를 넣는다. 그러면 QR·모아보기 주소에 sbu(프로젝트 이름)·sbk(공개 키)가 붙어, 학생 페이지도 그 서버로 간다.
@@ -64,7 +66,7 @@
       headers: /^eyJ/.test(CFG.key) ? { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json' } : { apikey: CFG.key, 'Content-Type': 'application/json' },   // sb_publishable_ 키는 apikey 로만
       body: JSON.stringify(args)
     }).then(function (r) {
-      if (!r.ok) { var e = new Error('서버 ' + r.status); e.status = r.status; throw e; }
+      if (!r.ok) return r.text().then(function (t) { var e = new Error('서버 ' + r.status); e.status = r.status; try { e.msg = String(JSON.parse(t).message || ''); } catch (x) {} throw e; });
       return r.text().then(function (t) { return t ? JSON.parse(t) : null; });
     });
   }
@@ -98,6 +100,7 @@
     function roomOf(c) { var r = load().rooms[c]; return r ? { title: r.title, cur: get('ansfake:cur:' + c, null), use_number: r.useNum } : null; }
     return {
       open: function (title, useNum) {
+        if (QS.get('anslock') === '1') return Promise.reject({ msg: 'own' });     // 시험용: 정해 둔 사이트가 아니라서 막힌 서버 흉내
         var d = load(), c;
         do { c = ''; for (var i = 0; i < 6; i++) c += ABC[Math.floor(Math.random() * ABC.length)]; } while (d.rooms[c]);
         var key = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
@@ -429,7 +432,7 @@
     '.ans-dlg{background:#fff;color:#1d1d1f;border-radius:16px;padding:24px 26px;max-width:460px;text-align:left;font-size:17px;line-height:1.55}' +
     '.ans-dlg h3{margin:0 0 8px;font-size:21px}.ans-dlg label{display:flex;gap:10px;align-items:flex-start;margin:14px 0}.ans-dlg .ans-r{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}' +
     '.ans-dlg .ans-b{color:#1d1d1f;border-color:#d2d2d7}.ans-dlg .ans-b.ans-pri{background:#0066cc;color:#fff;border-color:#0066cc}' +
-    '.ans-dlg small{color:#6e6e73}';
+    '.ans-dlg small{color:#6e6e73}.ans-dlg a.ans-b{text-decoration:none;display:inline-block}';
   var st = document.createElement('style'); st.setAttribute('data-ans-ui', ''); st.textContent = css; document.head.appendChild(st);   // data-ans-ui: 학생에게 보낼 슬라이드에는 넣지 않는다
 
   var STORE = 'answers:room:' + location.pathname;
@@ -683,8 +686,19 @@
       this.disabled = true; this.textContent = '여는 중…';
       api.open(document.title.slice(0, 120), useNum).then(function (r) {
         ov.remove(); setRoom({ code: r.code, key: r.key, title: document.title, at: Date.now(), nodeck: nodeck }); showQR(); tick();
-      }).catch(function () { ov.querySelector('#ansGo').textContent = '서버에 연결하지 못했습니다'; });
+      }).catch(function (e) {
+        if (e && e.msg === 'own') { ov.remove(); needOwn(); return; }
+        ov.querySelector('#ansGo').textContent = '서버에 연결하지 못했습니다';
+      });
     });
+  }
+  // 이 서버가 정해 둔 사이트의 화면이 아닐 때: 내 Supabase 를 연결하는 길을 알려 준다
+  function needOwn() {
+    overlay('<div class="ans-dlg"><h3>' + (OWN ? '이 화면에서는 방을 열 수 없습니다' : '내 Supabase를 연결해 주세요') + '</h3>' +
+      (OWN ? '<p>이 서버는 정해 둔 사이트에 올린 화면에서만 방을 엽니다. 그 사이트에 올린 화면에서 열어 주세요.</p>'
+           : '<p>설정 없이 쓰는 서버는 예시와 시연 화면에서만 방을 엽니다. 내 화면에서 학생 답을 받고 함께 보기를 쓰려면, 무료 Supabase에 설치 SQL을 한 번 돌리고 주소와 키 두 줄을 이 화면 파일에 넣습니다.</p>') +
+      '<div class="ans-r"><button class="ans-b" data-close type="button">닫기</button>' +
+      (OWN ? '' : '<a class="ans-b ans-pri" href="https://scienceisjo.github.io/growing-teachers/lecture-board-ai/guide/#mysb" target="_blank" rel="noopener">순서 보기</a>') + '</div></div>');
   }
   var qrLib = null;
   function needQR() {

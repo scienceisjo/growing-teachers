@@ -282,6 +282,15 @@ end $$;
 revoke all on function public.rl_who()                    from public, anon, authenticated;
 revoke all on function public.rl_ok(text, int, int, text) from public, anon, authenticated;
 
+-- 방을 열 수 있는 사이트. 비어 있으면(처음 상태) 어디서 연 화면이든 방을 연다.
+-- 한 줄이라도 넣으면 그 사이트에 올린 화면에서만 방이 열린다(더블클릭으로 연 파일도 막힌다).
+-- 내 Supabase 를 내 사이트의 화면만 쓰게 하려면, 아래 줄의 주소를 내 사이트로 바꿔 따로 돌린다.
+--   insert into public.ans_allow(origin) values ('https://내아이디.github.io') on conflict do nothing;
+-- 되돌리려면: delete from public.ans_allow;
+create table if not exists public.ans_allow (origin text primary key);
+alter table public.ans_allow enable row level security;
+revoke all on table public.ans_allow from public, anon, authenticated;
+
 create or replace function public.ans_open(p_title text, p_use_number boolean)
 returns table(room_code text, room_key text)
 language plpgsql security definer set search_path = public as $$
@@ -289,8 +298,19 @@ declare
   c text;
   abc text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   i int;
+  h json;
+  o text;
+  rf text;
 begin
   delete from ans_rooms where touched_at < now() - interval '30 days';
+  if exists (select 1 from ans_allow) then                      -- 정해 둔 사이트에서 온 요청만 방을 연다
+    h := nullif(current_setting('request.headers', true), '')::json;
+    o := lower(coalesce(h->>'origin', ''));
+    rf := lower(coalesce(h->>'referer', ''));
+    if not exists (select 1 from ans_allow a where lower(a.origin) = o or left(rf, length(a.origin) + 1) = lower(a.origin) || '/') then
+      raise exception 'own';
+    end if;
+  end if;
   if not rl_ok('open', 40, 10) then raise exception 'busy'; end if;
   if not rl_ok('open', 300, 1440) then raise exception 'busy'; end if;
   if (select count(*) from ans_rooms) >= 5000 then raise exception 'full'; end if;
