@@ -245,7 +245,7 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
 
 </main>
 
-<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-12</span></footer>
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-24</span></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 <script>
@@ -435,7 +435,7 @@ addEventListener('load',()=>{
   async function load(){
     if(busy) return; busy=true;
     try{
-      const rows=await fetchRows([kind,likeKind]), likes={}, myLikes=new Set();
+      const rows=await fetchRows([kind,likeKind]), likes=Object.create(null), myLikes=new Set();
       rows.filter(x=>x.kind===likeKind).forEach(x=>{ (likes[x.body]=likes[x.body]||new Set()).add(x.name); if(x.name===DEV) myLikes.add(x.body); });
       data={ posts:rows.filter(x=>x.kind===kind), likes, myLikes }; render();
       if(st.dataset.err){ st.textContent=''; delete st.dataset.err; }

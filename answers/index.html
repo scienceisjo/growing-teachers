@@ -11,6 +11,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Malgun Gothic',sans-serif;font-size:18px;line-height:1.55;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+main.wide{max-width:1280px}
 h1{font-size:1.3rem;margin:4px 0 14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
 .muted{color:var(--ink2);font-size:.92rem}
@@ -39,13 +40,32 @@ details.ask[open] summary::before{content:"▾ "}
 details.ask .in{padding:0 0 18px}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .top .rc{font-size:.85rem;color:var(--ink2)}
+/* 선생님 화면: 넓은 기기에서는 왼쪽에 크게, 질문 칸은 오른쪽에 */
+@media(min-width:900px){
+  main.wide .stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
+  main.wide .stage .view{margin:0;position:sticky;top:12px}
+}
 .view{padding:12px}
-.vhd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 8px}
+.vhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 8px}
 .vhd b{font-size:.95rem}
+.vhd .vpos{font-size:.85rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+.vhd .sp{flex:1}
 .mini{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.mini.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.mini:disabled{opacity:.5}
 .vwrap{position:relative;overflow:hidden;border-radius:10px;background:#111;aspect-ratio:16/9}
 .vwrap iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+.vwrap iframe#dframe{width:100%;height:100%;pointer-events:auto}   /* 올려 둔 슬라이드: 틀 크기에 엔진이 맞춘다. 단추와 시뮬레이터를 누를 수 있다 */
 .view .muted{margin:8px 2px 0}
+.mkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 2px 0}
+.mkbar span{flex:1 1 150px;font-size:.92rem;font-weight:600}
+body.big{overflow:hidden}
+body.big #viewBox{position:fixed;inset:0;z-index:40;margin:0;border:0;border-radius:0;background:#111;display:flex;flex-direction:column;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+body.big .vwrap{flex:1;min-height:0;aspect-ratio:auto;border-radius:6px}
+body.big .vhd b,body.big .vhd .vpos,body.big .mkbar span{color:#f5f5f7}
+body.big #viewNote{display:none}
+#pause{position:fixed;inset:0;z-index:60;background:rgba(29,29,31,.95);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:1.1rem}
+#pause b{display:block;font-size:1.7rem;margin-bottom:6px}
 .sk svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;border:1px solid var(--line);border-radius:12px;background:#fff}
 .skbtns{display:flex;gap:8px;margin-top:10px}.skbtns .btn{margin-top:0;flex:1}.skbtns .btn.sub{flex:0 0 34%}
 [hidden]{display:none!important}
@@ -78,28 +98,45 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
   <!-- 수업 -->
   <section id="room" hidden>
     <div class="top"><h1 id="title"></h1><span class="rc" id="rc"></span></div>
-    <div class="card view" id="viewBox" hidden>
-      <div class="vhd"><b>선생님 화면</b><button class="mini" id="viewTog" type="button">접기</button></div>
-      <div class="vwrap" id="vwrap"><iframe id="vframe" title="선생님 화면" tabindex="-1" loading="eager"></iframe></div>
-      <p class="muted" id="viewNote">선생님이 넘기는 대로 따라가요. 판서와 시뮬레이터 움직임은 칠판에서 봐요.</p>
-    </div>
-    <div class="card" id="qbox"></div>
-    <details class="ask" id="askBox">
-      <summary>선생님께 질문 보내기</summary>
-      <div class="in">
-        <p class="muted">궁금한 것을 언제든 보내요. 이름은 보이지 않아요.</p>
-        <textarea id="askText" maxlength="300" placeholder="예) 공기를 뜨거운 물에 넣으면 생수병이 다시 펴질까요?"></textarea>
-        <button class="btn" id="askGo" type="button">질문 보내기</button>
-        <p class="sent" id="askSent" hidden></p>
+    <div class="stage">
+      <div class="card view" id="viewBox" hidden>
+        <div class="vhd"><b>선생님 화면</b><span class="vpos" id="vpos"></span><span class="sp"></span>
+          <button class="mini" id="vBack" type="button" hidden>선생님 화면으로</button>
+          <button class="mini" id="vPrev" type="button" aria-label="앞으로" hidden>◀</button>
+          <button class="mini" id="vNext" type="button" aria-label="다음으로" hidden>▶</button>
+          <button class="mini" id="vBig" type="button">크게</button>
+          <button class="mini" id="viewTog" type="button">접기</button></div>
+        <div class="vwrap" id="vwrap">
+          <!-- 주소로 띄우는 화면(옛 방식): 보기만 한다 -->
+          <iframe id="vframe" title="선생님 화면" tabindex="-1" loading="eager" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" hidden></iframe>
+          <!-- 올려 둔 슬라이드: 이 페이지와 떼어 놓은 틀 안에서 돈다(이 페이지의 저장 값과 주소에 닿지 못한다) -->
+          <iframe id="dframe" title="선생님 화면" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+        </div>
+        <div class="mkbar" id="mkbar" hidden><span id="mkSay"></span>
+          <button class="mini" id="mkUndo" type="button">한 획 지우기</button><button class="mini" id="mkClear" type="button">모두 지우기</button><button class="mini pri" id="mkGo" type="button">보내기</button></div>
+        <p class="muted" id="viewNote" hidden></p>
       </div>
-    </details>
+      <div class="side">
+        <div class="card" id="qbox"></div>
+        <details class="ask" id="askBox">
+          <summary>선생님께 질문 보내기</summary>
+          <div class="in">
+            <p class="muted">궁금한 것을 언제든 보내요. 이름은 보이지 않아요.</p>
+            <textarea id="askText" maxlength="300" placeholder="예) 공기를 뜨거운 물에 넣으면 생수병이 다시 펴질까요?"></textarea>
+            <button class="btn" id="askGo" type="button">질문 보내기</button>
+            <p class="sent" id="askSent" hidden></p>
+          </div>
+        </details>
+      </div>
+    </div>
   </section>
 
   <section id="end" hidden>
     <div class="card wait"><b>수업 방이 닫혔어요.</b>선생님 화면을 봐 주세요.</div>
   </section>
 </main>
-<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-11-20</span></footer>
+<div id="pause" hidden><div><b>잠깐 멈춤</b>선생님을 봐요.</div></div>
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-24</span></footer>
 
 <script>window.ANSWERS_MODE = 'student';</script>
 <script src="answers.js"></script>
@@ -107,7 +144,7 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
 (function () {
   var A = window.Answers, api = A.api, esc = A.esc;
   var $ = function (id) { return document.getElementById(id); };
-  var KINDS = { choice: '고르기', predict: '예측', blank: '빈칸 미리 맞히기', text: '짧은 서술', sketch: '그래프 예측' };
+  var KINDS = { choice: '고르기', predict: '예측', blank: '빈칸 미리 맞히기', text: '짧은 서술', sketch: '그래프 예측', mark: '화면에 표시하기' };
   function show(id) { ['join', 'numBox', 'room', 'end'].forEach(function (s) { $(s).hidden = s !== id; }); }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   var device = ls('answers:device');
@@ -119,6 +156,14 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
   var mine = {};           // qid -> 내가 보낸 답
   var drafts = {};         // qid -> 쓰던 글(질문이 바뀌었다 돌아와도 남는다)
   var viewUrl = null, viewOpen = ls('answers:view') !== 'off';
+  /* 함께 보기 */
+  var mode = 'none';       // 선생님 화면을 띄우는 길: deck(선생님이 올려 둔 슬라이드) · url(인터넷 주소) · none
+  var deckV = null, deckOK = false, deckBusy = false, deckMsg = '', failV = null, failAt = 0, ready = false;
+  var tPos = null;         // 선생님 자리 [슬라이드, 단계]
+  var myPos = null;        // 내 화면 자리(틀이 알려 준다)
+  var pace = { lock: true, pause: false };
+  var inkV = null, inkData = null, inkOff = false;
+  var lastQ = null, markQ = null, markId = null, markWait = null, big = false;
 
   function join(c) {
     c = String(c || '').trim().toUpperCase();
@@ -142,12 +187,17 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
     refresh();
     clearInterval(timer); timer = setInterval(refresh, 2000);
   }
+  function leave() {
+    inRoom = false; clearInterval(timer);
+    mode = 'none'; dropUrl(); dropDeck(); setBig(false); $('pause').hidden = true; show('end');
+  }
   // 2초마다: 방 정보를 받으면서 「보는 중」 신호를 남긴다. 다른 앱으로 넘어간 동안은 묻지 않는다.
   function refresh() {
     if (!inRoom || document.hidden) return;
     var p = pingOK ? api.ping(code, device, num, 'here') : api.room(code);
     p.then(function (r) {
-      if (!r) { misses++; if (misses >= 2) { inRoom = false; clearInterval(timer); setView(null); show('end'); } return; }
+      if (!inRoom) return;
+      if (!r) { misses++; if (misses >= 2) leave(); return; }
       misses = 0; info = r; render(r.cur, false);
     }).catch(function (e) { if (pingOK && e && e.status === 404) { pingOK = false; refresh(); } });
   }
@@ -164,35 +214,176 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
       else done(false);
     }).catch(function () { done(false); });
   }
-  // cur = {q: 지금 질문 또는 null, view: {url, pos} 또는 null}. 예전 모듈은 질문을 그대로 cur 에 넣었다.
+  // cur = {q: 지금 질문, view: {url, pos}, pos: [슬라이드, 단계], deck: 올려 둔 슬라이드, pace: {lock, pause}, inkv}. 예전 모듈은 질문을 그대로 cur 에 넣었다.
+  function urlOK(v) { try { return !!(v && typeof v.url === 'string' && /^https?:$/.test(new URL(v.url).protocol)); } catch (e) { return false; } }
   function render(cur, force) {
     var q = cur ? (cur.q !== undefined ? cur.q : (cur.qid ? cur : null)) : null;
-    setView(cur && cur.view ? cur.view : null);
+    var pc = cur && cur.pace, v = cur && cur.view;
+    var d = cur && cur.deck && cur.deck.v && api.deckGet ? cur.deck : null;
+    pace = { lock: !(pc && pc.lock === false), pause: !!(pc && pc.pause) };
+    tPos = cur && Array.isArray(cur.pos) ? [cur.pos[0] | 0, cur.pos[1] | 0] : null;
+    markQ = q && q.kind === 'mark' ? q : null;
+    mode = d ? 'deck' : (urlOK(v) ? 'url' : 'none');
+    if (markQ && mode === 'deck' && !viewOpen) { viewOpen = true; ls('answers:view', null); }   // 표시하는 질문이 오면 접어 둔 화면을 편다
+    if (mode === 'deck') { dropUrl(); loadDeck(d); } else { dropDeck(); if (mode === 'url') showUrl(v); else dropUrl(); }
+    $('pause').hidden = !pace.pause;
+    if (mode === 'deck' && !inkOff && cur.inkv != null && cur.inkv !== inkV) pullInk(cur.inkv);
+    layout(); sync();
     renderQ(q, force);
   }
-
-  /* 선생님 화면: 같은 강의 화면을 학생용(?s=1)으로 띄우고, 단계만 알려 준다 */
-  function viewSrc(v) { return v.url + (v.url.indexOf('?') < 0 ? '?' : '&') + 's=1&ansview=' + encodeURIComponent(code) + (A.FAKE ? '&ansfake=1' : '') + (v.pos || ''); }
-  function setView(v) {
-    var ok = !!(v && typeof v.url === 'string' && /^https?:\/\//.test(v.url));
-    $('viewBox').hidden = !ok;
+  function layout() {
+    var on = mode !== 'none';
+    $('viewBox').hidden = !on;
+    if (!on || !viewOpen) setBig(false);
+    document.querySelector('main').classList.toggle('wide', on && viewOpen);
     $('viewTog').textContent = viewOpen ? '접기' : '보기';
-    $('vwrap').hidden = $('viewNote').hidden = !viewOpen;
-    if (!ok || !viewOpen) { if (viewUrl) { $('vframe').src = 'about:blank'; viewUrl = null; } return; }
-    if (viewUrl !== v.url) { viewUrl = v.url; $('vframe').src = viewSrc(v); fit(); return; }
-    try { $('vframe').contentWindow.postMessage({ ans: 'pos', pos: v.pos || '' }, new URL(v.url).origin); } catch (e) {}
+    $('vwrap').hidden = !viewOpen; $('vBig').hidden = !viewOpen;
+    $('vframe').hidden = mode !== 'url'; $('dframe').hidden = !(mode === 'deck' && deckOK);
+    paintBar(); fit();
   }
-  function fit() { var w = $('vwrap').clientWidth; if (w) $('vframe').style.transform = 'scale(' + (w / 1280) + ')'; }
+  function paintBar() {
+    var deckOn = mode === 'deck' && deckOK;
+    var free = deckOn && !pace.lock && !markQ;
+    $('vPrev').hidden = $('vNext').hidden = !(free && viewOpen);
+    $('vBack').hidden = !(free && viewOpen && myPos && tPos && (myPos.i !== tPos[0] || myPos.s !== tPos[1]));
+    $('vpos').textContent = deckOn && myPos && myPos.n ? (myPos.i + 1) + ' / ' + myPos.n : '';
+    $('mkbar').hidden = !(deckOn && markQ && viewOpen);
+    var note = deckMsg || (mode === 'url' ? '선생님이 넘기는 대로 따라가요. 판서와 시뮬레이터 움직임은 칠판에서 봐요.'
+      : !deckOn || markQ ? '' : free ? '지금은 내가 넘겨요. 화면을 누르거나 ◀ ▶ 를 눌러요.' : '선생님이 넘기는 대로 따라가요. 화면 속 단추와 시뮬레이터는 직접 눌러 볼 수 있어요.');
+    $('viewNote').textContent = note; $('viewNote').hidden = !note || !viewOpen;
+  }
+
+  /* 주소로 띄우는 화면(옛 방식): 같은 강의 화면을 학생용(?s=1)으로 띄우고, 단계만 알려 준다 */
+  function viewSrc(v) {   // 주소에 # 가 들어 있어도 ansview 가 뒤로 밀리지 않게 URL 로 조립한다
+    var u = new URL(v.url); u.searchParams.delete('sbu'); u.searchParams.delete('sbk');
+    u.searchParams.set('s', '1'); u.searchParams.set('ansview', code); if (A.FAKE) u.searchParams.set('ansfake', '1');
+    u.hash = /^#\d+(\.\d+)?$/.test(v.pos || '') ? v.pos : '';
+    return u.href;
+  }
+  function showUrl(v) {
+    if (!viewOpen) { dropUrl(); return; }
+    if (viewUrl !== v.url) { viewUrl = v.url; $('vframe').src = viewSrc(v); return; }
+    try {
+      var w = $('vframe').contentWindow, o = new URL(v.url).origin;
+      w.postMessage({ ans: 'pos', pos: v.pos || '' }, o);
+      if (tPos) w.postMessage({ ls: 'go', i: tPos[0], s: tPos[1] }, o);     // 공용 엔진 0.4부터는 이 신호를 받는다
+    } catch (e) {}
+  }
+  function dropUrl() { if (viewUrl) { $('vframe').src = 'about:blank'; viewUrl = null; } }
+  function fit() {
+    var w = $('vwrap').clientWidth, h = $('vwrap').clientHeight; if (!w || !h) return;
+    var k = Math.min(w / 1280, h / 720);
+    $('vframe').style.transform = 'translate(' + ((w - 1280 * k) / 2).toFixed(1) + 'px,' + ((h - 720 * k) / 2).toFixed(1) + 'px) scale(' + k + ')';
+  }
   window.addEventListener('resize', fit);
+
+  /* 올려 둔 슬라이드: 조각을 받아 풀고, 떼어 놓은 틀(sandbox) 안에 띄운다 */
+  function dropDeck() {
+    if (deckV !== null || deckOK) { $('dframe').removeAttribute('srcdoc'); }
+    deckV = null; deckOK = false; ready = false; markId = null; myPos = null; inkV = null; inkData = null; deckMsg = '';
+  }
+  function loadDeck(d) {
+    if (d.v === deckV || deckBusy || (failV === d.v && Date.now() - failAt < 8000)) return;
+    var v = d.v, n = Math.max(1, Math.min(A.deck.PARTS, d.n | 0)), parts = [], c = code;
+    deckBusy = true; if (!deckOK) deckMsg = '선생님 화면을 받는 중이에요…';
+    (function one(k) {
+      if (k >= n) return Promise.resolve();
+      return api.deckGet(c, k).then(function (s) { if (typeof s !== 'string' || !s) throw new Error('part'); parts.push(s); return one(k + 1); });
+    })(0).then(function () { return Promise.all([A.deck.unpack(parts, d.z), engineText()]); }).then(function (r) {
+      deckBusy = false; if (code !== c || !inRoom || mode !== 'deck') return;
+      deckV = v; deckOK = true; ready = false; markId = null; deckMsg = '';
+      $('dframe').srcdoc = wrap(r[0], r[1]); layout();
+      if (lastQ && lastQ.kind === 'mark') renderQ(lastQ, true);
+    }).catch(function (e) {
+      deckBusy = false; if (code !== c || !inRoom) return;
+      if (e && e.message === 'nozip') { deckV = v; deckOK = false; deckMsg = '이 기기의 브라우저로는 선생님 화면을 띄우지 못해요. 질문은 그대로 답할 수 있어요.'; }
+      else { failV = v; failAt = Date.now(); if (!deckOK) deckMsg = '선생님 화면을 받지 못했어요. 곧 다시 받아 볼게요.'; }
+      layout();
+    });
+  }
+  // 엔진은 이 페이지가 직접 받아 슬라이드 안에 넣는다. 슬라이드가 가리키는 주소가 아니라 이 페이지 옆의 엔진을 쓰므로, 따라오기 약속이 늘 맞는다.
+  var engineP = null;
+  function engineText() {
+    if (engineP) return engineP;
+    var urls = [new URL('../live-engine/live-engine.js', location.href).href, 'https://scienceisjo.github.io/growing-teachers/live-engine/live-engine.js'];
+    function get(k) {
+      if (k >= urls.length) return Promise.resolve(null);
+      return fetch(urls[k], { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+        .then(function (t) { if (!/function __liveEngine\(\)/.test(t)) throw 0; return t; }).catch(function () { return get(k + 1); });
+    }
+    engineP = get(0).then(function (t) { if (!t) engineP = null; return t; });
+    return engineP;
+  }
+  // 받은 슬라이드 앞에 넣는 것: 밖으로 나가는 길을 줄이는 규칙(CSP), 따라오는 화면이라는 표시, 저장 칸 대신 쓸 빈 통
+  function wrap(html, eng) {
+    if (eng) html = html.replace(/<script\b[^>]*\bdata-ls-engine\b[^>]*>[\s\S]*?<\/script>/i, function () { return '<script data-ls-engine>' + eng.replace(/<\/script/gi, '<\\/script') + '<\/script>'; });
+    var csp = "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https:; style-src 'unsafe-inline' https:; font-src https: data:; img-src https: data: blob:; media-src https: data: blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'";
+    var boot = '<meta http-equiv="Content-Security-Policy" content="' + csp + '">' +
+      '<script>window.__lsFollow=true;(function(){function mem(){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}}}' +
+      '["localStorage","sessionStorage"].forEach(function(n){try{window[n].getItem("x")}catch(e){try{Object.defineProperty(window,n,{value:mem(),configurable:true})}catch(e2){}}})})();<\/script>';
+    var m = /<head(\s[^>]*)?>/i.exec(html);
+    return m ? html.slice(0, m.index + m[0].length) + boot + html.slice(m.index + m[0].length) : boot + html;
+  }
+  function post(m) { try { $('dframe').contentWindow.postMessage(m, '*'); } catch (e) {} }
+  // 틀 안의 슬라이드에 지금 상태를 알린다: 따라오기, 선생님 자리, 표시하기
+  function sync() {
+    if (mode !== 'deck' || !deckOK || !ready) { paintBar(); return; }
+    var hold = pace.lock || !!markQ;                 // 표시하는 동안에는 그 슬라이드에 머문다
+    post({ ls: 'lock', on: hold });
+    var to = markQ && typeof markQ.slide === 'number' && !(tPos && tPos[0] === markQ.slide) ? [markQ.slide | 0, 0] : tPos;
+    if (hold && to) post({ ls: 'go', i: to[0], s: to[1] });
+    var want = markQ ? markQ.qid : null;
+    if (want !== markId) { if (markId) post({ ls: 'mark', on: false }); markId = want; if (want) post({ ls: 'mark', on: true }); }
+    paintBar();
+  }
+  function pullInk(v) {
+    inkV = v;
+    api.ink(code).then(function (k) {
+      inkData = k && Array.isArray(k.s) ? { i: k.i | 0, s: k.s } : { i: 0, s: [] };
+      if (ready) post({ ls: 'ink', strokes: inkData.s, i: inkData.i });
+    }).catch(function (e) { if (e && e.status === 404) inkOff = true; else inkV = null; });
+  }
+  window.addEventListener('message', function (e) {
+    if (e.source !== $('dframe').contentWindow) return;
+    var d = e.data; if (!d || typeof d.ls !== 'string') return;
+    if (d.ls === 'ready') {
+      ready = true; markId = null;
+      if (tPos) post({ ls: 'go', i: tPos[0], s: tPos[1] });      // 처음에는 선생님 자리에서 시작한다
+      if (inkData) post({ ls: 'ink', strokes: inkData.s, i: inkData.i });
+      sync();
+    } else if (d.ls === 'pos') { myPos = { i: d.i | 0, s: d.s | 0, n: d.n | 0 }; paintBar(); }
+    else if (d.ls === 'mark' && markWait && d.id === markWait.id) { var w = markWait; markWait = null; w.done(Array.isArray(d.strokes) ? d.strokes : []); }
+  });
+  function setBig(on) { big = !!on; document.body.classList.toggle('big', big); $('vBig').textContent = big ? '작게' : '크게'; fit(); }
+  $('vBig').addEventListener('click', function () { setBig(!big); });
+  $('vPrev').addEventListener('click', function () { post({ ls: 'prev' }); });
+  $('vNext').addEventListener('click', function () { post({ ls: 'next' }); });
+  $('vBack').addEventListener('click', function () { if (tPos) post({ ls: 'go', i: tPos[0], s: tPos[1] }); });
   $('viewTog').addEventListener('click', function () {
     viewOpen = !viewOpen; ls('answers:view', viewOpen ? null : 'off');
-    setView(info && info.cur ? info.cur.view : null); fit();
+    if (info) render(info.cur, false);
+  });
+  /* 화면에 표시하기: 틀 안에서 그은 선을 받아 보낸다 */
+  $('mkUndo').addEventListener('click', function () { post({ ls: 'markundo' }); });
+  $('mkClear').addEventListener('click', function () { post({ ls: 'markclear' }); });
+  $('mkGo').addEventListener('click', function () {
+    if (!markQ || !deckOK || !ready || markWait) return;
+    var q = markQ, b = this, id = 'm' + Date.now();
+    b.disabled = true;
+    var t = setTimeout(function () { if (markWait && markWait.id === id) { markWait = null; b.disabled = false; result(false); } }, 3000);
+    markWait = { id: id, done: function (strokes) {
+      clearTimeout(t);
+      if (!strokes.length) { b.disabled = false; $('mkSay').textContent = '먼저 화면 위에 표시해요.'; return; }
+      send(q, A.mark.encode(q.slide | 0, strokes), function (ok) { b.disabled = false; result(ok); });
+    } };
+    post({ ls: 'getmark', id: id });
   });
 
   function renderQ(q, force) {
     var key = q ? JSON.stringify(q) : 'none';
     if (key === qKey && !force) return;
-    qKey = key;
+    if (key !== qKey && q && q.kind !== 'mark' && big) setBig(false);   // 크게 보던 중에 질문이 오면 질문 칸이 보이게 줄인다
+    qKey = key; lastQ = q;
     var box = $('qbox');
     if (!q) { box.innerHTML = '<div class="wait"><b>선생님 화면을 봐요.</b>질문이 나오면 여기에 떠요.</div>'; return; }
     var h = '<span class="kind">' + esc(KINDS[q.kind] || '') + '</span><p class="q">' + esc(q.prompt) + '</p>';
@@ -208,6 +399,10 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
     } else if (q.kind === 'sketch') {
       h += '<p class="muted" style="margin:4px 0 8px">손가락으로 그래프를 그려요. 손을 뗐다가 이어 그려도 돼요.</p><div class="sk" id="sk"></div>';
       h += '<div class="skbtns"><button class="btn sub" id="skClear" type="button">지우기</button><button class="btn" id="qgo" type="button">보내기</button></div>';
+    } else if (q.kind === 'mark') {
+      var can = mode === 'deck' && deckOK;
+      h += '<p class="muted" style="margin:6px 0 0">' + (can ? '선생님 화면 위에 손가락으로 표시하고 「보내기」를 눌러요. 「크게」를 누르면 넓게 그릴 수 있어요.' : '이 질문은 선생님 화면이 뜬 기기에서 답할 수 있어요.') + '</p>';
+      $('mkSay').textContent = prev ? '보냈어요. 고쳐서 다시 보내도 돼요.' : '화면 위에 손가락으로 표시해요.';
     } else {
       h += '<textarea id="qin" maxlength="300" style="margin-top:12px" placeholder="내 생각을 적어요">' + esc(draft) + '</textarea>';
       h += '<button class="btn" id="qgo" type="button">보내기</button>';
@@ -267,6 +462,8 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
     draw();
   }
   function result(ok) {
+    if (markQ) $('mkSay').textContent = ok ? '보냈어요. 고쳐서 다시 보내도 돼요.' : '보내지 못했어요. 잠시 뒤 다시 눌러 봐요.';
+    if (!$('qsent')) return;
     if (ok) { $('qsent').textContent = '보냈어요. 바꾸려면 다시 보내면 돼요.'; $('qsent').hidden = false; $('qerr').hidden = true; }
     else { $('qerr').textContent = '보내지 못했어요. 잠시 뒤 다시 눌러 봐요.'; $('qerr').hidden = false; }
   }

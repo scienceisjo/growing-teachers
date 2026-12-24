@@ -1,5 +1,6 @@
-/* 라이브 슬라이드 공통 엔진 — 시안 0.3 (2026-12-24, 해누리중 조승재)
- *   0.3 판서 도구(레이저 · 빨간 펜 · 칠판 · 전체 화면)를 더함 / 0.2(2026-11-27) 넘기기 · 단계 · 편집 · 저장
+/* 라이브 슬라이드 공통 엔진 — 시안 0.4 (2026-12-24, 해누리중 조승재)
+ *   0.4 함께 보기(학생 기기에 같은 슬라이드, 따라오기, 화면에 표시하기)를 더함
+ *   0.3 판서 도구(레이저 · 빨간 펜 · 칠판 · 전체 화면) / 0.2(2026-11-27) 넘기기 · 단계 · 편집 · 저장
  *
  * 화면 파일은 내용만 적고, 넘기기·단계·편집·저장·판서 도구는 이 파일이 맡는다.
  *
@@ -16,6 +17,9 @@
  *   · 저장하면 이 엔진이 파일 안에 들어가서, 인터넷이 없어도 열린다.
  *   · 판서 도구: 오른쪽 아래 둥근 단추(레이저 L · 빨간 펜 P · 칠판 D · 전체 화면 F). 화면 파일은 아무것도 하지 않아도 된다.
  *           화면 속 요소를 끌어서 움직이는 시뮬레이터는 그 요소에 data-ls-nonav 를 적으면 펜을 켠 채로도 끌린다.
+ *   · 함께 보기: 판서 도구 목록의 「함께 보기」(H)를 누르면 학생 답 모듈(answers.js)을 불러와 방을 연다.
+ *           학생 기기에는 같은 슬라이드가 뜨고 선생님 단계를 따라온다. 화면 파일은 아무것도 하지 않아도 된다.
+ *           학생에게 묻는 자리는 <div data-ask="choice" data-qid="q1" data-q="질문" …></div> 로 적는다(answers.js 머리말).
  */
 function __liveEngine() {
   'use strict';
@@ -90,6 +94,8 @@ function __liveEngine() {
     '#ls-ui #ls-bdbar .c.on{border-color:#0a84ff;outline:3px solid #fff;outline-offset:-1px}',
     '#ls-ui.ls-bd-on #ls-go{display:none}',
     '.ls-editing #ls-tb,.ls-editing #ls-bd,.ls-editing #ls-ink{display:none}',
+    /* 학생 기기에서 따라오는 화면: 편집과 판서 도구 단추는 숨긴다 */
+    '.ls-follow #ls-go,.ls-follow #ls-tb,.ls-follow #ls-bd{display:none}',
     '@media print{#ls-ui{display:none}}'
   ].join('\n');
   var st = document.getElementById('ls-style');
@@ -99,6 +105,13 @@ function __liveEngine() {
   var slides = function () { return [].slice.call(deck.querySelectorAll(':scope > .ls-slide')); };
   var stepsOf = function (el) { var m = 0; [].forEach.call(el.querySelectorAll('[data-step]'), function (e) { var n = +e.getAttribute('data-step') || 0; if (n > m) m = n; }); return m; };
   var i = (before && before.index) || 0, s = (before && before.step) || 0, editing = false, sel = null, hooks = window.__lsHooks || (window.__lsHooks = []);
+  /* 함께 보기: 학생 페이지가 틀 안에 띄운 화면이면 따라오는 화면이 된다(넘기기는 잠그고, 자리는 바깥에서 받는다) */
+  var follow = null;
+  try { if (window.parent !== window && (window.__lsFollow || /[?&]ansview=/.test(location.search))) follow = { lock: true, mark: false }; } catch (e) {}
+  function tell(m) { try { window.parent.postMessage(m, '*'); } catch (e) {} }
+  var PUBLIC = 'https://scienceisjo.github.io/growing-teachers/', me = document.querySelector('script[data-ls-engine]');
+  var mm = me && me.src ? /^(https?:\/\/[^?#]+\/)live-engine\/live-engine\.js/.exec(me.src) : null;
+  var BASE = mm ? mm[1] : PUBLIC, ENGINE_SRC = mm ? me.src : PUBLIC + 'live-engine/live-engine.js';
 
   function fit() { var top = editing ? 52 : 0;   /* 편집 줄이 무대를 가리지 않게 */
     k = Math.min(innerWidth / W, (innerHeight - top) / H); deck.style.top = 'calc(50% + ' + (top / 2) + 'px)'; deck.style.transform = 'translate(-50%,-50%) scale(' + k + ')'; if (ink) ink.fit(); }
@@ -112,6 +125,7 @@ function __liveEngine() {
     if (!editing) { try { history.replaceState(null, '', '#' + (i + 1) + '.' + s); } catch (e) {} }
     if (ink) ink.slide(i);
     paintBar();
+    if (follow) tell({ ls: 'pos', i: i, s: s, n: S.length, max: mx });
   }
   function next() { var S = slides(); if (editing) { if (i < S.length - 1) { i++; select(null); } } else if (s < stepsOf(S[i])) s++; else if (i < S.length - 1) { i++; s = 0; } render(); }
   function prev() { var S = slides(); if (editing) { if (i > 0) { i--; select(null); } } else if (s > 0) s--; else if (i > 0) { i--; s = stepsOf(S[i]); } render(); }
@@ -217,11 +231,14 @@ function __liveEngine() {
   }
 
   /* ── 저장: 그림과 엔진이 든 HTML 하나로 내려받는다 ── */
-  function save(strip) {
+  /* 지금 화면을 HTML 글자로. share 면 학생 기기에 보낼 판(엔진은 주소로 부르고 학생 답 모듈은 뺀다), 아니면 저장할 판(엔진을 파일 안에 넣는다) */
+  function snapshot(opt) {
+    opt = opt || {}; var strip = !!opt.strip;
     select(null);
     var doc = document.documentElement.cloneNode(true);
-    var gone = doc.querySelector('#ls-ui'); if (gone) gone.remove();
-    doc.classList.remove('ls-editing', 'ls-ink-on', 'ls-ink-laser');
+    [].forEach.call(doc.querySelectorAll('#ls-ui,.ans-root,.ans-panel,.ans-ov,[data-ans-ui],script[data-ls-answers]'), function (e) { e.remove(); });
+    doc.classList.remove('ls-editing', 'ls-ink-on', 'ls-ink-laser', 'ls-follow', 'ans-live', 'ans-view');
+    [].forEach.call(doc.querySelectorAll('[data-ask]'), function (e) { e.innerHTML = ''; e.removeAttribute('data-ans-html'); e.removeAttribute('data-ans-bound'); });
     [].forEach.call(doc.querySelectorAll('.ls-cur,.ls-on,.ls-edit,.ls-sel'), function (e) { e.classList.remove('ls-cur', 'ls-on', 'ls-edit', 'ls-sel'); });
     [].forEach.call(doc.querySelectorAll('[data-ls-badge]'), function (e) { e.removeAttribute('data-ls-badge'); });
     [].forEach.call(doc.querySelectorAll('.ls-handle'), function (e) { e.remove(); });
@@ -232,13 +249,36 @@ function __liveEngine() {
       [].forEach.call(doc.querySelectorAll('.ls-block.ls-img'), function (e) { e.innerHTML = ''; e.className = 'ls-slot'; e.style.position = 'absolute'; if (!e.getAttribute('data-name')) e.setAttribute('data-name', '그림'); });
     }
     var sc = doc.querySelector('script[data-ls-engine]');
-    if (sc) { sc.removeAttribute('src'); sc.textContent = __liveEngine.toString() + '\n__liveEngine();'; }
-    var html = '<!DOCTYPE html>\n' + doc.outerHTML;
+    if (sc && opt.share) { sc.textContent = ''; sc.setAttribute('src', ENGINE_SRC); }
+    else if (sc) { sc.removeAttribute('src'); sc.textContent = __liveEngine.toString() + '\n__liveEngine();'; }
+    if (opt.share) [].forEach.call(doc.querySelectorAll('script[src]'), function (e) { if (/answers\/answers\.js/.test(e.getAttribute('src') || '')) e.remove(); });
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+  function save(strip) {
+    var html = snapshot({ strip: strip });
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
     a.download = (document.title || '라이브 슬라이드').replace(/[\\/:*?"<>|]/g, ' ').trim() + (strip ? '_그림뺀판' : '') + '.html';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
     return html.length;
   }
+
+  /* ── 함께 보기: 학생 답 모듈(answers.js)을 불러와 방을 연다 ── */
+  var joining = false;
+  function answers(then, quiet) {
+    if (window.Answers && window.Answers.open) { then(); return; }
+    if (joining) return; joining = true;
+    var sc = document.createElement('script'); sc.setAttribute('data-ls-answers', ''); sc.src = BASE + 'answers/answers.js';
+    sc.onload = function () { joining = false; if (window.Answers && window.Answers.open) then(); };
+    sc.onerror = function () {
+      joining = false; sc.remove();
+      if (BASE !== PUBLIC) { BASE = PUBLIC; answers(then, quiet); }
+      else if (!quiet) alert('학생 답 모듈을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
+    };
+    document.head.appendChild(sc);
+  }
+  function join() { if (follow || editing) return; answers(function () { window.Answers.open(); }); }
+  /* 방을 열어 둔 채 새로 고쳤으면 모듈을 바로 불러 방을 잇는다(학생 화면이 끊기지 않게) */
+  if (!follow) { try { if (localStorage.getItem('answers:room:' + location.pathname)) answers(function () {}, true); } catch (e) {} }
 
   /* ── 눌림과 키 ── */
   var pt = function (e) { var r = deck.getBoundingClientRect(); return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }; };
@@ -279,13 +319,16 @@ function __liveEngine() {
     if (ink && ink.recent()) { e.stopPropagation(); e.preventDefault(); return; }   /* 방금 그은 선의 끝 눌림 */
     if (ink && ink.hold()) return;                                                  /* 레이저 · 펜을 켠 동안에는 눌러도 넘어가지 않는다 */
     if (!inDeck && e.target !== document.body && e.target !== document.documentElement) return;
-    if (e.target.closest('button,a,input,select,textarea,label,summary,video,audio,[data-ls-nonav]')) return;
+    if (e.target.closest('button,a,input,select,textarea,label,summary,video,audio,[data-ls-nonav],[data-ask]')) return;
+    if (follow && follow.lock) return;                                              /* 따라오는 화면은 선생님이 넘길 때만 넘어간다 */
     next();
   }, true);
   addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target; if (t && t.matches && t.matches('input,textarea,select,[contenteditable]')) return;
-    if (ink && !editing) {
+    if (follow && follow.lock) return;
+    if (e.code === 'KeyH' && !editing && !follow && !e.repeat) { e.preventDefault(); join(); return; }
+    if (ink && !editing && !follow) {
       if (ink.key(e)) { e.preventDefault(); return; }
       if (ink.covers() && /^(ArrowRight|ArrowLeft| |PageDown|PageUp|Home|End)$/.test(e.key)) { e.preventDefault(); return; }
     }
@@ -318,7 +361,7 @@ function __liveEngine() {
    * 화면 속 단추 · 슬라이더는 도구를 켠 채로도 눌린다. 선은 무대(1920×1080) 좌표로 기억해서 창 크기가 바뀌어도 제자리에 다시 그린다. */
   function setupInk() {
     var root = document.documentElement, dpr = 1;
-    var SKIP = 'button,a,input,select,textarea,label,summary,video,audio,[contenteditable],[data-ls-nonav]';
+    var SKIP = 'button,a,input,select,textarea,label,summary,video,audio,[contenteditable],[data-ls-nonav],[data-ask]';
     var CHALK = ['#f4f4ee', '#ffd84d', '#86d4ff', '#ff9db2'], INK = ['#1d1d1f', '#1f5fd1', '#d6332a', '#16824a'];
     var WIDTHS = [5, 9, 15], WIDTHN = ['가늘게', '보통', '굵게'];
     var BGS = ['chalk', 'paper', 'grid', 'black'], BGN = { chalk: '칠판', paper: '흰 종이', grid: '모눈', black: '검정' };
@@ -340,12 +383,15 @@ function __liveEngine() {
     var tb = document.createElement('div'); tb.id = 'ls-tb';
     tb.innerHTML = '<div id="ls-tbm"><button type="button" data-t="laser">레이저<kbd>L</kbd></button><button type="button" data-t="pen">빨간 펜<kbd>P</kbd></button>' +
       '<button type="button" data-t="undo">한 획 지우기<kbd>Z</kbd></button><button type="button" data-t="clear">모두 지우기<kbd>C</kbd></button>' +
-      '<button type="button" data-t="board">칠판<kbd>D</kbd></button><button type="button" data-t="full">전체 화면<kbd>F</kbd></button></div>' +
+      '<button type="button" data-t="board">칠판<kbd>D</kbd></button><button type="button" data-t="full">전체 화면<kbd>F</kbd></button>' +
+      '<button type="button" data-t="join">함께 보기<kbd>H</kbd></button></div>' +
       '<button type="button" id="ls-tbo" aria-label="판서 도구" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/></svg></button>';
     ui.insertBefore(bd, ui.firstChild); ui.insertBefore(cv, bd); ui.appendChild(tb);
     var bc = bd.querySelector('canvas'), bx = bc.getContext('2d'), bar = bd.querySelector('#ls-bdbar');
 
     var tool = null, strokes = [], lasers = [], cur = null, hover = null, penSeen = false, lastDraw = 0, raf = 0, rafB = 0, lastSlide = i;
+    var layers = {}, penColor = '#e5342b', watchers = [];   /* layers: 남이 그은 선(선생님 펜, 학생들이 표시한 선)을 겹쳐 그린다 */
+    function changed() { watchers.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }
     var KEY = 'ls-board:' + location.pathname, B = null, bopen = false, bcolor = 0, bwidth = 1, berase = false, keepT = 0;
     try { B = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
     if (!B || B.v !== 1 || !B.pages || !B.pages.length) B = { v: 1, side: 'full', cur: 0, pages: [{ bg: 'chalk', s: [] }] };
@@ -367,7 +413,11 @@ function __liveEngine() {
       cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
       cx.setTransform(dpr * k, 0, 0, dpr * k, dpr * r.left, dpr * r.top);
       cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.shadowBlur = 0; cx.globalAlpha = 1;
-      cx.strokeStyle = '#e5342b'; cx.lineWidth = 7;
+      Object.keys(layers).forEach(function (n) {
+        var L = layers[n]; if (L.i != null && L.i !== lastSlide) return;
+        cx.globalAlpha = L.a; cx.strokeStyle = L.c; cx.lineWidth = L.w; L.s.forEach(function (p) { path(cx, p); });
+      });
+      cx.globalAlpha = 1; cx.strokeStyle = penColor; cx.lineWidth = 7;
       strokes.forEach(function (st) { path(cx, st.p); });
       lasers = lasers.filter(function (L) { return !L.up || now - L.up < 700; });
       lasers.forEach(function (L) {
@@ -437,14 +487,39 @@ function __liveEngine() {
     function shut() { tb.classList.remove('open'); tb.querySelector('#ls-tbo').setAttribute('aria-expanded', 'false'); }
     function setBoard(on) { bopen = !!on; berase = false; if (bopen) shut(); layBoard(); paint(); }   /* 칠판을 열면 도구 목록은 접는다(칠판 아래 줄을 가리지 않게) */
     function full() { try { if (document.fullscreenElement) document.exitFullscreen(); else if (root.requestFullscreen) { var pr = root.requestFullscreen(); if (pr && pr.catch) pr.catch(function () {}); } } catch (e) {} }
-    function undo() { if (bopen) { page().s.pop(); keep(); paintBoard(); } else { strokes.pop(); ask(); } }
-    function clear() { if (bopen) { page().s = []; keep(); paintBoard(); } else { strokes = []; ask(); } }
+    function undo() { if (bopen) { page().s.pop(); keep(); paintBoard(); } else { strokes.pop(); ask(); changed(); } }
+    function clear() { if (bopen) { page().s = []; keep(); paintBoard(); } else { strokes = []; ask(); changed(); } }
+    /* 지금 슬라이드에 그은 선을 가볍게(정수, 4px 안의 점은 건너뜀) */
+    function get() {
+      return strokes.map(function (st) {
+        var p = st.p, o = [Math.round(p[0]), Math.round(p[1])];
+        for (var n = 2; n < p.length; n += 2) {
+          var x = Math.round(p[n]), y = Math.round(p[n + 1]), dx = x - o[o.length - 2], dy = y - o[o.length - 1];
+          if (dx * dx + dy * dy >= 16 || n >= p.length - 2) o.push(x, y);
+        }
+        return o;
+      });
+    }
+    /* 남이 그은 선을 겹쳐 그린다. list = [[x0, y0, x1, y1, …], …] (무대 좌표). list 가 없으면 그 겹을 지운다. slide 를 주면 그 슬라이드에서만 보인다 */
+    function layer(name, list, color, alpha, width, slide) {
+      if (!Array.isArray(list)) { delete layers[name]; ask(); return; }
+      var out = [];
+      list.slice(0, 600).forEach(function (p) {
+        if (!Array.isArray(p) || p.length < 2 || p.length > 6000) return;
+        var q2 = []; for (var n = 0; n + 1 < p.length; n += 2) { var x = +p[n], y = +p[n + 1]; if (!isFinite(x) || !isFinite(y)) return; q2.push(x, y); }
+        out.push(q2);
+      });
+      layers[name] = { s: out, c: /^#[0-9a-f]{6}$/i.test(color || '') ? color : '#e5342b', a: alpha > 0 && alpha <= 1 ? alpha : 1, w: width > 0 && width < 40 ? width : 7, i: slide == null ? null : (slide | 0) };
+      ask();
+    }
+    /* 표시하기(학생 화면): 파란 펜을 켜고 끈다 */
+    function mark(on) { penColor = on ? '#1f5fd1' : '#e5342b'; tool = on ? 'pen' : null; if (!on) strokes = []; lasers = []; hover = null; paint(); ask(); }
 
     tb.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; b.blur();
       if (b.id === 'ls-tbo') { var on = tb.classList.toggle('open'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); return; }
       var t = b.getAttribute('data-t');
-      if (t === 'laser' || t === 'pen') setTool(t); else if (t === 'board') setBoard(!bopen); else if (t === 'full') full(); else if (t === 'undo') undo(); else if (t === 'clear') clear();
+      if (t === 'laser' || t === 'pen') setTool(t); else if (t === 'board') setBoard(!bopen); else if (t === 'full') full(); else if (t === 'undo') undo(); else if (t === 'clear') clear(); else if (t === 'join') { shut(); join(); }
     });
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; b.blur();
@@ -499,7 +574,8 @@ function __liveEngine() {
       if (!cur || e.pointerId !== cur.id) return;
       if (cur.on === 'laser') { cur.st.up = performance.now(); if (e.pointerType !== 'mouse') hover = null; }
       if (cur.on === 'board') { keep(); paintBoard(); }
-      cur = null; lastDraw = performance.now(); ask();
+      var was = cur.on; cur = null; lastDraw = performance.now(); ask();
+      if (was === 'pen') changed();
     }
     addEventListener('pointerup', end, true); addEventListener('pointercancel', end, true);
     document.addEventListener('mouseleave', function () { if (hover) { hover = null; ask(); } });
@@ -522,7 +598,8 @@ function __liveEngine() {
         else if (c === 'KeyZ') undo(); else if (c === 'KeyC') clear(); else if (c === 'KeyE') { berase = !berase; layBoard(); }
         return true;
       },
-      slide: function (n) { if (n !== lastSlide) { lastSlide = n; strokes = []; lasers = []; ask(); } },
+      slide: function (n) { if (n !== lastSlide) { lastSlide = n; var had = strokes.length; strokes = []; lasers = []; ask(); if (had) changed(); } },
+      get: get, layer: layer, mark: mark, undo: undo, clear: clear, onChange: function (f) { watchers.push(f); },
       off: function () { tool = null; lasers = []; hover = null; cur = null; bopen = false; berase = false; shut(); layBoard(); paint(); ask(); },
       fit: function () { dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.max(1, Math.round(innerWidth * dpr)); cv.height = Math.max(1, Math.round(innerHeight * dpr)); layBoard(); ask(); }
     };
@@ -531,13 +608,30 @@ function __liveEngine() {
   try { ink = setupInk(); } catch (e) { console.error(e); }
 
   window.LiveSlide = {
-    version: '0.3', full: true, ink: ink,
+    version: '0.4', full: true, ink: ink, follower: !!follow,
     get index() { return i; }, get step() { return s; }, get count() { return slides().length; }, get editing() { return editing; },
     go: function (a, b) { i = a; s = b || 0; render(); }, next: next, prev: prev,
     onStep: function (f) { hooks.push(f); render(); },
-    edit: setEdit, addImage: addImage, takeFiles: takeFiles, save: save
+    edit: setEdit, addImage: addImage, takeFiles: takeFiles, save: save, snapshot: snapshot, join: join
   };
   var m = /^#(\d+)\.(\d+)/.exec(location.hash); if (m) { i = +m[1] - 1; s = +m[2]; }
+  if (follow) {
+    document.documentElement.classList.add('ls-follow');
+    addEventListener('message', function (e) {
+      if (e.source !== window.parent) return;
+      var d = e.data; if (!d || typeof d.ls !== 'string') return;
+      if (d.ls === 'go') { var a = d.i | 0, b = d.s | 0; if (a !== i || b !== s) { i = a; s = b; render(); } }
+      else if (d.ls === 'lock') follow.lock = !!d.on;
+      else if (d.ls === 'next' || d.ls === 'prev') { if (!follow.lock) { if (d.ls === 'next') next(); else prev(); } }
+      else if (!ink) return;
+      else if (d.ls === 'ink') ink.layer('teacher', d.strokes, '#e5342b', 1, 7, d.i);
+      else if (d.ls === 'mark') { follow.mark = !!d.on; ink.mark(follow.mark); }
+      else if (d.ls === 'markundo') ink.undo();
+      else if (d.ls === 'markclear') ink.clear();
+      else if (d.ls === 'getmark') tell({ ls: 'mark', id: d.id, strokes: ink.get() });
+    });
+  }
   fit(); render();
+  if (follow) tell({ ls: 'ready', v: '0.4', n: slides().length });
 }
 __liveEngine();
