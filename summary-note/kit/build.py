@@ -115,6 +115,26 @@ PIC_SRC = re.compile(r'\ssrc="data:image/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-
 # 형광펜 낱말: (속성, 낱말). 헷갈리는 짝은 data-x 에 적는다(둘 중 고르기)
 HL = re.compile(r'<span class="hl"([^>]*)>(.*?)</span>', re.S)
 HLX = re.compile(r'data-x="([^"]*)"')
+# 낱말 바로 뒤에 붙어 받침을 가리는 조사. 「로」, 「와」 뒤에 다른 조사가 이어져도(로부터, 와는) 본다
+JOSA = re.compile(r'(?:</[a-z0-9]+>)*(?:(으로|로|과|와)(?:는|도|만|서|써|부터)?|(이란|란|은|는|이|가|을|를))(?=[\s,.·:;)<]|$)')
+
+
+def josa_leak(word, pair, tail):
+    """둘 중 고르기에서 낱말 뒤 조사가 답을 알려 주면 그 조사를 돌려준다.
+    「( 전자 / 원자핵 )가」처럼 받침이 있고 없음이 다른 짝은 한쪽에만 조사가 맞는다."""
+    def jong(t):
+        c = ord(t[-1]) - 0xAC00 if t else -1
+        return c % 28 if 0 <= c <= 11171 else None
+    a, b = jong(word), jong(pair)
+    m = JOSA.match(tail)
+    if a is None or b is None or not m:
+        return ''
+    p = m.group(1) or m.group(2)
+    if p in ('로', '으로'):       # ㄹ 받침은 받침 없는 말처럼 「로」가 붙는다
+        same = (a in (0, 8)) == (b in (0, 8))
+    else:
+        same = (a == 0) == (b == 0)
+    return '' if same else p
 DUO = re.compile(r'<div class="duo( left| right)?"[^>]*>')
 
 
@@ -723,8 +743,14 @@ def main():
         elif book:      # 덩어리가 쪽을 넘어 이어지면 소제목 없는 쪽도 있다
             if n2 > book['h2']:
                 look.append(f'{i}쪽: 소제목(h2)이 {n2}개입니다. {LAYOUT_NAME[layout]}은 한 쪽에 {book["h2"]}개까지가 알맞습니다.')
-        elif layout in FLOW and not final and not 1 <= n2 <= (6 if layout == 'one' else 4):
-            look.append(f'{i}쪽: 소제목(h2)이 {n2}개입니다. 한 쪽에 1~{6 if layout == "one" else 4}개가 알맞습니다.')
+        elif a.style == 'exam' and layout == 'one' and not final:   # 시험 요약본 한 단: 본문 소제목 3~5개 + 핵심 시험 포인트
+            n_body = sum(1 for t in re.findall(r'<h2[^>]*>(.*?)</h2>', body, re.S) if '시험 포인트' not in TAG.sub('', t))
+            if not 3 <= n_body <= 5:
+                look.append(f'{i}쪽: 소제목(h2)이 {n_body}개입니다. 시험 요약본은 한 쪽에 3~5개가 알맞습니다(「핵심 시험 포인트」는 세지 않습니다).')
+            if 'class="points"' not in body:
+                look.append(f'{i}쪽: 쪽 끝에 「핵심 시험 포인트」(<ol class="points">)가 없습니다. 그 쪽에서 꼭 알아 둘 문장 서너 개를 마지막 덩어리로 둡니다.')
+        elif layout in FLOW and not final and not 1 <= n2 <= (6 if layout == 'one' or a.style == 'exam' else 4):
+            look.append(f'{i}쪽: 소제목(h2)이 {n2}개입니다. 한 쪽에 1~{6 if layout == "one" or a.style == "exam" else 4}개가 알맞습니다.')
         if 'class="duo' in body and layout != 'one':
             look.append(f'{i}쪽: 나란히 칸(duo)은 한 단 짜임(--layout one)에서만 옆으로 놓입니다. 이 짜임에서는 위아래로 쌓입니다.')
         if 'colbreak' in body:
@@ -734,16 +760,22 @@ def main():
         eL = dense_L(L) if layout == 'dense' else scaled_L(L, BOOK[layout]['r'], BOOK[layout]['v']) if layout in BOOK else L
         if layout == 'one' and 'one_r' in L:
             eL = scaled_L(L, L['one_r'])
-        hls = HL.findall(body)
+        hls = list(HL.finditer(body))
         blank_no += len(hls)
-        for attrs_hl, word in hls:
+        for m_hl in hls:
+            attrs_hl, word = m_hl.group(1), m_hl.group(2)
             x = HLX.search(attrs_hl)
             if not x:
                 continue
             pick_no += 1
             w = html.unescape(TAG.sub('', word)).strip()
-            if not html.unescape(x.group(1)).strip() or html.unescape(x.group(1)).strip() == w:
+            xw = html.unescape(x.group(1)).strip()
+            if not xw or xw == w:
                 must.append(f'{i}쪽: 형광펜 낱말 「{w}」의 헷갈리는 짝(data-x)이 비었거나 낱말과 같습니다. 다른 말을 적거나 data-x 를 지웁니다.')
+                continue
+            josa = josa_leak(w, xw, body[m_hl.end():m_hl.end() + 40])
+            if josa:
+                look.append(f'{i}쪽: 「{w} / {xw}」 뒤에 붙은 「{josa}」 때문에 답이 보입니다(받침이 달라 한쪽에만 맞습니다). 받침이 같은 짝으로 바꾸거나 「만」, 「이다」처럼 받침을 가리지 않는 말이 뒤에 오게 문장을 바꿉니다.')
         # 둘 중 고르기로 열리는 파일은 짝과 괄호만큼 글이 길어진다
         est_body = HL.sub(lambda m: (lambda x: f'( {m.group(2)} / {x.group(1)} )' if x else m.group(0))(HLX.search(m.group(1))), body) if a.pick else body
         est = estimate(est_body, eL, col_mm, layout in BOOK or layout == 'one', layout == 'one') if layout in FLOW else cap * 0.8
