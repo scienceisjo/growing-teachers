@@ -7,7 +7,7 @@ description: 통합사회 단원 자료(교과서 쪽, 학습지, 읽기 자료)
 
 선생님이 준 단원 자료를 A4 세로 정리 노트(단권화)로 만듭니다. 결과는 HTML 한 파일이고, 선생님은 크롬에서 열어 [PDF로 저장]을 누르면 인쇄용 PDF를 얻습니다.
 
-**규칙의 원본은 `references/note-rules.md`입니다.** 시작하기 전에 끝까지 읽습니다. **통합사회에서 더 지킬 것은 `references/subject.md`**에 있으니 이것도 끝까지 읽습니다. 쓸 수 있는 부품(소제목, 형광펜, 그림 상자, 비교 표, 단계 흐름, 격자 표, 연표, 짝 목록, 나란히 칸, 만다라트 묶음, 가지 목록)은 `references/parts.md`에 있고, 완성 예시는 `examples/example-pages.html`(「문화 변동」 2쪽, 두 단)과 `examples/example-memo-pages.html`(같은 단원을 줄인 것, 필기 칸과 코넬 노트용), `examples/example-mandal-pages.html`(만다라트), `examples/example-tree-pages.html`(가지 지도), `examples/example-mini-pages.html`(미니북 일곱 쪽), `examples/example-exam-pages.html`(시험 요약본 2쪽, 한 단과 둘 중 고르기. 내용은 중2 과학 「전기의 발생」)입니다.
+**규칙의 원본은 `references/note-rules.md`입니다.** 시작하기 전에 끝까지 읽습니다. **통합사회에서 더 지킬 것은 `references/subject.md`**에 있으니 이것도 끝까지 읽습니다. 쓸 수 있는 부품(소제목, 형광펜, 그림 상자, 비교 표, 단계 흐름, 격자 표, 연표, 짝 목록, 나란히 칸, 만다라트 묶음, 가지 목록)은 `references/parts.md`에 있고, 완성 예시는 `examples/example-pages.html`(「문화 변동」 2쪽, 두 단)과 `examples/example-memo-pages.html`(같은 단원을 줄인 것, 필기 칸과 코넬 노트용), `examples/example-mandal-pages.html`(만다라트), `examples/example-tree-pages.html`(가지 지도), `examples/example-mini-pages.html`(미니북 일곱 쪽), `examples/example-exam-pages.html`(같은 단원을 시험 요약본으로 쓴 2쪽, 한 단과 둘 중 고르기)입니다.
 
 <!-- preset -->
 
