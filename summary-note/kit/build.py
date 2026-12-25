@@ -5,7 +5,7 @@
 - pages.html 에는 <section class="page" data-title="큰 제목" data-kw="키워드 · 키워드"> … </section> 를 쪽마다 하나씩 씁니다.
   section 안에는 단 내용만 씁니다(위 띠, 큰 제목, 아래 띠, 쪽 번호는 이 스크립트가 넣습니다).
 - --style  모양: hand(손글씨 노트) · lined(줄노트) · clean(깔끔한 정리) · mono(흑백 인쇄)
-           gungseo(궁서체) · serif(명조) · round(둥근 글씨) · exam(시험 요약본: 굵은 제목, 주황 한 가지 색, 「/ 01」 번호, 단계 줄)
+           gungseo(궁서체) · serif(명조) · round(둥근 글씨) · exam(시험 요약본: 검정 글씨와 연두 형광 줄, 번호 딱지, 단계 줄)
 - --layout 짜임: two(두 단, 기본) · one(한 단: 쪽 너비를 한 단으로 넓게, 그림은 나란히 칸 <div class="duo"> 로 옆에) · memo(필기 칸: 왼쪽 단에만 정리, 오른쪽은 학생이 쓰는 칸) · cornell(코넬 노트: 왼쪽 질문 칸 + 정리 + 아래 한 줄 요약)
            한 장 짜임: dense(촘촘 세 단) · mandal(만다라트) · tree(가지 지도)
            작은 책 짜임: handy(핸디북: A4 가로 한 장에 A5 두 쪽) · mini(미니북: A4 한 장을 접어 만드는 8쪽 책, 쪽 크기 74×105mm)
@@ -51,9 +51,6 @@ PALETTE = {'#222', '#222222', '#d64541', '#2f6fd0', '#a0a0a0', '#555', '#555555'
 MONO = {'#d64541': '#111', '#2f6fd0': '#6b6b6b', '#2b6cb0': '#6b6b6b', '#4f8f62': '#555', '#6ab187': '#888',
         '#8cc084': '#999', '#e0b400': '#888', '#f0a500': '#888', '#e8a33d': '#888', '#f1f5fb': '#f5f5f5',
         '#f6f8fb': '#f5f5f5', '#fff7d6': '#eee', '#ffe99a': '#ccc', '#fde9e8': '#eee', '#e8f0fc': '#f5f5f5'}
-# 시험 요약본 모양: 그림(svg) 안의 빨강을 이 모양의 주황으로 맞춥니다.
-EXAM = {'#d64541': '#e4571b', '#fde9e8': '#fff5ee'}
-EXAM_BACK = {v: k for k, v in EXAM.items()}
 
 STYLE_NAME = {'hand': '손글씨 노트', 'lined': '줄노트', 'clean': '깔끔한 정리', 'mono': '흑백 인쇄',
               'gungseo': '궁서체', 'serif': '명조', 'round': '둥근 글씨', 'exam': '시험 요약본'}
@@ -72,9 +69,9 @@ LAYOUT = {
     'gungseo': {'col_mm': 87.5, 'col_h': 232.0, 'line_mm': 6.3, 'chars': 26, 'h2': 11.5, 'h3': 8.2, 'fig_pad': 8.5},
     'serif': {'col_mm': 87.5, 'col_h': 236.0, 'line_mm': 6.1, 'chars': 27, 'h2': 11.5, 'h3': 8.0, 'fig_pad': 8.0},
     'round': {'col_mm': 87.5, 'col_h': 238.0, 'line_mm': 6.0, 'chars': 26, 'h2': 11.0, 'h3': 8.0, 'fig_pad': 8.0},
-    # 시험 요약본: 오른쪽 가장자리에 세로 글 자리가 있어 단이 조금 좁다. steps = 단계 흐름이 단계 줄(STEP 01 …)로 놓인다
+    # 시험 요약본: steps = 단계 흐름이 번호 동그라미가 이어진 단계 줄로 놓인다
     #              one_r = 한 단 짜임에서 글자 크기가 두 단의 몇 배인지(이 모양만 한 단에서 글자를 조금 줄인다)
-    'exam': {'col_mm': 85.5, 'col_h': 250.0, 'line_mm': 5.55, 'chars': 28, 'h2': 10.5, 'h3': 7.2, 'fig_pad': 7.5, 'steps': True, 'one_r': 0.95},
+    'exam': {'col_mm': 86.5, 'col_h': 250.0, 'line_mm': 5.55, 'chars': 28, 'h2': 10.5, 'h3': 7.2, 'fig_pad': 7.5, 'steps': True, 'one_r': 0.95},
 }
 ONE_GAP = 9.0       # 한 단 짜임의 단 너비 = 두 단의 단 너비 × 2 + 단 사이(mm)
 DUO_GAP = 7.0       # 나란히 칸의 두 칸 사이(mm)
@@ -187,7 +184,7 @@ def estimate(body, L, col_mm, cells=False, one=False):
     else:
         mm += L['line_mm'] * 1.05 * len(re.findall(r'<tr', body_nosvg))
     for inner in re.findall(r'<ol class="flow">(.*?)</ol>', body_nosvg, re.S):
-        if L.get('steps'):      # 단계 줄: 칸마다 「STEP 01」 줄 + 글. 한 줄에 놓이는 칸 수는 단 너비가 정한다
+        if L.get('steps'):      # 단계 줄: 칸마다 번호 동그라미 줄 + 글. 한 줄에 놓이는 칸 수는 단 너비가 정한다
             items = re.findall(r'<li[^>]*>(.*?)</li>', inner, re.S) or ['']
             per = max(1, min(len(items), int(chars / 6.6)))
             w = max(4.0, chars / per - 1.5)
@@ -670,9 +667,6 @@ def main():
 
     for idx, (cls, attrs, body) in enumerate(secs):
         i = nos[idx]
-        # 시험 요약본으로 묶였던 그림의 주황은 빨강으로 되돌려 둡니다(다시 묶거나 다른 모양으로 바꿀 때 색 약속 그대로)
-        body = re.sub(r'<svg.*?</svg>', lambda m: re.sub(
-            r'#[0-9a-fA-F]{6}\b', lambda c: EXAM_BACK.get(c.group(0).lower(), c.group(0)), m.group(0)), body, flags=re.S)
         at = dict(ATTR.findall(attrs))
         title = at.get('title', '').strip()
         final = 'final' in cls
@@ -763,7 +757,7 @@ def main():
         elif est < cap * 0.55:
             look.append(f'{i}쪽: 절반쯤 비었습니다(어림 {est:.0f}mm / {cap:.0f}mm). 결과 화면이 글자와 간격을 늘려 채우지만 많이 비면 성겨 보입니다. 자료 안의 개념을 비교 표나 그림으로 더 풀 수 있으면 풀고, 자료가 적으면 그대로 둡니다(자료 밖 내용으로 채우지 않음).')
 
-        swap = MONO if a.style == 'mono' else EXAM if a.style == 'exam' else None
+        swap = MONO if a.style == 'mono' else None
         if swap:
             body = re.sub(r'<svg.*?</svg>', lambda m: re.sub(
                 r'#[0-9a-fA-F]{6}\b', lambda c: swap.get(c.group(0).lower(), c.group(0)), m.group(0)), body, flags=re.S)
@@ -793,10 +787,8 @@ def main():
                      f'  <div class="sum{" filled" if s else ""}"><b>한 줄 요약</b>{s}</div>\n')
         else:
             inner = f'  <div class="cols">\n{body.strip()}\n  </div>\n'
-        # 시험 요약본: A4 쪽의 오른쪽 가장자리에 세로로 놓이는 글(단원 / 큰 제목)
-        side = f' data-side="{html.escape(a.unit)}{" / " if a.unit and title else ""}{title}"' if a.style == 'exam' and not book else ''
         out_pages.append(
-            f'<section class="page{html.escape(cls)}" data-no="{i}"{side}>\n' + ('' if layout == 'mini' else band(i))
+            f'<section class="page{html.escape(cls)}" data-no="{i}">\n' + ('' if layout == 'mini' else band(i))
             + f'  <div class="head"><h1>{title}</h1><small>{kw}</small></div>\n' + inner
             + foot(i, layout) + '</section>'
         )

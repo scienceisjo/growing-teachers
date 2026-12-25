@@ -497,75 +497,68 @@ body.round .tree>ul>li:nth-child(4n+3){--c:#c98a00;--t:#fff3c4}
 body.round .tree>ul>li:nth-child(4n){--c:#d9694f;--t:#ffe6dc}
 /* ══ 새 모양 끝 ══ */
 
-/* 시험 요약본: 굵은 제목 글꼴, 색은 주황 하나, 가는 줄.
-   소제목 앞에 「/ 01」 번호가 붙고, 단계 흐름은 단계 줄, 꼭 알아 둘 것(ol.points)은 「/A /B /C」 목록이 됩니다 */
-body.exam{--ink:#1a1a1a;--red:#e4571b;--blue:#3d5a80;--gray:#a3a3a3;--acc:#e4571b;counter-reset:pg}
-body.exam .page{counter-increment:pg}
-body.exam>.page{padding:10mm 17mm 8.5mm 13mm}
-body.exam>.page[data-side]::after{content:attr(data-side);position:absolute;right:6.2mm;top:50%;transform:translateY(-50%);max-height:70%;writing-mode:vertical-rl;text-orientation:sideways;white-space:nowrap;overflow:hidden;font:700 6.4pt/1 'Pretendard','Malgun Gothic',sans-serif;letter-spacing:.24em;color:#555;border-left:.9px solid var(--acc);padding:1mm 0 1mm 1.8mm}
-body.exam .band{border-bottom:0;padding-bottom:.6mm;font-size:8pt;font-weight:700;letter-spacing:.05em;color:#666}
-body.exam .band>span:first-child{color:var(--acc)}
-body.exam>.page[data-no="1"] .band>span:last-child::before{content:"이름";font-weight:400;letter-spacing:0;padding-right:30mm;margin-right:4mm;border-bottom:1px solid #888}
-body.exam .head{gap:3.4mm;margin:1.2mm 0 3.2mm;padding-bottom:1.6mm;border-bottom:2.4px solid var(--ink)}
-body.exam .head::before{content:counter(pg,decimal-leading-zero);flex:none;font:900 30pt/.84 'Black Han Sans','Pretendard','Malgun Gothic',sans-serif;font-synthesis:none;color:#dadada}
-body.exam .head h1{flex:1;font:900 21pt/1.14 'Black Han Sans','Pretendard','Malgun Gothic',sans-serif;font-synthesis:none}
+/* 시험 요약본: 흰 종이에 고딕 글꼴, 검정 글씨와 연두 형광 줄.
+   소제목 앞에 검은 번호 딱지가 붙고, 단계 흐름은 번호 동그라미가 이어진 단계 줄,
+   꼭 알아 둘 것(ol.points)은 테두리 상자 안의 번호 목록이 됩니다 */
+body.exam{--ink:#1a1a1a;--gray:#a3a3a3;--mk:#d9f26b}
+body.exam>.page{padding:10mm 14mm 8.5mm}
+body.exam .band{border-bottom:0;padding-bottom:.6mm;font-size:8pt;font-weight:700;color:#666}
+body.exam>.page[data-no="1"] .band>span:last-child::before{content:"이름";font-weight:400;padding-right:30mm;margin-right:4mm;border-bottom:1px solid #888}
+body.exam .head{margin:1.4mm 0 3.2mm;padding-bottom:2mm;border-bottom:1.6px solid var(--ink)}
+body.exam .head h1{font-size:21pt;font-weight:900;line-height:1.2;letter-spacing:-.02em;padding:0 .14em;background:linear-gradient(var(--mk),var(--mk)) 0 92%/100% .42em no-repeat}
 body.exam .head small{font-size:8pt;color:#666;font-weight:600}
-body.exam .answers .head::before,body.exam .sheet.mini .head::before{content:none}
-body.exam .sheet.handy .head::before{font-size:22pt}
-body.exam .cols{font-size:9.7pt;line-height:1.62;column-rule:1px solid #e3e3e3;color:#3b3b3b;counter-reset:h2}
+body.exam .cols{font-size:9.7pt;line-height:1.62;column-rule:1px solid #e3e3e3;color:#333;counter-reset:h2}
 body.exam .cols.one{font-size:9.2pt}
 body.exam .cols b,body.exam .cols strong,body.exam .pk>b{color:var(--ink)}
-body.exam .cols h2{counter-increment:h2;font:900 1.34em/1.25 'Black Han Sans','Pretendard','Malgun Gothic',sans-serif;font-synthesis:none;color:var(--ink);margin:.1em 0 .42em}
-body.exam .cols h2::before{content:"/ " counter(h2,decimal-leading-zero) "\00a0";font:800 .82em/1 'Pretendard','Malgun Gothic',sans-serif;color:var(--acc);letter-spacing:.02em}
+body.exam .cols h2{counter-increment:h2;font-size:1.24em;font-weight:800;line-height:1.3;color:var(--ink);margin:.1em 0 .42em}
+body.exam .cols h2::before{content:counter(h2);display:inline-block;min-width:1.5em;margin-right:.45em;border-radius:.32em;background:var(--ink);color:#fff;font-size:.8em;font-weight:800;line-height:1.5;text-align:center;vertical-align:.08em}
 body.exam .cols h2>span{background:none;padding:0}
-body.exam .cols h2[data-tag]::after{content:"// " attr(data-tag);margin-top:.8em;font:700 .56em/1.2 'Pretendard','Malgun Gothic',sans-serif;letter-spacing:.04em}
-body.exam .sec+.sec{border-top:1px solid #cfcfcf;padding-top:.6em;margin-top:calc(.75em + var(--g)*2.5)}
+body.exam .cols h2[data-tag]::after{margin-top:.42em;padding:.16em .72em;border:1px solid #9a9a9a;border-radius:99px;font-size:.56em;font-weight:600;color:#555}
+body.exam .sec+.sec{border-top:1px dashed #c4c4c4;padding-top:.6em;margin-top:calc(.75em + var(--g)*2.5)}
 body.exam .cols h3{font-size:1em;font-weight:800;color:var(--ink);margin:calc(.6em + var(--g)) 0 .2em}
-body.exam .cols h3::before{content:"// ";color:var(--acc)}
-body.exam .cols li::marker{color:var(--acc)}
-body.exam .hl{background:none;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1.3px;text-underline-offset:.24em}
-body.exam .key{background:none;border-left:1.1mm solid var(--acc);padding:.08em 0 .08em .6em;font-weight:700;color:var(--ink)}
-body.exam .key .hl{border-bottom:0}
-body.exam .fig{border-color:#d4d4d4;border-radius:1mm}
+body.exam .cols h3::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.4em;border-radius:.1em;background:var(--ink);vertical-align:.08em}
+body.exam .cols li::marker{color:#888}
+body.exam .hl,body.exam .key .hl{background:linear-gradient(var(--mk),var(--mk)) 0 100%/100% 46% no-repeat;border-bottom:0;font-weight:700;color:var(--ink)}
+body.exam .key{background:#f4f4f0;border-radius:1mm;padding:.3em .65em;font-weight:700;color:var(--ink)}
+body.exam .fig{border-color:#d4d4d4;border-radius:1.5mm}
 body.exam .fig .cap{text-align:left;font-size:.8em;color:#666}
-body.exam .fig .cap:not(:empty)::before{content:"그림\00a0\00a0";font-weight:800;color:var(--ink);letter-spacing:.08em}
-body.exam .box{border:0;border-top:1.4px solid var(--acc);border-bottom:1px solid #f0c9b4;border-radius:0;background:#fff5ee}
-body.exam .cmp{border-top:1.6px solid var(--ink);border-bottom:1.2px solid var(--ink)}
+body.exam .fig .cap:not(:empty)::before{content:"그림\00a0\00a0";font-weight:800;color:var(--ink)}
+body.exam .box{border:1px solid #d9d9d9;border-radius:1.5mm;background:#fafaf6}
+body.exam .cmp{border-top:1.4px solid var(--ink);border-bottom:1.4px solid var(--ink)}
 body.exam .cmp th,body.exam .cmp td{text-align:center;border-bottom-color:#dedede}
-body.exam .cmp thead th{border-bottom:1px solid var(--ink);font-weight:800;color:var(--ink)}
+body.exam .cmp thead th{border-bottom:1px solid #999;background:#f4f4f0;font-weight:800;color:var(--ink)}
 body.exam .cmp tbody tr:last-child>*{border-bottom:0}
 body.exam .cmp td:first-child,body.exam .cmp th:first-child{color:var(--ink);font-weight:700}
-body.exam .grid th{background:#f1f1f1;color:var(--ink)}
+body.exam .grid th{background:#f4f4f0;color:var(--ink)}
 body.exam .grid th,body.exam .grid td{border-color:#bdbdbd}
 body.exam .cols ol.flow,body.exam .cols ol.flow:has(li[data-by]){display:grid;grid-template-columns:repeat(auto-fit,minmax(6.4em,1fr));gap:.9em 0;padding:0;counter-reset:st}
-body.exam .flow li{counter-increment:st;display:block;text-align:left;border:0;border-radius:0;background:none;padding:0 .9em 0 0}
-body.exam .flow li::before{content:"STEP " counter(st,decimal-leading-zero);position:static;display:block;margin:0 -.9em .5em 0;padding-bottom:.55em;border-bottom:1px solid var(--ink);font:700 .76em/1 'Pretendard','Malgun Gothic',sans-serif;letter-spacing:.14em;color:#555;white-space:nowrap}
-body.exam .flow li[data-by]::before{content:"STEP " counter(st,decimal-leading-zero) "\00a0\00a0" attr(data-by)}
-body.exam .flow li::after,body.exam .flow li:not(:last-child)::after{content:"";position:absolute;left:0;right:auto;top:.97em;transform:none;width:.42em;height:.42em;border-radius:50%;background:var(--ink)}
-body.exam .flow li:last-child::before{color:var(--acc)}
-body.exam .flow li:last-child::after{background:var(--acc)}
-body.exam ol.points,body.exam .final ol.points{list-style:none;padding:0;margin:.2em 0 .3em;counter-reset:pt}
-body.exam ol.points li,body.exam .final ol.points li{counter-increment:pt;position:relative;margin:0;padding:.42em 0 .42em 2.1em;border-bottom:1px solid #e0e0e0}
-body.exam ol.points li:last-child{border-bottom:0}
-body.exam ol.points li::before{content:"/" counter(pt,upper-alpha);position:absolute;left:.15em;font-weight:800;color:var(--acc)}
-body.exam .sec:has(>ol.points){border-top:3px double var(--ink)}
-body.exam .sec:has(>ol.points)>h2::before{content:"//\00a0"}
+body.exam .flow li{counter-increment:st;display:block;text-align:left;border:0;border-radius:0;background:none;padding:2.05em .9em 0 0}
+body.exam .flow li::before,body.exam .flow li[data-by]::before{content:counter(st);position:absolute;left:0;top:0;bottom:auto;z-index:1;width:1.62em;height:1.62em;border-radius:50%;background:var(--ink);color:#fff;font-size:.86em;font-weight:800;line-height:1.62;text-align:center}
+body.exam .flow li::after,body.exam .flow li:not(:last-child)::after{content:"";position:absolute;left:1.6em;right:.25em;top:.68em;transform:none;height:1.4px;background:#b5b5b5}
+body.exam .flow li[data-by]::after,body.exam .flow li[data-by]:not(:last-child)::after{content:attr(data-by);left:1.75em;top:-.34em;height:auto;background:none;border-bottom:1.4px solid #b5b5b5;padding-left:.35em;font-size:.72em;line-height:1.3;color:var(--blue);white-space:nowrap;overflow:hidden}
+body.exam .flow li:last-child:not([data-by])::after{content:none}
+body.exam .flow li[data-by]:last-child::after{border-bottom-color:transparent}
+body.exam ol.points,body.exam .final ol.points{list-style:none;padding:0;margin:.2em 0 .1em;counter-reset:pt}
+body.exam ol.points li,body.exam .final ol.points li{counter-increment:pt;position:relative;margin:0;padding:.3em 0 .3em 2em}
+body.exam ol.points li::before{content:counter(pt);position:absolute;left:.1em;top:.4em;width:1.5em;height:1.5em;border-radius:50%;background:var(--mk);color:var(--ink);font-size:.82em;font-weight:800;line-height:1.5;text-align:center}
+body.exam .sec:has(>ol.points){border:1.4px solid var(--ink);border-radius:2mm;padding:.5em .8em .3em}
+body.exam .sec:has(>ol.points)>h2{counter-increment:none;font-size:1.1em;margin-bottom:.15em}
+body.exam .sec:has(>ol.points)>h2::before{content:"";min-width:0;width:.62em;height:.62em;margin-right:.5em;border-radius:.14em;background:var(--mk);box-shadow:0 0 0 1.2px var(--ink);vertical-align:.02em}
 body.exam .foot{border-top:1px solid var(--ink);color:#666}
-body.exam .foot>span:last-child{font-weight:800;color:var(--ink);letter-spacing:.04em}
-body.exam .foot>span:last-child:not(:empty)::before{content:"/ ";color:var(--acc)}
+body.exam .foot>span:last-child{font-weight:800;color:var(--ink)}
 body.exam .sum{font-size:9.7pt}
 body.exam .cols.dense{font-size:7.9pt;line-height:1.48;column-rule:0}
 body.exam .cols.dense .sec{border:0;border-top:1.4px solid var(--ink);border-radius:0;padding:.25em 0 0;background:none}
 body.exam .cols.dense .sec+.sec{margin-top:calc(.6em + var(--g))}
-body.exam .cols.dense h2{font-size:1.2em;margin:0 0 .25em;padding:0;background:none;border:0}
+body.exam .cols.dense h2{font-size:1.14em;margin:0 0 .25em;padding:0;background:none;border:0}
 body.exam .mandal{font-size:7.5pt;line-height:1.34}
 body.exam .mg>.mt{background:#efefef}
-body.exam .mg.core>div{background:#fff5ee}
-body.exam .mg.core>.mt{background:#ffd8c2}
+body.exam .mg.core>div{background:#f6fbd9}
+body.exam .mg.core>.mt{background:var(--mk)}
 body.exam .tree{font-size:8.3pt;line-height:1.42}
-body.exam .cover h1{font:900 2.4em/1.2 'Black Han Sans','Pretendard','Malgun Gothic',sans-serif;font-synthesis:none}
-body.exam .cover h1>span{background:none}
-body.exam .cover .ct{border-left:1.6mm solid var(--acc);padding-left:4mm}
+body.exam .cover h1{font-size:2.3em;font-weight:900;line-height:1.3}
+body.exam .cover h1>span{background:linear-gradient(var(--mk),var(--mk)) 0 92%/100% .42em no-repeat;padding:0 .12em}
+body.exam .cover .ct{border-left:1.6mm solid var(--ink);padding-left:4mm}
 body.exam .cover .ck{color:#666}
 
 /* 공부 모드: 화면 위 단추로 바꾸고 그대로 인쇄합니다 */
@@ -590,7 +583,7 @@ body.exam .cover .ck{color:#666}
 .pictool button.on{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
 .pictool button[hidden]{display:none}
 body.blank.figblank .fig svg text{visibility:hidden}
-body.pick .band>span:first-child::after{content:"  ·  알맞은 말에 ○ 표시";font-weight:700}
+body.pick .band>span:first-child::after{content:"  ·  둘 중 알맞은 말에 ○표";font-weight:700}
 /* 백지 인출: 소제목만 남기고 자리는 그대로 둡니다(쪽 수가 달라지지 않음) */
 body.recall .cols>.sec{position:relative}
 body.recall .cols>.sec>:not(h2):not(.rq){visibility:hidden}

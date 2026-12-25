@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VII. 전기와 자기 단권화</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" data-for="exam" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
 <style>
 /* ── 단권화 틀 (summary-note 스킬). 고치지 말고 쪽 안의 내용만 바꿉니다. ──
    모양: hand(손글씨 노트) · lined(줄노트) · clean(깔끔한 정리) · mono(흑백 인쇄)
@@ -497,75 +496,68 @@ body.round .tree>ul>li:nth-child(4n+3){--c:#c98a00;--t:#fff3c4}
 body.round .tree>ul>li:nth-child(4n){--c:#d9694f;--t:#ffe6dc}
 /* ══ 새 모양 끝 ══ */
 
-/* 시험 요약본: 굵은 제목 글꼴, 색은 주황 하나, 가는 줄.
-   소제목 앞에 「/ 01」 번호가 붙고, 단계 흐름은 단계 줄, 꼭 알아 둘 것(ol.points)은 「/A /B /C」 목록이 됩니다 */
-body.exam{--ink:#1a1a1a;--red:#e4571b;--blue:#3d5a80;--gray:#a3a3a3;--acc:#e4571b;counter-reset:pg}
-body.exam .page{counter-increment:pg}
-body.exam>.page{padding:10mm 17mm 8.5mm 13mm}
-body.exam>.page[data-side]::after{content:attr(data-side);position:absolute;right:6.2mm;top:50%;transform:translateY(-50%);max-height:70%;writing-mode:vertical-rl;text-orientation:sideways;white-space:nowrap;overflow:hidden;font:700 6.4pt/1 'Pretendard','Malgun Gothic',sans-serif;letter-spacing:.24em;color:#555;border-left:.9px solid var(--acc);padding:1mm 0 1mm 1.8mm}
-body.exam .band{border-bottom:0;padding-bottom:.6mm;font-size:8pt;font-weight:700;letter-spacing:.05em;color:#666}
-body.exam .band>span:first-child{color:var(--acc)}
-body.exam>.page[data-no="1"] .band>span:last-child::before{content:"이름";font-weight:400;letter-spacing:0;padding-right:30mm;margin-right:4mm;border-bottom:1px solid #888}
-body.exam .head{gap:3.4mm;margin:1.2mm 0 3.2mm;padding-bottom:1.6mm;border-bottom:2.4px solid var(--ink)}
-body.exam .head::before{content:counter(pg,decimal-leading-zero);flex:none;font:900 30pt/.84 'Black Han Sans','Pretendard','Malgun Gothic',sans-serif;font-synthesis:none;color:#dadada}
-body.exam .head h1{flex:1;font:900 21pt/1.14 'Black Han Sans','Pretendard','Malgun Gothic',sans-serif;font-synthesis:none}
+/* 시험 요약본: 흰 종이에 고딕 글꼴, 검정 글씨와 연두 형광 줄.
+   소제목 앞에 검은 번호 딱지가 붙고, 단계 흐름은 번호 동그라미가 이어진 단계 줄,
+   꼭 알아 둘 것(ol.points)은 테두리 상자 안의 번호 목록이 됩니다 */
+body.exam{--ink:#1a1a1a;--gray:#a3a3a3;--mk:#d9f26b}
+body.exam>.page{padding:10mm 14mm 8.5mm}
+body.exam .band{border-bottom:0;padding-bottom:.6mm;font-size:8pt;font-weight:700;color:#666}
+body.exam>.page[data-no="1"] .band>span:last-child::before{content:"이름";font-weight:400;padding-right:30mm;margin-right:4mm;border-bottom:1px solid #888}
+body.exam .head{margin:1.4mm 0 3.2mm;padding-bottom:2mm;border-bottom:1.6px solid var(--ink)}
+body.exam .head h1{font-size:21pt;font-weight:900;line-height:1.2;letter-spacing:-.02em;padding:0 .14em;background:linear-gradient(var(--mk),var(--mk)) 0 92%/100% .42em no-repeat}
 body.exam .head small{font-size:8pt;color:#666;font-weight:600}
-body.exam .answers .head::before,body.exam .sheet.mini .head::before{content:none}
-body.exam .sheet.handy .head::before{font-size:22pt}
-body.exam .cols{font-size:9.7pt;line-height:1.62;column-rule:1px solid #e3e3e3;color:#3b3b3b;counter-reset:h2}
+body.exam .cols{font-size:9.7pt;line-height:1.62;column-rule:1px solid #e3e3e3;color:#333;counter-reset:h2}
 body.exam .cols.one{font-size:9.2pt}
 body.exam .cols b,body.exam .cols strong,body.exam .pk>b{color:var(--ink)}
-body.exam .cols h2{counter-increment:h2;font:900 1.34em/1.25 'Black Han Sans','Pretendard','Malgun Gothic',sans-serif;font-synthesis:none;color:var(--ink);margin:.1em 0 .42em}
-body.exam .cols h2::before{content:"/ " counter(h2,decimal-leading-zero) "\00a0";font:800 .82em/1 'Pretendard','Malgun Gothic',sans-serif;color:var(--acc);letter-spacing:.02em}
+body.exam .cols h2{counter-increment:h2;font-size:1.24em;font-weight:800;line-height:1.3;color:var(--ink);margin:.1em 0 .42em}
+body.exam .cols h2::before{content:counter(h2);display:inline-block;min-width:1.5em;margin-right:.45em;border-radius:.32em;background:var(--ink);color:#fff;font-size:.8em;font-weight:800;line-height:1.5;text-align:center;vertical-align:.08em}
 body.exam .cols h2>span{background:none;padding:0}
-body.exam .cols h2[data-tag]::after{content:"// " attr(data-tag);margin-top:.8em;font:700 .56em/1.2 'Pretendard','Malgun Gothic',sans-serif;letter-spacing:.04em}
-body.exam .sec+.sec{border-top:1px solid #cfcfcf;padding-top:.6em;margin-top:calc(.75em + var(--g)*2.5)}
+body.exam .cols h2[data-tag]::after{margin-top:.42em;padding:.16em .72em;border:1px solid #9a9a9a;border-radius:99px;font-size:.56em;font-weight:600;color:#555}
+body.exam .sec+.sec{border-top:1px dashed #c4c4c4;padding-top:.6em;margin-top:calc(.75em + var(--g)*2.5)}
 body.exam .cols h3{font-size:1em;font-weight:800;color:var(--ink);margin:calc(.6em + var(--g)) 0 .2em}
-body.exam .cols h3::before{content:"// ";color:var(--acc)}
-body.exam .cols li::marker{color:var(--acc)}
-body.exam .hl{background:none;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1.3px;text-underline-offset:.24em}
-body.exam .key{background:none;border-left:1.1mm solid var(--acc);padding:.08em 0 .08em .6em;font-weight:700;color:var(--ink)}
-body.exam .key .hl{border-bottom:0}
-body.exam .fig{border-color:#d4d4d4;border-radius:1mm}
+body.exam .cols h3::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.4em;border-radius:.1em;background:var(--ink);vertical-align:.08em}
+body.exam .cols li::marker{color:#888}
+body.exam .hl,body.exam .key .hl{background:linear-gradient(var(--mk),var(--mk)) 0 100%/100% 46% no-repeat;border-bottom:0;font-weight:700;color:var(--ink)}
+body.exam .key{background:#f4f4f0;border-radius:1mm;padding:.3em .65em;font-weight:700;color:var(--ink)}
+body.exam .fig{border-color:#d4d4d4;border-radius:1.5mm}
 body.exam .fig .cap{text-align:left;font-size:.8em;color:#666}
-body.exam .fig .cap:not(:empty)::before{content:"그림\00a0\00a0";font-weight:800;color:var(--ink);letter-spacing:.08em}
-body.exam .box{border:0;border-top:1.4px solid var(--acc);border-bottom:1px solid #f0c9b4;border-radius:0;background:#fff5ee}
-body.exam .cmp{border-top:1.6px solid var(--ink);border-bottom:1.2px solid var(--ink)}
+body.exam .fig .cap:not(:empty)::before{content:"그림\00a0\00a0";font-weight:800;color:var(--ink)}
+body.exam .box{border:1px solid #d9d9d9;border-radius:1.5mm;background:#fafaf6}
+body.exam .cmp{border-top:1.4px solid var(--ink);border-bottom:1.4px solid var(--ink)}
 body.exam .cmp th,body.exam .cmp td{text-align:center;border-bottom-color:#dedede}
-body.exam .cmp thead th{border-bottom:1px solid var(--ink);font-weight:800;color:var(--ink)}
+body.exam .cmp thead th{border-bottom:1px solid #999;background:#f4f4f0;font-weight:800;color:var(--ink)}
 body.exam .cmp tbody tr:last-child>*{border-bottom:0}
 body.exam .cmp td:first-child,body.exam .cmp th:first-child{color:var(--ink);font-weight:700}
-body.exam .grid th{background:#f1f1f1;color:var(--ink)}
+body.exam .grid th{background:#f4f4f0;color:var(--ink)}
 body.exam .grid th,body.exam .grid td{border-color:#bdbdbd}
 body.exam .cols ol.flow,body.exam .cols ol.flow:has(li[data-by]){display:grid;grid-template-columns:repeat(auto-fit,minmax(6.4em,1fr));gap:.9em 0;padding:0;counter-reset:st}
-body.exam .flow li{counter-increment:st;display:block;text-align:left;border:0;border-radius:0;background:none;padding:0 .9em 0 0}
-body.exam .flow li::before{content:"STEP " counter(st,decimal-leading-zero);position:static;display:block;margin:0 -.9em .5em 0;padding-bottom:.55em;border-bottom:1px solid var(--ink);font:700 .76em/1 'Pretendard','Malgun Gothic',sans-serif;letter-spacing:.14em;color:#555;white-space:nowrap}
-body.exam .flow li[data-by]::before{content:"STEP " counter(st,decimal-leading-zero) "\00a0\00a0" attr(data-by)}
-body.exam .flow li::after,body.exam .flow li:not(:last-child)::after{content:"";position:absolute;left:0;right:auto;top:.97em;transform:none;width:.42em;height:.42em;border-radius:50%;background:var(--ink)}
-body.exam .flow li:last-child::before{color:var(--acc)}
-body.exam .flow li:last-child::after{background:var(--acc)}
-body.exam ol.points,body.exam .final ol.points{list-style:none;padding:0;margin:.2em 0 .3em;counter-reset:pt}
-body.exam ol.points li,body.exam .final ol.points li{counter-increment:pt;position:relative;margin:0;padding:.42em 0 .42em 2.1em;border-bottom:1px solid #e0e0e0}
-body.exam ol.points li:last-child{border-bottom:0}
-body.exam ol.points li::before{content:"/" counter(pt,upper-alpha);position:absolute;left:.15em;font-weight:800;color:var(--acc)}
-body.exam .sec:has(>ol.points){border-top:3px double var(--ink)}
-body.exam .sec:has(>ol.points)>h2::before{content:"//\00a0"}
+body.exam .flow li{counter-increment:st;display:block;text-align:left;border:0;border-radius:0;background:none;padding:2.05em .9em 0 0}
+body.exam .flow li::before,body.exam .flow li[data-by]::before{content:counter(st);position:absolute;left:0;top:0;bottom:auto;z-index:1;width:1.62em;height:1.62em;border-radius:50%;background:var(--ink);color:#fff;font-size:.86em;font-weight:800;line-height:1.62;text-align:center}
+body.exam .flow li::after,body.exam .flow li:not(:last-child)::after{content:"";position:absolute;left:1.6em;right:.25em;top:.68em;transform:none;height:1.4px;background:#b5b5b5}
+body.exam .flow li[data-by]::after,body.exam .flow li[data-by]:not(:last-child)::after{content:attr(data-by);left:1.75em;top:-.34em;height:auto;background:none;border-bottom:1.4px solid #b5b5b5;padding-left:.35em;font-size:.72em;line-height:1.3;color:var(--blue);white-space:nowrap;overflow:hidden}
+body.exam .flow li:last-child:not([data-by])::after{content:none}
+body.exam .flow li[data-by]:last-child::after{border-bottom-color:transparent}
+body.exam ol.points,body.exam .final ol.points{list-style:none;padding:0;margin:.2em 0 .1em;counter-reset:pt}
+body.exam ol.points li,body.exam .final ol.points li{counter-increment:pt;position:relative;margin:0;padding:.3em 0 .3em 2em}
+body.exam ol.points li::before{content:counter(pt);position:absolute;left:.1em;top:.4em;width:1.5em;height:1.5em;border-radius:50%;background:var(--mk);color:var(--ink);font-size:.82em;font-weight:800;line-height:1.5;text-align:center}
+body.exam .sec:has(>ol.points){border:1.4px solid var(--ink);border-radius:2mm;padding:.5em .8em .3em}
+body.exam .sec:has(>ol.points)>h2{counter-increment:none;font-size:1.1em;margin-bottom:.15em}
+body.exam .sec:has(>ol.points)>h2::before{content:"";min-width:0;width:.62em;height:.62em;margin-right:.5em;border-radius:.14em;background:var(--mk);box-shadow:0 0 0 1.2px var(--ink);vertical-align:.02em}
 body.exam .foot{border-top:1px solid var(--ink);color:#666}
-body.exam .foot>span:last-child{font-weight:800;color:var(--ink);letter-spacing:.04em}
-body.exam .foot>span:last-child:not(:empty)::before{content:"/ ";color:var(--acc)}
+body.exam .foot>span:last-child{font-weight:800;color:var(--ink)}
 body.exam .sum{font-size:9.7pt}
 body.exam .cols.dense{font-size:7.9pt;line-height:1.48;column-rule:0}
 body.exam .cols.dense .sec{border:0;border-top:1.4px solid var(--ink);border-radius:0;padding:.25em 0 0;background:none}
 body.exam .cols.dense .sec+.sec{margin-top:calc(.6em + var(--g))}
-body.exam .cols.dense h2{font-size:1.2em;margin:0 0 .25em;padding:0;background:none;border:0}
+body.exam .cols.dense h2{font-size:1.14em;margin:0 0 .25em;padding:0;background:none;border:0}
 body.exam .mandal{font-size:7.5pt;line-height:1.34}
 body.exam .mg>.mt{background:#efefef}
-body.exam .mg.core>div{background:#fff5ee}
-body.exam .mg.core>.mt{background:#ffd8c2}
+body.exam .mg.core>div{background:#f6fbd9}
+body.exam .mg.core>.mt{background:var(--mk)}
 body.exam .tree{font-size:8.3pt;line-height:1.42}
-body.exam .cover h1{font:900 2.4em/1.2 'Black Han Sans','Pretendard','Malgun Gothic',sans-serif;font-synthesis:none}
-body.exam .cover h1>span{background:none}
-body.exam .cover .ct{border-left:1.6mm solid var(--acc);padding-left:4mm}
+body.exam .cover h1{font-size:2.3em;font-weight:900;line-height:1.3}
+body.exam .cover h1>span{background:linear-gradient(var(--mk),var(--mk)) 0 92%/100% .42em no-repeat;padding:0 .12em}
+body.exam .cover .ct{border-left:1.6mm solid var(--ink);padding-left:4mm}
 body.exam .cover .ck{color:#666}
 
 /* 공부 모드: 화면 위 단추로 바꾸고 그대로 인쇄합니다 */
@@ -590,7 +582,7 @@ body.exam .cover .ck{color:#666}
 .pictool button.on{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
 .pictool button[hidden]{display:none}
 body.blank.figblank .fig svg text{visibility:hidden}
-body.pick .band>span:first-child::after{content:"  ·  알맞은 말에 ○ 표시";font-weight:700}
+body.pick .band>span:first-child::after{content:"  ·  둘 중 알맞은 말에 ○표";font-weight:700}
 /* 백지 인출: 소제목만 남기고 자리는 그대로 둡니다(쪽 수가 달라지지 않음) */
 body.recall .cols>.sec{position:relative}
 body.recall .cols>.sec>:not(h2):not(.rq){visibility:hidden}
@@ -627,7 +619,7 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
 <body class="exam" data-start="pick">
 <div class="bar"><span class="seg" id="modes"><button type="button" data-mode="note" class="on">정리본</button><button type="button" data-mode="blank">빈칸</button><button type="button" data-mode="pick" hidden>둘 중 고르기</button><button type="button" data-mode="recall">백지 인출</button></span><span class="opts" data-for="blank"><label><input type="checkbox" id="optHint"> 첫 글자 힌트</label><label><input type="checkbox" id="optFig"> 그림 속 글자도 가리기</label><label><input type="checkbox" id="ansT" checked> 정답 쪽도 뽑기</label><button type="button" class="sub" id="showAll">답 모두 보기</button></span><span class="opts" data-for="recall"><label><input type="checkbox" id="optCue" checked> 질문과 이름표 남기기</label><label><input type="checkbox" id="optKeep"> 그림 남기기</label></span><span class="opts" data-for="mini"><label><input type="checkbox" id="optFold"> 접는 배치로 보기</label></span><span class="opts" data-for="edit"><button type="button" class="sub" id="hlBtn">형광펜(빈칸 낱말)</button><button type="button" class="sub" id="pairBtn">헷갈리는 짝</button><button type="button" class="sub" id="boldBtn">굵게</button><button type="button" class="sub" id="picBtn">그림 자리 넣기</button></span><button type="button" class="sub" id="editBtn">고치기</button><button type="button" class="sub" id="saveBtn">저장</button><button type="button" onclick="print()">PDF로 저장</button><span class="msg" id="msg">인쇄 창에서 대상을 「PDF로 저장」, 여백을 「없음」으로 고릅니다.</span></div>
 
-<section class="page" data-no="1" data-side="VII. 전기와 자기 / 전기의 발생 ① 마찰 전기">
+<section class="page" data-no="1">
   <div class="band"><span>VII. 전기와 자기</span><span>01</span></div>
   <div class="head"><h1>전기의 발생 ① 마찰 전기</h1><small>대전 · 전기력 · 대전열</small></div>
   <div class="cols one">
@@ -653,14 +645,14 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
   <rect x="8" y="22" width="112" height="70" rx="6" fill="#fff" stroke="#a0a0a0" stroke-width="1.4"/>
   <rect x="180" y="22" width="112" height="70" rx="6" fill="#fff" stroke="#a0a0a0" stroke-width="1.4"/>
   <g font-size="15" text-anchor="middle">
-    <g stroke="#e4571b" fill="#fff"><circle cx="36" cy="42" r="10"/><circle cx="64" cy="42" r="10"/><circle cx="92" cy="42" r="10"/><circle cx="208" cy="42" r="10"/><circle cx="236" cy="42" r="10"/><circle cx="264" cy="42" r="10"/></g>
-    <g fill="#e4571b"><text x="36" y="47">+</text><text x="64" y="47">+</text><text x="92" y="47">+</text><text x="208" y="47">+</text><text x="236" y="47">+</text><text x="264" y="47">+</text></g>
+    <g stroke="#d64541" fill="#fff"><circle cx="36" cy="42" r="10"/><circle cx="64" cy="42" r="10"/><circle cx="92" cy="42" r="10"/><circle cx="208" cy="42" r="10"/><circle cx="236" cy="42" r="10"/><circle cx="264" cy="42" r="10"/></g>
+    <g fill="#d64541"><text x="36" y="47">+</text><text x="64" y="47">+</text><text x="92" y="47">+</text><text x="208" y="47">+</text><text x="236" y="47">+</text><text x="264" y="47">+</text></g>
     <g stroke="#2f6fd0" fill="#fff"><circle cx="64" cy="72" r="10"/><circle cx="195" cy="72" r="9"/><circle cx="216" cy="72" r="9"/><circle cx="237" cy="72" r="9"/><circle cx="258" cy="72" r="9"/><circle cx="279" cy="72" r="9"/></g>
     <g fill="#2f6fd0"><text x="64" y="77">−</text><text x="195" y="77">−</text><text x="216" y="77">−</text><text x="237" y="77">−</text><text x="258" y="77">−</text><text x="279" y="77">−</text></g>
   </g>
   <path d="M126 57 H170" stroke="#222" stroke-width="1.6"/><path d="M170 57 l-8 -5 v10 z" fill="#222"/>
   <text x="150" y="14" font-size="12.5" text-anchor="middle" fill="#2f6fd0">전자 2개 이동</text>
-  <text x="64" y="110" font-size="13" text-anchor="middle" fill="#e4571b">전자 잃음 → (+)</text>
+  <text x="64" y="110" font-size="13" text-anchor="middle" fill="#d64541">전자 잃음 → (+)</text>
   <text x="236" y="110" font-size="13" text-anchor="middle" fill="#2f6fd0">전자 얻음 → (−)</text>
 </svg><p class="cap">털가죽과 고무풍선을 마찰한 뒤의 전하 분포</p></div>
 </div>
@@ -682,11 +674,11 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
 </div>
 <div class="fig"><svg viewBox="0 0 300 118">
   <g font-size="15" text-anchor="middle">
-    <g stroke="#e4571b" fill="#fff"><circle cx="40" cy="20" r="10"/><circle cx="100" cy="20" r="10"/></g>
-    <g fill="#e4571b"><text x="40" y="25">+</text><text x="100" y="25">+</text></g>
+    <g stroke="#d64541" fill="#fff"><circle cx="40" cy="20" r="10"/><circle cx="100" cy="20" r="10"/></g>
+    <g fill="#d64541"><text x="40" y="25">+</text><text x="100" y="25">+</text></g>
     <g stroke="#2f6fd0" fill="#fff"><circle cx="40" cy="58" r="10"/><circle cx="100" cy="58" r="10"/></g>
     <g fill="#2f6fd0"><text x="40" y="63">−</text><text x="100" y="63">−</text></g>
-    <circle cx="40" cy="96" r="10" fill="#fff" stroke="#e4571b"/><text x="40" y="101" fill="#e4571b">+</text>
+    <circle cx="40" cy="96" r="10" fill="#fff" stroke="#d64541"/><text x="40" y="101" fill="#d64541">+</text>
     <circle cx="110" cy="96" r="10" fill="#fff" stroke="#2f6fd0"/><text x="110" y="101" fill="#2f6fd0">−</text>
   </g>
   <g stroke="#222" stroke-width="1.5" fill="#222">
@@ -695,8 +687,8 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
     <path d="M52 96 H68"/><path d="M70 96 l-7 -4 v8 z"/><path d="M98 96 H82"/><path d="M80 96 l7 -4 v8 z"/>
   </g>
   <g font-size="13.5">
-    <text x="150" y="25" fill="#e4571b">같은 전하 → 척력</text>
-    <text x="150" y="63" fill="#e4571b">서로 밀어 낸다</text>
+    <text x="150" y="25" fill="#d64541">같은 전하 → 척력</text>
+    <text x="150" y="63" fill="#d64541">서로 밀어 낸다</text>
     <text x="150" y="94" fill="#2f6fd0">다른 전하 → 인력</text>
     <text x="150" y="112" fill="#2f6fd0">서로 끌어당긴다</text>
   </g>
@@ -714,7 +706,7 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
 </ol>
 <div class="duo">
 <div class="fig"><svg viewBox="0 0 300 78">
-  <text x="8" y="16" font-size="12.5" fill="#e4571b">잃기 쉬움 (+)</text>
+  <text x="8" y="16" font-size="12.5" fill="#d64541">잃기 쉬움 (+)</text>
   <text x="292" y="16" font-size="12.5" fill="#2f6fd0" text-anchor="end">얻기 쉬움 (−)</text>
   <path d="M10 28 H286" stroke="#222" stroke-width="1.5"/><path d="M290 28 l-8 -5 v10 z" fill="#222"/>
   <g font-size="13" text-anchor="middle">
@@ -749,7 +741,7 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
   <div class="foot"><span>중2 과학 · 전기의 발생</span><a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a><span>1 / 2</span></div>
 </section>
 
-<section class="page" data-no="2" data-side="VII. 전기와 자기 / 전기의 발생 ② 정전기 유도">
+<section class="page" data-no="2">
   <div class="band"><span>VII. 전기와 자기</span><span>02</span></div>
   <div class="head"><h1>전기의 발생 ② 정전기 유도</h1><small>정전기 유도 · 검전기</small></div>
   <div class="cols one">
@@ -758,17 +750,17 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
 <p class="key">대전되지 않은 금속에 대전체를 가까이 가져가면 전기력으로 <span class="hl" data-x="원자핵">자유 전자</span>가 이동해 금속 안의 전하가 한쪽으로 치우친다.</p>
 <div class="duo">
 <div class="fig"><svg viewBox="0 0 300 112">
-  <rect x="8" y="14" width="26" height="80" rx="4" fill="#fff" stroke="#e4571b" stroke-width="1.4"/>
-  <g font-size="14" text-anchor="middle" fill="#e4571b"><text x="21" y="38">+</text><text x="21" y="60">+</text><text x="21" y="82">+</text></g>
+  <rect x="8" y="14" width="26" height="80" rx="4" fill="#fff" stroke="#d64541" stroke-width="1.4"/>
+  <g font-size="14" text-anchor="middle" fill="#d64541"><text x="21" y="38">+</text><text x="21" y="60">+</text><text x="21" y="82">+</text></g>
   <rect x="64" y="28" width="216" height="52" rx="6" fill="#fff" stroke="#a0a0a0" stroke-width="1.4"/>
   <g font-size="14" text-anchor="middle">
-    <g stroke="#e4571b" fill="#fff"><circle cx="100" cy="44" r="9"/><circle cx="148" cy="44" r="9"/><circle cx="196" cy="44" r="9"/><circle cx="244" cy="44" r="9"/></g>
-    <g fill="#e4571b"><text x="100" y="49">+</text><text x="148" y="49">+</text><text x="196" y="49">+</text><text x="244" y="49">+</text></g>
+    <g stroke="#d64541" fill="#fff"><circle cx="100" cy="44" r="9"/><circle cx="148" cy="44" r="9"/><circle cx="196" cy="44" r="9"/><circle cx="244" cy="44" r="9"/></g>
+    <g fill="#d64541"><text x="100" y="49">+</text><text x="148" y="49">+</text><text x="196" y="49">+</text><text x="244" y="49">+</text></g>
     <g stroke="#2f6fd0" fill="#fff"><circle cx="80" cy="66" r="9"/><circle cx="100" cy="66" r="9"/><circle cx="120" cy="66" r="9"/><circle cx="140" cy="66" r="9"/></g>
     <g fill="#2f6fd0"><text x="80" y="71">−</text><text x="100" y="71">−</text><text x="120" y="71">−</text><text x="140" y="71">−</text></g>
   </g>
   <text x="96" y="104" font-size="12.5" text-anchor="middle" fill="#2f6fd0">가까운 쪽 (−)</text>
-  <text x="250" y="104" font-size="12.5" text-anchor="middle" fill="#e4571b">먼 쪽 (+)</text>
+  <text x="250" y="104" font-size="12.5" text-anchor="middle" fill="#d64541">먼 쪽 (+)</text>
   <text x="21" y="108" font-size="11.5" text-anchor="middle" fill="#555">대전체</text>
 </svg><p class="cap">(+)대전체를 가까이 할 때</p></div>
 <div class="fig"><svg viewBox="0 0 300 112">
@@ -776,12 +768,12 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
   <g font-size="14" text-anchor="middle" fill="#2f6fd0"><text x="21" y="38">−</text><text x="21" y="60">−</text><text x="21" y="82">−</text></g>
   <rect x="64" y="28" width="216" height="52" rx="6" fill="#fff" stroke="#a0a0a0" stroke-width="1.4"/>
   <g font-size="14" text-anchor="middle">
-    <g stroke="#e4571b" fill="#fff"><circle cx="100" cy="44" r="9"/><circle cx="148" cy="44" r="9"/><circle cx="196" cy="44" r="9"/><circle cx="244" cy="44" r="9"/></g>
-    <g fill="#e4571b"><text x="100" y="49">+</text><text x="148" y="49">+</text><text x="196" y="49">+</text><text x="244" y="49">+</text></g>
+    <g stroke="#d64541" fill="#fff"><circle cx="100" cy="44" r="9"/><circle cx="148" cy="44" r="9"/><circle cx="196" cy="44" r="9"/><circle cx="244" cy="44" r="9"/></g>
+    <g fill="#d64541"><text x="100" y="49">+</text><text x="148" y="49">+</text><text x="196" y="49">+</text><text x="244" y="49">+</text></g>
     <g stroke="#2f6fd0" fill="#fff"><circle cx="204" cy="66" r="9"/><circle cx="224" cy="66" r="9"/><circle cx="244" cy="66" r="9"/><circle cx="264" cy="66" r="9"/></g>
     <g fill="#2f6fd0"><text x="204" y="71">−</text><text x="224" y="71">−</text><text x="244" y="71">−</text><text x="264" y="71">−</text></g>
   </g>
-  <text x="96" y="104" font-size="12.5" text-anchor="middle" fill="#e4571b">가까운 쪽 (+)</text>
+  <text x="96" y="104" font-size="12.5" text-anchor="middle" fill="#d64541">가까운 쪽 (+)</text>
   <text x="250" y="104" font-size="12.5" text-anchor="middle" fill="#2f6fd0">먼 쪽 (−)</text>
   <text x="21" y="108" font-size="11.5" text-anchor="middle" fill="#555">대전체</text>
 </svg><p class="cap">(−)대전체를 가까이 할 때</p></div>
@@ -824,12 +816,12 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
     <circle cx="140" cy="56" r="16"/><circle cx="182" cy="56" r="16"/>
     <circle cx="236" cy="56" r="16"/><circle cx="278" cy="56" r="16"/>
   </g>
-  <rect x="8" y="40" width="12" height="32" rx="3" fill="#fff" stroke="#e4571b" stroke-width="1.3"/><text x="14" y="61" font-size="13" text-anchor="middle" fill="#e4571b">+</text>
-  <rect x="104" y="40" width="12" height="32" rx="3" fill="#fff" stroke="#e4571b" stroke-width="1.3"/><text x="110" y="61" font-size="13" text-anchor="middle" fill="#e4571b">+</text>
+  <rect x="8" y="40" width="12" height="32" rx="3" fill="#fff" stroke="#d64541" stroke-width="1.3"/><text x="14" y="61" font-size="13" text-anchor="middle" fill="#d64541">+</text>
+  <rect x="104" y="40" width="12" height="32" rx="3" fill="#fff" stroke="#d64541" stroke-width="1.3"/><text x="110" y="61" font-size="13" text-anchor="middle" fill="#d64541">+</text>
   <g font-size="15" text-anchor="middle">
-    <text x="46" y="61" fill="#2f6fd0">−</text><text x="78" y="61" fill="#e4571b">+</text>
-    <text x="140" y="61" fill="#2f6fd0">−</text><text x="182" y="61" fill="#e4571b">+</text>
-    <text x="236" y="61" fill="#2f6fd0">−</text><text x="278" y="61" fill="#e4571b">+</text>
+    <text x="46" y="61" fill="#2f6fd0">−</text><text x="78" y="61" fill="#d64541">+</text>
+    <text x="140" y="61" fill="#2f6fd0">−</text><text x="182" y="61" fill="#d64541">+</text>
+    <text x="236" y="61" fill="#2f6fd0">−</text><text x="278" y="61" fill="#d64541">+</text>
   </g>
   <g font-size="12" text-anchor="middle" fill="#555"><text x="46" y="92">A</text><text x="78" y="92">B</text><text x="140" y="92">A</text><text x="182" y="92">B</text><text x="236" y="92">A</text><text x="278" y="92">B</text></g>
 </svg><p class="cap">대전체를 가까이 한 채 두 구를 먼저 뗀다</p></div>
@@ -848,7 +840,7 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
   <g stroke="#555" stroke-width="2"><path d="M70 102 L67 130"/><path d="M70 102 L73 130"/><path d="M220 102 L205 126"/><path d="M220 102 L235 126"/></g>
   <rect x="196" y="4" width="48" height="16" rx="3" fill="#fff" stroke="#2f6fd0" stroke-width="1.4"/>
   <g font-size="14" text-anchor="middle" fill="#2f6fd0"><text x="208" y="17">−</text><text x="220" y="17">−</text><text x="232" y="17">−</text></g>
-  <g font-size="14" text-anchor="middle" fill="#e4571b"><text x="208" y="38">+</text><text x="232" y="38">+</text></g>
+  <g font-size="14" text-anchor="middle" fill="#d64541"><text x="208" y="38">+</text><text x="232" y="38">+</text></g>
   <g font-size="14" text-anchor="middle" fill="#2f6fd0"><text x="198" y="124">−</text><text x="242" y="124">−</text></g>
   <path d="M112 92 H172" stroke="#222" stroke-width="1.6"/><path d="M176 92 l-8 -5 v10 z" fill="#222"/>
   <g font-size="11.5" fill="#555"><text x="4" y="49">금속판</text><text x="4" y="122">금속박</text></g>
