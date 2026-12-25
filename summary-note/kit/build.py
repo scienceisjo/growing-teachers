@@ -5,20 +5,24 @@
 - pages.html 에는 <section class="page" data-title="큰 제목" data-kw="키워드 · 키워드"> … </section> 를 쪽마다 하나씩 씁니다.
   section 안에는 단 내용만 씁니다(위 띠, 큰 제목, 아래 띠, 쪽 번호는 이 스크립트가 넣습니다).
 - --style  모양: hand(손글씨 노트) · lined(줄노트) · clean(깔끔한 정리) · mono(흑백 인쇄)
-           gungseo(궁서체) · serif(명조) · round(둥근 글씨)
-- --layout 짜임: two(두 단, 기본) · memo(필기 칸: 왼쪽 단에만 정리, 오른쪽은 학생이 쓰는 칸) · cornell(코넬 노트: 왼쪽 질문 칸 + 정리 + 아래 한 줄 요약)
+           gungseo(궁서체) · serif(명조) · round(둥근 글씨) · exam(시험 요약본: 굵은 제목, 주황 한 가지 색, 「/ 01」 번호, 단계 줄)
+- --layout 짜임: two(두 단, 기본) · one(한 단: 쪽 너비를 한 단으로 넓게, 그림은 나란히 칸 <div class="duo"> 로 옆에) · memo(필기 칸: 왼쪽 단에만 정리, 오른쪽은 학생이 쓰는 칸) · cornell(코넬 노트: 왼쪽 질문 칸 + 정리 + 아래 한 줄 요약)
            한 장 짜임: dense(촘촘 세 단) · mandal(만다라트) · tree(가지 지도)
            작은 책 짜임: handy(핸디북: A4 가로 한 장에 A5 두 쪽) · mini(미니북: A4 한 장을 접어 만드는 8쪽 책, 쪽 크기 74×105mm)
 - --pad    필기 칸 채움(memo 일 때): blank(빈칸, 기본) · lines(줄) · dots(점 모눈)
            옵션을 빼면 hand · two 입니다(assets/preset.json 이 있으면 거기 적힌 모양과 짜임, 빈칸 모드로 열기).
+           모양이 exam 이고 짜임 말이 없으면 one 입니다.
 - --blank  빈칸 모드로 열리는 파일: 결과 화면이 형광펜 낱말(class="hl")을 번호 붙은 빈칸으로 바꾸고 마지막에 정답 쪽을 붙입니다.
            결과 화면 위의 [정리본] [빈칸] [백지 인출] 단추로 언제든 바꿀 수 있으니, 이 옵션은 처음 열리는 모드만 정합니다.
+- --pick   둘 중 고르기로 열리는 파일: 헷갈리는 짝을 적은 형광펜 낱말(<span class="hl" data-x="짝">낱말</span>)이 「번호( 낱말 / 짝 )」이 됩니다.
+           짝이 없는 형광펜 낱말은 빈칸으로 나옵니다. 짝이 하나라도 있으면 결과 화면에 [둘 중 고르기] 단추가 생깁니다.
 - --unit: 위 띠 왼쪽(대단원 이름), --by: 위 띠 오른쪽(만든 사람 표시, 없으면 비움)
 - --foot: 아래 띠 왼쪽(학년·과목과 짧은 한 줄)
 - --merge-title: 촘촘 세 단으로 여러 쪽을 한 쪽에 합칠 때 쓸 큰 제목(단원 이름). 없으면 쪽 제목을 쉼표로 잇습니다.
 - --cover-title: 핸디북·미니북 표지에 쓸 제목(단원 이름). 없으면 --merge-title, 그것도 없으면 쪽 제목을 쉼표로 잇습니다.
 - --no-cover: 핸디북·미니북에 표지를 넣지 않습니다(말이 없으면 첫 쪽이 표지입니다).
 필기 칸과 코넬 노트는 한 쪽에 절반쯤 들어갑니다. 다 들어가지 않는 쪽은 덩어리(sec) 사이에서 나눠 쪽 수를 늘리고 [알림]으로 알려 줍니다.
+한 단은 그림과 표를 나란히 칸에 넣으면 두 단만큼 들어가고, 그림을 한 줄에 하나씩 두면 두 단의 3분의 2쯤 들어갑니다. 넘치는 쪽은 같은 방법으로 나눕니다.
 촘촘 세 단은 두 단의 두 배쯤 들어갑니다. 두 단용으로 쓴 쪽은 이웃끼리 한 쪽으로 합치고 [알림]으로 알려 줍니다.
 핸디북은 한 쪽에 두 단의 절반쯤 들어갑니다. 두 단용으로 쓴 쪽은 덩어리(sec) 사이에서 나눠 A5 쪽으로 놓습니다.
 미니북은 표지 + 내용 7쪽이 한 권(A4 한 장)입니다. 쪽마다 덩어리 하나(글 8~10줄)로 따로 씁니다. 인쇄하면 접는 순서로 놓이고 윗줄이 뒤집힙니다.
@@ -47,13 +51,16 @@ PALETTE = {'#222', '#222222', '#d64541', '#2f6fd0', '#a0a0a0', '#555', '#555555'
 MONO = {'#d64541': '#111', '#2f6fd0': '#6b6b6b', '#2b6cb0': '#6b6b6b', '#4f8f62': '#555', '#6ab187': '#888',
         '#8cc084': '#999', '#e0b400': '#888', '#f0a500': '#888', '#e8a33d': '#888', '#f1f5fb': '#f5f5f5',
         '#f6f8fb': '#f5f5f5', '#fff7d6': '#eee', '#ffe99a': '#ccc', '#fde9e8': '#eee', '#e8f0fc': '#f5f5f5'}
+# 시험 요약본 모양: 그림(svg) 안의 빨강을 이 모양의 주황으로 맞춥니다.
+EXAM = {'#d64541': '#e4571b', '#fde9e8': '#fff5ee'}
+EXAM_BACK = {v: k for k, v in EXAM.items()}
 
 STYLE_NAME = {'hand': '손글씨 노트', 'lined': '줄노트', 'clean': '깔끔한 정리', 'mono': '흑백 인쇄',
-              'gungseo': '궁서체', 'serif': '명조', 'round': '둥근 글씨'}
-LAYOUT_NAME = {'two': '두 단', 'memo': '필기 칸', 'cornell': '코넬 노트',
+              'gungseo': '궁서체', 'serif': '명조', 'round': '둥근 글씨', 'exam': '시험 요약본'}
+LAYOUT_NAME = {'two': '두 단', 'one': '한 단', 'memo': '필기 칸', 'cornell': '코넬 노트',
                'dense': '촘촘 세 단', 'mandal': '만다라트', 'tree': '가지 지도',
                'handy': '핸디북', 'mini': '미니북'}
-FLOW = ('two', 'memo', 'cornell', 'dense', 'handy', 'mini')   # 소제목 덩어리(sec)가 단을 따라 흐르는 짜임
+FLOW = ('two', 'one', 'memo', 'cornell', 'dense', 'handy', 'mini')   # 소제목 덩어리(sec)가 단을 따라 흐르는 짜임
 
 # 넘침 어림(한 단의 높이, mm). 실제 넘침은 결과 화면이 다시 재고, 넘치면 빨간 테두리로 알립니다.
 # 결과 화면은 남는 공간을 글자 크기(최대 14%)와 덩어리 사이 간격으로 채웁니다.
@@ -65,7 +72,12 @@ LAYOUT = {
     'gungseo': {'col_mm': 87.5, 'col_h': 232.0, 'line_mm': 6.3, 'chars': 26, 'h2': 11.5, 'h3': 8.2, 'fig_pad': 8.5},
     'serif': {'col_mm': 87.5, 'col_h': 236.0, 'line_mm': 6.1, 'chars': 27, 'h2': 11.5, 'h3': 8.0, 'fig_pad': 8.0},
     'round': {'col_mm': 87.5, 'col_h': 238.0, 'line_mm': 6.0, 'chars': 26, 'h2': 11.0, 'h3': 8.0, 'fig_pad': 8.0},
+    # 시험 요약본: 오른쪽 가장자리에 세로 글 자리가 있어 단이 조금 좁다. steps = 단계 흐름이 단계 줄(STEP 01 …)로 놓인다
+    #              one_r = 한 단 짜임에서 글자 크기가 두 단의 몇 배인지(이 모양만 한 단에서 글자를 조금 줄인다)
+    'exam': {'col_mm': 85.5, 'col_h': 250.0, 'line_mm': 5.55, 'chars': 28, 'h2': 10.5, 'h3': 7.2, 'fig_pad': 7.5, 'steps': True, 'one_r': 0.95},
 }
+ONE_GAP = 9.0       # 한 단 짜임의 단 너비 = 두 단의 단 너비 × 2 + 단 사이(mm)
+DUO_GAP = 7.0       # 나란히 칸의 두 칸 사이(mm)
 CORNELL_W = 132.0   # 코넬 노트 정리 칸 너비(mm)
 CORNELL_SUM = 30.0  # 아래 한 줄 요약 칸 높이(mm)
 DENSE_R = 0.76      # 촘촘 세 단의 글자 크기(두 단의 몇 배인지)
@@ -88,7 +100,7 @@ GUIDE = {
 }
 # 가지 지도: 설명 한 줄에 들어가는 글자 수, 한 줄 높이(mm), 잔가지마다 붙는 여백(mm)
 TREE = {'hand': (32, 4.65, 1.1), 'lined': (32, 4.65, 1.1), 'clean': (38, 4.2, 1.0), 'mono': (38, 4.2, 1.0),
-        'gungseo': (35, 4.45, 1.05), 'serif': (37, 4.3, 1.0), 'round': (37, 4.2, 1.0)}
+        'gungseo': (35, 4.45, 1.05), 'serif': (37, 4.3, 1.0), 'round': (37, 4.2, 1.0), 'exam': (38, 4.2, 1.0)}
 MB = re.compile(r'<div class="mb"\s+data-t="([^"]*)"\s*>(.*?)</div>', re.S)
 CIRC = '①②③④⑤⑥⑦⑧⑨⑩'
 
@@ -103,17 +115,51 @@ SECDIV = re.compile(r'<div class="sec"([^>]*)>')
 PIC = re.compile(r'<div class="((?=[^"]*\bfig\b)(?=[^"]*\bpic\b)[^"]*)"[^>]*>(.*?)</div>', re.S)
 PIC_LINES = {'s': 4, 'l': 9}   # 칸 높이(글 몇 줄): 보통 6, 작게 4, 크게 9
 PIC_SRC = re.compile(r'\ssrc="data:image/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+"')
+# 형광펜 낱말: (속성, 낱말). 헷갈리는 짝은 data-x 에 적는다(둘 중 고르기)
+HL = re.compile(r'<span class="hl"([^>]*)>(.*?)</span>', re.S)
+HLX = re.compile(r'data-x="([^"]*)"')
+DUO = re.compile(r'<div class="duo( left| right)?"[^>]*>')
+
+
+def take_duos(body):
+    """나란히 칸(<div class="duo">)을 본문에서 떼어 [(비율 표시, 칸 안 내용)] 과 나머지 본문으로 나눈다."""
+    out, rest, pos = [], [], 0
+    while True:
+        m = DUO.search(body, pos)
+        if not m:
+            break
+        depth, cut = 1, None
+        for t in re.finditer(r'<(/?)div\b[^>]*>', body[m.end():]):
+            depth += -1 if t.group(1) else 1
+            if depth == 0:
+                cut = (m.end() + t.start(), m.end() + t.end())
+                break
+        if cut is None:
+            break
+        out.append((m.group(1) or '', body[m.end():cut[0]]))
+        rest.append(body[pos:m.start()])
+        pos = cut[1]
+    rest.append(body[pos:])
+    return out, ''.join(rest)
 
 
 def text_len(s):
     return len(html.unescape(TAG.sub('', s)).strip())
 
 
-def estimate(body, L, col_mm, cells=False):
-    """한 쪽 단 내용의 높이를 mm 로 어림한다. cells=True 이면 표의 칸 안 글이 몇 줄로 접히는지도 센다(작은 책 짜임)."""
+def estimate(body, L, col_mm, cells=False, one=False):
+    """한 쪽 단 내용의 높이를 mm 로 어림한다. cells=True 이면 표의 칸 안 글이 몇 줄로 접히는지도 센다(작은 책 짜임, 한 단).
+    one=True(한 단 짜임)이면 나란히 칸은 두 칸 가운데 높은 쪽만큼만 센다."""
     mm = 0.0
     chars = max(8, round(L['chars'] * col_mm / L['col_mm']))
     body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
+    if one:
+        duos, body = take_duos(body)
+        for kind, inner in duos:
+            parts = top_blocks(inner) or [inner]
+            share = {' left': (0.6, 0.4), ' right': (0.4, 0.6)}.get(kind, (0.5, 0.5))
+            hs = [estimate(p, L, (col_mm - DUO_GAP) * share[k % 2], cells) for k, p in enumerate(parts)]
+            mm += sum(max(hs[k:k + 2]) for k in range(0, len(hs), 2)) + L['line_mm'] * 0.5
     body = re.sub(r'<aside class="cue">.*?</aside>', '', body, flags=re.S)
     body = re.sub(r'<img\b[^>]*>', '', body)          # 그림 자리에 담긴 그림(긴 글자열)은 빼고 센다
     for m in PIC.finditer(body):                       # 그림 자리: 칸 높이는 글 몇 줄로 정해져 있다
@@ -141,6 +187,13 @@ def estimate(body, L, col_mm, cells=False):
     else:
         mm += L['line_mm'] * 1.05 * len(re.findall(r'<tr', body_nosvg))
     for inner in re.findall(r'<ol class="flow">(.*?)</ol>', body_nosvg, re.S):
+        if L.get('steps'):      # 단계 줄: 칸마다 「STEP 01」 줄 + 글. 한 줄에 놓이는 칸 수는 단 너비가 정한다
+            items = re.findall(r'<li[^>]*>(.*?)</li>', inner, re.S) or ['']
+            per = max(1, min(len(items), int(chars / 6.6)))
+            w = max(4.0, chars / per - 1.5)
+            for k in range(0, len(items), per):
+                mm += L['line_mm'] * (1.75 + max(max(1, -(-text_len(x) // w)) for x in items[k:k + per]))
+            continue
         n = text_len(inner) + 3 * len(re.findall(r'<li', inner))
         rows = max(1, -(-n // chars))
         mm += rows * L['line_mm'] * (1.9 if 'data-by' in inner else 1.3) + 4
@@ -205,6 +258,8 @@ def page_cap(layout, L):
         return CORNELL_W, L['col_h'] - CORNELL_SUM
     if layout == 'memo':
         return L['col_mm'], L['col_h']
+    if layout == 'one':
+        return L['col_mm'] * 2 + ONE_GAP, L['col_h']
     if layout == 'dense':
         return DENSE_W, L['col_h'] * 3
     if layout in BOOK:
@@ -390,19 +445,22 @@ def merge_pages(secs, L, notes, whole=''):
 
 
 def split_pages(secs, layout, L, notes):
-    """필기 칸·코넬 노트: 한 쪽에 다 들어가지 않는 쪽을 덩어리(sec) 사이에서 여러 쪽으로 나눈다."""
+    """필기 칸·코넬 노트·한 단: 한 쪽에 다 들어가지 않는 쪽을 덩어리(sec) 사이에서 여러 쪽으로 나눈다."""
     out = []
+    one = layout == 'one'
+    eL = scaled_L(L, L['one_r']) if one and 'one_r' in L else L
+    est = lambda b, w: estimate(b, eL, w, one, one)
     for i, (cls, attrs, body) in enumerate(secs, 1):
         if 'final' in cls and layout == 'cornell':
             out.append((cls, attrs, body)); continue
         col_mm, cap = page_cap(layout, L)
         chunks = re.split(r'(?=<div class="sec")', body)
         pre, parts = chunks[0], chunks[1:]
-        if len(parts) < 2 or estimate(body, L, col_mm) <= cap * 1.15:
+        if len(parts) < 2 or est(body, col_mm) <= cap * 1.15:
             out.append((cls, attrs, body)); continue
         pages, cur, cur_mm = [], [], 0.0
         for p in parts:
-            e = estimate(p, L, col_mm) + L['line_mm']
+            e = est(p, col_mm) + eL['line_mm']
             if cur and cur_mm + e > cap * 1.15:
                 pages.append(cur); cur, cur_mm = [], 0.0
             cur.append(p); cur_mm += e
@@ -552,9 +610,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('pages')
     ap.add_argument('--style', choices=list(LAYOUT), default=pick('style', LAYOUT, 'hand'))
-    ap.add_argument('--layout', choices=list(LAYOUT_NAME), default=pick('layout', LAYOUT_NAME, 'two'))
+    ap.add_argument('--layout', choices=list(LAYOUT_NAME), default=None)   # 말이 없으면 preset.json 의 짜임, 그것도 없으면 두 단(시험 요약본은 한 단)
     ap.add_argument('--pad', choices=['blank', 'lines', 'dots'], default=pick('pad', ('blank', 'lines', 'dots'), 'blank'))
     ap.add_argument('--blank', action=argparse.BooleanOptionalAction, default=pre.get('blank') is True)   # preset.json 에 blank 가 있으면 기본으로 켜짐(--no-blank 로 끔)
+    ap.add_argument('--pick', action=argparse.BooleanOptionalAction, default=pre.get('pick') is True)     # 둘 중 고르기로 열기(preset.json 에 pick 이 있으면 기본으로 켜짐)
     ap.add_argument('--unit', default='')
     ap.add_argument('--by', default='')
     ap.add_argument('--foot', default='')
@@ -565,6 +624,8 @@ def main():
     ap.add_argument('--debug', action='store_true', help=argparse.SUPPRESS)   # 쪽마다 어림한 높이를 알려 준다(틀을 고칠 때 맞춰 보는 용도)
     ap.add_argument('--out', default='')
     a = ap.parse_args()
+    if not a.layout:
+        a.layout = pick('layout', LAYOUT_NAME, 'one' if a.style == 'exam' else 'two')
 
     src = Path(a.pages).read_text('utf-8')
     secs = SEC.findall(src)
@@ -573,7 +634,7 @@ def main():
         sys.exit('[고칠 것] <section class="page" data-title="…"> 쪽이 하나도 없습니다.')
     L = LAYOUT[a.style]
     notes = []
-    if a.layout in ('memo', 'cornell'):
+    if a.layout in ('memo', 'cornell', 'one'):
         secs = split_pages(secs, a.layout, L, notes)
     elif a.layout == 'dense':
         secs = merge_pages(secs, L, notes, html.escape(a.merge_title))
@@ -588,7 +649,8 @@ def main():
     heads = []    # 쪽마다 (쪽 번호, 큰 제목, 키워드): 표지의 차례와 키워드에 쓴다
     small_fig = False
     mini_over = False
-    blank_no = 0
+    blank_no = 0  # 형광펜 낱말 수
+    pick_no = 0   # 그 가운데 헷갈리는 짝(data-x)이 적힌 낱말 수
     n_pic = 0     # 비어 있는 그림 자리 수
 
     def band(i, label=None):
@@ -608,6 +670,9 @@ def main():
 
     for idx, (cls, attrs, body) in enumerate(secs):
         i = nos[idx]
+        # 시험 요약본으로 묶였던 그림의 주황은 빨강으로 되돌려 둡니다(다시 묶거나 다른 모양으로 바꿀 때 색 약속 그대로)
+        body = re.sub(r'<svg.*?</svg>', lambda m: re.sub(
+            r'#[0-9a-fA-F]{6}\b', lambda c: EXAM_BACK.get(c.group(0).lower(), c.group(0)), m.group(0)), body, flags=re.S)
         at = dict(ATTR.findall(attrs))
         title = at.get('title', '').strip()
         final = 'final' in cls
@@ -664,14 +729,30 @@ def main():
         elif book:      # 덩어리가 쪽을 넘어 이어지면 소제목 없는 쪽도 있다
             if n2 > book['h2']:
                 look.append(f'{i}쪽: 소제목(h2)이 {n2}개입니다. {LAYOUT_NAME[layout]}은 한 쪽에 {book["h2"]}개까지가 알맞습니다.')
-        elif layout in FLOW and not final and not 1 <= n2 <= 4:
-            look.append(f'{i}쪽: 소제목(h2)이 {n2}개입니다. 한 쪽에 1~4개가 알맞습니다.')
+        elif layout in FLOW and not final and not 1 <= n2 <= (6 if layout == 'one' else 4):
+            look.append(f'{i}쪽: 소제목(h2)이 {n2}개입니다. 한 쪽에 1~{6 if layout == "one" else 4}개가 알맞습니다.')
+        if 'class="duo' in body and layout != 'one':
+            look.append(f'{i}쪽: 나란히 칸(duo)은 한 단 짜임(--layout one)에서만 옆으로 놓입니다. 이 짜임에서는 위아래로 쌓입니다.')
         if 'colbreak' in body:
             look.append(f'{i}쪽: colbreak 는 쓰지 않습니다. 내용은 왼쪽 단을 채우고 저절로 오른쪽 단으로 넘어갑니다(무시하고 만듭니다).')
 
         col_mm, cap = page_cap(layout, L)
         eL = dense_L(L) if layout == 'dense' else scaled_L(L, BOOK[layout]['r'], BOOK[layout]['v']) if layout in BOOK else L
-        est = estimate(body, eL, col_mm, layout in BOOK) if layout in FLOW else cap * 0.8
+        if layout == 'one' and 'one_r' in L:
+            eL = scaled_L(L, L['one_r'])
+        hls = HL.findall(body)
+        blank_no += len(hls)
+        for attrs_hl, word in hls:
+            x = HLX.search(attrs_hl)
+            if not x:
+                continue
+            pick_no += 1
+            w = html.unescape(TAG.sub('', word)).strip()
+            if not html.unescape(x.group(1)).strip() or html.unescape(x.group(1)).strip() == w:
+                must.append(f'{i}쪽: 형광펜 낱말 「{w}」의 헷갈리는 짝(data-x)이 비었거나 낱말과 같습니다. 다른 말을 적거나 data-x 를 지웁니다.')
+        # 둘 중 고르기로 열리는 파일은 짝과 괄호만큼 글이 길어진다
+        est_body = HL.sub(lambda m: (lambda x: f'( {m.group(2)} / {x.group(1)} )' if x else m.group(0))(HLX.search(m.group(1))), body) if a.pick else body
+        est = estimate(est_body, eL, col_mm, layout in BOOK or layout == 'one', layout == 'one') if layout in FLOW else cap * 0.8
         if a.debug:
             print(f'[어림] {i}쪽 {est:.0f}mm / {cap:.0f}mm')
         if est > cap * 1.22:
@@ -682,16 +763,16 @@ def main():
         elif est < cap * 0.55:
             look.append(f'{i}쪽: 절반쯤 비었습니다(어림 {est:.0f}mm / {cap:.0f}mm). 결과 화면이 글자와 간격을 늘려 채우지만 많이 비면 성겨 보입니다. 자료 안의 개념을 비교 표나 그림으로 더 풀 수 있으면 풀고, 자료가 적으면 그대로 둡니다(자료 밖 내용으로 채우지 않음).')
 
-        if a.blank:
-            blank_no += len(re.findall(r'<span class="hl">', body))
-
-        if a.style == 'mono':
+        swap = MONO if a.style == 'mono' else EXAM if a.style == 'exam' else None
+        if swap:
             body = re.sub(r'<svg.*?</svg>', lambda m: re.sub(
-                r'#[0-9a-fA-F]{6}\b', lambda c: MONO.get(c.group(0).lower(), c.group(0)), m.group(0)), body, flags=re.S)
+                r'#[0-9a-fA-F]{6}\b', lambda c: swap.get(c.group(0).lower(), c.group(0)), m.group(0)), body, flags=re.S)
         if layout == 'cornell':
             body = add_cues(body, look, i)
         body = wrap_jamo(body)
         body = re.sub(r'<h2([^>]*)>(?!\s*<span)(.*?)</h2>', r'<h2\1><span>\2</span></h2>', body, flags=re.S)
+        if a.style == 'exam':     # 소제목 번호(/ 01)는 틀이 붙이므로 글 앞의 「1.」 은 뺀다
+            body = re.sub(r'(<h2[^>]*><span>)\s*(?:\d{1,2}[.)]|[①-⑩])\s*', r'\1', body)
         kw = at.get('kw', '').strip()
         if layout == 'mandal':
             inner = build_mandal(body, title, at, must, look, i)
@@ -701,6 +782,8 @@ def main():
             inner = f'  <div class="cols dense">\n{body.strip()}\n  </div>\n'
         elif layout in BOOK:
             inner = f'  <div class="cols {BOOK[layout]["cls"]}">\n{body.strip()}\n  </div>\n'
+        elif layout == 'one':
+            inner = f'  <div class="cols one">\n{body.strip()}\n  </div>\n'
         elif layout == 'memo':
             inner = (f'  <div class="row"><div class="cols">\n{body.strip()}\n  </div>'
                      f'<div class="pad{"" if a.pad == "blank" else " " + a.pad}"></div></div>\n')
@@ -710,8 +793,10 @@ def main():
                      f'  <div class="sum{" filled" if s else ""}"><b>한 줄 요약</b>{s}</div>\n')
         else:
             inner = f'  <div class="cols">\n{body.strip()}\n  </div>\n'
+        # 시험 요약본: A4 쪽의 오른쪽 가장자리에 세로로 놓이는 글(단원 / 큰 제목)
+        side = f' data-side="{html.escape(a.unit)}{" / " if a.unit and title else ""}{title}"' if a.style == 'exam' and not book else ''
         out_pages.append(
-            f'<section class="page{html.escape(cls)}" data-no="{i}">\n' + ('' if layout == 'mini' else band(i))
+            f'<section class="page{html.escape(cls)}" data-no="{i}"{side}>\n' + ('' if layout == 'mini' else band(i))
             + f'  <div class="head"><h1>{title}</h1><small>{kw}</small></div>\n' + inner
             + foot(i, layout) + '</section>'
         )
@@ -757,12 +842,14 @@ def main():
 
     if n_pic:
         notes.append(f'그림 자리 {n_pic}곳이 비어 있습니다. 결과 화면에서 칸을 눌러 그림 파일을 넣습니다(끌어다 놓기, 붙여 넣기도 됩니다). 넣은 뒤 [저장]하면 그림까지 파일에 담깁니다.')
-    if a.blank and not blank_no:
+    if (a.blank or a.pick) and not blank_no:
         look.append('빈칸으로 바꿀 형광펜 낱말(class="hl")이 하나도 없습니다. 외워야 할 낱말에 hl 을 붙입니다.')
+    elif a.pick and not pick_no:
+        look.append('둘 중 고르기로 바꿀 낱말이 없어 모두 빈칸으로 나옵니다. 형광펜 낱말에 헷갈리는 짝을 적습니다: <span class="hl" data-x="짝">낱말</span> (references/parts.md).')
 
     doc = TEMPLATE.read_text('utf-8')
     title = a.title or (a.unit + ' 단권화' if a.unit else '단권화')
-    body_cls = a.style + ('" data-start="blank' if a.blank else '')   # 빈칸 모드로 열리게(빈칸과 정답 쪽은 결과 화면이 만든다)
+    body_cls = a.style + ('" data-start="pick' if a.pick else '" data-start="blank' if a.blank else '')   # 그 모드로 열리게(빈칸, 고르는 말, 정답 쪽은 결과 화면이 만든다)
     # 이 모양이 쓰지 않는 글꼴 줄은 뺀다(data-for 가 없는 줄은 모든 모양이 쓴다)
     doc = re.sub(r'<link rel="stylesheet" data-for="([^"]*)"[^>]*>\n?',
                  lambda m: m.group(0) if a.style in m.group(1).split() else '', doc)
@@ -782,7 +869,9 @@ def main():
         look.append('촘촘 세 단은 단이 좁아 가로 300으로 그린 그림이 0.6배쯤으로 줄어듭니다. 결과 화면이 이름표를 겹치지 않는 만큼 키우지만, 이 짜임에 맞춰 새로 그릴 때는 viewBox 가로를 200으로 잡고 이름표를 줄입니다.')
     if a.layout == 'memo' and a.pad != 'blank':
         desc += ' (필기 칸에 ' + {'lines': '줄', 'dots': '점 모눈'}[a.pad] + ')'
-    if a.blank:
+    if a.pick:
+        desc += f' · 둘 중 고르기로 열림(고르기 {pick_no}개' + (f', 빈칸 {blank_no - pick_no}개' if blank_no > pick_no else '') + ' + 정답 쪽)'
+    elif a.blank:
         desc += f' · 빈칸 모드로 열림(빈칸 {blank_no}개 + 정답 쪽)'
     print(desc)
     for m in notes:

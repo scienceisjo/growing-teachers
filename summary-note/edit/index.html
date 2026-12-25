@@ -96,11 +96,14 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .th.serif i.h{box-shadow:0 -4px 0 -3px #444,0 4px 0 -3px #444;background:#444;height:4px}
 .th.round{background-image:radial-gradient(#c9ced4 .8px,transparent .9px);background-size:6px 6px}
 .th.round i.h{height:8px;border-radius:8px;background:#ffd6e2}
+.th.exam i.h{height:6px;width:70%;background:#1a1a1a;box-shadow:-9px 0 0 #e4571b;margin-left:9px}
+.th.exam i:nth-child(3){box-shadow:inset 0 0 0 9px #f1b89c}
 
 /* 짜임 미리보기 */
 .lt{width:100%;aspect-ratio:3/4;border:1px solid #e6e8eb;border-radius:4px;background:#fff;padding:12% 11%;display:grid;gap:9%;position:relative}
 .lt b{display:block;background:repeating-linear-gradient(#d3d8de 0 2px,transparent 2px 5px);border-radius:1px}
 .lt.two{grid-template-columns:1fr 1fr}
+.lt.one{grid-template-columns:1fr}
 .lt.memo{grid-template-columns:1fr 1fr}.lt.memo b+b{background:none;border:1px dashed #d3d8de}
 .lt.cornell{grid-template-columns:1fr 2.2fr;grid-template-rows:1fr 16%}.lt.cornell b:first-child{background:repeating-linear-gradient(#a7c1e6 0 2px,transparent 2px 9px)}.lt.cornell b:last-child{grid-column:1/3;background:none;border-top:1px solid #c5cbd2;border-radius:0}
 .lt.dense{grid-template-columns:1fr 1fr 1fr;gap:6%}.lt.dense b{background:repeating-linear-gradient(#d3d8de 0 1.5px,transparent 1.5px 3.5px);box-shadow:0 0 0 1px #e3e6ea}
@@ -175,7 +178,8 @@ body.dragging .drop{border-color:var(--ink);background:#fff;transform:scale(1.01
 .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
 #tbar .hlb{background:#ffe066;color:#1d2025;border-radius:4px;padding:1px 5px}
 #tbar .blk{border-bottom:2px solid var(--hi);line-height:1.3;padding:0 1px}
-#tbar.one button:not([data-m="blank"]),#tbar.one .vs{display:none}
+#tbar.one button:not([data-m="blank"]):not([data-m="pair"]),#tbar.one .vs{display:none}
+#tbar:not(.pair) #pairBtn{display:none}
 #bbar{transform:translate(-100%,0) translateY(4px) scale(.97);transform-origin:100% 0;background:rgba(255,255,255,.96);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.12);padding:2px}
 #bbar.show{transform:translate(-100%,0) translateY(-6px) scale(1)}
 #bbar button{height:28px;min-width:28px;padding:0 7px}
@@ -288,7 +292,7 @@ body.dragging .drop{border-color:var(--ink);background:#fff;transform:scale(1.01
     <section class="grp">
       <h3>보기 <small>저장한 파일도 이 보기로 열림</small></h3>
       <div class="seg" id="viewSeg">
-        <button data-v="note" class="on">정리본</button><button data-v="blank">빈칸</button><button data-v="recall">백지 인출</button>
+        <button data-v="note" class="on">정리본</button><button data-v="blank">빈칸</button><button data-v="pick" title="둘 중 고르기 보기. 헷갈리는 짝을 적은 낱말이 「( 낱말 / 짝 )」으로">고르기</button><button data-v="recall">백지 인출</button>
       </div>
       <div class="chk" id="optBlank" hidden>
         <label><input type="checkbox" data-t="optHint"> 첫 글자 힌트</label>
@@ -374,6 +378,7 @@ body.dragging .drop{border-color:var(--ink);background:#fff;transform:scale(1.01
 
 <div class="float" id="tbar" role="toolbar" aria-label="글자 꾸미기">
   <button data-m="blank" id="blankBtn" title="고른 낱말을 빈칸으로"><span class="blk">빈칸 뚫기</span></button>
+  <button data-m="pair" id="pairBtn" title="[고르기] 보기에서 이 낱말과 나란히 나올 말">헷갈리는 짝</button>
   <span class="vs"></span>
   <button data-m="hl" title="형광펜 낱말 = 빈칸 낱말. [빈칸] 보기에서 빈칸으로 바뀜"><span class="hlb">형광펜</span></button>
   <button data-m="bold" title="굵게 (Ctrl+B)"><b>굵게</b></button>
@@ -422,26 +427,27 @@ body.dragging .drop{border-color:var(--ink);background:#fff;transform:scale(1.01
 <script>
 'use strict';
 /* ───────── 모양, 짜임, 글씨체 ───────── */
-const STYLES=[['hand','손글씨 노트'],['lined','줄노트'],['clean','깔끔한 정리'],['mono','흑백 인쇄'],['gungseo','궁서체'],['serif','명조'],['round','둥근 글씨']];
-const LAYOUTS=[['two','두 단'],['memo','필기 칸'],['cornell','코넬 노트'],['dense','촘촘 세 단'],['handy','핸디북'],['mini','미니북']];
+const STYLES=[['hand','손글씨 노트'],['lined','줄노트'],['clean','깔끔한 정리'],['mono','흑백 인쇄'],['gungseo','궁서체'],['serif','명조'],['round','둥근 글씨'],['exam','시험 요약본']];
+const LAYOUTS=[['two','두 단'],['one','한 단'],['memo','필기 칸'],['cornell','코넬 노트'],['dense','촘촘 세 단'],['handy','핸디북'],['mini','미니북']];
 /* 작은 책 짜임: A4 가로 한 장(.sheet)에 작은 쪽을 앉힌다. 표지와 메모 쪽은 묶을 때 저절로 생긴다 */
 const BOOKS={handy:1,mini:1};
 const STYLE_NAME=Object.fromEntries(STYLES), LAYOUT_NAME=Object.fromEntries(LAYOUTS);
 /* 틀(template.html)이 모양마다 정한 글자 크기(pt). 글씨체를 바꾸면 이 비율대로 맞춥니다 */
 const BASE={hand:{cols:13.2,dense:10,mandal:9.8,tree:9.8,h1:27},lined:{cols:12.8,dense:9.8,mandal:9.8,tree:9.8,h1:27},
   clean:{cols:10.4,dense:7.9,mandal:7.5,tree:8.3,h1:24},mono:{cols:10.4,dense:7.9,mandal:7.5,tree:8.3,h1:24},
-  gungseo:{cols:11.3,dense:8.7,mandal:8.3,tree:8.9,h1:27},serif:{cols:10.5,dense:8,mandal:7.6,tree:8.4,h1:25},round:{cols:10.8,dense:7.8,mandal:7.4,tree:8.2,h1:24}};
+  gungseo:{cols:11.3,dense:8.7,mandal:8.3,tree:8.9,h1:27},serif:{cols:10.5,dense:8,mandal:7.6,tree:8.4,h1:25},round:{cols:10.8,dense:7.8,mandal:7.4,tree:8.2,h1:24},
+  exam:{cols:9.7,one:9.2,dense:7.9,mandal:7.5,tree:8.3,h1:21}};
 /* 작은 책의 본문(a5 핸디북, a7 미니북)과 쪽 제목(h5, h7) 크기. 틀(template.html)의 값과 같게 */
 const BASE_BOOK={hand:{a5:12.2,a7:11.2,h5:20,h7:12.5},lined:{a5:11.8,a7:10.8,h5:20,h7:12.5},clean:{a5:9.6,a7:8.8,h5:18,h7:11},mono:{a5:9.6,a7:8.8,h5:18,h7:11},
-  gungseo:{a5:10.4,a7:9.5,h5:20,h7:12.5},serif:{a5:9.7,a7:8.9,h5:18,h7:11},round:{a5:9.9,a7:8.9,h5:18,h7:11}};
+  gungseo:{a5:10.4,a7:9.5,h5:20,h7:12.5},serif:{a5:9.7,a7:8.9,h5:18,h7:11},round:{a5:9.9,a7:8.9,h5:18,h7:11},exam:{a5:9.6,a7:8.8,h5:18,h7:11}};
 Object.keys(BASE).forEach(k=>Object.assign(BASE[k],BASE_BOOK[k]));
 const STYLE_FAM={hand:"'NanumBaReunHiPi','Gaegu',cursive",lined:"'NanumBaReunHiPi','Gaegu',cursive",clean:"'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif",
-  mono:"'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif",gungseo:"'ChosunGs','Gungsuh','궁서',serif",serif:"'Maru Buri','MaruBuri','Nanum Myeongjo','Batang',serif",round:"'Nanum Square Round','NanumSquareRound','Malgun Gothic',sans-serif"};
+  mono:"'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif",gungseo:"'ChosunGs','Gungsuh','궁서',serif",serif:"'Maru Buri','MaruBuri','Nanum Myeongjo','Batang',serif",round:"'Nanum Square Round','NanumSquareRound','Malgun Gothic',sans-serif",exam:"'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif"};
 const FA=n=>'https://cdn.jsdelivr.net/gh/fonts-archive/'+n+'/subsets/'+n+'-dynamic-subset.css';
 const FA2=n=>'https://cdn.jsdelivr.net/gh/fonts-archive/Hakgyoansim'+n+'/subsets/Hakgyoansim_'+n+'-dynamic-subset.css';
 const GF=q=>'https://fonts.googleapis.com/css2?family='+q+'&display=swap';
 /* 모양마다 기본 글꼴의 글자 크기 값(s). 글씨체를 바꾸면 같은 크기로 보이게 s 비율로 맞춥니다 */
-const STYLE_S={hand:72,lined:72,clean:87,mono:87,gungseo:93,serif:97,round:93};
+const STYLE_S={hand:72,lined:72,clean:87,mono:87,gungseo:93,serif:97,round:93,exam:87};
 /* 글꼴 목록: 모두 무료이고 웹에 불러와 써도 되는 것(라이선스는 l).
    s = 한글 글자 먹 높이와 글자 폭의 기하 평균(100px에서 잰 값). 클수록 같은 pt에서 크게 보입니다 */
 const FONTS=[
@@ -526,7 +532,7 @@ const KIT=(()=>{
     const p=await load();
     const args=['/work/pages.html','--style',a.style,'--layout',a.layout,'--out','/work/out.html'];
     if(a.layout==='memo'&&a.pad&&a.pad!=='blank') args.push('--pad',a.pad);
-    if(a.blank) args.push('--blank');
+    if(a.pick) args.push('--pick'); else if(a.blank) args.push('--blank');
     if(BOOKS[a.layout]){ if(a.cover===false) args.push('--no-cover'); else if(a.coverTitle) args.push('--cover-title',a.coverTitle); }
     for(const k of ['unit','foot','by','title']) if(a[k]) args.push('--'+k,a[k]);
     p.FS.writeFile('/work/pages.html',src); try{ p.FS.unlink('/work/out.html'); }catch(e){}
@@ -580,6 +586,9 @@ function cleanRuntime(root){
   const d=root.ownerDocument||root;
   root.querySelectorAll('.page.answers,.rq').forEach(x=>x.remove());
   root.querySelectorAll('.bl[data-a]').forEach(h=>{ const s=d.createElement('span'); s.className='hl'; s.textContent=h.dataset.a; h.replaceWith(s); });
+  /* 둘 중 고르기 판(.pk): 답(data-a)은 형광펜 낱말로, 나머지 하나는 헷갈리는 짝(data-x)으로 되돌린다 */
+  root.querySelectorAll('.pk[data-a]').forEach(h=>{ const s=d.createElement('span'); s.className='hl'; s.textContent=h.dataset.a;
+    const x=[...h.querySelectorAll('b')].map(b=>b.textContent).find(t=>t!==h.dataset.a); if(x) s.setAttribute('data-x',x); h.replaceWith(s); });
   root.querySelectorAll('span.ja,tspan.ja,span.nb').forEach(unwrap);
   root.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));
   root.querySelectorAll('[spellcheck]').forEach(x=>x.removeAttribute('spellcheck'));
@@ -673,6 +682,7 @@ function parseInput(text){
     else if(d.querySelector('.cols.cornell')){ o.layout='cornell'; model.split=true; }
     else if(d.querySelector('.row>.cols')){ o.layout='memo'; model.split=true; const pad=d.querySelector('.pad'); o.pad=pad?.classList.contains('lines')?'lines':pad?.classList.contains('dots')?'dots':'blank'; }
     else if(d.querySelector('.cols.dense')) o.layout='dense';
+    else if(d.querySelector('.cols.one')) o.layout='one';
   }else{
     model={unit:h.unit||'',by:h.by||'',foot:h.foot||'',pages:pages.map(s=>({final:s.classList.contains('final'),title:s.dataset.title||'',kw:s.dataset.kw||'',sum:s.dataset.sum||'',center:s.dataset.center||'',root:s.dataset.root||'',body:intern(s.innerHTML.trim())}))};
     if(h.layout&&LAYOUT_NAME[h.layout]) o.layout=h.layout;
@@ -680,7 +690,7 @@ function parseInput(text){
     if(h.title&&BOOKS[o.layout]) model.cover=h.title;   /* 채팅용 첫 줄 주석의 title 은 작은 책의 표지 제목 */
   }
   model.title=h.title||docTitle||'';
-  return {model,opts:o,view:(start==='blank'||start==='recall')?start:'note'};
+  return {model,opts:o,view:(start==='blank'||start==='recall'||start==='pick')?start:'note'};
 }
 /* 그림 자리에 담긴 그림은 길어서(수백 KB) 쪽 내용에는 짧은 이름표(sn-img:1)만 두고 따로 간직한다.
    되돌리기 단계와 이 브라우저에 맡겨 두는 글이 가벼워진다. 묶을 때(toSource) 다시 그림으로 바꾼다 */
@@ -710,7 +720,7 @@ function fontBits(o){
   if(b){
     const r=ratio(b);
     css+='html body.'+S+'{font-family:'+b.f+','+STYLE_FAM[S]+'}\n';
-    css+=P+'.cols{font-size:'+pt(B.cols*r)+'}'+P+'.cols.dense{font-size:'+pt(B.dense*r)+'}'+P+'.mandal{font-size:'+pt(B.mandal*r)+'}'+P+'.tree{font-size:'+pt(B.tree*r)+'}'+P+'.cols.a5{font-size:'+pt(B.a5*r)+'}'+P+'.cols.a7{font-size:'+pt(B.a7*r)+'}\n';
+    css+=P+'.cols{font-size:'+pt(B.cols*r)+'}'+P+'.cols.one{font-size:'+pt((B.one||B.cols)*r)+'}'+P+'.cols.dense{font-size:'+pt(B.dense*r)+'}'+P+'.mandal{font-size:'+pt(B.mandal*r)+'}'+P+'.tree{font-size:'+pt(B.tree*r)+'}'+P+'.cols.a5{font-size:'+pt(B.a5*r)+'}'+P+'.cols.a7{font-size:'+pt(B.a7*r)+'}\n';
   }
   if(h){
     const sel=['.head h1','.cols h2','.cols h3','.mandal .mt','.tree .rt','.tree li>b','.final ol.points b'].map(x=>P+x).join(',')+',html body.'+S+' .page.cover h1';
@@ -735,6 +745,8 @@ body.ed [contenteditable]{outline:none;cursor:text}
 body.ed .ed-hot{box-shadow:0 0 0 1.5px rgba(47,111,208,.55);border-radius:3px}
 body.ed .fig svg text{cursor:pointer}
 body.ed .fig svg text:hover{fill:#2f6fd0}
+body.ed span.hl[data-x]{position:relative}
+body.ed span.hl[data-x]:hover::after{content:"짝: " attr(data-x);position:absolute;left:0;top:100%;z-index:9;padding:2px 8px;border-radius:6px;background:#1f2328;color:#fff;font:600 11px/1.6 'Pretendard','Malgun Gothic',sans-serif;white-space:nowrap;letter-spacing:0}
 ::selection{background:rgba(214,240,95,.8)}
 }`;
 function finalize(html,o,preview){
@@ -867,7 +879,7 @@ function outer(r){ const fr=F[S.front].getBoundingClientRect(), k=S.k||1; return
 const MARK={hl:{tag:'span',cls:'hl'},bold:{tag:'b',cls:''},red:{tag:'span',cls:'r'},blue:{tag:'span',cls:'b'}};
 function placeTbar(){
   const bar=$('tbar'), off=()=>{ bar.classList.remove('show'); };
-  if(!S.cur||S.view==='recall') return off();
+  if(!S.cur||S.view==='recall'||S.view==='pick') return off();
   const doc=fd(), sel=doc&&doc.getSelection(); let rc=null, old=null, one=S.view==='blank';
   if(S.blankHot&&(!S.blankHot.isConnected||(S.view==='note'&&sel&&(sel.anchorNode!==S.blankAt[0]||sel.anchorOffset!==S.blankAt[1])))) S.blankHot=null;
   if(sel&&sel.rangeCount&&!sel.isCollapsed){
@@ -878,6 +890,9 @@ function placeTbar(){
   if(!rc||(!rc.width&&!rc.height)) return off();
   /* 빈칸 보기와 빈칸 낱말을 눌렀을 때는 빈칸 단추 하나만 */
   bar.classList.toggle('one',one);
+  /* 정리본에서 형광펜 낱말을 누르거나 고르면 「헷갈리는 짝」 단추도 */
+  S.pairEl=S.view==='note'&&old&&old.matches('span.hl')?old:null; bar.classList.toggle('pair',!!S.pairEl);
+  if(S.pairEl) $('pairBtn').textContent=S.pairEl.dataset.x?'짝: '+S.pairEl.dataset.x:'헷갈리는 짝';
   const bb=$('blankBtn'); bb.firstElementChild.textContent=old?'빈칸 메우기':'빈칸 뚫기'; bb.title=old?'이 낱말을 빈칸에서 빼기':'고른 낱말을 빈칸으로';
   const o=outer(rc), st=$('stage').getBoundingClientRect(), half=bar.offsetWidth/2+10;
   let x=Math.max(st.left+half,Math.min(st.right-half,o.left+o.width/2)), y=o.top-10;
@@ -914,7 +929,18 @@ function mark(kind){
   edited();
 }
 $('tbar').addEventListener('mousedown',e=>e.preventDefault());
-$('tbar').addEventListener('click',e=>{ const b=e.target.closest('button[data-m]'); if(b) b.dataset.m==='blank'?punch():mark(b.dataset.m); });
+$('tbar').addEventListener('click',e=>{ const b=e.target.closest('button[data-m]'); if(b) b.dataset.m==='blank'?punch():b.dataset.m==='pair'?pair():mark(b.dataset.m); });
+
+/* 헷갈리는 짝: 형광펜 낱말에 data-x 로 적어 둔다. 틀이 [둘 중 고르기]에서 「( 낱말 / 짝 )」으로 바꾼다 */
+async function pair(){
+  const h=S.pairEl; if(!h||!h.isConnected) return;
+  const v=await ask(outer(h.getBoundingClientRect()),'헷갈리는 짝 (비우면 [고르기]에서 빈칸)',h.dataset.x||'');
+  if(v===null||!h.isConnected) return;
+  const x=v.trim(); if(x===(h.dataset.x||'')) return;
+  if(x&&x===h.textContent.trim()) return toast('낱말과 다른 말로 쓰기');
+  endTyping(); snap(); if(x) h.setAttribute('data-x',x); else h.removeAttribute('data-x'); edited();
+  toast(x?'[고르기] 보기에서 「'+h.textContent.trim()+' / '+x+'」':'짝 지움');
+}
 
 /* ───────── 빈칸 뚫기 ─────────
    빈칸 낱말 = 형광펜 낱말(span.hl). 틀이 [빈칸] 보기에서 번호 붙은 빈칸(.bl)으로 바꾼다.
@@ -967,7 +993,7 @@ function punch(){
   if(note&&w&&w.isConnected){ const nr=doc.createRange(); nr.selectNodeContents(w); sel.addRange(nr); }
 }
 /* 빈칸 수. 종이가 떠 있으면 종이에서, 아니면 쪽 내용에서 센다 */
-const BLANKS='section.page:not(.answers) span.hl,section.page:not(.answers) .bl[data-a]';
+const BLANKS='section.page:not(.answers) span.hl,section.page:not(.answers) .bl[data-a],section.page:not(.answers) .pk[data-a]';
 function countBlanks(){
   const d=S.cur; if(!d) return 0; const doc=fd();
   if(S.shown===d.id&&doc&&doc.querySelector('section.page')) return [...doc.querySelectorAll(BLANKS)].filter(h=>(h.dataset.a||h.textContent).trim()).length;
@@ -1003,7 +1029,7 @@ let hideT=0;
 function hideSoon(){ clearTimeout(hideT); hideT=setTimeout(hideBars,420); }
 function hideBars(){ $('bbar').classList.remove('show'); $('pbar').classList.remove('show'); if(S.hot){ S.hot.classList.remove('ed-hot'); S.hot=null; } S.hotPage=null; }
 ['bbar','pbar'].forEach(id=>{ $(id).addEventListener('mouseenter',()=>clearTimeout(hideT)); $(id).addEventListener('mouseleave',hideSoon); });
-const isFlow=()=>['two','memo','cornell','dense','handy','mini'].includes(S.cur?.opts.layout);
+const isFlow=()=>['two','one','memo','cornell','dense','handy','mini'].includes(S.cur?.opts.layout);
 function onHover(e){
   if(S.view!=='note'){ return; }
   const t=e.target.closest?e.target:null; if(!t) return;
@@ -1099,7 +1125,7 @@ $('pbar').addEventListener('click',e=>{ const b=e.target.closest('button[data-p]
 /* 그림 속 글자 */
 async function onFrameClick(e){
   if(!e.target.closest||e.target.closest('.bar')) return;
-  if(S.view!=='recall'){   /* 빈칸 낱말을 누르면 「빈칸 메우기」 단추가 뜬다 */
+  if(S.view!=='recall'&&S.view!=='pick'){   /* 빈칸 낱말을 누르면 「빈칸 메우기」 단추가 뜬다 */
     const h=e.target.closest(S.view==='blank'?'.bl[data-a]':'span.hl'), sl=fd().getSelection();
     S.blankHot=h&&blankHost(h)&&(!sl||sl.isCollapsed)?h:null; S.blankAt=sl?[sl.anchorNode,sl.anchorOffset]:[]; placeTbar();
   }
@@ -1159,7 +1185,7 @@ function mergeSplit(m){
 }
 function buildCards(){
   $('styleCards').innerHTML=STYLES.map(([k,n])=>'<button class="card" data-s="'+k+'" title="'+n+'"><div class="th '+k+'"><i class="h"></i><i></i><i></i><i></i><i></i></div><span>'+n+'</span></button>').join('');
-  $('layoutCards').innerHTML=LAYOUTS.map(([k,n])=>'<button class="card" data-l="'+k+'" title="'+n+'"><div class="lt '+k+'">'+(k==='mini'?'<b></b>'.repeat(8):k==='cornell'||k==='dense'?'<b></b><b></b><b></b>':'<b></b><b></b>')+'</div><span>'+n+'</span></button>').join('');
+  $('layoutCards').innerHTML=LAYOUTS.map(([k,n])=>'<button class="card" data-l="'+k+'" title="'+n+'"><div class="lt '+k+'">'+(k==='mini'?'<b></b>'.repeat(8):k==='cornell'||k==='dense'?'<b></b><b></b><b></b>':k==='one'?'<b></b>':'<b></b><b></b>')+'</div><span>'+n+'</span></button>').join('');
   $('styleCards').onclick=e=>{ const b=e.target.closest('[data-s]'); if(b) setOpt('style',b.dataset.s); };
   $('layoutCards').onclick=e=>{ const b=e.target.closest('[data-l]'); if(b) setOpt('layout',b.dataset.l); };
   $('padSeg').onclick=e=>{ const b=e.target.closest('[data-p]'); if(b) setOpt('pad',b.dataset.p); };
@@ -1176,7 +1202,7 @@ function paintSide(){
   $('side').classList.toggle('off',!d);
   document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
   $('optBlank').hidden=S.view!=='blank'; $('optRecall').hidden=S.view!=='recall';
-  $('viewNote').textContent=S.view==='note'?'글자를 눌러 바로 고치기. 낱말을 끌어서 고르면 「빈칸 뚫기」와 꾸미기 단추':S.view==='blank'?'낱말을 끌어서 고르면 「빈칸 뚫기」, 빈칸을 누르면 「빈칸 메우기」. 글자 고치기는 [정리본]에서':'소제목과 질문만 남긴 보기. 고치기는 [정리본]에서';
+  $('viewNote').textContent=S.view==='note'?'글자를 눌러 바로 고치기. 낱말을 끌어서 고르면 「빈칸 뚫기」와 꾸미기 단추':S.view==='blank'?'낱말을 끌어서 고르면 「빈칸 뚫기」, 빈칸을 누르면 「빈칸 메우기」. 글자 고치기는 [정리본]에서':S.view==='pick'?'알맞은 말에 ○표 하는 보기. 짝은 [정리본]에서 형광펜 낱말을 누르고 「헷갈리는 짝」. 짝이 없는 낱말은 빈칸':'소제목과 질문만 남긴 보기. 고치기는 [정리본]에서';
   paintBlank();
   if(!d) return;
   document.querySelectorAll('#styleCards .card').forEach(b=>b.classList.toggle('on',b.dataset.s===d.opts.style));
@@ -1185,7 +1211,7 @@ function paintSide(){
   $('bookWrap').hidden=!BOOKS[d.opts.layout]; $('optCover').checked=d.opts.cover!==false; $('foldLab').hidden=d.opts.layout!=='mini';
   document.querySelectorAll('#padSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===(d.opts.pad||'blank')));
   const special=d.model.pages.some(p=>/<div class="mb"|<ul class="tree"/.test(p.body));
-  $('layoutNote').textContent=special?'만다라트, 가지 지도 쪽은 짜임을 바꿔도 그 모양 그대로':d.opts.layout==='dense'?'이웃한 쪽을 한 쪽으로 합치기. 합친 뒤 고치면 그 모양이 새 기준':(d.opts.layout==='memo'||d.opts.layout==='cornell')?'한 쪽에 두 단의 절반쯤만 들어감. 쪽 수가 늘 수 있음':d.opts.layout==='handy'?'A4 가로 한 장에 A5 두 쪽. 긴 쪽은 여러 쪽으로 나뉨. 뽑아서 가운데 자르기':d.opts.layout==='mini'?'A4 한 장을 접는 8쪽 책. 쪽마다 덩어리 하나, 내용 일곱 쪽을 넘으면 두 권':'';
+  $('layoutNote').textContent=special?'만다라트, 가지 지도 쪽은 짜임을 바꿔도 그 모양 그대로':d.opts.layout==='dense'?'이웃한 쪽을 한 쪽으로 합치기. 합친 뒤 고치면 그 모양이 새 기준':(d.opts.layout==='memo'||d.opts.layout==='cornell')?'한 쪽에 두 단의 절반쯤만 들어감. 쪽 수가 늘 수 있음':d.opts.layout==='one'?'쪽 너비를 한 단으로. 표와 단계 줄은 넓게, 나란히 칸의 그림은 옆으로':d.opts.layout==='handy'?'A4 가로 한 장에 A5 두 쪽. 긴 쪽은 여러 쪽으로 나뉨. 뽑아서 가운데 자르기':d.opts.layout==='mini'?'A4 한 장을 접는 8쪽 책. 쪽마다 덩어리 하나, 내용 일곱 쪽을 넘으면 두 권':'';
   fontLabel($('pickBody'),d.opts.body,'모양 기본 ('+STYLE_FAM[d.opts.style].split(',')[0].replace(/'/g,'').replace('NanumBaReunHiPi','나눔손글씨 바른히피').replace('Pretendard','프리텐다드').replace('ChosunGs','조선궁서').replace('Maru Buri','마루부리').replace('Nanum Square Round','나눔스퀘어라운드')+')');
   fontLabel($('pickHead'),d.opts.head,'본문과 같게');
   for(const k of ['unit','by','foot']){ const el=document.querySelector('.fields [data-k="'+k+'"]'); if(document.activeElement!==el) el.value=d.model[k]||''; }
@@ -1355,7 +1381,7 @@ async function KIT_GET(u){ const r=await fetch(u,{cache:'no-cache'}); if(!r.ok) 
 /* ───────── 저장, PDF ───────── */
 async function finalHTML(d){
   sync(d);
-  const r=await KIT.build(toSource(d.model),{style:d.opts.style,layout:d.opts.layout,pad:d.opts.pad,cover:d.opts.cover,coverTitle:d.model.cover,blank:S.view==='blank',unit:d.model.unit,foot:d.model.foot,by:d.model.by,title:d.model.title||d.name.replace(/\.html?$/i,'')});
+  const r=await KIT.build(toSource(d.model),{style:d.opts.style,layout:d.opts.layout,pad:d.opts.pad,cover:d.opts.cover,coverTitle:d.model.cover,blank:S.view==='blank',pick:S.view==='pick',unit:d.model.unit,foot:d.model.foot,by:d.model.by,title:d.model.title||d.name.replace(/\.html?$/i,'')});
   if(!r.html) throw new Error('쪽 만들기 실패');
   let h=finalize(r.html,d.opts,false);
   if(S.view==='recall') h=h.replace(/<body class="([^"]*)"/,'<body class="$1" data-start="recall"');
@@ -1374,7 +1400,7 @@ async function saveDoc(d){
   busy(true,'저장할 파일 만드는 중');
   try{
     const html=await finalHTML(d);
-    if(handle){ const w=await handle.createWritable(); await w.write(html); await w.close(); d.handle=handle; d.name=handle.name; toast(handle.name+'에 저장 완료.'+(S.view!=='note'?' 열면 「'+({blank:'빈칸',recall:'백지 인출'})[S.view]+'」 보기부터':'')); }
+    if(handle){ const w=await handle.createWritable(); await w.write(html); await w.close(); d.handle=handle; d.name=handle.name; toast(handle.name+'에 저장 완료.'+(S.view!=='note'?' 열면 「'+({blank:'빈칸',pick:'둘 중 고르기',recall:'백지 인출'})[S.view]+'」 보기부터':'')); }
     else{ download(name,html); toast(name+' 다운로드 완료'); }
     d.unsaved=false; paintTabs(); keepSoon();
   }catch(e){ toast('저장 실패. '+e.message,4200); }
