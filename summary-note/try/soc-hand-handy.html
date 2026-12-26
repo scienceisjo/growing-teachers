@@ -10,8 +10,8 @@
 <style>
 /* ── 단권화 틀 (summary-note 스킬). 고치지 말고 쪽 안의 내용만 바꿉니다. ──
    모양: hand(손글씨 노트) · lined(줄노트) · clean(깔끔한 정리) · mono(흑백 인쇄)
-         gungseo(궁서체) · serif(명조) · round(둥근 글씨)
-   짜임: 두 단(.cols) · 필기 칸(.row > .cols + .pad) · 코넬 노트(.cols.cornell + .sum)
+         gungseo(궁서체) · serif(명조) · round(둥근 글씨) · exam(시험 요약본)
+   짜임: 두 단(.cols) · 한 단(.cols.one) · 필기 칸(.row > .cols + .pad) · 코넬 노트(.cols.cornell + .sum)
          촘촘 세 단(.cols.dense) · 만다라트(.mandal) · 가지 지도(.tree)
          작은 책: 핸디북(.sheet.handy > .page > .cols.a5) · 미니북(.sheet.mini > .page > .cols.a7) */
 @page{size:A4;margin:0}
@@ -20,7 +20,7 @@
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;background:#e6e6e6;color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
 body.hand,body.lined{font-family:'NanumBaReunHiPi','Gaegu',cursive}
-body.clean,body.mono{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--ink:#1f2328}
+body.clean,body.mono,body.exam{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--ink:#1f2328}
 
 .page{width:210mm;height:297mm;margin:8mm auto;background:#fff;padding:11mm 13mm 9mm;display:flex;flex-direction:column;overflow:hidden;position:relative}
 body.hand .page{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px);background-size:5mm 5mm}
@@ -29,8 +29,13 @@ body.hand .page{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;margin:2.5mm 0 3.5mm;padding-bottom:1.5mm;border-bottom:1.4px solid #6ab187}
 .head h1{margin:0;font-size:27pt;line-height:1.1}
 .head small{font-size:10.5pt;color:#4f8f62;text-align:right}
-.foot{display:flex;justify-content:space-between;gap:4mm;font-size:9.5pt;color:#666;border-top:1px solid var(--gray);padding-top:1.5mm;margin-top:2mm}
-.foot .skill-src{flex:none;color:inherit;text-decoration:none;white-space:nowrap}
+.foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:4mm;font-size:9.5pt;color:#666;border-top:1px solid var(--gray);padding-top:1.5mm;margin-top:2mm}
+/* 아래 띠: 왼쪽 과목과 단원, 가운데 쪽 번호, 오른쪽 끝에 스킬 출처(작게, 첫 쪽과 마지막 쪽에만).
+   칸 세 개에 자리를 정해 두어서 왼쪽 글이나 출처 줄이 없는 쪽에서도 쪽 번호가 가운데에 옵니다 */
+.foot>*{grid-row:1;min-width:0}
+.foot>span:first-child,.foot>i{grid-column:1}
+.foot>span:last-child{grid-column:2}
+.foot .skill-src{grid-column:3;justify-self:end;font-size:.8em;opacity:.78;color:inherit;text-decoration:none;white-space:nowrap}
 
 .cols{flex:1;min-height:0;column-count:2;column-gap:9mm;column-fill:auto;column-rule:1px solid rgba(0,0,0,.08);overflow:hidden;font-size:13.2pt;line-height:1.5;--g:0px}
 .cols>:first-child,.cols>.sec:first-child>:first-child,.cols>.sec:first-child>.cue+*{margin-top:0}
@@ -112,6 +117,21 @@ table.grid{width:100%;border-collapse:collapse;font-size:.88em;margin:calc(.4em 
 .pairs li{margin:0}
 .pairs li i{font-style:normal;color:#777;margin:0 .2em}
 
+/* 한 단: 쪽 너비를 한 단으로 넓게 씁니다. 표와 단계 흐름은 쪽 너비를 다 쓰고, 그림은 나란히 칸(.duo)에 넣어 표나 글 옆에 둡니다 */
+.cols.one{column-count:1}
+.cols.one .fig{max-width:92mm}
+.cols.one .sec>.fig{margin-left:auto;margin-right:auto}
+.cols.one .duo{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm;align-items:start;break-inside:avoid;margin:calc(.3em + var(--g)*.6) 0 .5em}
+.cols.one .duo.left{grid-template-columns:3fr 2fr}
+.cols.one .duo.right{grid-template-columns:2fr 3fr}
+.cols.one .duo>*{min-width:0}
+.cols.one .duo>*,.cols.one .duo>div>:first-child{margin-top:0}
+.cols.one .duo>*,.cols.one .duo>div>:last-child{margin-bottom:0}
+.cols.one .duo .fig{max-width:none}
+.cols.one ul.pairs{grid-template-columns:repeat(3,1fr)}
+/* 소제목 꼬리표(<h2 data-tag="주의">): 소제목 줄 오른쪽 끝에 작게 붙습니다 */
+.cols h2[data-tag]::after{content:attr(data-tag);float:right;margin:.5em 0 0 .6em;font-size:.6em;font-weight:400;line-height:1.2;color:#777}
+
 /* 촘촘 세 단: 작은 글씨로 세 단에 눌러 담습니다. 소제목 덩어리마다 상자가 됩니다 */
 .cols.dense{column-count:3;column-gap:4.5mm;column-rule:0;font-size:10pt;line-height:1.4}
 .cols.dense .sec{border:1px solid #9a9a9a;border-radius:1.5mm;padding:0 1.5mm .8mm;background:#fff;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -190,12 +210,13 @@ table.grid{width:100%;border-collapse:collapse;font-size:.88em;margin:calc(.4em 
 .sheet.handy .band{font-size:8.6pt;padding-bottom:1mm}
 .sheet.handy .head{margin:2mm 0 2.8mm;padding-bottom:1.2mm;gap:4mm}
 .sheet.handy .head h1{font-size:20pt}
-body:is(.clean,.mono,.serif,.round) .sheet.handy .head h1{font-size:18pt}
+body:is(.clean,.mono,.serif,.round,.exam) .sheet.handy .head h1{font-size:18pt}
 .sheet.handy .head small{font-size:8.6pt}
 .sheet.handy .foot{font-size:7.8pt;padding-top:1.2mm;margin-top:1.6mm}
+.sheet.handy .foot .skill-src{font-size:.85em}
 .cols.a5{column-count:1;font-size:12.2pt}
 body.lined .cols.a5{font-size:11.8pt}
-body.clean .cols.a5,body.mono .cols.a5{font-size:9.6pt}
+body.clean .cols.a5,body.mono .cols.a5,body.exam .cols.a5{font-size:9.6pt}
 body.gungseo .cols.a5{font-size:10.4pt}
 body.serif .cols.a5{font-size:9.7pt}
 body.round .cols.a5{font-size:9.9pt}
@@ -224,12 +245,13 @@ body.gungseo .sheet.handy>.page::before{inset:4.5mm 5.5mm 3.4mm}
 }
 .sheet.mini .head{margin:0 0 1.5mm;padding-bottom:.7mm;gap:2mm;border-bottom-width:1px}
 .sheet.mini .head h1{font-size:12.5pt;line-height:1.16}
-body:is(.clean,.mono,.serif,.round) .sheet.mini .head h1{font-size:11pt}
+body:is(.clean,.mono,.serif,.round,.exam) .sheet.mini .head h1{font-size:11pt}
 .sheet.mini .head small{display:none}
 .sheet.mini .foot{font-size:5.6pt;padding-top:.6mm;margin-top:.9mm}
+.sheet.mini .foot .skill-src{font-size:1em}   /* 미니북은 아래 띠 글자가 이미 작아서 더 줄이지 않습니다 */
 .cols.a7{column-count:1;font-size:11.2pt;line-height:1.4}
 body.lined .cols.a7{font-size:10.8pt}
-body.clean .cols.a7,body.mono .cols.a7{font-size:8.8pt;line-height:1.5}
+body.clean .cols.a7,body.mono .cols.a7,body.exam .cols.a7{font-size:8.8pt;line-height:1.5}
 body.gungseo .cols.a7{font-size:9.5pt;line-height:1.46}
 body.serif .cols.a7{font-size:8.9pt;line-height:1.5}
 body.round .cols.a7{font-size:8.9pt;line-height:1.5}
@@ -282,6 +304,10 @@ body.mono .cover .ck{color:#333}
 .cols ol.ans{list-style:none;margin:.2em 0 .6em;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.1em 1em}
 .ans li{margin:0}
 .ans li i{font:700 .7em/1 'Pretendard','Malgun Gothic',sans-serif;color:#888;margin-right:.35em}
+/* 둘 중 고르기 판: 형광펜 낱말이 「번호( 낱말 / 낱말 )」이 됩니다. 헷갈리는 짝(data-x)이 없는 낱말은 빈칸으로 나옵니다 */
+.pk>i{font:700 .56em/0 'Pretendard','Malgun Gothic',sans-serif;color:#888;position:relative;top:-.6em;margin-right:.1em}
+.pk>b{font-weight:700;padding:0 .14em;white-space:nowrap}
+.pk>u{text-decoration:none;color:#888;margin:0 .12em}
 
 /* 줄노트: 글줄이 공책 줄에 맞게 놓입니다(줄 간격 = 1.5em 고정, 여백은 줄 단위) */
 body.lined .cols{font-size:12.8pt;line-height:1.5em;column-rule:1px solid rgba(214,69,65,.42);background-image:linear-gradient(to bottom,transparent calc(100% - 1px),var(--rule) calc(100% - 1px));background-size:100% 1.5em;background-position:0 -.13em}
@@ -472,12 +498,80 @@ body.round .tree>ul>li:nth-child(4n+3){--c:#c98a00;--t:#fff3c4}
 body.round .tree>ul>li:nth-child(4n){--c:#d9694f;--t:#ffe6dc}
 /* ══ 새 모양 끝 ══ */
 
+/* 시험 요약본: 흰 종이에 고딕 글꼴, 검정 글씨와 연두 형광 줄.
+   소제목 앞에 검은 번호 딱지가 붙고, 단계 흐름은 번호 동그라미가 이어진 단계 줄,
+   꼭 알아 둘 것(ol.points)은 테두리 상자 안의 번호 목록이 됩니다 */
+body.exam{--ink:#1a1a1a;--gray:#a3a3a3;--mk:#d9f26b}
+body.exam>.page{padding:10mm 14mm 8.5mm}
+body.exam .band{border-bottom:0;padding-bottom:.6mm;font-size:8pt;font-weight:700;color:#666}
+body.exam>.page[data-no="1"] .band>span:last-child::before{content:"이름";font-weight:400;padding-right:30mm;margin-right:4mm;border-bottom:1px solid #888}
+body.exam .head{margin:1.4mm 0 3.2mm;padding-bottom:2mm;border-bottom:1.6px solid var(--ink)}
+body.exam .head h1{font-size:21pt;font-weight:900;line-height:1.2;letter-spacing:-.02em;padding:0 .14em;background:linear-gradient(var(--mk),var(--mk)) 0 92%/100% .42em no-repeat}
+body.exam .head small{font-size:8pt;color:#666;font-weight:600}
+body.exam .cols{font-size:9.7pt;line-height:1.62;column-rule:1px solid #e3e3e3;color:#333;counter-reset:h2}
+body.exam .cols.one{font-size:9.2pt}
+body.exam .cols b,body.exam .cols strong,body.exam .pk>b{color:var(--ink)}
+body.exam .cols h2{counter-increment:h2;font-size:1.24em;font-weight:800;line-height:1.3;color:var(--ink);margin:.1em 0 .42em}
+body.exam .cols h2::before{content:counter(h2);display:inline-block;min-width:1.5em;margin-right:.45em;border-radius:.32em;background:var(--ink);color:#fff;font-size:.8em;font-weight:800;line-height:1.5;text-align:center;vertical-align:.08em}
+body.exam .cols h2>span{background:none;padding:0}
+body.exam .cols h2[data-tag]::after{margin-top:.42em;padding:.16em .72em;border:1px solid #9a9a9a;border-radius:99px;font-size:.56em;font-weight:600;color:#555}
+body.exam .sec+.sec{border-top:1px dashed #c4c4c4;padding-top:.6em;margin-top:calc(.75em + var(--g)*2.5)}
+body.exam .cols h3{font-size:1em;font-weight:800;color:var(--ink);margin:calc(.6em + var(--g)) 0 .2em}
+body.exam .cols h3::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.4em;border-radius:.1em;background:var(--ink);vertical-align:.08em}
+body.exam .cols li::marker{color:#888}
+body.exam .hl,body.exam .key .hl{background:linear-gradient(var(--mk),var(--mk)) 0 100%/100% 46% no-repeat;border-bottom:0;font-weight:700;color:var(--ink)}
+body.exam .key{background:#f4f4f0;border-radius:1mm;padding:.3em .65em;font-weight:700;color:var(--ink)}
+body.exam .fig{border-color:#d4d4d4;border-radius:1.5mm}
+body.exam .fig .cap{text-align:left;font-size:.8em;color:#666}
+body.exam .fig .cap:not(:empty)::before{content:"그림\00a0\00a0";font-weight:800;color:var(--ink)}
+body.exam .box{border:1px solid #d9d9d9;border-radius:1.5mm;background:#fafaf6}
+body.exam .cmp{border-top:1.4px solid var(--ink);border-bottom:1.4px solid var(--ink)}
+body.exam .cmp th,body.exam .cmp td{text-align:center;border-bottom-color:#dedede}
+body.exam .cmp thead th{border-bottom:1px solid #999;background:#f4f4f0;font-weight:800;color:var(--ink)}
+body.exam .cmp tbody tr:last-child>*{border-bottom:0}
+body.exam .cmp td:first-child,body.exam .cmp th:first-child{color:var(--ink);font-weight:700}
+body.exam .grid th{background:#f4f4f0;color:var(--ink)}
+body.exam .grid th,body.exam .grid td{border-color:#bdbdbd}
+body.exam .cols ol.flow,body.exam .cols ol.flow:has(li[data-by]){display:grid;grid-template-columns:repeat(auto-fit,minmax(6.4em,1fr));gap:.9em 0;padding:0;counter-reset:st}
+body.exam .flow li{counter-increment:st;display:block;text-align:left;border:0;border-radius:0;background:none;padding:2.05em .9em 0 0}
+body.exam .flow li::before,body.exam .flow li[data-by]::before{content:counter(st);position:absolute;left:0;top:0;bottom:auto;z-index:1;width:1.62em;height:1.62em;border-radius:50%;background:var(--ink);color:#fff;font-size:.86em;font-weight:800;line-height:1.62;text-align:center}
+body.exam .flow li::after,body.exam .flow li:not(:last-child)::after{content:"";position:absolute;left:1.6em;right:.25em;top:.68em;transform:none;height:1.4px;background:#b5b5b5}
+body.exam .flow li[data-by]::after,body.exam .flow li[data-by]:not(:last-child)::after{content:attr(data-by);left:1.75em;top:-.34em;height:auto;background:none;border-bottom:1.4px solid #b5b5b5;padding-left:.35em;font-size:.72em;line-height:1.3;color:var(--blue);white-space:nowrap;overflow:hidden}
+body.exam .flow li:last-child:not([data-by])::after{content:none}
+body.exam .flow li[data-by]:last-child::after{border-bottom-color:transparent}
+body.exam ol.points,body.exam .final ol.points{list-style:none;padding:0;margin:.2em 0 .1em;counter-reset:pt}
+body.exam ol.points li,body.exam .final ol.points li{counter-increment:pt;position:relative;margin:0;padding:.3em 0 .3em 2em}
+body.exam ol.points li::before{content:counter(pt);position:absolute;left:.1em;top:.4em;width:1.5em;height:1.5em;border-radius:50%;background:var(--mk);color:var(--ink);font-size:.82em;font-weight:800;line-height:1.5;text-align:center}
+body.exam .sec:has(>ol.points){border:1.4px solid var(--ink);border-radius:2mm;padding:.5em .8em .3em}
+body.exam .sec:has(>ol.points)>h2{counter-increment:none;font-size:1.1em;margin-bottom:.15em}
+body.exam .sec:has(>ol.points)>h2::before{content:"";min-width:0;width:.62em;height:.62em;margin-right:.5em;border-radius:.14em;background:var(--mk);box-shadow:0 0 0 1.2px var(--ink);vertical-align:.02em}
+body.exam .foot{border-top:1px solid var(--ink);color:#666}
+body.exam .foot>span:last-child{font-weight:800;color:var(--ink)}
+body.exam .sum{font-size:9.7pt}
+body.exam .cols.dense{font-size:7.9pt;line-height:1.48;column-rule:0}
+body.exam .cols.dense .sec{border:0;border-top:1.4px solid var(--ink);border-radius:0;padding:.25em 0 0;background:none}
+body.exam .cols.dense .sec+.sec{margin-top:calc(.6em + var(--g))}
+body.exam .cols.dense h2{font-size:1.14em;margin:0 0 .25em;padding:0;background:none;border:0}
+body.exam .mandal{font-size:7.5pt;line-height:1.34}
+body.exam .mg>.mt{background:#efefef}
+body.exam .mg.core>div{background:#f6fbd9}
+body.exam .mg.core>.mt{background:var(--mk)}
+body.exam .tree{font-size:8.3pt;line-height:1.42}
+body.exam .cover h1{font-size:2.3em;font-weight:900;line-height:1.3}
+body.exam .cover h1>span{background:linear-gradient(var(--mk),var(--mk)) 0 92%/100% .42em no-repeat;padding:0 .12em}
+body.exam .cover .ct{border-left:1.6mm solid var(--ink);padding-left:4mm}
+body.exam .cover .ck{color:#666}
+
 /* 공부 모드: 화면 위 단추로 바꾸고 그대로 인쇄합니다 */
 .bl{position:relative}
 @media screen{
   body.blank .bl{cursor:pointer}
   .bl.show{color:transparent;border-bottom-color:var(--ink)}
   .bl.show::after{content:attr(data-a);position:absolute;left:0;right:0;top:0;text-align:center;white-space:nowrap;color:var(--red);font-weight:700}
+  body.blank .pk>b{cursor:pointer;border-radius:1em}
+  .pk>b.on{box-shadow:0 0 0 1.6px var(--red)}
+  .pk>b.no{color:#999;text-decoration:line-through}
+  body.editing .hl[data-x]::after{content:" / " attr(data-x);font-size:.78em;font-weight:400;color:#999}
   body.editing [contenteditable]{outline:1px dashed rgba(47,111,208,.5);outline-offset:1px;border-radius:2px}
   body.editing [contenteditable]:focus{outline:2px solid #2f6fd0}
   body.editing .fig svg text{cursor:pointer}
@@ -490,6 +584,7 @@ body.round .tree>ul>li:nth-child(4n){--c:#d9694f;--t:#ffe6dc}
 .pictool button.on{background:#2f6fd0;border-color:#2f6fd0;color:#fff}
 .pictool button[hidden]{display:none}
 body.blank.figblank .fig svg text{visibility:hidden}
+body.pick .band>span:first-child::after{content:"  ·  둘 중 알맞은 말에 ○표";font-weight:700}
 /* 백지 인출: 소제목만 남기고 자리는 그대로 둡니다(쪽 수가 달라지지 않음) */
 body.recall .cols>.sec{position:relative}
 body.recall .cols>.sec>:not(h2):not(.rq){visibility:hidden}
@@ -510,6 +605,7 @@ body.noans .page.answers{display:none}
 .bar .seg button{background:#fff;color:#2f6fd0;border-radius:0;margin-left:-1px}
 .bar .seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
 .bar .seg button:last-child{border-radius:0 6px 6px 0}
+.bar .seg button[hidden]{display:none}
 .bar .seg button.on,.bar button.sub.on{background:#2f6fd0;color:#fff}
 .bar button.sub{background:#fff;color:#2f6fd0}
 .bar .opts{display:none;gap:10px;align-items:center;flex-wrap:wrap}
@@ -523,7 +619,7 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
 </style>
 </head>
 <body class="hand">
-<div class="bar"><span class="seg" id="modes"><button type="button" data-mode="note" class="on">정리본</button><button type="button" data-mode="blank">빈칸</button><button type="button" data-mode="recall">백지 인출</button></span><span class="opts" data-for="blank"><label><input type="checkbox" id="optHint"> 첫 글자 힌트</label><label><input type="checkbox" id="optFig"> 그림 속 글자도 가리기</label><label><input type="checkbox" id="ansT" checked> 정답 쪽도 뽑기</label><button type="button" class="sub" id="showAll">답 모두 보기</button></span><span class="opts" data-for="recall"><label><input type="checkbox" id="optCue" checked> 질문과 이름표 남기기</label><label><input type="checkbox" id="optKeep"> 그림 남기기</label></span><span class="opts" data-for="mini"><label><input type="checkbox" id="optFold"> 접는 배치로 보기</label></span><span class="opts" data-for="edit"><button type="button" class="sub" id="hlBtn">형광펜(빈칸 낱말)</button><button type="button" class="sub" id="boldBtn">굵게</button><button type="button" class="sub" id="picBtn">그림 자리 넣기</button></span><button type="button" class="sub" id="editBtn">고치기</button><button type="button" class="sub" id="saveBtn">저장</button><button type="button" onclick="print()">PDF로 저장</button><span class="msg" id="msg">인쇄 창에서 대상을 「PDF로 저장」, 여백을 「없음」으로 고릅니다.</span></div>
+<div class="bar"><span class="seg" id="modes"><button type="button" data-mode="note" class="on">정리본</button><button type="button" data-mode="blank">빈칸</button><button type="button" data-mode="pick" hidden>둘 중 고르기</button><button type="button" data-mode="recall">백지 인출</button></span><span class="opts" data-for="blank"><label><input type="checkbox" id="optHint"> 첫 글자 힌트</label><label><input type="checkbox" id="optFig"> 그림 속 글자도 가리기</label><label><input type="checkbox" id="ansT" checked> 정답 쪽도 뽑기</label><button type="button" class="sub" id="showAll">답 모두 보기</button></span><span class="opts" data-for="recall"><label><input type="checkbox" id="optCue" checked> 질문과 이름표 남기기</label><label><input type="checkbox" id="optKeep"> 그림 남기기</label></span><span class="opts" data-for="mini"><label><input type="checkbox" id="optFold"> 접는 배치로 보기</label></span><span class="opts" data-for="edit"><button type="button" class="sub" id="hlBtn">형광펜(빈칸 낱말)</button><button type="button" class="sub" id="pairBtn">헷갈리는 짝</button><button type="button" class="sub" id="boldBtn">굵게</button><button type="button" class="sub" id="picBtn">그림 자리 넣기</button></span><button type="button" class="sub" id="editBtn">고치기</button><button type="button" class="sub" id="saveBtn">저장</button><button type="button" onclick="print()">PDF로 저장</button><span class="msg" id="msg">인쇄 창에서 대상을 「PDF로 저장」, 여백을 「없음」으로 고릅니다.</span></div>
 
 <div class="sheet handy" data-unit="IV. 문화와 다양성" data-foot="통합사회1 · 문화 변동과 전통문화">
 <section class="page cover" data-no="1">
@@ -571,7 +667,7 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
   </tbody>
 </table></div>
   </div>
-  <div class="foot"><span>통합사회1 · 문화 변동과 전통문화</span><a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a><span>2 / 8</span></div>
+  <div class="foot"><span>통합사회1 · 문화 변동과 전통문화</span><span>2 / 8</span></div>
 </section>
 <svg class="guide" viewBox="0 0 297 210" aria-hidden="true"><path class="cut" d="M148.5 0V210"/></svg>
 </div>
@@ -616,7 +712,7 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
   <g font-size="12" text-anchor="middle" fill="#2f6fd0"><text x="54" y="135">기존 것이 사라짐</text><text x="156" y="135">둘 다 그대로</text><text x="250" y="135">새 문화가 생김</text></g>
 </svg></div></div>
   </div>
-  <div class="foot"><span>통합사회1 · 문화 변동과 전통문화</span><a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a><span>3 / 8</span></div>
+  <div class="foot"><span>통합사회1 · 문화 변동과 전통문화</span><span>3 / 8</span></div>
 </section>
 
 <section class="page" data-no="4">
@@ -645,7 +741,7 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
 </ul>
 </div>
   </div>
-  <div class="foot"><span>통합사회1 · 문화 변동과 전통문화</span><a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a><span>4 / 8</span></div>
+  <div class="foot"><span>통합사회1 · 문화 변동과 전통문화</span><span>4 / 8</span></div>
 </section>
 <svg class="guide" viewBox="0 0 297 210" aria-hidden="true"><path class="cut" d="M148.5 0V210"/></svg>
 </div>
@@ -674,7 +770,7 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
 <h2><span>6. 강릉 단오제로 보는 전통문화</span></h2>
 <p><b>강릉 단오제</b> = 전통 제천 의식과 세시 풍속이 잘 담긴 축제. 유네스코 인류 무형 문화유산으로 등재되었다.</p></div>
   </div>
-  <div class="foot"><span>통합사회1 · 문화 변동과 전통문화</span><a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a><span>5 / 8</span></div>
+  <div class="foot"><span>통합사회1 · 문화 변동과 전통문화</span><span>5 / 8</span></div>
 </section>
 
 <section class="page" data-no="6">
@@ -702,7 +798,7 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
 <p class="b">→ 지역마다 고유한 정체성을 지키려는 노력이 이어진다.</p>
 </div>
   </div>
-  <div class="foot"><span>통합사회1 · 문화 변동과 전통문화</span><a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a><span>6 / 8</span></div>
+  <div class="foot"><span>통합사회1 · 문화 변동과 전통문화</span><span>6 / 8</span></div>
 </section>
 <svg class="guide" viewBox="0 0 297 210" aria-hidden="true"><path class="cut" d="M148.5 0V210"/></svg>
 </div>
@@ -751,7 +847,7 @@ body:has(.sheet.mini) .bar .opts[data-for=mini]{display:inline-flex}
 <p class="b">한류(세계적 인기를 얻은 우리 영화와 드라마)도 창조적 계승과 관련 있다.</p>
 </div>
   </div>
-  <div class="foot"><span>통합사회1 · 문화 변동과 전통문화</span><a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a><span>7 / 8</span></div>
+  <div class="foot"><span>통합사회1 · 문화 변동과 전통문화</span><span>7 / 8</span></div>
 </section>
 
 <section class="page memo" data-no="8">
@@ -875,9 +971,11 @@ addEventListener('beforeprint',fitPages);
 (function(){ const t=document.getElementById('ansT'); if(t) t.addEventListener('change',()=>document.body.classList.toggle('noans',!t.checked)); })();
 /* 공부 모드(정리본, 빈칸, 백지 인출)와 고치기, 저장. 틀이 하는 일이니 고치지 않습니다.
    빈칸: 형광펜 낱말(class="hl")을 번호 붙은 빈칸으로 바꾸고 맨 뒤에 정답 쪽을 붙입니다. 화면에서는 빈칸을 누르면 답이 보이고, 인쇄하면 빈칸으로 나옵니다.
+   둘 중 고르기: 헷갈리는 짝(data-x)이 적힌 형광펜 낱말이 「번호( 낱말 / 낱말 )」이 됩니다. 짝이 없는 낱말은 빈칸으로 나옵니다.
+                 짝이 적힌 낱말이 하나라도 있을 때만 단추가 보입니다. 화면에서는 낱말을 누르면 맞았는지 보이고, 인쇄하면 표시 없이 나옵니다.
    백지 인출: 소제목(과 질문, 이름표)만 남기고 나머지를 가립니다. 자리는 그대로라 쪽 수가 달라지지 않습니다.
    고치기: 글자를 눌러 고칩니다. [저장]을 누르면 고친 내용이 담긴 HTML 파일이 남습니다.
-   <body data-start="blank"> 나 "recall" 이면 그 모드로 열립니다. */
+   <body data-start="blank"> 나 "pick", "recall" 이면 그 모드로 열립니다. */
 (function(){
   const B=document.body, $=id=>document.getElementById(id);
   /* 작은 책 짜임은 인쇄하고 자르는 법을 안내 줄에 적습니다 */
@@ -885,26 +983,34 @@ addEventListener('beforeprint',fitPages);
   if(BOOK) $('msg').textContent=BOOK==='mini'?'미니북: 인쇄 창에서 여백 「없음」, 한 면만 인쇄 → 긴 쪽끼리 맞대어 반 접기 → 가운데 「자르는 선」만 자르기 → 접어서 책 모양. 인쇄하면 접는 순서로 놓이고 윗줄은 뒤집혀 나옵니다.'
     :'핸디북: 인쇄 창에서 여백 「없음」으로 한 면씩 인쇄 → 가운데 점선을 잘라 쪽 번호대로 묶습니다.';
   const MSG0=$('msg').textContent;
-  const TIP={note:MSG0, blank:'빈칸을 누르면 답이 보입니다. 인쇄하면 빈칸으로 나옵니다.', recall:'소제목만 보이게 가렸습니다. 인쇄해서 빈 곳에 써 넣습니다.',
-             edit:'글자를 눌러 고칩니다. 낱말을 끌어서 고르고 [형광펜(빈칸 낱말)]을 누르면 빈칸이 될 낱말이 됩니다. 그림 속 글자는 누르면 고치는 창이 뜹니다. [그림 자리 넣기]는 글자를 누른 곳 아래에 사진 넣을 칸을 만듭니다.'};
+  const TIP={note:MSG0, blank:'빈칸을 누르면 답이 보입니다. 인쇄하면 빈칸으로 나옵니다.', pick:'둘 가운데 알맞은 말을 누르면 맞았는지 보입니다. 인쇄하면 표시 없이 나옵니다.', recall:'소제목만 보이게 가렸습니다. 인쇄해서 빈 곳에 써 넣습니다.',
+             edit:'글자를 눌러 고칩니다. 낱말을 끌어서 고르고 [형광펜(빈칸 낱말)]을 누르면 빈칸이 될 낱말이 됩니다. 형광펜 낱말을 누르고 [헷갈리는 짝]을 누르면 [둘 중 고르기]에 함께 나올 말을 적습니다. 그림 속 글자는 누르면 고치는 창이 뜹니다. [그림 자리 넣기]는 글자를 누른 곳 아래에 사진 넣을 칸을 만듭니다.'};
   let mode='note', editing=false, dirty=false, timer=0, noteOk=true;
   const kept=new Map();
   const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const say=t=>{ const m=$('msg'); if(m.classList.contains('bad')) return; m.textContent=t; };
   const width=t=>{ let w=0; for(const ch of t) w+=ch.codePointAt(0)>0x2E7F?1:0.55; return w; };
   const pages=()=>[...document.querySelectorAll('.page:not(.answers)')];
+  const isB=()=>mode==='blank'||mode==='pick';
+  /* 둘 가운데 정답을 앞에 둘지 뒤에 둘지: 낱말과 번호로 정하므로 열 때마다 같은 자리에 나옵니다 */
+  const flip=t=>{ let v=7; for(const ch of t) v=(v*31+ch.codePointAt(0))>>>0; return (v>>>3)&1; };
+  const pickBtn=()=>{ const b=document.querySelector('#modes [data-mode=pick]'); if(b) b.hidden=!document.querySelector('span.hl[data-x],.pk[data-a]'); };
   /* 쪽을 다시 맞추고, 넘침이 풀렸으면 빨간 안내를 거둡니다 */
   const fit=()=>{ fitPages(); const m=$('msg'); if(!m.classList.contains('bad')) return;
     if(!document.querySelector('.page.over')){ m.className='msg'; m.textContent=TIP[editing?'edit':mode]; }
+    else if(mode==='pick'&&noteOk) m.textContent='고르는 말이 들어가면서 넘치는 쪽이 있습니다. [고치기]에서 문장을 줄이거나 헷갈리는 짝을 짧게 고칩니다.';
     else if(mode==='blank'&&noteOk) m.textContent='빈칸이 낱말보다 넓어 넘치는 쪽이 있습니다. [고치기]에서 형광펜 낱말을 줄이거나 문장을 줄입니다.'; };
 
-  function blankOn(scale){
-    let no=0; const hint=$('optHint').checked, all=[];
+  function blankOn(scale,pick){
+    let no=0, npick=0; const hint=$('optHint').checked, all=[];
     pages().forEach((pg,pi)=>{
       const got=[];
       pg.querySelectorAll('span.hl').forEach(h=>{
         const a=h.textContent.trim(); if(!a) return;
         no++; got.push([no,h.innerHTML]); kept.set(h,h.innerHTML);
+        const x=pick?(h.dataset.x||'').trim():'';
+        if(x&&x!==a){ const two=flip(a+x+no)?[x,a]:[a,x]; npick++;
+          h.dataset.a=a; h.className='pk'; h.innerHTML='<i>'+no+'</i>(\u00a0'+two.map(t=>'<b>'+esc(t)+'</b>').join(' <u>/</u> ')+'\u00a0)'; return; }
         const n=Math.max(3,Math.ceil(width(a)*1.15*scale+0.5));
         h.dataset.a=a; h.className='bl';
         h.innerHTML='<i>'+no+'</i>'+(hint?esc([...a][0])+'\u2003'.repeat(Math.max(2,n-1)):'\u2003'.repeat(n));
@@ -915,14 +1021,14 @@ addEventListener('beforeprint',fitPages);
     const ps=pages(); if(!no||!ps.length) return no;
     /* 작은 책 짜임은 표지에 띠가 없으므로 본문 쪽이나 묶음(.sheet)에 적힌 값을 씁니다. 정답 쪽은 묶음 뒤에 A4 가로 한 장으로 붙습니다 */
     const sh=ps[ps.length-1].closest('.sheet'), txt=q=>{ const el=document.querySelector('.page:not(.answers):not(.cover) '+q); return el?el.textContent:''; };
-    const unit={textContent:txt('.band span:first-child')||(sh&&sh.dataset.unit)||''}, foot={textContent:txt('.foot span:first-child')||(sh&&sh.dataset.foot)||''}, src=document.querySelector('.foot .skill-src');
+    const unit={textContent:txt('.band span:first-child')||(sh&&sh.dataset.unit)||''}, foot={textContent:txt('.foot span:first-child')||(sh&&sh.dataset.foot)||''};
     const sec=document.createElement('section'); sec.className='page answers';
-    sec.innerHTML='<div class="band"><span>'+esc(unit?unit.textContent:'')+'</span><span>정답</span></div><div class="head"><h1>빈칸 정답</h1><small>선생님용 · 빈칸 '+no+'개</small></div><div class="cols">'+all.join('')+'</div><div class="foot"><span>'+esc(foot?foot.textContent:'')+'</span>'+(src?src.outerHTML:'')+'<span>정답</span></div>';
+    sec.innerHTML='<div class="band"><span>'+esc(unit?unit.textContent:'')+'</span><span>정답</span></div><div class="head"><h1>'+(npick?'둘 중 고르기 정답':'빈칸 정답')+'</h1><small>선생님용 · '+(npick?'고르기 '+npick+'개'+(no>npick?' · 빈칸 '+(no-npick)+'개':''):'빈칸 '+no+'개')+'</small></div><div class="cols">'+all.join('')+'</div><div class="foot"><span>'+esc(foot?foot.textContent:'')+'</span><span>정답</span></div>';
     (sh||ps[ps.length-1]).after(sec);
     return no;
   }
   function blankOff(){
-    document.querySelectorAll('.bl[data-a]').forEach(h=>{ h.innerHTML=kept.has(h)?kept.get(h):esc(h.dataset.a); h.className='hl'; delete h.dataset.a; });
+    document.querySelectorAll('.bl[data-a],.pk[data-a]').forEach(h=>{ h.innerHTML=kept.has(h)?kept.get(h):esc(h.dataset.a); h.className='hl'; delete h.dataset.a; });
     kept.clear();
     document.querySelectorAll('.page.answers').forEach(x=>x.remove());
     $('showAll').classList.remove('on'); $('showAll').textContent='답 모두 보기';
@@ -930,7 +1036,7 @@ addEventListener('beforeprint',fitPages);
   /* 빈칸이 낱말보다 넓어 쪽이 넘치면 빈칸 너비를 줄여 다시 맞춥니다 */
   function blankFit(){
     let n=0;
-    for(const sc of [1,.8,.62]){ blankOff(); n=blankOn(sc); fit(); if(!pages().some(p=>p.classList.contains('over'))) break; }
+    for(const sc of [1,.8,.62]){ blankOff(); n=blankOn(sc,mode==='pick'); fit(); if(!pages().some(p=>p.classList.contains('over'))) break; }
     return n;
   }
   function hints(){
@@ -945,16 +1051,16 @@ addEventListener('beforeprint',fitPages);
   }
   function setMode(m){
     if(editing&&m!=='note') editOff();
-    if(mode==='blank') blankOff();
+    if(isB()) blankOff();
     if(mode==='note') noteOk=!document.querySelector('.page.over');
     mode=m;
-    B.classList.toggle('blank',m==='blank'); B.classList.toggle('recall',m==='recall');
+    B.classList.toggle('blank',isB()); B.classList.toggle('pick',m==='pick'); B.classList.toggle('recall',m==='recall');
     B.classList.toggle('hint',m==='recall'&&$('optCue').checked); B.classList.toggle('keepfig',m==='recall'&&$('optKeep').checked);
-    B.classList.toggle('figblank',m==='blank'&&$('optFig').checked);
+    B.classList.toggle('figblank',isB()&&$('optFig').checked);
     document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
-    let n=1; if(m==='blank') n=blankFit(); else fit();
-    hints(); picPlace();
-    say(m==='blank'&&!n?'형광펜 낱말이 없어 빈칸이 생기지 않았습니다. [고치기]에서 낱말을 고르고 [형광펜(빈칸 낱말)]을 누릅니다.':TIP[m]);
+    let n=1; if(isB()) n=blankFit(); else fit();
+    hints(); picPlace(); pickBtn();
+    say(isB()&&!n?'형광펜 낱말이 없어 빈칸이 생기지 않았습니다. [고치기]에서 낱말을 고르고 [형광펜(빈칸 낱말)]을 누릅니다.':TIP[m]);
   }
   const EDIT='.head h1,.head small,.band span:first-child,.foot span:first-child,.cols>.sec,.mandal .mg>div,.tree .rt,.tree li>b,.tree li>span,.cover h1>span,.cover .cu,.cover .cf,.cover .ck,.cover .toc li>span';
   function editOn(){
@@ -966,7 +1072,7 @@ addEventListener('beforeprint',fitPages);
   function editOff(){
     editing=false; B.classList.remove('editing'); $('editBtn').classList.remove('on'); $('editBtn').textContent='고치기';
     document.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
-    fit(); say(dirty?'고친 내용은 [저장]을 눌러야 파일에 들어갑니다.':TIP[mode]);
+    fit(); pickBtn(); say(dirty?'고친 내용은 [저장]을 눌러야 파일에 들어갑니다.':TIP[mode]);
   }
   function mark(cls,tag){
     const sel=getSelection(); if(!sel.rangeCount) return say('고칠 글자를 먼저 고릅니다.');
@@ -1066,7 +1172,7 @@ addEventListener('beforeprint',fitPages);
     /* 쪽 맞춤이 화면에서 붙인 값은 빼고 저장합니다(다시 열면 새로 맞춥니다) */
     d.querySelectorAll('.page').forEach(x=>{ x.classList.remove('over'); x.removeAttribute('data-k'); });
     unset(d,'.cols,.pad,.mandal,.tree',['font-size']); unset(d,'.sec',['--g']); unset(d,'.fig,ol.flow,table.grid',['margin-top','margin-bottom']);
-    const body=d.querySelector('body'); body.classList.remove('editing','blank','recall','hint','keepfig','figblank','noans','fold');
+    const body=d.querySelector('body'); body.classList.remove('editing','blank','pick','recall','hint','keepfig','figblank','noans','fold');
     if(keep==='note') body.removeAttribute('data-start'); else body.setAttribute('data-start',keep);
     d.querySelectorAll('.rq,.pictool,input.pic-in').forEach(x=>x.remove());
     const m=d.querySelector('#msg'); m.className='msg'; m.textContent=MSG0;
@@ -1089,15 +1195,27 @@ addEventListener('beforeprint',fitPages);
   $('hlBtn').addEventListener('mousedown',e=>e.preventDefault()); $('hlBtn').addEventListener('click',()=>mark('hl','span'));
   $('boldBtn').addEventListener('mousedown',e=>e.preventDefault()); $('boldBtn').addEventListener('click',()=>mark('','b'));
   $('picBtn').addEventListener('mousedown',e=>e.preventDefault()); $('picBtn').addEventListener('click',picAdd);
-  $('optHint').addEventListener('change',()=>{ if(mode==='blank') setMode('blank'); });
-  $('optFig').addEventListener('change',e=>B.classList.toggle('figblank',mode==='blank'&&e.target.checked));
+  $('pairBtn').addEventListener('mousedown',e=>e.preventDefault());
+  $('pairBtn').addEventListener('click',()=>{
+    const sel=getSelection(); let n=sel.rangeCount?sel.getRangeAt(0).commonAncestorContainer:null; n=n&&(n.nodeType===1?n:n.parentElement);
+    const h=n&&n.closest('span.hl');
+    if(!h||!h.closest('[contenteditable]')) return say('형광펜 낱말을 먼저 누릅니다. 그 낱말과 헷갈리는 짝을 적어 두면 [둘 중 고르기]에서 둘이 함께 나옵니다.');
+    let v=null; try{ v=prompt('「'+h.textContent.trim()+'」 옆에 함께 보일 헷갈리는 짝을 적습니다. 비우면 짝을 지웁니다.',h.dataset.x||''); }catch(err){}
+    if(v===null) return; v=v.trim(); if(v) h.dataset.x=v; else delete h.dataset.x; dirty=true; pickBtn(); });
+  $('optHint').addEventListener('change',()=>{ if(isB()) setMode(mode); });
+  $('optFig').addEventListener('change',e=>B.classList.toggle('figblank',isB()&&e.target.checked));
   $('optCue').addEventListener('change',e=>B.classList.toggle('hint',mode==='recall'&&e.target.checked));
   $('optKeep').addEventListener('change',e=>B.classList.toggle('keepfig',mode==='recall'&&e.target.checked));
   $('optFold').addEventListener('change',e=>{ B.classList.toggle('fold',e.target.checked); hints(); });
   $('showAll').addEventListener('click',e=>{ const on=!e.target.classList.contains('on'); e.target.classList.toggle('on',on); e.target.textContent=on?'답 모두 가리기':'답 모두 보기';
-    document.querySelectorAll('.bl[data-a]').forEach(b=>b.classList.toggle('show',on)); });
+    document.querySelectorAll('.bl[data-a]').forEach(b=>b.classList.toggle('show',on));
+    document.querySelectorAll('.pk[data-a]>b').forEach(b=>{ b.classList.remove('no'); b.classList.toggle('on',on&&b.textContent===b.parentElement.dataset.a); }); });
   document.addEventListener('click',e=>{ const t=e.target; if(!t.closest) return;
-    const b=t.closest('.bl[data-a]'); if(b&&mode==='blank') return void b.classList.toggle('show');
+    const b=t.closest('.bl[data-a]'); if(b&&isB()) return void b.classList.toggle('show');
+    const o=t.closest('.pk[data-a]>b');
+    if(o&&isB()){ const was=o.classList.contains('on')||o.classList.contains('no');
+      o.parentElement.querySelectorAll('b').forEach(x=>x.classList.remove('on','no'));
+      if(!was) o.classList.add(o.textContent===o.parentElement.dataset.a?'on':'no'); return; }
     const pf=picOf(t); if(pf&&mode!=='recall'&&!t.closest('.cap')){ picHot=pf; if(!picImg(pf)) return void picPick(pf); picPlace(); }
     const x=editing&&t.closest('.fig svg text');
     if(x){ const el=t.closest('tspan')||x; if(el.children.length) return;
@@ -1115,7 +1233,7 @@ addEventListener('beforeprint',fitPages);
     if(!editing) return; e.preventDefault(); document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain')); });
   addEventListener('beforeprint',hints); addEventListener('resize',hints);
   addEventListener('beforeunload',e=>{ if(dirty&&window.top===window){ e.preventDefault(); e.returnValue=''; } });   /* 편집실처럼 다른 화면 안에 띄운 때는 묻지 않습니다 */
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{ const st=B.dataset.start; if(st==='blank'||st==='recall') setMode(st); },160));
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{ const st=B.dataset.start; pickBtn(); if(st==='blank'||st==='pick'||st==='recall') setMode(st); },160));
 })();
 </script>
 </body>

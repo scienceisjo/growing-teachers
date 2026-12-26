@@ -102,6 +102,19 @@ q{quotes:"「" "」"}
 .hero-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
 .hero-src{margin-top:18px;font-size:14.5px;color:var(--ux-ink-3)}
 .hero-src a{font-weight:750}
+/* 드리는 말씀: 첫 화면 위에 두는 만든 사람의 말 */
+.word{background:var(--paper);border-bottom:1px solid var(--ux-line)}
+.word-in{display:grid;grid-template-columns:150px 1fr;gap:8px 28px;align-items:start;padding-top:22px;padding-bottom:22px}
+.word-h{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--ux-ink)}
+.word-h span{padding:0 3px;background:linear-gradient(transparent 58%,var(--hl) 58%)}
+.word-tx{max-width:52em;font-size:16px;line-height:1.7;color:var(--ux-ink-2)}
+.word-tx p{margin:0}
+.word-tx p+p{margin-top:6px}
+.word-tx b{color:var(--ux-ink);font-weight:750}
+@media(max-width:640px){
+  .word-in{grid-template-columns:1fr;padding-top:18px;padding-bottom:18px}
+  .word-tx{font-size:15px;line-height:1.65}
+}
 
 /* #237 줄마다 올라오는 마스크 제목: 첫 화면 제목으로 한 번만 재생합니다 */
 .u237{position:relative;margin:16px 0 0;font-size:clamp(33px,4.7vw,60px);line-height:1.14;font-weight:860;letter-spacing:-.055em}
@@ -296,7 +309,7 @@ q{quotes:"「" "」"}
 .u251-cd span{display:block;margin-top:8px;font-size:16px;line-height:1.6;color:var(--ux-ink-2)}
 @media (prefers-reduced-motion: reduce){.u251-cd,.u251-ic,.sh h2 mark,.rv{transition:none!important;opacity:1!important;transform:none!important}.sh h2 mark{background-size:100% 100%}}
 
-/* ── #213 저절로 넘어가는 기능 소개 탭: 모양 일곱 가지 ── */
+/* ── #213 저절로 넘어가는 기능 소개 탭: 모양 여덟 가지 ── */
 .u213{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:36px;margin-top:52px;align-items:start}
 .u213-tl{display:flex;flex-direction:column;gap:4px}
 .u213-tb{position:relative;display:block;width:100%;padding:14px 18px 18px;border:0;border-radius:16px;background:none;text-align:left;color:var(--ux-ink-3);cursor:pointer;transition:color .25s,background .25s}
@@ -548,9 +561,11 @@ ol.how li span{display:block;margin-top:4px;color:var(--ux-ink-2);font-size:16px
 @media (max-width:640px){.fsrc{grid-template-columns:1fr}.credits{padding:72px 0}}
 
 /* ── 과목 칸: 정리본 버전과 빈칸 버전 ── */
-.vers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.vers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+@media (max-width:1020px){.vers{grid-template-columns:1fr 1fr}.vcard.exam{grid-column:1/-1}}
 .vcard{display:flex;flex-direction:column;padding:22px 24px 24px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--ux-line-2)}
 .vcard small{font-size:13.5px;font-weight:800;color:var(--blue)}
+.vcard.exam small{color:#4b7a12}
 .vcard>b{margin-top:4px;font-size:22px;font-weight:860;letter-spacing:-.035em}
 .vcard>p{margin-top:6px;font-size:15px;color:var(--ux-ink-2)}
 .vbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
@@ -669,6 +684,16 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
 </div></header>
 
 <main id="top">
+
+<!-- 드리는 말씀 -->
+<aside class="word" id="word" aria-labelledby="wordH"><div class="wrap word-in">
+  <p class="word-h" id="wordH"><span>드리는 말씀</span></p>
+  <div class="word-tx">
+    <p>AI에게 「이런 느낌으로 해 줘」라고만 하면 원하는 스타일로 나오지 않습니다. 스킬이라는 것을 넣고 만들면 원하는 스타일로 나옵니다.</p>
+    <p>그런데 더 중요한 것은 <b>선생님들의 검토</b>, 그리고 <b>레퍼런스로 넣을 자료를 고르는 일</b>입니다.</p>
+    <p>딸깍(제가 좋아하지 않는 단어입니다) 한 번으로 완성되기는 합니다. 하지만 딸깍하기 전까지 깊이 고민하고 레퍼런스 자료를 골라서 만들어야 한다고 생각합니다. 스킬로 하는 딸깍은 <b>포장하는 과정</b>일 뿐입니다.</p>
+  </div>
+</div></aside>
 
 <!-- 첫 화면 -->
 <section class="hero"><div class="wrap hero-in">
@@ -789,7 +814,7 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
 
 <!-- 모양과 짜임 -->
 <section class="blk" id="versions"><div class="wrap">
-  <div class="sh" data-rv><small>모양</small><h2>같은 내용, <mark>모양 일곱 가지</mark></h2><p>내용은 한 번만 만들고, 모양과 짜임은 말 한마디로 변경! 아래 그림은 전부 통합사회1 「문화 변동」 같은 내용.</p></div>
+  <div class="sh" data-rv><small>모양</small><h2>같은 내용, <mark>모양 여덟 가지</mark></h2><p>내용은 한 번만 만들고, 모양과 짜임은 말 한마디로 변경! 아래 그림은 전부 통합사회1 「문화 변동」 같은 내용.</p></div>
   <!-- Lucian UX/UI Prompt #213 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#213 -->
   <div class="ux u213" id="styleTabs">
     <div class="u213-tl" role="tablist" aria-label="모양"></div>
@@ -841,7 +866,7 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
       <div><dt>[고치기]</dt><dd>글자를 눌러 바로 수정. 낱말을 끌어서 고르고 [형광펜(빈칸 낱말)]을 누르면 그 낱말이 빈칸. 그림 속 글자는 누르면 고치는 창. [그림 자리 넣기]는 사진 넣을 칸.<small>함께 고르는 것: 형광펜(빈칸 낱말), 굵게, 그림 자리 넣기</small></dd></div>
       <div><dt>[저장]</dt><dd>고친 내용을 HTML 파일로 저장. 빈칸이나 백지 인출 모드에서 저장하면 다음에도 그 모드로 열림.<small>저장 창에서 같은 이름을 고르면 덮어쓰기</small></dd></div>
     </dl>
-    <div class="try"><a class="btn pri" href="try/soc-hand-two.html" target="_blank" rel="noopener">이 예시 열어서 눌러 보기</a><a class="btn" href="try/sci-lined-cornell.html" target="_blank" rel="noopener">코넬 노트 예시</a><a class="btn" href="try/khist-gungseo-tree.html" target="_blank" rel="noopener">가지 지도 예시</a><a class="btn" href="try/soc-hand-handy.html" target="_blank" rel="noopener">핸디북 예시</a><a class="btn" href="try/soc-hand-mini.html" target="_blank" rel="noopener">미니북 예시</a></div>
+    <div class="try"><a class="btn pri" href="try/soc-hand-two.html" target="_blank" rel="noopener">이 예시 열어서 눌러 보기</a><a class="btn" href="try/sci-lined-cornell.html" target="_blank" rel="noopener">코넬 노트 예시</a><a class="btn" href="try/sci-exam-one.html" target="_blank" rel="noopener">시험 요약본 예시</a><a class="btn" href="try/khist-gungseo-tree.html" target="_blank" rel="noopener">가지 지도 예시</a><a class="btn" href="try/soc-hand-handy.html" target="_blank" rel="noopener">핸디북 예시</a><a class="btn" href="try/soc-hand-mini.html" target="_blank" rel="noopener">미니북 예시</a></div>
     <p class="study-note">전에 받은 스킬로 만든 파일에는 이 단추가 없음. <a href="edit/">단권화 편집실</a>에 끌어다 놓으면 단추가 붙고, 스킬을 다시 받아 올리면 새 파일부터 단추 포함. 그림을 새로 넣는 일은 AI에게!</p>
   </div>
   <!-- Lucian UX/UI Prompt #060 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#060 -->
@@ -878,7 +903,7 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
     <ul class="ticks">
       <li>낱말을 끌어서 고르고 [빈칸 뚫기]. 굵은 글자를 한꺼번에 빈칸으로 바꾸는 단추까지!</li>
       <li>글자는 눌러서 바로 수정. 형광펜, 굵게, 빨강, 파랑도 가능</li>
-      <li>모양 일곱 가지, 짜임 여섯 가지(핸디북, 미니북 포함)를 눌러서 변경</li>
+      <li>모양 여덟 가지, 짜임 일곱 가지(핸디북, 미니북 포함)를 눌러서 변경</li>
       <li>글씨체 43가지. 본문과 제목 글씨체는 따로 선택</li>
       <li>덩어리 순서 옮기기, 쪽 더하기와 지우기</li>
       <li>여러 파일을 한꺼번에 열어 같은 모양으로. 전에 받은 스킬로 만든 파일도 OK</li>
@@ -890,7 +915,7 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
 <!-- 과목별 스킬 -->
 <section class="blk alt" id="subjects"><span class="anc" id="sci"></span><span class="anc" id="soc"></span><span class="anc" id="kor"></span><span class="anc" id="gen"></span><div class="wrap">
   <div class="sh" data-rv><small>스킬 다운로드</small><h2>과목 선택 + <mark>스킬 다운로드</mark></h2><p>틀은 같고, 과목마다 뽑는 내용과 그리는 방법이 다른 스킬 네 가지. 버전은 둘: 열면 정리본인 것, 열면 바로 빈칸 학습지인 것.</p></div>
-  <p class="small-note src-note" id="credit"><b>쓰는 조건 하나</b> 만든 단권화의 아래 띠 가운데에 「스킬 출처 scienceisjo」 한 줄 표시. 수업과 공부에는 그대로 자유롭게! 이 줄을 빼고 쓰려면 <a href="mailto:chuseonjae@outlook.kr">chuseonjae@outlook.kr</a>로 메일 보내 먼저 허락받기.</p>
+  <p class="small-note src-note" id="credit"><b>쓰는 조건 하나</b> 만든 단권화의 첫 쪽과 마지막 쪽 아래에 「스킬 출처 scienceisjo」 한 줄을 작게 표시. 수업과 공부에는 그대로 자유롭게! 이 줄을 빼고 쓰려면 <a href="mailto:chuseonjae@outlook.kr">chuseonjae@outlook.kr</a>로 메일 보내 먼저 허락받기.</p>
   <div class="ux subj-tabs">
     <div class="u416-tl" role="tablist" aria-label="과목" id="subjTl">
       <span class="u416-th" aria-hidden="true"></span>
@@ -1011,9 +1036,11 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
       <label class="opt"><input type="radio" name="style" value="gungseo"><span>궁서체</span></label>
       <label class="opt"><input type="radio" name="style" value="serif"><span>명조</span></label>
       <label class="opt"><input type="radio" name="style" value="round"><span>둥근 글씨</span></label>
+      <label class="opt"><input type="radio" name="style" value="exam"><span>시험 요약본</span></label>
     </fieldset>
     <fieldset><legend>짜임</legend>
       <label class="opt"><input type="radio" name="layout" value="two" checked><span>두 단</span></label>
+      <label class="opt"><input type="radio" name="layout" value="one"><span>한 단</span></label>
       <label class="opt"><input type="radio" name="layout" value="memo"><span>필기 칸</span></label>
       <label class="opt"><input type="radio" name="layout" value="cornell"><span>코넬 노트</span></label>
       <label class="opt"><input type="radio" name="layout" value="dense"><span>촘촘 세 단</span></label>
@@ -1029,6 +1056,7 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
     </fieldset>
     <fieldset><legend>더하기</legend>
       <label class="opt"><input type="checkbox" name="blank"><span>빈칸 버전</span></label>
+      <label class="opt"><input type="checkbox" name="pick"><span>둘 중 고르기 버전</span></label>
       <label style="font-size:14.5px;color:var(--ux-ink-2)">쪽 수 <input type="number" name="n" min="1" max="8" value="2" aria-label="쪽 수"></label>
     </fieldset>
     <!-- Lucian UX/UI Prompt #008 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#008 -->
@@ -1115,9 +1143,11 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
       <label class="opt"><input type="radio" name="ostyle" value="gungseo"><span>궁서체</span></label>
       <label class="opt"><input type="radio" name="ostyle" value="serif"><span>명조</span></label>
       <label class="opt"><input type="radio" name="ostyle" value="round"><span>둥근 글씨</span></label>
+      <label class="opt"><input type="radio" name="ostyle" value="exam"><span>시험 요약본</span></label>
     </fieldset>
     <fieldset><legend>짜임</legend>
       <label class="opt"><input type="radio" name="olayout" value="two" checked><span>두 단</span></label>
+      <label class="opt"><input type="radio" name="olayout" value="one"><span>한 단</span></label>
       <label class="opt"><input type="radio" name="olayout" value="memo"><span>필기 칸</span></label>
       <label class="opt"><input type="radio" name="olayout" value="cornell"><span>코넬 노트</span></label>
       <label class="opt"><input type="radio" name="olayout" value="dense"><span>촘촘 세 단</span></label>
@@ -1133,6 +1163,7 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
     </fieldset>
     <fieldset><legend>더하기</legend>
       <label class="opt"><input type="checkbox" name="oblank"><span>빈칸 모드로 열기</span></label>
+      <label class="opt"><input type="checkbox" name="opick"><span>둘 중 고르기로 열기</span></label>
     </fieldset>
     <div class="get"><button type="button" class="btn pri" id="opGo">단권화 열기</button><button type="button" class="btn" id="opSave">HTML 파일로 저장</button><span class="gmsg" id="opMsg" aria-live="polite"></span></div>
     <div class="oplog" id="opLog" hidden><p id="opLogT"></p><button type="button" class="btn sm" id="opLogCopy">복사</button></div>
@@ -1171,7 +1202,7 @@ dialog#lb::backdrop{background:rgba(10,10,14,.55)}
 const $=id=>document.getElementById(id);
 const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SUBJ={sci:'통합과학',soc:'통합사회',kor:'국어 문법',gen:'다른 과목'};
-const STYLE={hand:'손글씨 노트',lined:'줄노트',clean:'깔끔한 정리',mono:'흑백 인쇄',gungseo:'궁서체',serif:'명조',round:'둥근 글씨'};
+const STYLE={hand:'손글씨 노트',lined:'줄노트',clean:'깔끔한 정리',mono:'흑백 인쇄',gungseo:'궁서체',serif:'명조',round:'둥근 글씨',exam:'시험 요약본'};
 /* 예시 판: 파일 이름 꼬리, 모양, 짜임 이름, 쪽 수, 부탁하는 말에 들어갈 선택 */
 const VAR=[
   {t:'hand-two',style:'hand',name:'두 단',n:2,o:{layout:'two'}},
@@ -1199,7 +1230,11 @@ const VAR=[
   {t:'hand-handy',style:'hand',name:'핸디북',n:4,w:1,o:{layout:'handy',n:8}},
   {t:'clean-handy',style:'clean',name:'핸디북',n:3,w:1,o:{layout:'handy',n:6}},
   {t:'hand-mini',style:'hand',name:'미니북',n:1,w:1,o:{layout:'mini'}},
-  {t:'clean-mini',style:'clean',name:'미니북',n:1,w:1,o:{layout:'mini'}}
+  {t:'clean-mini',style:'clean',name:'미니북',n:1,w:1,o:{layout:'mini'}},
+  {t:'exam-two',style:'exam',name:'두 단',n:2,o:{layout:'two'}},
+  /* 시험 요약본용으로 따로 쓴 내용(example-exam-pages.html). 한 과목에만 있는 판은 only:'sci'처럼 적는다 */
+  {t:'exam-one',style:'exam',name:'한 단',n:2,o:{layout:'one'}},
+  {t:'exam-pick',style:'exam',name:'둘 중 고르기',n:3,o:{layout:'one',pick:true}}
 ];
 /* 과목 예시에는 없고 다른 교과서 예시에만 쓰는 판 */
 const VMAP=Object.fromEntries(VAR.concat([{t:'round-tree',style:'round',name:'가지 지도',n:1,o:{layout:'tree',n:1}}]).map(v=>[v.t,v]));
@@ -1217,7 +1252,10 @@ function say(o){
   }
   if(o.layout==='cornell') s+=' 코넬 노트 짜임으로 왼쪽에 질문 칸을 넣어 줘.';
   if(ONE[o.layout]) s+=' 짜임은 '+ONE[o.layout]+'로 해 줘.';
-  if(o.blank) s+=o.ai==='chat'?' 빈칸 학습지로도 쓸 거라 외워서 쓸 낱말에 형광펜을 빠짐없이 붙여 줘.':' 빈칸 학습지로 쓸 거라 빈칸 모드로 열리게 해 줘.';
+  if(o.layout==='one'&&o.style!=='exam') s+=' 짜임은 한 단으로 해 줘.';
+  if(o.style==='exam'&&o.layout==='two') s+=' 짜임은 두 단으로 해 줘.';
+  if(o.pick) s+=o.ai==='chat'?' 둘 중 고르기 학습지로도 쓸 거라 형광펜 낱말마다 헷갈리는 짝을 적어 줘.':' 알맞은 말에 ○표 하는 학습지로 쓸 거라 둘 중 고르기로 열리게 해 줘.';
+  if(o.blank&&!o.pick) s+=o.ai==='chat'?' 빈칸 학습지로도 쓸 거라 외워서 쓸 낱말에 형광펜을 빠짐없이 붙여 줘.':' 빈칸 학습지로 쓸 거라 빈칸 모드로 열리게 해 줘.';
   /* 작은 책 짜임: 핸디북은 A5 쪽 수로, 미니북은 한 권(표지 + 일곱 쪽)으로 */
   if(o.layout==='handy') return s+' 짜임은 핸디북으로 해 줘. 첨부한 자료로 표지까지 '+(o.n||8)+'쪽 안쪽으로.';
   if(o.layout==='mini') return s+' 짜임은 미니북으로 해 줘. 첨부한 자료로 한 권(표지와 내용 일곱 쪽)만.';
@@ -1282,7 +1320,7 @@ function jamo(word){
   /* 예시 묶음, 판, 과목 이름, 모양과 짜임 */
   const W=[
     [['soc','hand-two','통합사회','손글씨 노트 · 두 단'],['sci','lined-cornell','과학','줄노트 · 코넬 노트'],['khist','gungseo-tree','한국사','궁서체 · 가지 지도'],['kor','hand-mandal','국어 문법','손글씨 노트 · 만다라트'],['whist','round-two','세계사','둥근 글씨 · 두 단']],
-    [['sci','hand-two','과학','손글씨 노트 · 두 단'],['whist','serif-mandal','세계사','명조 · 만다라트'],['soc','clean-blank','통합사회','깔끔한 정리 · 빈칸 학습지'],['soc2','serif-two','통합사회2','명조 · 두 단'],['kor','mono-two','국어 문법','흑백 인쇄 · 두 단']]
+    [['sci','exam-pick','과학','시험 요약본 · 둘 중 고르기'],['whist','serif-mandal','세계사','명조 · 만다라트'],['soc','clean-blank','통합사회','깔끔한 정리 · 빈칸 학습지'],['soc2','serif-two','통합사회2','명조 · 두 단'],['kor','mono-two','국어 문법','흑백 인쇄 · 두 단']]
   ];
   const late=[];
   function card(c,dup,now){
@@ -1525,7 +1563,7 @@ function u213(root,T,P,opt){
   addEventListener('resize',draw); draw();
 })();
 
-/* #213 모양 일곱 가지 */
+/* #213 모양 여덟 가지 */
 (()=>{
   const root=$('styleTabs'), tl=root.querySelector('.u213-tl'), pv=root.querySelector('.u213-pv');
   const S=[
@@ -1535,7 +1573,8 @@ function u213(root,T,P,opt){
     ['mono','색 대신 굵기, 밑줄, 테두리로 강조. 흑백 인쇄기로 뽑아도 강조한 곳이 그대로.','흑백 인쇄로',3],
     ['gungseo','옛 책 같은 먹색 궁서체와 쪽 둘레 겹줄. 제목 앞에는 붉은 도장.','궁서체로',15],
     ['serif','책이나 신문 같은 바탕 글꼴. 소제목 위아래에 가는 줄.','명조로',16],
-    ['round','점 모눈 종이에 둥근 글꼴. 소제목은 알약 모양 띠.','둥근 글씨로',17]
+    ['round','점 모눈 종이에 둥근 글꼴. 소제목은 알약 모양 띠.','둥근 글씨로',17],
+    ['exam','흰 종이에 고딕 글꼴, 제목에 연두 형광 줄. 소제목 번호 딱지와 단계 줄.','시험 요약본으로',25]
   ];
   const uid='u213s';
   const T=[], P=[];
@@ -1563,6 +1602,7 @@ function u213(root,T,P,opt){
   const root=$('layoutRow'), tr=root.querySelector('.u339-tr'), rw=root.querySelector('.u339-rw'), pv=root.querySelector('.u339-pv'), nx=root.querySelector('.u339-nx'), bar=root.querySelector('.u339-pg i');
   const C=[
     ['두 단','시험 전에 나눠 주는 정리본','왼쪽 단을 채우고 오른쪽 단으로 이어서 정리.',[],'ex/sci-hand-two-1.webp'],
+    ['한 단','표와 그림을 나란히 놓는 요약본','쪽 너비를 한 단으로. 표와 단계 줄은 넓게, 그림은 표 옆 나란히 칸에. 시험 요약본은 말 안 해도 한 단.',['한 단으로 만들어 줘'],'ex/sci-exam-one-1.webp'],
     ['필기 칸','수업 시간에 필기하며 듣는 노트','왼쪽 단에만 정리하고 오른쪽은 빈 칸. 줄이나 점 모눈도 가능.',['오른쪽은 필기 칸으로 비워 줘','필기 칸에는 줄을 넣어 줘'],'ex/soc-clean-memo-lines-1.webp'],
     ['코넬 노트','스스로 묻고 답하는 복습','왼쪽에 질문 칸, 오른쪽에 정리, 아래에 한 줄 요약 칸.',['코넬 노트로'],'ex/sci-lined-cornell-1.webp'],
     ['촘촘 세 단','시험 직전에 훑어보는 한 장','글자를 줄여 세 단으로 놓고 소제목마다 상자로 묶기. 두 단 두 쪽 분량이 한 쪽에, 그림도 그대로.',['촘촘 세 단으로 한 장에 담아 줘'],'ex/soc-hand-dense-1.webp'],
@@ -1571,6 +1611,7 @@ function u213(root,T,P,opt){
     ['핸디북','가운데를 잘라 묶는 A5 책자','A4 가로 한 장에 A5 두 쪽씩 차례대로. 첫 쪽은 표지, 글자는 두 단보다 조금 작게.',['핸디북으로 만들어 줘'],'ex/soc-hand-handy-2.webp',1],
     ['미니북','A4 한 장을 접어 만드는 8쪽 책','표지와 내용 일곱 쪽. 접는 순서대로 놓이고 윗줄은 뒤집혀 인쇄.',['미니북으로 만들어 줘'],'ex/soc-hand-mini-1.webp',1],
     ['파일 맨 위 [빈칸]','외웠는지 확인하는 쪽지 시험','형광펜 낱말이 번호 붙은 빈칸으로. 정답 쪽은 따로.',null,'try/mode-blank.webp'],
+    ['파일 맨 위 [둘 중 고르기]','알맞은 말에 ○표 하는 확인 학습지','형광펜 낱말이 「( 척력 / 인력 )」 꼴로. 누르면 맞았는지 바로 표시, 정답 쪽은 따로.',['둘 중 고르기로 열리게 해 줘'],'ex/sci-exam-pick-1.webp'],
     ['파일 맨 위 [백지 인출]','아무것도 보지 않고 써 보는 복습','소제목과 질문만 남고 나머지는 빈 자리.',null,'try/mode-recall.webp']
   ];
   C.forEach(c=>{
@@ -1749,7 +1790,7 @@ let cur=null;
 const SETS={};
 document.querySelectorAll('.gal').forEach(g=>{
   const set={pre:g.dataset.set||g.dataset.subj, subj:g.dataset.subj, name:g.dataset.name||SUBJ[g.dataset.subj],
-             vars:g.dataset.vars?g.dataset.vars.split(' ').map(t=>VMAP[t]):VAR};
+             vars:g.dataset.vars?g.dataset.vars.split(' ').map(t=>VMAP[t]):VAR.filter(v=>!v.only||v.only===(g.dataset.set||g.dataset.subj))};
   SETS[set.pre]=set;
   set.vars.forEach((v,i)=>{
     const b=document.createElement('button'); b.type='button'; b.className='shot';
@@ -1771,7 +1812,7 @@ function openLb(pre,i){
   $('lbMsg').textContent='';
   const p=$('lbP'); p.textContent=''; p.classList.toggle('wide',!!v.w);
   for(let k=1;k<=v.n;k++){const im=document.createElement('img');im.src='ex/'+id+'-'+k+'.webp';im.width=v.w?1170:827;im.height=v.w?827:1169;
-    im.alt=set.name+' 예시 '+(v.o.blank&&k===v.n?'빈칸 정답 쪽':k+(v.w?'장째':'쪽'))+', '+STYLE[v.style]+' 모양 '+v.name;p.append(im)}
+    im.alt=set.name+' 예시 '+(v.o.blank&&k===v.n?'빈칸 정답 쪽':v.o.pick&&k===v.n?'둘 중 고르기 정답 쪽':k+(v.w?'장째':'쪽'))+', '+STYLE[v.style]+' 모양 '+v.name;p.append(im)}
   if(!lb.open) lb.showModal(); lb.scrollTop=0;
 }
 function step(d){ if(cur){ const n=SETS[cur.pre].vars.length; openLb(cur.pre,(cur.i+d+n)%n) } }
@@ -1788,7 +1829,7 @@ function paint(){
   const f=new FormData(mk); const layout=f.get('layout');
   $('padset').hidden=layout!=='memo';
   const n=Math.min(layout==='handy'?16:8,Math.max(1,parseInt(f.get('n'),10)||2));
-  $('sayText').textContent=say({ai:f.get('ai'),subj:f.get('subj'),style:f.get('style'),layout,pad:f.get('pad'),blank:f.get('blank')==='on',n});
+  $('sayText').textContent=say({ai:f.get('ai'),subj:f.get('subj'),style:f.get('style'),layout,pad:f.get('pad'),blank:f.get('blank')==='on',pick:f.get('pick')==='on',n});
 }
 /* 한 장 짜임을 고르면 쪽 수를 1로, 핸디북은 A5 여덟 쪽으로, 다른 짜임으로 돌아가면 2로. 미니북은 늘 한 권이라 쪽 수를 묻지 않음 */
 let lastL='two';
@@ -1798,6 +1839,19 @@ mk.querySelectorAll('input[name=layout]').forEach(r=>r.addEventListener('change'
   lastL=v;
   paint();
 }));
+/* 시험 요약본을 고르면 짜임은 한 단, 둘 중 고르기 버전으로. 다른 모양으로 돌아가면 두 단으로 */
+let lastS='hand';
+mk.querySelectorAll('input[name=style]').forEach(r=>r.addEventListener('change',()=>{
+  const L=mk.elements.layout, v=r.value;
+  if(v==='exam'&&L.value==='two'){ L.value='one'; mk.elements.pick.checked=true; mk.elements.blank.checked=false; lastL='one'; }
+  else if(v!=='exam'&&lastS==='exam'&&L.value==='one'){ L.value='two'; mk.elements.pick.checked=false; lastL='two'; }
+  lastS=v; paint();
+}));
+/* 빈칸 버전과 둘 중 고르기 버전은 하나만 */
+[[mk,'blank','pick'],[$('op'),'oblank','opick']].forEach(([f,a,b])=>{
+  f.elements[a].addEventListener('input',()=>{ if(f.elements[a].checked) f.elements[b].checked=false; });
+  f.elements[b].addEventListener('input',()=>{ if(f.elements[b].checked) f.elements[a].checked=false; });
+});
 mk.addEventListener('input',paint);
 $('sayCopy').addEventListener('click',e=>copy($('sayText').textContent,e.currentTarget));
 
@@ -1827,7 +1881,7 @@ $('sayCopy').addEventListener('click',e=>copy($('sayText').textContent,e.current
     ['블로그나 인스타그램에 올려도 되나요?','내 말로 다시 쓰고 내 짜임으로 엮은 단권화는 내 저작물이라 OK. 교과서 문장, 삽화, 사진, 탐구 문제가 그대로 남아 있으면 그 부분은 출판사 허락 필요(수업 목적 예외는 내 수업 학생에게 줄 때만). AI 초안에는 교과서 문장이 거의 그대로 남기도 하니, 올리기 전에 교과서와 나란히 놓고 확인!'],
     ['만든 단권화의 저작권은 누구에게 있나요?','교과서에서 온 문장과 그림은 출판사와 저자의 것, 개념과 사실은 누구의 것도 아님. AI가 쓴 부분은 사람이 창작적으로 고치고 골라 엮은 만큼만 내 것(2025년 저작권 등록 안내서 기준).'],
     ['교과서 PDF를 AI에 넣어도 되나요?','수업 준비에 쓰는 범위에서만. 대화가 AI 학습에 쓰이지 않게 설정하고, 출판사 교사용 사이트에서 받은 파일은 그 사이트 약관부터 확인. 여기 적은 것은 법률 자문이 아닌 안내. 애매하면 한국저작권위원회 저작권 상담센터에 문의!'],
-    ['아래 띠의 「스킬 출처 scienceisjo」는 지워도 되나요?','그대로 두고 쓰는 것이 이 스킬을 쓰는 조건. 빼고 써야 하면 chuseonjae@outlook.kr로 먼저 메일!']
+    ['첫 쪽과 마지막 쪽 아래의 「스킬 출처 scienceisjo」는 지워도 되나요?','그대로 두고 쓰는 것이 이 스킬을 쓰는 조건. 빼고 써야 하면 chuseonjae@outlook.kr로 먼저 메일!']
   ];
   const uid='u044f';
   const items=Q.map(([q,a],i)=>{
@@ -1852,14 +1906,14 @@ $('sayCopy').addEventListener('click',e=>copy($('sayText').textContent,e.current
 })();
 
 /* ── 결과물에 맞춘 스킬 받기 · 채팅용 파일 받기 · 붙여 넣어 열기 (2026-12-14) ── */
-const LAYOUT={two:'두 단',memo:'필기 칸',cornell:'코넬 노트',dense:'촘촘 세 단',mandal:'만다라트',tree:'가지 지도',handy:'핸디북',mini:'미니북'};
+const LAYOUT={two:'두 단',one:'한 단',memo:'필기 칸',cornell:'코넬 노트',dense:'촘촘 세 단',mandal:'만다라트',tree:'가지 지도',handy:'핸디북',mini:'미니북'};
 const PADN={lines:'줄',dots:'점 모눈'};
 const BASE={sci:'summary-note-science',soc:'summary-note-social',kor:'summary-note-korean',gen:'summary-note'};
 const KO={sci:'통합과학',soc:'통합사회',kor:'국어문법',gen:'기본'};
 /* 고른 것(o: style, layout, pad, blank)을 글과 파일 이름으로 */
-const presetOf=o=>({style:o.style,layout:o.layout||'two',pad:o.layout==='memo'&&PADN[o.pad]?o.pad:'blank',blank:!!o.blank});
-const presetTail=p=>p.style+'-'+p.layout+(p.pad!=='blank'?'-'+p.pad:'')+(p.blank?'-blank':'');
-const presetKo=p=>STYLE[p.style].replace(/ /g,'')+'_'+LAYOUT[p.layout].replace(/ /g,'')+(p.pad!=='blank'?'_'+PADN[p.pad].replace(/ /g,''):'')+(p.blank?'_빈칸학습지':'');
+const presetOf=o=>({style:o.style,layout:o.layout||'two',pad:o.layout==='memo'&&PADN[o.pad]?o.pad:'blank',blank:!!o.blank&&!o.pick,pick:!!o.pick});
+const presetTail=p=>p.style+'-'+p.layout+(p.pad!=='blank'?'-'+p.pad:'')+(p.blank?'-blank':'')+(p.pick?'-pick':'');
+const presetKo=p=>STYLE[p.style].replace(/ /g,'')+'_'+LAYOUT[p.layout].replace(/ /g,'')+(p.pad!=='blank'?'_'+PADN[p.pad].replace(/ /g,''):'')+(p.blank?'_빈칸학습지':'')+(p.pick?'_둘중고르기':'');
 function presetText(p,chat){
   const k=chat?(a,b)=>'`'+a+'='+b+'`':(a,b)=>'`--'+a+' '+b+'`';
   let s='## 이 '+(chat?'파일':'스킬')+'의 기본 모양과 짜임\n\n선생님이 결과 예시를 보고 고른 판입니다. 기본값은 **모양 '+STYLE[p.style]+'('+k('style',p.style)+'), 짜임 '+LAYOUT[p.layout]+'('+k('layout',p.layout)+')';
@@ -1868,6 +1922,8 @@ function presetText(p,chat){
   if(!chat) s+=' `assets/preset.json`에도 같은 값이 있어서 `build.py`를 옵션 없이 돌리면 이 모양과 짜임이 됩니다.';
   if(p.blank) s+=chat?' 선생님이 빈칸 학습지로 쓸 것이므로 외워서 쓸 낱말에 `hl`을 빠짐없이 붙이고, 보고에 「열린 화면 맨 위 [빈칸]을 누르면 빈칸 학습지가 된다」고 적습니다.'
                      :' 선생님이 빈칸 학습지로 쓸 것이므로 `--blank`를 붙여 빈칸 모드로 열리는 파일을 건넵니다.';
+  if(p.pick) s+=chat?' 선생님이 둘 중 고르기 학습지로 쓸 것이므로 형광펜 낱말마다 헷갈리는 짝을 `data-x`에 적고, 첫 줄 주석에 `pick=1`을 더하고, 보고에 「열린 화면 맨 위 [둘 중 고르기]를 누르면 알맞은 말을 고르는 학습지가 된다」고 적습니다.'
+                    :' 선생님이 둘 중 고르기 학습지로 쓸 것이므로 형광펜 낱말마다 헷갈리는 짝을 `data-x`에 적고 `--pick`을 붙여 둘 중 고르기로 열리는 파일을 건넵니다.';
   return s+' 다른 모양과 짜임도 말하면 그대로 만듭니다.';
 }
 const ZIPKIT=(()=>{
@@ -1932,16 +1988,16 @@ const ZIPKIT=(()=>{
     return {name:name+'.zip', blob:new Blob(writeZip(es),{type:'application/zip'}), skill};
   }
   /* 채팅에 올리는 한 파일: 기본값 글을 넣고, 이 짜임에 쓰지 않는 예시는 뺀다 */
-  const KEEP={two:['example-pages.html'],dense:['example-pages.html'],memo:['example-pages.html','example-memo-pages.html'],cornell:['example-pages.html','example-memo-pages.html'],
+  const KEEP={two:['example-pages.html'],one:['example-pages.html','example-exam-pages.html'],dense:['example-pages.html'],memo:['example-pages.html','example-memo-pages.html'],cornell:['example-pages.html','example-memo-pages.html'],
               mandal:['example-mandal-pages.html'],tree:['example-tree-pages.html'],handy:['example-pages.html'],mini:['example-mini-pages.html']};
   async function chatFile(subj,o){
     const base=BASE[subj], p=presetOf(o);
     let t=await get('files/chat/'+base+'.txt');
     if(!t.includes('<!-- preset -->')) throw new Error('채팅용 파일에서 바꿀 자리를 찾지 못했습니다');
-    const cut=t.split(/\n\n(?=═══════ 예시: )/), keep=KEEP[p.layout];
+    const cut=t.split(/\n\n(?=═══════ 예시: )/), keep=KEEP[p.layout].concat(p.style==='exam'||p.pick?['example-exam-pages.html']:[]);
     t=[cut[0], ...cut.slice(1).filter(x=>keep.some(f=>x.startsWith('═══════ 예시: ')&&x.split('\n')[0].includes('examples/'+f)))].join('\n\n');
     t=t.replace('<!-- preset -->',presetText(p,true))
-       .replace('<!-- 단권화 style=hand layout=two ','<!-- 단권화 style='+p.style+' layout='+p.layout+(p.pad!=='blank'?' pad='+p.pad:'')+' ');
+       .replace('<!-- 단권화 style=hand layout=two ','<!-- 단권화 style='+p.style+' layout='+p.layout+(p.pad!=='blank'?' pad='+p.pad:'')+(p.pick?' pick=1':'')+' ');
     return {name:'단권화_채팅용_'+KO[subj]+'_'+presetKo(p)+'.txt', blob:new Blob([t],{type:'text/plain;charset=utf-8'}), text:t};
   }
   function save(f){ const a=document.createElement('a'); a.href=URL.createObjectURL(f.blob); a.download=f.name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
@@ -1997,7 +2053,7 @@ const OPEN=(()=>{
     const p=await load(say); say('종이 모양 입히는 중…');
     const args=['/work/pages.html','--style',opt.style,'--layout',opt.layout,'--out','/work/out.html'];
     if(opt.layout==='memo'&&opt.pad&&opt.pad!=='blank') args.push('--pad',opt.pad);
-    if(opt.blank) args.push('--blank');
+    if(opt.pick) args.push('--pick'); else if(opt.blank) args.push('--blank');
     for(const k of ['unit','foot','by']) if(opt[k]) args.push('--'+k,opt[k]);
     if(opt.title&&opt.layout==='dense') args.push('--merge-title',opt.title);
     if(opt.title&&(opt.layout==='handy'||opt.layout==='mini')) args.push('--cover-title',opt.title);
@@ -2027,21 +2083,25 @@ _buf.getvalue()
 const lbPick=()=>({subj:cur.subj,o:Object.assign({style:cur.v.style},cur.v.o)});
 wireGet($('lbZip'),$('lbMsg'),'zip',lbPick);
 wireGet($('lbTxt'),$('lbMsg'),'txt',lbPick);
-const mkPick=()=>{ const f=new FormData(mk); return {subj:f.get('subj'),o:{style:f.get('style'),layout:f.get('layout'),pad:f.get('pad'),blank:f.get('blank')==='on'}}; };
+const mkPick=()=>{ const f=new FormData(mk); return {subj:f.get('subj'),o:{style:f.get('style'),layout:f.get('layout'),pad:f.get('pad'),blank:f.get('blank')==='on',pick:f.get('pick')==='on'}}; };
 wireGet($('mkZip'),$('mkMsg'),'zip',mkPick);
 wireGet($('mkTxt'),$('mkMsg'),'txt',mkPick);
 
-/* 과목 칸의 버전 두 가지: 정리본 버전은 미리 묶어 둔 파일, 빈칸 버전은 누를 때 빈칸 모드 기본값을 넣어 묶습니다 */
+/* 과목 칸의 버전 세 가지: 정리본 버전은 미리 묶어 둔 파일, 빈칸 버전과 시험 요약본 버전은 누를 때 기본값을 넣어 묶습니다 */
 document.querySelectorAll('.vers').forEach(box=>{
   const s=box.dataset.subj;
   box.innerHTML='<div class="vcard main"><small>정리본 버전</small><b>열면 정리본</b><p>빈칸 학습지는 파일 맨 위 [빈칸] 단추로 언제든!</p>'
     +'<div class="vbtns"><a class="btn" download>Claude 스킬 다운로드</a><a class="btn" download>ChatGPT · Gemini용 파일</a></div></div>'
     +'<div class="vcard"><small>빈칸 버전</small><b>열면 바로 빈칸 학습지</b><p>외울 낱말마다 형광펜을 더 꼼꼼히. 정답 쪽 포함, 정리본은 [정리본] 단추로!</p>'
+    +'<div class="vbtns"><button type="button" class="btn">Claude 스킬 다운로드</button><button type="button" class="btn">ChatGPT · Gemini용 파일</button></div><p class="gmsg" aria-live="polite"></p></div>'
+    +'<div class="vcard exam"><small>시험 요약본 버전</small><b>열면 둘 중 고르기 학습지</b><p>표와 단계 줄로 채운 한 단 요약본. 알맞은 말에 <span style="white-space:nowrap">○표</span>, 정답 쪽 포함!</p>'
     +'<div class="vbtns"><button type="button" class="btn">Claude 스킬 다운로드</button><button type="button" class="btn">ChatGPT · Gemini용 파일</button></div><p class="gmsg" aria-live="polite"></p></div>';
-  const a=box.querySelectorAll('a'), b=box.querySelectorAll('button'), msg=box.querySelector('.gmsg');
+  const a=box.querySelectorAll('a'), b=box.querySelectorAll('button'), [msg,msg2]=box.querySelectorAll('.gmsg');
   a[0].href='files/'+BASE[s]+'.zip'; a[1].href='files/chat/'+BASE[s]+'.txt'; a[1].download='단권화_채팅용_'+KO[s]+'.txt';
   const blankPick=()=>({subj:s,o:{style:'hand',layout:'two',blank:true}});
   wireGet(b[0],msg,'zip',blankPick); wireGet(b[1],msg,'txt',blankPick);
+  const examPick=()=>({subj:s,o:{style:'exam',layout:'one',pick:true}});
+  wireGet(b[2],msg2,'zip',examPick); wireGet(b[3],msg2,'txt',examPick);
 });
 
 /* 붙여 넣어 열기 */
@@ -2055,6 +2115,7 @@ document.querySelectorAll('.vers').forEach(box=>{
     const c=OPEN.clean(src.value); logBox.hidden=true;
     if(!c){ msg.textContent=src.value.trim()?'쪽 내용이 안 보임. 코드 블록을 처음부터 끝까지 복사해서 다시 붙여 넣기!':''; return; }
     const h=OPEN.readHead(c.head); if(h.style) setR('ostyle',h.style); if(h.layout) setR('olayout',h.layout); if(h.pad) setR('opad',h.pad);
+    if(h.pick&&h.pick!=='0'){ op.elements.opick.checked=true; op.elements.oblank.checked=false; }
     padShow(); msg.textContent='쪽 '+c.pages+'개 확인';
   });
   op.addEventListener('change',padShow);
@@ -2062,7 +2123,7 @@ document.querySelectorAll('.vers').forEach(box=>{
     const c=OPEN.clean(src.value); logBox.hidden=true;
     if(!c){ msg.textContent='쪽 내용이 안 보임. 코드 블록을 처음부터 끝까지 복사해서 다시 붙여 넣기!'; return; }
     const h=OPEN.readHead(c.head), f=new FormData(op);
-    const opt={style:f.get('ostyle'),layout:f.get('olayout'),pad:f.get('opad'),blank:f.get('oblank')==='on',unit:h.unit||'',foot:h.foot||'',by:h.by||'',title:h.title||''};
+    const opt={style:f.get('ostyle'),layout:f.get('olayout'),pad:f.get('opad'),blank:f.get('oblank')==='on',pick:f.get('opick')==='on',unit:h.unit||'',foot:h.foot||'',by:h.by||'',title:h.title||''};
     let w=null;
     if(mode==='open'){ w=window.open('','_blank'); if(w) w.document.write('<title>단권화</title><p style="font:16px/1.6 sans-serif;padding:28px">단권화 만드는 중…</p>'); }
     $('opGo').disabled=$('opSave').disabled=true;
