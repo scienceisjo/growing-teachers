@@ -18,6 +18,7 @@
            짝이 없는 형광펜 낱말은 빈칸으로 나옵니다. 짝이 하나라도 있으면 결과 화면에 [둘 중 고르기] 단추가 생깁니다.
 - --unit: 위 띠 왼쪽(대단원 이름), --by: 위 띠 오른쪽(만든 사람 표시, 없으면 비움)
 - --foot: 아래 띠 왼쪽(학년·과목과 짧은 한 줄)
+- --no-credit: 첫 쪽과 마지막 쪽 아래 띠의 「스킬 출처 scienceisjo」 줄을 넣지 않습니다(선생님이 빼 달라고 할 때만).
 - --merge-title: 촘촘 세 단으로 여러 쪽을 한 쪽에 합칠 때 쓸 큰 제목(단원 이름). 없으면 쪽 제목을 쉼표로 잇습니다.
 - --cover-title: 핸디북·미니북 표지에 쓸 제목(단원 이름). 없으면 --merge-title, 그것도 없으면 쪽 제목을 쉼표로 잇습니다.
 - --no-cover: 핸디북·미니북에 표지를 넣지 않습니다(말이 없으면 첫 쪽이 표지입니다).
@@ -101,7 +102,7 @@ TREE = {'hand': (32, 4.65, 1.1), 'lined': (32, 4.65, 1.1), 'clean': (38, 4.2, 1.
 MB = re.compile(r'<div class="mb"\s+data-t="([^"]*)"\s*>(.*?)</div>', re.S)
 CIRC = '①②③④⑤⑥⑦⑧⑨⑩'
 
-# 첫 쪽과 마지막 쪽의 아래 띠 오른쪽 끝에 작게 넣는 스킬 출처 줄(자리와 크기는 틀의 CSS가 정한다). 빼고 쓰려면 제작자 허락이 필요하다(스킬 모음 페이지에 적은 약속)
+# 첫 쪽과 마지막 쪽의 아래 띠 오른쪽 끝에 작게 넣는 스킬 출처 줄(자리와 크기는 틀의 CSS가 정한다). 기본으로 넣고, --no-credit 을 주면 뺀다
 CREDIT = '<a class="skill-src" href="https://scienceisjo.github.io/growing-teachers/summary-note/" target="_blank" rel="noopener">스킬 출처 scienceisjo</a>'
 
 SEC = re.compile(r'<section\s+class="page([^"]*)"([^>]*)>(.*?)</section>', re.S)
@@ -634,6 +635,7 @@ def main():
     ap.add_argument('--unit', default='')
     ap.add_argument('--by', default='')
     ap.add_argument('--foot', default='')
+    ap.add_argument('--credit', action=argparse.BooleanOptionalAction, default=True)   # 스킬 출처 줄(--no-credit 로 뺌)
     ap.add_argument('--merge-title', dest='merge_title', default='', help='촘촘 세 단으로 쪽을 합칠 때 쓸 큰 제목(단원 이름)')
     ap.add_argument('--cover', action=argparse.BooleanOptionalAction, default=pre.get('cover') is not False)   # 핸디북·미니북의 표지(--no-cover 로 뺌)
     ap.add_argument('--cover-title', dest='cover_title', default='', help='핸디북·미니북 표지에 쓸 제목(단원 이름)')
@@ -676,7 +678,7 @@ def main():
 
     # 스킬 출처 줄은 첫 쪽과 마지막 쪽에만 넣는다(미니북은 권마다 표지와 마지막 쪽)
     per = book['per'] if a.layout == 'mini' else total
-    credit_on = {n for n in range(1, total + 1) if n % per in (1 % per, 0)}
+    credit_on = {n for n in range(1, total + 1) if n % per in (1 % per, 0)} if a.credit else set()
 
     def foot(i, layout=''):
         src = CREDIT if i in credit_on else ''
@@ -854,7 +856,7 @@ def main():
                   + (f'<p class="ck">{" · ".join(kws[:5])}</p>' if kws else '') + '</div>\n')
             if a.layout == 'handy' and len(toc) > 1:
                 s += '  <ol class="toc">' + ''.join(f'<li><span>{t}</span><i>{n}</i></li>' for t, n in toc) + '</ol>\n'
-            return s + f'  <div class="cn"><span>학번</span><span>이름</span></div>\n  <div class="foot"><span></span>{CREDIT}<span></span></div>\n</section>'
+            return s + f'  <div class="cn"><span>학번</span><span>이름</span></div>\n  <div class="foot"><span></span>{CREDIT if a.credit else ""}<span></span></div>\n</section>'
 
         def memo(no):
             return (f'<section class="page memo" data-no="{no}">\n' + ('' if a.layout == 'mini' else band(no))
@@ -897,6 +899,8 @@ def main():
         desc += f' · 둘 중 고르기로 열림(고르기 {pick_no}개' + (f', 빈칸 {blank_no - pick_no}개' if blank_no > pick_no else '') + ' + 정답 쪽)'
     elif a.blank:
         desc += f' · 빈칸 모드로 열림(빈칸 {blank_no}개 + 정답 쪽)'
+    if not a.credit:
+        desc += ' · 출처 줄 뺌'
     print(desc)
     for m in notes:
         print('[알림]', m)

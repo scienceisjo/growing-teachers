@@ -324,6 +324,9 @@ body.dragging .drop{border-color:var(--ink);background:#fff;transform:scale(1.01
         <label><input type="checkbox" id="optCover" checked> 표지 넣기</label>
         <label id="foldLab"><input type="checkbox" id="optFoldView" data-t="optFold"> 접는 배치로 보기</label>
       </div>
+      <div class="chk">
+        <label><input type="checkbox" id="optCredit" checked> 출처 줄 넣기</label>
+      </div>
       <p class="note" id="layoutNote"></p>
     </section>
     <section class="grp">
@@ -535,6 +538,7 @@ const KIT=(()=>{
     if(a.pick) args.push('--pick'); else if(a.blank) args.push('--blank');
     if(BOOKS[a.layout]){ if(a.cover===false) args.push('--no-cover'); else if(a.coverTitle) args.push('--cover-title',a.coverTitle); }
     for(const k of ['unit','foot','by','title']) if(a[k]) args.push('--'+k,a[k]);
+    if(a.credit===false) args.push('--no-credit');
     p.FS.writeFile('/work/pages.html',src); try{ p.FS.unlink('/work/out.html'); }catch(e){}
     p.globals.set('KIT_ARGS',p.toPy(args));
     const log=await p.runPythonAsync(`
@@ -655,7 +659,7 @@ function unbuildPages(pages,mono){
   return m;
 }
 function readHeadComment(head){ const o={}; for(const x of head.matchAll(/([a-z]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) o[x[1]]=x[2]??x[3]??x[4]; return o; }
-const defaultOpts=()=>({style:'hand',layout:'two',pad:'blank',cover:true,body:'',head:''});
+const defaultOpts=()=>({style:'hand',layout:'two',pad:'blank',cover:true,credit:true,body:'',head:''});
 /* 끌어다 놓은 파일이나 붙여 넣은 글 → {model, opts}. 단권화 쪽이 없으면 null */
 function parseInput(text){
   text=String(text).replace(/\r\n?/g,'\n');
@@ -666,6 +670,7 @@ function parseInput(text){
   const docTitle=txt(d.querySelector('title'));
   const meta=d.querySelector('meta[name="sn-font"]'), start=d.body.dataset.start;
   const bodyCls=[...d.body.classList];
+  const hadCredit=!!d.querySelector('.foot .skill-src');   /* sanitize 가 <a> 를 풀기 전에 본다 */
   sanitize(d.body);
   const pages=[...d.querySelectorAll('section.page')].filter(s=>!s.classList.contains('answers'));
   if(!pages.length) return null;
@@ -675,6 +680,7 @@ function parseInput(text){
   if(meta){ for(const kv of (meta.content||'').split(';')){ const [k,v]=kv.split('='); if((k==='body'||k==='head')&&FONT[v]) o[k]=v; } }
   const built=pages.some(p=>p.querySelector(':scope>.head,:scope>.band'));
   if(built){
+    o.credit=hadCredit;   /* 출처 줄을 빼고 만든 파일은 뺀 채로 둔다 */
     cleanRuntime(d.body);
     model=unbuildPages(pages,o.style==='mono');
     const sh=d.querySelector('.sheet.handy,.sheet.mini');
@@ -687,6 +693,7 @@ function parseInput(text){
     model={unit:h.unit||'',by:h.by||'',foot:h.foot||'',pages:pages.map(s=>({final:s.classList.contains('final'),title:s.dataset.title||'',kw:s.dataset.kw||'',sum:s.dataset.sum||'',center:s.dataset.center||'',root:s.dataset.root||'',body:intern(s.innerHTML.trim())}))};
     if(h.layout&&LAYOUT_NAME[h.layout]) o.layout=h.layout;
     if(h.pad) o.pad=h.pad;
+    if(/^(0|no|off|false)$/i.test(h.credit||'')) o.credit=false;
     if(h.title&&BOOKS[o.layout]) model.cover=h.title;   /* 채팅용 첫 줄 주석의 title 은 작은 책의 표지 제목 */
   }
   model.title=h.title||docTitle||'';
@@ -810,7 +817,7 @@ async function render(o={}){
   const seq=++S.renderSeq;
   busy(true,KIT.ready?'종이 모양 입히는 중':'편집 도구 준비 중. 처음 한 번만 10초쯤');
   let r;
-  try{ r=await KIT.build(toSource(d.model),{style:d.opts.style,layout:d.opts.layout,pad:d.opts.pad,cover:d.opts.cover,coverTitle:d.model.cover,unit:d.model.unit,foot:d.model.foot,by:d.model.by,title:d.model.title||d.name.replace(/\.html?$/i,'')}); }
+  try{ r=await KIT.build(toSource(d.model),{style:d.opts.style,layout:d.opts.layout,pad:d.opts.pad,cover:d.opts.cover,credit:d.opts.credit,coverTitle:d.model.cover,unit:d.model.unit,foot:d.model.foot,by:d.model.by,title:d.model.title||d.name.replace(/\.html?$/i,'')}); }
   catch(e){ busy(false); toast('묶기 실패. '+e.message,5000); return; }
   if(seq!==S.renderSeq) return;
   d.log=r.log;
@@ -1190,6 +1197,7 @@ function buildCards(){
   $('layoutCards').onclick=e=>{ const b=e.target.closest('[data-l]'); if(b) setOpt('layout',b.dataset.l); };
   $('padSeg').onclick=e=>{ const b=e.target.closest('[data-p]'); if(b) setOpt('pad',b.dataset.p); };
   $('optCover').onchange=e=>setOpt('cover',e.target.checked);
+  $('optCredit').onchange=e=>setOpt('credit',e.target.checked);
   $('fontCount').textContent=FONTS.length+'가지';
 }
 function fontLabel(el,k,dflt){
@@ -1208,7 +1216,7 @@ function paintSide(){
   document.querySelectorAll('#styleCards .card').forEach(b=>b.classList.toggle('on',b.dataset.s===d.opts.style));
   document.querySelectorAll('#layoutCards .card').forEach(b=>b.classList.toggle('on',b.dataset.l===d.opts.layout));
   $('padWrap').hidden=d.opts.layout!=='memo';
-  $('bookWrap').hidden=!BOOKS[d.opts.layout]; $('optCover').checked=d.opts.cover!==false; $('foldLab').hidden=d.opts.layout!=='mini';
+  $('bookWrap').hidden=!BOOKS[d.opts.layout]; $('optCover').checked=d.opts.cover!==false; $('optCredit').checked=d.opts.credit!==false; $('foldLab').hidden=d.opts.layout!=='mini';
   document.querySelectorAll('#padSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===(d.opts.pad||'blank')));
   const special=d.model.pages.some(p=>/<div class="mb"|<ul class="tree"/.test(p.body));
   $('layoutNote').textContent=special?'만다라트, 가지 지도 쪽은 짜임을 바꿔도 그 모양 그대로':d.opts.layout==='dense'?'이웃한 쪽을 한 쪽으로 합치기. 합친 뒤 고치면 그 모양이 새 기준':(d.opts.layout==='memo'||d.opts.layout==='cornell')?'한 쪽에 두 단의 절반쯤만 들어감. 쪽 수가 늘 수 있음':d.opts.layout==='one'?'쪽 너비를 한 단으로. 표와 단계 줄은 넓게, 나란히 칸의 그림은 옆으로':d.opts.layout==='handy'?'A4 가로 한 장에 A5 두 쪽. 긴 쪽은 여러 쪽으로 나뉨. 뽑아서 가운데 자르기':d.opts.layout==='mini'?'A4 한 장을 접는 8쪽 책. 쪽마다 덩어리 하나, 내용 일곱 쪽을 넘으면 두 권':'';
@@ -1381,7 +1389,7 @@ async function KIT_GET(u){ const r=await fetch(u,{cache:'no-cache'}); if(!r.ok) 
 /* ───────── 저장, PDF ───────── */
 async function finalHTML(d){
   sync(d);
-  const r=await KIT.build(toSource(d.model),{style:d.opts.style,layout:d.opts.layout,pad:d.opts.pad,cover:d.opts.cover,coverTitle:d.model.cover,blank:S.view==='blank',pick:S.view==='pick',unit:d.model.unit,foot:d.model.foot,by:d.model.by,title:d.model.title||d.name.replace(/\.html?$/i,'')});
+  const r=await KIT.build(toSource(d.model),{style:d.opts.style,layout:d.opts.layout,pad:d.opts.pad,cover:d.opts.cover,credit:d.opts.credit,coverTitle:d.model.cover,blank:S.view==='blank',pick:S.view==='pick',unit:d.model.unit,foot:d.model.foot,by:d.model.by,title:d.model.title||d.name.replace(/\.html?$/i,'')});
   if(!r.html) throw new Error('쪽 만들기 실패');
   let h=finalize(r.html,d.opts,false);
   if(S.view==='recall') h=h.replace(/<body class="([^"]*)"/,'<body class="$1" data-start="recall"');
@@ -1409,7 +1417,7 @@ async function saveDoc(d){
 $('saveBtn').onclick=()=>saveDoc();
 $('pdfBtn').onclick=()=>{ if(!S.cur) return; endTyping(); try{ fw().fitPages(); }catch(e){} toast('인쇄 창에서 대상은 「PDF로 저장」, 여백은 「없음」 고르기',4200); setTimeout(()=>fw().print(),250); };
 $('applyAll').onclick=()=>{ const d=S.cur; if(!d) return; let n=0;
-  S.docs.forEach(x=>{ if(x===d) return; x.undo.push(JSON.stringify({m:x.model,o:x.opts})); x.redo=[]; x.opts={...x.opts,style:d.opts.style,layout:d.opts.layout,pad:d.opts.pad,cover:d.opts.cover,body:d.opts.body,head:d.opts.head}; x.unsaved=true; n++; });
+  S.docs.forEach(x=>{ if(x===d) return; x.undo.push(JSON.stringify({m:x.model,o:x.opts})); x.redo=[]; x.opts={...x.opts,style:d.opts.style,layout:d.opts.layout,pad:d.opts.pad,cover:d.opts.cover,credit:d.opts.credit,body:d.opts.body,head:d.opts.head}; x.unsaved=true; n++; });
   paintTabs(); keepSoon(); toast('다른 파일 '+n+'개에도 '+STYLE_NAME[d.opts.style]+', '+LAYOUT_NAME[d.opts.layout]+' 적용'); };
 $('saveAll').onclick=async()=>{
   if(!S.docs.length) return; endTyping(); sync();
