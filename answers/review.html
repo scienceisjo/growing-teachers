@@ -47,15 +47,15 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
   <div class="pres" id="pres" hidden></div>
   <div id="out"><p class="empty">불러오는 중…</p></div>
 </main>
-<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-11-20</span></footer>
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-24</span></footer>
 <script>window.ANSWERS_MODE = 'review';</script>
 <script src="answers.js"></script>
 <script>
 (function () {
   var A = window.Answers, api = A.api, esc = A.esc;
   var h = new URLSearchParams(location.hash.slice(1)), code = (h.get('c') || '').toUpperCase(), key = h.get('k') || '';
-  var KINDS = { choice: '고르기', predict: '예측', blank: '빈칸 미리 맞히기', text: '짧은 서술', sketch: '그래프 예측', ask: '학생이 보낸 질문' };
-  var S = A.sketch;
+  var KINDS = { choice: '고르기', predict: '예측', blank: '빈칸 미리 맞히기', text: '짧은 서술', sketch: '그래프 예측', mark: '화면에 표시하기', ask: '학생이 보낸 질문' };
+  var S = A.sketch, M = A.mark;
   var rows = [];
   var $ = function (id) { return document.getElementById(id); };
   function hm(s) { var d = new Date(s); return isNaN(d) ? '' : String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
@@ -65,22 +65,26 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
       rows = r || [];
       $('sub').textContent = '방 코드 ' + code + ' · 답 ' + rows.length + '개';
       if (!rows.length) { $('out').innerHTML = '<p class="empty">아직 들어온 답이 없거나, 방이 이미 지워졌습니다.</p>'; return; }
-      var order = [], g = {};
+      var order = [], g = Object.create(null);
       rows.forEach(function (a) { if (!g[a.qid]) { g[a.qid] = { qid: a.qid, kind: a.kind, prompt: a.prompt, list: [] }; order.push(a.qid); } g[a.qid].list.push(a); });
       order.sort(function (a, b) { return (a === 'ask') - (b === 'ask'); });
       $('out').innerHTML = order.map(function (k) {
-        var q = g[k], sum = '', sk = q.kind === 'sketch';
+        var q = g[k], sum = '', sk = q.kind === 'sketch', mk = q.kind === 'mark';
         if (sk) {   // 그래프 예측: 반 전체 선을 겹친 그림 하나, 표에는 학생마다 작은 그림
           var ps = q.list.map(function (a) { return S.parse(a.body); }), f = ps.filter(Boolean)[0];
           if (f) { q.ax = S.axes({ xmin: f.xmin, xmax: f.xmax, ymin: f.ymin, ymax: f.ymax }); sum = '<div class="sk1">' + S.svg(q.ax, ps.filter(Boolean).map(function (p) { return p.vals; }), { size: 'board', median: true, label: q.prompt }) + '</div>'; }
           q.list.forEach(function (a, i) { a._sk = ps[i]; });
+        } else if (mk) {   // 화면에 표시하기: 반 전체의 선을 겹친 그림 하나, 표에는 학생마다 작은 그림(슬라이드 바탕은 없다)
+          var ms = q.list.map(function (a) { return M.parse(a.body); });
+          q.list.forEach(function (a, i) { a._mk = ms[i]; });
+          if (ms.filter(Boolean).length) sum = '<div class="sk1">' + M.svg(ms.filter(Boolean).map(function (p) { return p.strokes; }), { label: q.prompt }) + '</div>';
         } else if (q.kind === 'choice' || q.kind === 'blank') {
-          var c = {}; q.list.forEach(function (a) { c[a.body] = (c[a.body] || 0) + 1; });
+          var c = Object.create(null); q.list.forEach(function (a) { c[a.body] = (c[a.body] || 0) + 1; });
           sum = '<div class="sum">' + Object.keys(c).sort(function (x, y) { return c[y] - c[x]; }).map(function (b) { return '<span>' + esc(b) + ' · ' + c[b] + '</span>'; }).join('') + '</div>';
         }
         return '<section class="q"><h2>' + esc(q.prompt || q.qid) + '</h2><p class="meta">' + esc(KINDS[q.kind] || q.kind) + ' · ' + q.list.length + '개</p>' + sum +
           '<table><thead><tr><th>번호</th><th>답</th><th>시각</th></tr></thead><tbody>' +
-          q.list.map(function (a) { return '<tr><td class="n">' + esc(a.num || '') + '</td>' + (sk && a._sk && q.ax ? '<td class="g">' + S.svg(q.ax, [a._sk.vals], { size: 'mini' }) + '</td>' : '<td>' + esc(a.body) + '</td>') + '<td class="t">' + hm(a.created_at) + '</td></tr>'; }).join('') +
+          q.list.map(function (a) { return '<tr><td class="n">' + esc(a.num || '') + '</td>' + (sk && a._sk && q.ax ? '<td class="g">' + S.svg(q.ax, [a._sk.vals], { size: 'mini' }) + '</td>' : mk && a._mk ? '<td class="g">' + M.svg([a._mk.strokes], { w: 16 }) + '</td>' : '<td>' + esc(a.body) + '</td>') + '<td class="t">' + hm(a.created_at) + '</td></tr>'; }).join('') +
           '</tbody></table></section>';
       }).join('');
     }).catch(function () { $('out').innerHTML = '<p class="empty">서버에 연결하지 못했습니다. 잠시 뒤 「새로 불러오기」를 누르세요.</p>'; });
@@ -101,8 +105,8 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
   loadPeople(); presTimer = setInterval(loadPeople, 5000);
   $('re').addEventListener('click', load);
   $('csv').addEventListener('click', function () {
-    var q = function (s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
-    var lines = ['질문,종류,번호,답,시각'].concat(rows.map(function (a) { return [q(a.prompt || a.qid), q(KINDS[a.kind] || a.kind), q(a.num), q(a.kind === 'sketch' && S.parse(a.body) ? S.text(S.parse(a.body)) : a.body), q(a.created_at)].join(','); }));
+    var q = function (s) { s = String(s == null ? '' : s); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };   // = + - @ 로 시작하는 칸은 엑셀이 수식으로 읽지 않게
+    var lines = ['질문,종류,번호,답,시각'].concat(rows.map(function (a) { return [q(a.prompt || a.qid), q(KINDS[a.kind] || a.kind), q(a.num), q(a.kind === 'sketch' && S.parse(a.body) ? S.text(S.parse(a.body)) : a.kind === 'mark' && M.parse(a.body) ? M.text(M.parse(a.body)) : a.body), q(a.created_at)].join(','); }));
     var blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '학생답_' + code + '.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   });

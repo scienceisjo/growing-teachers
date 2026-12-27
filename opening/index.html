@@ -559,7 +559,7 @@ footer#app-credit{width:100%;margin:2.5rem 0 0;padding:14px 12px;text-align:cent
 
 </main>
 
-<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-10-22</span></footer>
+<footer id="app-credit">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-24</span></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 <script>
@@ -583,12 +583,13 @@ const POLL = (Q.get('poll')||PR.poll||'').trim();          // poll=agent → 아
 const VIBE = POLL==='vibe';                                 // 바이브코딩 연수 오프닝: 제목·허브 주소 기본값 · 미리 열어 두실 페이지 · 「6 오늘 진행 방식」 탭 — 주소는 opening/?s=코드&poll=vibe&school=학교명
 const SCHOOL = (Q.get('school')||PR.school||'').trim().slice(0,30);
 const TITLE = (Q.get('t')||PR.t||(VIBE?'바이브코딩 연수':'')).trim();
-const TO = (Q.get('to')||PR.to||(VIBE?'../vibecoding/?s='+encodeURIComponent(CODE)+(SCHOOL?'&school='+encodeURIComponent(SCHOOL):''):'')).trim();
+const safeUrl = v => { try{ return /^https?:$/.test(new URL(v, location.href).protocol) ? v : ''; }catch(e){ return ''; } };   // javascript: 같은 주소는 버린다
+const TO = safeUrl((Q.get('to')||PR.to||(VIBE?'../vibecoding/?s='+encodeURIComponent(CODE)+(SCHOOL?'&school='+encodeURIComponent(SCHOOL):''):'')).trim());
 const REFLECT = (Q.get('reflect')||PR.reflect||'').trim();   // Microsoft Reflect 체크인 링크 — 연수마다 다르게, http(s) 만 받음
 const SATIS = (Q.get('satis')||'').trim()==='1';   // satis=1 일 때만 ⭐ 만족도 탭 — 평소엔 잠금(만족도는 노션 QR로 따로)
 if(SATIS) document.getElementById('tabClose').style.display='';
-const PATH_A = (Q.get('a')||'').trim() || '../sengpt-agent/';   // 판정 A: 에이전트 기본 실습
-const PATH_B = (Q.get('b')||'').trim() || '../ai-work/';        // 판정 B: 공문 한 장
+const PATH_A = safeUrl((Q.get('a')||'').trim()) || '../sengpt-agent/';   // 판정 A: 에이전트 기본 실습
+const PATH_B = safeUrl((Q.get('b')||'').trim()) || '../ai-work/';        // 판정 B: 공문 한 장
 if(POLL==='agent'){ document.getElementById('diagBlk').style.display=''; document.getElementById('diagNote').style.display=''; document.getElementById('goA').href=PATH_A; document.getElementById('goB').href=PATH_B; document.getElementById('twoWays').style.display=''; }
 if(VIBE){ document.getElementById('tabPlan').style.display=''; document.getElementById('vibeWays').style.display=''; }
 if(/^https?:\/\//i.test(REFLECT)){
